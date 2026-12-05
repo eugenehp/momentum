@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+twin/dist/
+twin/target/
+twin/cache/
+twin/web/shots/
+twin/web/.threers-build/
+twin/web/data/**/*.br
+twin/web/data/**/*.gz
