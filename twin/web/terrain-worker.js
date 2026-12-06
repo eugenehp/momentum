@@ -40,7 +40,7 @@
 //                                                 them rise (for the films: they rise while the camera watches)
 
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
-import { setDataVersion, dataUrl, fetchBin } from './dataurl.js';
+import { setDataVersion, setParts, dataUrl, fetchBin } from './dataurl.js';
 import { FloodSim } from './flood-sim.js';
 import { FireSim } from './fire-sim.js';
 import { parseHexGrid, hexLocator } from './hex-grid.js';
@@ -50,7 +50,7 @@ import { HeatSim } from './heat-sim.js';
 
 // PangeAI's H3 hexes (hex.bin), shared by the water and the fire; read once the terrain is all in
 let hexGrid = null;
-const hexes = url => (hexGrid ||= allTiles.then(() => fetchBin(url, gz)).then(parseHexGrid));
+const hexes = url => (hexGrid ||= Promise.all([inited.then(() => fetchBin(url, gz)), allTiles]).then(([b]) => parseHexGrid(b)));   // downloads while the tiles come in
 
 let T = null, port = null, gz = false, imagery = null, dir = '';
 let initDone;
@@ -67,7 +67,7 @@ function send(id, spec, reply) {
 self.onmessage = async ({ data: d }) => {
   if (d.op === 'port') { port = d.port; return; }
   if (d.op === 'init') {
-    setDataVersion(d.version); gz = d.gz; imagery = d.imagery || null; dir = d.dir;
+    setDataVersion(d.version); setParts('', d.parts); gz = d.gz; imagery = d.imagery || null; dir = d.dir;
     initDone();
     if (d.meta) {
       T = new Terrain(d.meta, new Uint16Array(d.meta.nx * d.meta.nz).fill(d.meta.nodata));
