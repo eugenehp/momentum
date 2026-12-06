@@ -21,6 +21,7 @@
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
 import { setDataVersion, dataUrl } from './dataurl.js';
 import { FloodSim, parseFloodGrid } from './flood-sim.js';
+import { FireSim, parseFireGrid } from './fire-sim.js';
 
 let T = null, port = null, gz = false, imagery = null, dir = '';
 const PART_VERTS = 100000;
@@ -44,6 +45,7 @@ self.onmessage = async ({ data: d }) => {
     return;
   }
   if (d.op === 'flood') { flood(d); return; }
+  if (d.op === 'fire') { fire(d); return; }
   if (d.op === 'fetch') { await T.fetchTiles(d.order); tilesIn(); postMessage({ op: 'all' }); return; }
   if (d.op === 'mesh') {
     const m = T.tileMesh(d.node || T.meta.tiles[d.k], d.step);
@@ -157,9 +159,9 @@ function splitIndexed(pos, nrm, idx) {
 }
 
 // ---------- flood water (flood-sim.js): { op: 'flood', url, scenario: 0 | 1 | 2 | -1 } ----------
-// Steps the fluid ~10 times a second while it moves and sends the wet cells as one mesh.
+// Steps the fluid ~15 times a second while it moves and sends the wet cells as one mesh.
 const FLOOD_ID = 'flood:water';
-const SIM_PER_TICK = 1.5;    // seconds of simulated time per tick: the water takes ~10-15 s to spread
+const SIM_PER_TICK = 1.0;    // seconds of simulated time per tick (15 s a second): the water takes ~10-15 s to spread
 const SETTLED = 400;         // seconds of simulated time after which a flood has settled
 let floodSim = null, floodTimer = 0, tilesIn;
 const allTiles = new Promise(r => { tilesIn = r; });   // the fluid reads the ground once: wait for all of it
@@ -179,5 +181,30 @@ async function tick() {
   send(FLOOD_ID, { mat: 'floodWater', parts: splitIndexed(m.pos, m.nrm, m.idx) }, { op: 'part', id: FLOOD_ID });
   const done = sim.scenario < 0 ? sim.wet === 0 : sim.t > SETTLED;
   postMessage({ op: 'flood', wet: sim.wet, t: sim.t, done });
-  floodTimer = done ? 0 : setTimeout(tick, 100);
+  floodTimer = done ? 0 : setTimeout(tick, 66);
+}
+
+// ---------- wildfire spread (fire-sim.js): { op: 'fire', url, on } ----------
+let fireSim = null, fireTimer = 0;
+const EMPTY = () => ({ pos: new Float32Array(9), nrm: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]), idx: new Uint32Array([0, 1, 2]) });
+function sendFire(m) {
+  for (const [id, mat, mesh] of [['fire:burning', 'fireBurning', m.burning], ['fire:burnt', 'fireBurnt', m.burnt]]) {
+    const x = mesh.idx.length ? mesh : EMPTY();
+    send(id, { mat, parts: splitIndexed(x.pos, x.nrm, x.idx) }, { op: 'part', id });
+  }
+}
+async function fire(d) {
+  fireSim ||= allTiles.then(() => fetch(d.url)).then(r => r.arrayBuffer()).then(b => new FireSim(parseFireGrid(b), (x, z) => T ? T.sample(x, z) : 0));
+  const sim = await fireSim;
+  sim.setOn(d.on);
+  if (!d.on) { clearTimeout(fireTimer); fireTimer = 0; sendFire({ burning: EMPTY(), burnt: EMPTY() }); postMessage({ op: 'fire', burning: 0, burnt: 0, homes: 0, done: true }); return; }
+  if (!fireTimer) fireTick();
+}
+async function fireTick() {
+  const sim = await fireSim;
+  sim.step();
+  sendFire(sim.meshes());
+  const done = sim.burning === 0;
+  postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, done });
+  fireTimer = done || !sim.on ? 0 : setTimeout(fireTick, 100);
 }

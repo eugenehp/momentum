@@ -22,7 +22,7 @@ const times = [];
 // Calls wait until the device is up (start) and the scene exists (setup); meshes from parse
 // workers come on their own ports and can overtake the page's setup message.
 // render on demand (see app.js): anything that changes the picture keeps the fallback loop
-// drawing for WAKE_MS; pending uploads keep it drawing until they are in
+// drawing for WAKE_MS; pending uploads and photo fades keep it drawing until they are done
 const WAKE_MS = 1200;
 let awakeUntil = 0;
 function call(op, args) {
@@ -62,7 +62,7 @@ const FALLBACK_MS = 50;
 let lastPageFrame = 0;
 function tick(now) {
   requestAnimationFrame(tick);
-  if (now - lastPageFrame > FALLBACK_MS && (now < awakeUntil || core.pending?.length)) draw(now);
+  if (now - lastPageFrame > FALLBACK_MS && (now < awakeUntil || core.pending?.length || core.fades?.size)) draw(now);
 }
 self.addEventListener('message', ({ data }) => {
   if (data.op !== 'frame' || !ready || !core.ready) return;

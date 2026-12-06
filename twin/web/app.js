@@ -243,6 +243,7 @@ groundWorker.onmessage = ({ data: d }) => {
   else if (d.op === 'mesh') { const e = terrainTiles.get(d.k); if (e && e.step === d.step) { e.pending = false; e.empty = !!d.empty; } }
   else if (d.op === 'all' || d.op === 'polys') { groundWaits[d.op]?.(d); }
   else if (d.op === 'flood') status.flood = d;
+  else if (d.op === 'fire') status.fire = d;
 };
 const groundAsk = (op, msg) => new Promise(ok => { groundWaits[op === 'fetch' ? 'all' : op] = ok; groundWorker.postMessage({ op, ...msg }); });
 // what MapCamera writes (position, look-at); frame() sends it to the renderer when it changed
@@ -299,6 +300,8 @@ const hz = noYearsCity ? new Hazards({
   onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
   // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
   onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'flood.bin'), scenario }),
+  // the fire spreads while the wildfire scenario is on, and clears when it goes off
+  onFire: on => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'fire.bin'), on }),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
 
@@ -333,6 +336,9 @@ const ROAD_CLASSES = [
 for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
 groundMaterial('floodWater', 'water', 0.25, [0.4, 0.0012]).color = '#3a78b5';
+// wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
+groundMaterial('fireBurning', 'land', 0, [0.8, 0.0018]).color = '#ff5a1f';
+groundMaterial('fireBurnt', 'land', 0.15, [0.5, 0.0014]).color = '#3b2c25';
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane
@@ -1359,27 +1365,40 @@ function frame(now) {
   if (uniformsDirty) { st.uniforms = uniforms.slice(); uniformsDirty = false; }
   for (const k in st) { gfx.state(st); break; }
   // inline: draw; worker: tell it to draw (it also draws for its own pending uploads)
-  if (now < awakeUntil || !status.ready) gfx.render(now / 1000);
+  if (now < awakeUntil || !status.ready || gfx.core?.fades?.size) gfx.render(now / 1000);
 }
 requestAnimationFrame(frame);
 pump();
 
 // for tests and the console
 // a timed, eased camera flight (films, the judging flythrough): { x, z, distance, azimuth, elevation }
-// in metres and degrees, like the URL hash
+// in metres and degrees, like the URL hash. Turns take the short way round; a hop longer than the
+// view pulls back mid-flight so both ends stay in sight. A newer flight, or the user grabbing the
+// camera, ends this one where it is.
+let flight = 0;
 function flyTo(v, seconds = 4) {
+  const id = ++flight;
   const from = { ...mapCam.goal }, to = { ...from };
   for (const k of ['x', 'z', 'distance']) if (v[k] !== undefined) to[k] = v[k];
-  for (const k of ['azimuth', 'elevation']) if (v[k] !== undefined) to[k] = v[k] * Math.PI / 180;
+  if (v.elevation !== undefined) to.elevation = v.elevation * Math.PI / 180;
+  if (v.azimuth !== undefined) {
+    const d = v.azimuth * Math.PI / 180 - from.azimuth;
+    to.azimuth = from.azimuth + d - 2 * Math.PI * Math.round(d / (2 * Math.PI));
+  }
+  const hop = Math.hypot(to.x - from.x, to.z - from.z);
+  const mid = Math.sqrt(from.distance * to.distance);
+  const arc = Math.log(Math.max(1, Math.min(4, 0.9 * hop / mid)));   // extra log-distance at the midpoint
   // timed by animation-frame timestamps, so a film recorder that slows the page's frames slows the flight too
   let t0 = null;
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   return new Promise(done => {
     const step = now => {
+      if (id !== flight || mapCam.interacting) { flight = id === flight ? 0 : flight; return done(); }
       t0 ??= now;
       const t = Math.min(1, (now - t0) / (seconds * 1000)), e = ease(t), w = {};
       for (const k of ['x', 'z', 'azimuth', 'elevation']) w[k] = from[k] + (to[k] - from[k]) * e;
-      w.distance = from.distance * Math.pow(to.distance / from.distance, e);   // log space, like zooming
+      // log space, like zooming, plus the pull-back
+      w.distance = from.distance * Math.pow(to.distance / from.distance, e) * Math.exp(arc * Math.sin(Math.PI * e));
       mapCam.setView(w, true);
       if (t < 1) requestAnimationFrame(step); else done();
     };

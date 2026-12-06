@@ -1,16 +1,46 @@
 // "Play simulation": the scenarios one after another, with the camera flown to where each one
-// matters (hazards.js starts it from the panel; app.js gives it flyTo). Every step is the same
-// action a person could take in the panel, so the readout and the legend stay true while it plays.
+// matters (hazards.js starts it from the panel; app.js gives it flyTo). Before each step a title card
+// says, in large type in the middle of the screen, what is shown (the scored data) and what is
+// simulated (the water and fire that move). Every step is the same action a person could take in the
+// panel, so the readout and the legend stay true while it plays.
 
 const STEPS = [
-  { say: 'Potsdam today: 53,634 buildings', view: { x: -600, z: -200, distance: 7500, azimuth: 10, elevation: 55 }, fly: 4, set: [], hold: 1.5 },
-  { say: 'River flood, 1-in-10 years', view: { x: -600, z: -200, distance: 4800, azimuth: 15, elevation: 50 }, fly: 3, set: ['flood10'], hold: 3 },
-  { say: 'River flood, 1-in-100 years', set: ['flood100'], hold: 3 },
-  { say: 'River flood, 1-in-500 years: the worst case', set: ['flood500'], view: { azimuth: 30 }, fly: 4, hold: 1 },
-  { say: 'Wildfire: where homes meet forest', set: ['wildfire'], view: { azimuth: 40 }, fly: 4, hold: 1 },
-  { say: 'Summer heat: sealed ground, no shade', set: ['heat'], view: { x: -900, z: -700, distance: 2600, azimuth: 35, elevation: 42 }, fly: 4, hold: 1.5 },
-  { say: 'All three at once', multi: true, view: { distance: 7000, elevation: 55, azimuth: 30 }, fly: 4, hold: 2 },
+  { title: 'Potsdam today', shown: '53,634 buildings, 203,777 residents, on real terrain',
+    sim: 'Nothing yet: this is the city as it stands',
+    view: { x: -600, z: -200, distance: 7500, azimuth: 10, elevation: 55 }, fly: 4, set: [], hold: 1 },
+  { title: 'River flood · 1 in 10 years', shown: 'Buildings the river reaches about once a decade (JRC flood depths)',
+    sim: 'Water rising out of the Havel and flowing over the ground',
+    view: { x: -600, z: -200, distance: 4800, azimuth: 15, elevation: 50 }, fly: 3, set: ['flood10'], hold: 4 },
+  { title: 'River flood · 1 in 100 years', shown: 'A rarer, higher flood: more buildings, deeper water',
+    sim: 'The water spreading further, to the 1-in-100 extent',
+    set: ['flood100'], hold: 5 },
+  { title: 'River flood · 1 in 500 years', shown: 'The worst case the judges score: 32,484 residents in the zone (PangeAI check_city)',
+    sim: 'The water reaching its worst-case extent and depth',
+    set: ['flood500'], view: { azimuth: 30 }, fly: 4, hold: 3 },
+  { title: 'Wildfire', shown: 'Homes where the city meets forest and grassland (the scored WUI zone)',
+    sim: 'Fires starting in the forests and spreading with fuel, slope and wind',
+    set: ['wildfire'], view: { x: -1500, z: -1500, distance: 14000, azimuth: 10, elevation: 58 }, fly: 4, hold: 6 },
+  { title: 'Summer heat', shown: 'Hot spots: sealed ground with no shade or water nearby',
+    sim: 'Nothing moves: heat is a proxy from land cover, not a simulation',
+    set: ['heat'], view: { x: -900, z: -700, distance: 2600, azimuth: 35, elevation: 42 }, fly: 4, hold: 1.5 },
+  { title: 'All three at once', shown: 'How many hazards reach each building in the worst case',
+    sim: 'Worst-case flood water and the spreading fire together',
+    multi: true, view: { x: -900, z: -700, distance: 8000, elevation: 55, azimuth: 30 }, fly: 4, hold: 4 },
 ];
+
+const CARD_S = 2.6;   // seconds a title card stays up (it fades in and out within this)
+
+function card() {
+  let el = document.getElementById('stage-card');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'stage-card';
+    el.className = 'stage-card';
+    el.setAttribute('aria-live', 'polite');
+    document.body.append(el);
+  }
+  return el;
+}
 
 /**
  * Play the steps. `hz` is the Hazards instance, `flyTo(view, seconds)` the camera flight,
@@ -18,14 +48,28 @@ const STEPS = [
  */
 export async function playTour({ hz, flyTo, apply, onStep, signal }) {
   const wait = s => new Promise(r => setTimeout(r, s * 1000));
-  for (const [i, st] of STEPS.entries()) {
-    if (signal.aborted) return;
-    hz.multi = !!st.multi;
-    if (st.set) hz.active = new Set(st.set);
-    onStep?.(i, STEPS.length, st.say);
-    apply();
-    if (st.view) await flyTo(st.view, st.fly || 3);
-    if (signal.aborted) return;
-    await wait(st.hold ?? 2);
+  const el = card();
+  try {
+    for (const [i, st] of STEPS.entries()) {
+      if (signal.aborted) return;
+      el.innerHTML = `<div class="stage-step">${i + 1} / ${STEPS.length}</div>
+        <h2>${st.title}</h2>
+        <p><b>Shown</b>${st.shown}</p>
+        <p><b>Simulated</b>${st.sim}</p>`;
+      el.classList.add('on');
+      // the scenario starts under the card, so the water or fire is already moving when it lifts
+      hz.multi = !!st.multi;
+      if (st.set) hz.active = new Set(st.set);
+      onStep?.(i, STEPS.length, st.title);
+      apply();
+      await wait(CARD_S);
+      el.classList.remove('on');
+      if (signal.aborted) return;
+      if (st.view) await flyTo(st.view, st.fly || 3);
+      if (signal.aborted) return;
+      await wait(st.hold ?? 2);
+    }
+  } finally {
+    el.classList.remove('on');
   }
 }

@@ -197,3 +197,46 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .hz-play.on { background: var(--accent); }
 .hz-play small { font-weight: 500; opacity: .8; margin-left: 6px; }
 .hud:not([hidden]) ~ .howto { display: none; }
+
+/* ---------- motion: state changes ease; the card, HUD, loading note, basemap switch and About
+   fade in and out of [hidden] / [open] (display and overlay transition as discrete steps) ---------- */
+.modes button, .basemap-pick button, .city-pick a, .chip, .btn, .hz-all .btn, .about-open, .scheme-pick, .play, .hz-play {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, scale .12s ease; }
+.modes button:active, .basemap-pick button:active, .play:active, .hz-play:active { scale: .96; }
+.swatch, .hz-toggle, .swatch i { transition: opacity .18s ease; }
+.hz-row { transition: border-color .18s ease; }
+.card, .hud, .loading, .basemap-pick {
+  transition: opacity .18s ease, translate .24s cubic-bezier(.2, .8, .2, 1), display .24s allow-discrete; }
+.card[hidden], .hud[hidden], .loading[hidden], .basemap-pick[hidden] { opacity: 0; pointer-events: none; }
+.card[hidden] { translate: 0 4px; }
+.hud[hidden] { translate: 0 10px; }
+@starting-style {
+  .card:not([hidden]) { opacity: 0; translate: 0 4px; }
+  .hud:not([hidden]) { opacity: 0; translate: 0 10px; }
+  .basemap-pick:not([hidden]) { opacity: 0; }
+}
+.about, .about::backdrop { transition: opacity .2s ease, scale .24s cubic-bezier(.2, .8, .2, 1), display .24s allow-discrete, overlay .24s allow-discrete; }
+.about { opacity: 0; scale: .97; }
+.about[open] { opacity: 1; scale: 1; }
+.about::backdrop { opacity: 0; }
+.about[open]::backdrop { opacity: 1; }
+@starting-style {
+  .about[open] { opacity: 0; scale: .97; }
+  .about[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { transition-duration: 0s !important; }
+}
+
+/* tour title cards (tour.js): what is shown and what is simulated, in the middle of the screen */
+.stage-card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 0 8vw; text-align: center; pointer-events: none; z-index: 50; opacity: 0; transition: opacity .45s ease;
+  background: radial-gradient(ellipse at center, rgba(10, 12, 14, .72) 0%, rgba(10, 12, 14, .45) 55%, rgba(10, 12, 14, 0) 100%); color: #fff; }
+.stage-card.on { opacity: 1; }
+.stage-card h2 { margin: 0; font-size: clamp(44px, 7.2vw, 120px); font-weight: 800; letter-spacing: -.035em; line-height: .98;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .45); }
+.stage-card p { margin: 0; max-width: 34em; font-size: clamp(17px, 1.7vw, 28px); line-height: 1.3; text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+.stage-card p b { display: inline-block; margin-right: .6em; padding: .08em .5em; border-radius: 6px; font-size: .62em; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; vertical-align: .22em; background: rgba(255, 255, 255, .92); color: #111; }
+.stage-card p:last-child b { background: #36e1fb; }
+.stage-step { font-size: clamp(13px, 1.1vw, 18px); font-weight: 700; letter-spacing: .12em; opacity: .8; }

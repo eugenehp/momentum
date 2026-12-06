@@ -103,6 +103,8 @@ export class Hazards {
     // the fluid plays the flood that is on (the worst, if the count view is on)
     const f = this.multi ? 2 : ['flood10', 'flood100', 'flood500'].findIndex(s => this.active.has(s));
     if (f !== this.flood) { this.flood = f; this.o.onFlood?.(f); }
+    const fire = this.multi || this.active.has('wildfire');
+    if (fire !== this.fire) { this.fire = fire; this.o.onFire?.(fire); }
   }
 
   /** The on-map readout: what is switched on and what it reaches, large enough for a film. */
@@ -185,6 +187,7 @@ export class Hazards {
       </div>
       ${this.multi ? `<ul class="hz-legend">${swatches('multi')}</ul>` : ''}
       <div class="hz-list">${SCENARIOS.map(row).join('')}</div>
+      <p class="note">Water and fire are simulated: the flood flows from the rivers to JRC's extent; fires start in the forests and spread with fuel, slope and wind. Wind from the west-southwest (Potsdam's prevailing wind; the toolkit has its speed, not its direction).</p>
       ${im ? `<section class="hz-impact"><h3>Impact${ids.length > 1 ? ' of these together' : ''}</h3>
         <dl>
           <dt>Buildings</dt><dd>${fmt(im.buildings)}</dd>

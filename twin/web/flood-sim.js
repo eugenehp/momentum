@@ -15,6 +15,7 @@ const RAMP = 60;           // s of simulated time for the sources to rise
 const PULL = 0.05;         // 1/s: how fast a reached cell fills toward JRC's depth
 const REACH = 0.3;         // m: a neighbour this deep lets the water into a cell
 const DRAIN = 0.35;        // 1/s: how fast water leaves cells the flood does not reach
+const LAKE_CUT = 0.8;      // how far the drawn flood reaches from a cell into a neighbouring lake cell
 
 export function parseFloodGrid(buf) {
   const dv = new DataView(buf);
@@ -94,28 +95,47 @@ export class FloodSim {
     }
   }
 
-  /** The wet cells as a mesh: one quad per cell at its water surface, corners shared and averaged. */
+  /**
+   * The water as a mesh: marching squares over the cell centres, cut where the depth crosses WET.
+   * The shore runs between a wet and a dry centre at the interpolated crossing, so it is smooth,
+   * and it slides as the depths change instead of jumping a cell at a time. Rivers and lakes draw
+   * themselves: the flood stops LAKE_CUT of the way into a source cell, along the same contour.
+   */
   mesh() {
-    const { w, h, x0, z0, dx, dz } = this.g, { b, d } = this;
-    const cw = w + 1, corner = new Int32Array(cw * (h + 1)).fill(-1);
+    const { w, h, x0, z0, dx, dz, source } = this.g, { b, d } = this;
     const pos = [], idx = [];
-    const vert = (ci, cj) => {
-      const c = cj * cw + ci;
-      if (corner[c] >= 0) return corner[c];
-      let sum = 0, m = 0;                          // surface: mean of the wet cells round the corner
-      for (const [i, j] of [[ci - 1, cj - 1], [ci, cj - 1], [ci - 1, cj], [ci, cj]]) {
-        if (i < 0 || j < 0 || i >= w || j >= h) continue;
-        const k = j * w + i;
-        if (d[k] > WET) { sum += b[k] + d[k]; m++; }
-      }
-      corner[c] = pos.length / 3;
-      pos.push(x0 + (ci - 0.5) * dx, sum / m, z0 + (cj - 0.5) * dz);
-      return corner[c];
+    const at = new Int32Array(w * h).fill(-1);       // vertex at a wet centre
+    const cut = new Map();                           // vertex on a centre-to-centre edge: key k1 * 2 + (0 right, 1 down)
+    const centre = k => {
+      if (at[k] < 0) { at[k] = pos.length / 3; pos.push(x0 + (k % w) * dx, b[k] + d[k], z0 + Math.floor(k / w) * dz); }
+      return at[k];
     };
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-      if (d[j * w + i] <= WET || this.g.source[j * w + i]) continue;   // lakes draw themselves
-      const a = vert(i, j), b1 = vert(i + 1, j), c = vert(i + 1, j + 1), e = vert(i, j + 1);
-      idx.push(a, e, c, a, c, b1);
+    const edge = (k1, k2) => {
+      const key = Math.min(k1, k2) * 2 + (Math.abs(k2 - k1) === 1 ? 0 : 1);
+      let v = cut.get(key);
+      if (v === undefined) {
+        const t = source[k2] ? LAKE_CUT : (d[k1] - WET) / (d[k1] - d[k2]);   // k1 wet, k2 dry or lake
+        const s1 = b[k1] + d[k1], s2 = b[k2] + d[k2];
+        v = pos.length / 3; cut.set(key, v);
+        pos.push(x0 + ((k1 % w) + ((k2 % w) - (k1 % w)) * t) * dx, s1 + (s2 - s1) * t,
+          z0 + (Math.floor(k1 / w) + (Math.floor(k2 / w) - Math.floor(k1 / w)) * t) * dz);
+      }
+      return v;
+    };
+    const ring = [0, 0, 0, 0], poly = [];
+    for (let j = 0; j < h - 1; j++) for (let i = 0; i < w - 1; i++) {
+      const k = j * w + i;
+      ring[0] = k; ring[1] = k + 1; ring[2] = k + 1 + w; ring[3] = k + w;   // round the square
+      let wet = 0;
+      for (const r of ring) wet += d[r] > WET && !source[r];
+      if (!wet) continue;                            // dry, or all lake
+      poly.length = 0;
+      for (let c = 0; c < 4; c++) {
+        const p = ring[c], q = ring[(c + 1) & 3], pw = d[p] > WET && !source[p], qw = d[q] > WET && !source[q];
+        if (pw) poly.push(centre(p));
+        if (pw !== qw) poly.push(pw ? edge(p, q) : edge(q, p));
+      }
+      for (let c = 1; c + 1 < poly.length; c++) idx.push(poly[0], poly[c + 1], poly[c]);
     }
     const P = new Float32Array(pos), N = new Float32Array(P.length);
     for (let k = 1; k < N.length; k += 3) N[k] = 1;

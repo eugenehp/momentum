@@ -21,6 +21,9 @@ import { U, UNIFORM_FLOATS, BUILDING_VERTEX, BUILDING_FRAGMENT, GROUND_FRAGMENT,
 /** Mesh uploads per frame: at most this long and this many vertices (at least one piece a frame). */
 const UPLOAD_MS = 6;
 const UPLOAD_VERTS = 150000;
+// A photo tile meshed again with another image fades in over the one it replaces, lifted a little
+// (under the Hybrid streets) so the two do not fight in the depth buffer; then the old one goes.
+const FADE_S = 0.35;
 
 export class RenderCore {
   /** Import the shim and compile the wasm (no canvas needed): started as early as possible. */
@@ -186,11 +189,41 @@ export class RenderCore {
     g.attributes = {}; g._indexAttr = null;   // the GPU has it now; drop the JS copies
     // a new single mesh, or the first piece of a new one, replaces what the id had
     const old = this.meshes.get(id);
-    if (old && !(m.part > 0)) { old.forEach(x => this._free(x)); this.meshes.set(id, [mesh]); }
+    if (old && !(m.part > 0)) {
+      if (m.mat.startsWith('tex:') && !m.hidden && old[0]?.visible && old[0].material !== mesh.material) this._fade(id, mesh, old);
+      else { this._endFade(id); old.forEach(x => this._free(x)); }
+      this.meshes.set(id, [mesh]);
+    }
     else if (old) old.push(mesh);
     else this.meshes.set(id, [mesh]);
   }
+  _fade(id, mesh, old) {
+    this._endFade(id);
+    const T = this.THREE, base = mesh.material, y = mesh.position.y;
+    const mat = new T.MeshBasicMaterial({ map: base.map, side: T.DoubleSide, transparent: true, opacity: 0 });
+    mesh.position.y = y + 0.08 + 0.0003 * Math.max(0, this.camera.position.y);
+    this.scene._w.setMeshMaterial(mesh._handle, mat._w);
+    (this.fades ||= new Map()).set(id, { mesh, old, mat, base, y, t0: null });
+  }
+  _endFade(id) {
+    const f = this.fades?.get(id);
+    if (!f) return;
+    this.fades.delete(id);
+    f.mesh.position.y = f.y;
+    try { this.scene._w.setMeshMaterial(f.mesh._handle, f.base._w); } catch { }
+    f.old.forEach(x => this._free(x));
+  }
+  _stepFades(time) {
+    for (const [id, f] of this.fades) {
+      f.t0 ??= time;
+      const a = Math.min(1, (time - f.t0) / FADE_S);
+      if (a >= 1) { this._endFade(id); continue; }
+      f.mat._w.setOpacity(a * a * (3 - 2 * a));
+      this.scene._w.setMeshMaterial(f.mesh._handle, f.mat._w);
+    }
+  }
   removeMesh(id) {
+    this._endFade(id);
     const had = this.pending?.some(e => e[0] === id);
     if (had) this.pending = this.pending.filter(e => e[0] !== id);
     const ms = this.meshes.get(id);
@@ -199,6 +232,7 @@ export class RenderCore {
     if (!ms && !had) this.gone.add(id);
   }
   setVisible(id, on) {
+    this._endFade(id);
     this.meshes.get(id)?.forEach(m => { m.visible = on; });
     this.pending?.forEach(e => { if (e[0] === id) e[1].hidden = !on; });
   }
@@ -230,6 +264,7 @@ export class RenderCore {
     }
     const tr = performance.now();
     this.uniforms[U.TIME] = time;
+    if (this.fades?.size) this._stepFades(time);
     this.buildingMat.setUniforms(this.uniforms);
     this.renderer.render(this.scene, this.camera);
     this.drawMs = Math.max(this.drawMs || 0, performance.now() - tr);
