@@ -2,7 +2,7 @@
 import { MapCamera } from './map-camera.js';
 import { PickIndex } from './picking.js';
 import { Layers, LAYER_PALETTE_OFFSET } from './layers.js';
-import { Hazards, INFRA } from './hazards.js';
+import { Hazards, INFRA, DESIGN_GROUND } from './hazards.js';
 import { setDataVersion, dataVersion, dataUrl, binUrl, GZ } from './dataurl.js';
 import { rankPacks, viewRanker } from './view.js';
 import { SCHEMES, SOURCE_SLOTS, pickScheme, rememberScheme, periodColors } from './schemes.js';
@@ -112,7 +112,8 @@ const gfxP = createGfx($('#scene'), { msaa: MSAA, gz: GZ, forceGl: FORCE_GL, asp
 const { m: rawManifest, dir } = await loadManifest();
 const M = normalize(rawManifest, dir);
 // no construction years: the hazard twin (Potsdam), which shows the worst case instead of a timeline
-const noYearsCity = !Object.keys(M.yearHist).some(y => +y > 0);
+// (years ahead of today are a redesign's new buildings, not construction history)
+const noYearsCity = !Object.keys(M.yearHist).some(y => +y > 0 && +y <= new Date().getFullYear());
 // ?film: recording a film (no hover cards, no how-to line)
 const FILM = Q.has('film');
 if (FILM) document.documentElement.classList.add('film');
@@ -255,7 +256,7 @@ const camera = {
 
 // ---------- materials ----------
 const uniforms = new Float32Array(UNIFORM_FLOATS);
-const lastYear = Math.max(...Object.keys(M.yearHist).map(Number).filter(y => y > 0), new Date().getFullYear());
+const lastYear = Math.max(...Object.keys(M.yearHist).map(Number).filter(y => y > 0 && y <= new Date().getFullYear()), new Date().getFullYear());
 uniforms[U.YEAR] = lastYear + 1;
 uniforms[U.MODE] = 0;
 uniforms[U.HOVER] = -1;
@@ -297,6 +298,9 @@ const layers = new Layers({
 const hz = noYearsCity ? new Hazards({
   url: f => dataUrl(dir + f), layers,
   flyTo: (v, seconds) => flyTo(v, seconds),
+  // Today is the map now; Redesign the map once the redesign's year has passed (buildings on vacated
+  // land sink, the new quarters rise: the engine's own demolition / construction animation)
+  setYear: y => glideTo(y ?? lastYear + 1),
   onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
   // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
   onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'flood.bin'), scenario }),
@@ -326,7 +330,11 @@ const waterPolyM = groundMaterial('waterPoly', 'water', 0, [0.2, 0.0006]);
 const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 // infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
-for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.6, 0.0016]).color = k.color;
+// ground layers are lifted in steps (metres, plus metres per metre of camera distance) so no two
+// share a depth: water 0.2 < parks 0.3 < redesign ground 0.5 < infrastructure 0.7 < burnt 1.0 < burning 1.3
+for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.7, 0.0022]).color = k.color;
+// the redesign's vacated land given back (wetland, forest), shown in Redesign
+for (const k of DESIGN_GROUND) groundMaterial(`infra_${k.kind}`, 'park', 0.3, [0.5, 0.0015]).color = k.color;
 // streets over the aerial imagery (Hybrid): under the infrastructure, major roads on top
 const ROAD_CLASSES = [
   { cls: 'paths', color: '#e9dfcc', lift: [0.3, 0.0010] },
@@ -337,8 +345,8 @@ for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift)
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
 groundMaterial('floodWater', 'water', 0.25, [0.4, 0.0012]).color = '#3a78b5';
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
-groundMaterial('fireBurning', 'land', 0, [0.8, 0.0018]).color = '#ff5a1f';
-groundMaterial('fireBurnt', 'land', 0.15, [0.5, 0.0014]).color = '#3b2c25';
+groundMaterial('fireBurning', 'land', 0, [1.3, 0.0034]).color = '#ff5a1f';
+groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#3b2c25';
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane
@@ -556,6 +564,7 @@ async function loadGroundPolys() {
     ...(basemapMeta?.roads ? ROAD_CLASSES.filter(r => basemapMeta.roads.some(x => x.class === r.cls))
       .map(r => ({ name: `roads_${r.cls}`, minY: -Infinity, sub: true, mat: `road_${r.cls}`, hidden: basemap !== 'hybrid' })) : []),
     ...(hz ? INFRA.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.infraOn.has(k.kind) })) : []),
+    ...(hz ? DESIGN_GROUND.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.design })) : []),
   ].map(j => ({ ...j, url: dataUrl(`${dir}${j.name}.bin`), id: `poly:${j.name}` }));
   const { found } = await groundAsk('polys', { jobs });
   if (!found.land && !found.water && !found.parks) return;

@@ -925,6 +925,9 @@ pub(crate) struct Bldg {
     pub(crate) c: [f64; 2],
     pub(crate) floors: u8,
     pub(crate) use_: u8,
+    pub(crate) year: i16,
+    /// year demolished, 0 = standing
+    pub(crate) demolished: i16,
 }
 
 pub(crate) fn load_buildings(ctx: &Ctx) -> Result<(Vec<Bldg>, Vec<String>)> {
@@ -967,7 +970,7 @@ fn decode_tile(b: &[u8]) -> Vec<(u32, Bldg)> {
                 })
                 .collect();
             let c = centroid(&parts);
-            (t.gid0 + i as u32, Bldg { rings: parts, c, floors: t.floors[i], use_: t.use_[i] })
+            (t.gid0 + i as u32, Bldg { rings: parts, c, floors: t.floors[i], use_: t.use_[i], year: t.year[i], demolished: t.demolished.get(i).copied().unwrap_or(0) })
         })
         .collect()
 }

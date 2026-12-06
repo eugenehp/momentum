@@ -240,3 +240,12 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
   letter-spacing: .08em; text-transform: uppercase; vertical-align: .22em; background: rgba(255, 255, 255, .92); color: #111; }
 .stage-card p:last-child b { background: #36e1fb; }
 .stage-step { font-size: clamp(13px, 1.1vw, 18px); font-weight: 700; letter-spacing: .12em; opacity: .8; }
+
+/* Today / Redesign (hazards.js) */
+.hz-design { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 999px; background: var(--rule); }
+.hz-design button { border: 0; border-radius: 999px; padding: 7px 10px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.hz-design button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.hz-design button[data-design="1"][aria-pressed="true"] { background: #2d8a5b; }
+.hz-design-note { margin: 0 0 12px; color: var(--ink); }
+.hz-stats .was, .hud-tiles em { color: var(--muted); font-style: normal; text-decoration: line-through; text-decoration-thickness: 1px; margin-left: 4px; }
+.hud-tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: #2d8a5b; color: #fff; font-size: 12px; vertical-align: 2px; }

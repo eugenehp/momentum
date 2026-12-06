@@ -5,6 +5,7 @@
 //!   fetch  -> cache/<city>/...           (raw downloads, resumable)
 //!   join   -> cache/<city>/joined.bin    (common Building records)
 //!   years  -> cache/<city>/buildings.bin (cleaned year/height/floors/period)
+//!   design -> cache/<city>/buildings.bin (the redesign: vacated buildings demolished, new quarters; Potsdam only)
 //!   ground -> web/data/<city>/{terrain.json, terrain/*.bin, land.bin, water.bin, parks.bin}
 //!   basemap -> web/data/<city>/{basemap.json, imagery/*/*.jpg, roads_*.bin} (cities with imagery)
 //!   tiles  -> web/data/<city>/{index.json, r*.bin, attrs/*.json, FORMAT.md}
@@ -23,6 +24,7 @@
 mod basemap;
 mod compress;
 mod datacenters;
+mod design;
 mod city;
 mod classify;
 mod geom;
@@ -66,6 +68,7 @@ fn main() -> Result<()> {
         ("fetch", ctx.city.fetch),
         ("join", ctx.city.join),
         ("years", years::run),
+        ("design", design::run),
         ("ground", ground::run),
         ("basemap", basemap::run),
         ("tiles", tiles::run),

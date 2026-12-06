@@ -52,7 +52,8 @@ fn check_tile(t: &Value, blob: &[u8], n_periods: usize, n_sources: usize, now: i
     let g0 = t["gid0"].as_u64().unwrap() as u32;
     ensure!(gid.iter().enumerate().all(|(i, &g)| g == g0 + i as u32), "gids not contiguous from gid0");
     for i in 0..b {
-        ensure!(year[i] == 0 || (1600..=now).contains(&year[i]), "year {}", year[i]);
+        // the redesign's new blocks are built in its year, which is ahead of today
+        ensure!(year[i] == 0 || (1600..=now).contains(&year[i]) || year[i] == crate::design::DESIGN_YEAR, "year {}", year[i]);
         ensure!(flag[i] & !0b1_1111 == 0, "unknown flag bits {:#x}", flag[i]);
         ensure!((ysrc[i] as usize) < n_sources || ysrc[i] == 255, "yearSrc {}", ysrc[i]);
         ensure!((hsrc[i] as usize) < n_sources, "heightSrc {}", hsrc[i]);

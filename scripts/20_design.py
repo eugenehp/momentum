@@ -258,5 +258,22 @@ json.dump({"type": "FeatureCollection", "features": [
     {"type": "Feature", "id": f["id"], "properties": {k: (round(v, 1) if isinstance(v, float) else v) for k, v in f.items() if k != "geometry"},
      "geometry": mapping(shapely.set_precision(f["geometry"], 1e-6))} for f in feats]},
     open(ROOT / "data/projects/design_v1.geojson", "w"))
+# for the twin (twin/crates/pipeline/src/design.rs): what happens to each 50 m cell, on the hazard grid
+#   "DSG1", u32 w, u32 h, f64 west, north (outer corner of cell 0, 0), f64 cell width, height (degrees),
+#   then u8[w*h], row 0 north: 0 stays, 1 vacated (flood), 2 vacated (forest), 3 new quarter
+cells = np.zeros((H, W), np.uint8)
+cells[flood_out] = 1
+cells[forest_out] = 2
+cells[chosen] = 3
+with open(ROOT / "data/derived/design_v1_cells.bin", "wb") as fh:
+    fh.write(b"DSG1" + np.array([W, H], "<u4").tobytes() + np.array([hz.tie[0], hz.tie[1], hz.scale[0], hz.scale[1]], "<f8").tobytes() + cells.tobytes())
+# the vacated land, given back: flood plain to wetland and meadow, forest plots back to forest
+# (only cells that had homes: the rest of the zone is lake, field or forest already)
+lived = (pop > 0) | (n(cx["built_surface"]) > 0)
+green = [{"type": "Feature", "id": f"green-{kind}", "properties": {"kind": kind, "area_ha": round(float(ha[m].sum()), 1)},
+          "geometry": mapping(shapely.set_precision(cells_union(m).simplify(0.0001), 1e-6))}
+         for kind, m in (("wetland", flood_out & lived), ("forest", forest_out & lived))]
+json.dump({"type": "FeatureCollection", "features": green}, open(ROOT / "data/projects/design_v1_green.geojson", "w"))
+summary["vacated_ha"] = {"flood_plain_to_wetland": green[0]["properties"]["area_ha"], "forest_plots_to_forest": green[1]["properties"]["area_ha"]}
 json.dump(summary, open(ROOT / "data/projects/design_v1.json", "w"), indent=2)
 print(json.dumps(summary, indent=2))

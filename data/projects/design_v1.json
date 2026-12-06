@@ -32,5 +32,9 @@
       "2328ac5484a4d0f5"
     ],
     "rule": "aede0cf708aea62c"
+  },
+  "vacated_ha": {
+    "flood_plain_to_wetland": 1731.2,
+    "forest_plots_to_forest": 1463.6
   }
 }

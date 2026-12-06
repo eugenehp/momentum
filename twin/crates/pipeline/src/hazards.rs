@@ -225,9 +225,11 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
         crate::model::USE_OTHER => 0.7,
         _ => 0.1,
     };
+    // the redesign's new blocks (built in DESIGN_YEAR) house nobody today
+    let new_block = |b: &crate::layers::Bldg| b.year == crate::design::DESIGN_YEAR;
     let mut cell_w: HashMap<usize, f32> = HashMap::new();
     for (i, b) in bs.iter().enumerate() {
-        if let Some(c) = d.cx.cell(lls[i]) {
+        if let (Some(c), false) = (d.cx.cell(lls[i]), new_block(b)) {
             *cell_w.entry(c).or_default() += floor_m2[i] * weight(b.use_);
         }
     }
@@ -239,7 +241,7 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
         if !p.is_finite() || p <= 0.0 {
             continue;
         }
-        if cell_w.contains_key(&c) {
+        if cell_w.get(&c).is_some_and(|&w| w > 0.0) {
             *cell_pop.entry(c).or_default() += p;
             continue;
         }
@@ -268,8 +270,8 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
         .enumerate()
         .map(|(i, b)| {
             let Some(c) = d.cx.cell(lls[i]) else { return 0.0 };
-            let (p, w) = (cell_pop.get(&c).copied().unwrap_or(0.0), cell_w[&c]);
-            if w > 0.0 { p * floor_m2[i] * weight(b.use_) / w } else { 0.0 }
+            let (p, w) = (cell_pop.get(&c).copied().unwrap_or(0.0), cell_w.get(&c).copied().unwrap_or(0.0));
+            if w > 0.0 && !new_block(b) { p * floor_m2[i] * weight(b.use_) / w } else { 0.0 }
         })
         .collect();
     let total_pop: f64 = (0..d.cx.w * d.cx.h).map(|c| d.cx.px[c * d.cx.spp + pop]).filter(|v| v.is_finite()).map(|v| v as f64).sum();
@@ -380,6 +382,21 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     };
     col("residents", "Residents (est.)", "people", 0, CONTEXT_CALL, residents.clone());
     col("floor_m2", "Floor area", "m²", 0, "", floor_m2.clone());
+    // the redesign: 0 stays, 1 comes down (vacated land), 2 a new quarter's block; its residents are
+    // today's, minus those who move, who live in the new blocks (shared by floor area)
+    let design: Vec<f32> = bs.iter().map(|b| if new_block(b) { 2.0 } else if b.demolished == crate::design::DESIGN_YEAR { 1.0 } else { 0.0 }).collect();
+    let movers: f32 = residents.iter().zip(&design).filter(|(_, &k)| k == 1.0).map(|(r, _)| r).sum();
+    let new_floor: f32 = floor_m2.iter().zip(&design).filter(|(_, &k)| k == 2.0).map(|(f, _)| f).sum();
+    let residents_design: Vec<f32> = (0..nb)
+        .map(|g| match design[g] as u8 {
+            1 => 0.0,
+            2 => movers * floor_m2[g] / new_floor.max(1.0),
+            _ => residents[g],
+        })
+        .collect();
+    println!("  redesign: {movers:.0} residents move into {} new blocks", design.iter().filter(|&&k| k == 2.0).count());
+    col("design", "Redesign", "class", 0, "", design);
+    col("residents_design", "Residents after the redesign (est.)", "people", 0, CONTEXT_CALL, residents_design);
     for (k, rp) in ["10", "100", "500"].iter().enumerate() {
         col(&format!("flood{rp}"), &format!("Flood depth, 1-in-{rp} years"), "m", 2, HAZARDS_CALL, flood.iter().map(|f| f.map_or(0.0, |f| f[k])).collect());
     }
@@ -440,6 +457,7 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     // ---- the grid the browser's flood fluid runs on (web/hazards-flood.js reads it)
     flood_grid(ctx, &d, &proj)?;
     fire_grid(ctx, &d, &proj)?;
+    design_ground(ctx, &proj)?;
 
     // ---- infrastructure: exposure per feature, drawn on the ground
     let infra = infra(ctx, &d, &proj)?;
@@ -461,6 +479,10 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
             "wildfire": { "residents": 201631.95065428104, "built_m2": 11499881.311349994 },
         },
         "infra": infra,
+        // the redesign's own numbers (scripts/20_design.py) and the read_sites checks behind them
+        "design": std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design_v1.json")).ok()
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            .map(|mut v| { v["checks"] = json!(["13863f9ec775ab09", "ccfd7be7a34029f5", "71c1432cf7261ac3"]); v }),
         "notHere": [
             { "hazard": "Coastal flood", "why": "inland: not modelled" },
             { "hazard": "Earthquake", "why": "475-year shaking under 0.1 g" },
@@ -567,6 +589,31 @@ fn fire_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
     }
     std::fs::write(ctx.out.join("fire.bin"), &out)?;
     println!("  fire.bin: {}x{} cells, {fuelled} with fuel, {zone} in the wildfire zone, {:.1} MB", g.w, g.h, out.len() as f64 / 1048576.0);
+    Ok(())
+}
+
+/// The redesign's vacated land given back (data/projects/design_v1_green.geojson, from
+/// scripts/20_design.py), as ground meshes the browser shows in Redesign: infra_design_wetland.bin
+/// (the flood plain) and infra_design_forest.bin (the forest plots).
+fn design_ground(ctx: &Ctx, proj: &Proj) -> Result<()> {
+    let path = ctx.root_cache().join("../../data/projects/design_v1_green.geojson");
+    let Ok(text) = std::fs::read_to_string(&path) else {
+        println!("  no {}: no redesign ground", path.display());
+        return Ok(());
+    };
+    let gj: Value = serde_json::from_str(&text)?;
+    let coords = |c: &Value| -> Vec<[f64; 2]> { c.as_array().into_iter().flatten().filter_map(|q| Some(proj.fwd([q[0].as_f64()?, q[1].as_f64()?]))).collect() };
+    for f in gj["features"].as_array().into_iter().flatten() {
+        let kind = f["properties"]["kind"].as_str().unwrap_or("green");
+        let g = &f["geometry"];
+        let polys: Vec<&Value> = if g["type"] == "Polygon" { vec![&g["coordinates"]] } else { g["coordinates"].as_array().into_iter().flatten().collect() };
+        let mut tris = Tris::default();
+        for poly in polys {
+            tris.polygon(&poly.as_array().into_iter().flatten().map(coords).collect::<Vec<_>>());
+        }
+        std::fs::write(ctx.out.join(format!("infra_design_{kind}.bin")), tris.to_sfl1()?)?;
+        println!("  design ground {kind}: {} triangles", tris.idx.len() / 3);
+    }
     Ok(())
 }
 

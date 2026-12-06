@@ -27,6 +27,12 @@ export const INFRA = [
   { kind: 'waterways', name: 'Waterways', color: '#1f78b4', unit: 'km' },
   { kind: 'protected_areas', name: 'Protected areas', color: '#2d6a4f', unit: 'area' },
 ];
+// the redesign's vacated land given back, shown in Redesign (pipeline: infra_design_*.bin)
+export const DESIGN_GROUND = [
+  { kind: 'design_wetland', color: '#8cc9b0' },
+  { kind: 'design_forest', color: '#5f9a63' },
+];
+const DESIGN_YEAR = 2031;
 
 export class Hazards {
   /**
@@ -41,6 +47,7 @@ export class Hazards {
     this.multi = false;
     this.infraOn = new Set(['substations', 'power_plants', 'power_lines', 'railways']);
     this.loaded = null;
+    this.design = false;   // Today, or the redesign (DESIGN_YEAR)
   }
 
   load() {
@@ -77,7 +84,10 @@ export class Hazards {
     if (s === 'heat') { const h = C.heat[g], t = this.meta.thresholds; return h >= t.hot ? 'hot' : h >= t.warm ? 'warm' : null; }
     return null;
   }
-  hits(s, g) { return this.classOf(s, g) !== null; }
+  /** Whether building g stands: today the redesign's new blocks do not; in it, the vacated ones do not. */
+  exists(g, design = this.design) { const k = this.cols.design?.[g] ?? 0; return design ? k !== 1 : k !== 2; }
+  hits(s, g, design = this.design) { return this.exists(g, design) && this.classOf(s, g) !== null; }
+  residentsOf(g, design = this.design) { return design && this.cols.residents_design ? this.cols.residents_design[g] : this.cols.residents[g]; }
 
   recolor() {
     if (!this.meta || !this.o.layers.layers) return;
@@ -86,6 +96,7 @@ export class Hazards {
     const on = PRIORITY.filter(s => this.active.has(s));
     let shown = 0;
     for (let g = 0; g < this.n; g++) {
+      if (!this.exists(g)) continue;
       if (this.multi) {
         const k = (this.cols.flood_zone[g] > 0) + (this.cols.wildfire[g] >= 0) + (this.cols.heat[g] >= this.meta.thresholds.warm);
         if (k) { colors[g] = this.bit('multi', `multi${k}`); shown++; }
@@ -117,10 +128,11 @@ export class Hazards {
     const title = this.tour ? this.tour.say : this.multi ? 'All three hazards at once'
       : ids.length > 2 ? `${ids.length} hazards at once`
       : ids.map(s => SCENARIOS.find(x => x.id === s).name).join(' + ');
-    const tile = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
-    el.innerHTML = `<h4>${esc(title)}</h4><div class="hud-tiles">
-      ${tile(fmt(im.buildings), 'buildings')}
-      ${tile(fmt(im.residents), 'people (est.)')}
+    const was = this.design ? this.impact(ids, false) : null;
+    const tile = (v, label, before) => `<div><b>${v}</b><span>${label}${before != null ? ` <em>was ${before}</em>` : ''}</span></div>`;
+    el.innerHTML = `<h4>${this.design ? '<span class="hud-tag">Redesign</span>' : ''}${esc(title)}</h4><div class="hud-tiles">
+      ${tile(fmt(im.buildings), 'buildings', was && fmt(was.buildings))}
+      ${tile(fmt(im.residents), 'people (est.)', was && fmt(was.residents))}
       ${tile(fmt(im.infra.substations || 0), 'substations')}
       ${tile(`${(im.infra.railways || 0).toFixed(0)} km`, 'railway')}
     </div>`;
@@ -128,11 +140,11 @@ export class Hazards {
   }
 
   /** Buildings, residents, floor area and infrastructure a set of scenarios reaches (union). */
-  impact(ids) {
+  impact(ids, design = this.design) {
     const C = this.cols, r = { buildings: 0, residents: 0, floor: 0, infra: {} };
     for (let g = 0; g < this.n; g++) {
-      if (!ids.some(s => this.hits(s, g))) continue;
-      r.buildings++; r.residents += C.residents[g]; r.floor += C.floor_m2[g];
+      if (!ids.some(s => this.hits(s, g, design))) continue;
+      r.buildings++; r.residents += this.residentsOf(g, design); r.floor += C.floor_m2[g];
     }
     const idx = ids.map(s => this.meta.scenarios.indexOf(s));
     for (const { kind } of INFRA) {
@@ -157,10 +169,10 @@ export class Hazards {
     const swatches = id => (layerOf(id)?.categories || []).filter(c => c.n).map(c =>
       `<li><i style="background:${c.color}"></i>${esc(c.name)}<span class="n">${fmt(c.n)}</span></li>`).join('');
     const row = s => {
-      const on = !this.multi && this.active.has(s.id), im = this.impact([s.id]);
+      const on = !this.multi && this.active.has(s.id), im = this.impact([s.id]), was = this.design ? this.impact([s.id], false) : null;
       return `<div class="hz-row${on ? ' on' : ''}">
         <button class="hz-toggle" data-s="${s.id}" aria-pressed="${on}">${esc(s.name)}${s.worst ? ' <small>worst case</small>' : ''}</button>
-        <div class="hz-stats"><b>${fmt(im.buildings)}</b> buildings · <b>${fmt(im.residents)}</b> people</div>
+        <div class="hz-stats"><b>${fmt(im.buildings)}</b> buildings · <b>${fmt(im.residents)}</b> people${was ? ` <span class="was">was ${fmt(was.residents)}</span>` : ''}</div>
         ${on ? `<ul class="hz-legend">${swatches(s.layer)}</ul>` : ''}
       </div>`;
     };
@@ -177,7 +189,16 @@ export class Hazards {
       return [k.kind, fs[0]?.length_m !== undefined ? fs.reduce((a, f) => a + f.length_m, 0) / 1000 : fs.length];
     }));
 
-    el.innerHTML = `<h2>Simulate the Earth</h2>
+    const D = this.meta.design;
+    const designNote = this.design && D ? `<p class="note hz-design-note"><b>${fmt(D.moved)}</b> people move out of the worst-case flood zone and from homes among forest into
+        <b>${D.quarters}</b> new quarters on safe farmland near rail (${fmt(D.quarters_ha)} ha, ${D.density_per_ha} people/ha). ${fmt(D.vacated_ha.flood_plain_to_wetland)} ha of flood plain becomes wetland,
+        ${fmt(D.vacated_ha.forest_plots_to_forest)} ha of forest plots return to forest. Checked with PangeAI read_sites: no one in the flood zone (receipts ${D.checks.map(esc).join(', ')}).</p>` : '';
+    el.innerHTML = `<div class="hz-design" role="group" aria-label="City">
+        <button data-design="0" aria-pressed="${!this.design}">Today</button>
+        <button data-design="1" aria-pressed="${this.design}">Redesign ${DESIGN_YEAR}</button>
+      </div>
+      ${designNote}
+      <h2>Simulate the Earth</h2>
       <p class="note">Switch hazards on to see what they reach. One flood at a time; with several hazards on, a building shows the first that reaches it.</p>
       <button class="hz-play${this.tour ? ' on' : ''}" data-act="play">${this.tour ? `■ Stop <small>${this.tour.i + 1} / ${this.tour.n}</small>` : '▶ Play simulation'}</button>
       <div class="hz-all">
@@ -217,6 +238,7 @@ export class Hazards {
     el.querySelector('[data-act=all]').onclick = () => { this.multi = false; ['flood500', 'wildfire', 'heat'].forEach(s => this.active.add(s)); INFRA.forEach(k => this.setInfra(k.kind, true)); apply(); };
     el.querySelector('[data-act=none]').onclick = () => { this.multi = false; this.active.clear(); INFRA.forEach(k => this.setInfra(k.kind, false)); apply(); };
     el.querySelector('[data-act=multi]').onclick = () => { this.multi = !this.multi; apply(); };
+    el.querySelectorAll('[data-design]').forEach(b => b.onclick = () => { this.setDesign(b.dataset.design === '1'); rerender(); });
     el.querySelector('[data-act=play]').onclick = () => {
       if (this.tour) { this.tour.ctl.abort(); this.tour = null; apply(); return; }
       const ctl = new AbortController();
@@ -228,6 +250,14 @@ export class Hazards {
     };
     el.querySelectorAll('.hz-infra .swatch').forEach(b => b.onclick = () => { this.setInfra(b.dataset.k, !this.infraOn.has(b.dataset.k)); rerender(); });
   }
+  /** Today or the redesign: the map's year glides past DESIGN_YEAR (vacated buildings sink, new ones rise). */
+  setDesign(on) {
+    if (on === this.design) return;
+    this.design = on;
+    this.o.setYear?.(on ? DESIGN_YEAR + 1 : null);
+    for (const k of DESIGN_GROUND) this.o.onInfra(k.kind, on);
+    this.recolor();
+  }
   setInfra(kind, on) {
     on ? this.infraOn.add(kind) : this.infraOn.delete(kind);
     this.o.onInfra(kind, on);
@@ -236,8 +266,10 @@ export class Hazards {
   /** Card rows: every PangeAI value at the building. */
   facts(gid) {
     if (!this.meta) return [];
-    const skip = new Set(['residents', 'floor_m2', 'flood_zone', 'wildfire']);
-    const rows = [['Residents (est.)', fmt(this.cols.residents[gid])]];
+    const skip = new Set(['residents', 'floor_m2', 'flood_zone', 'wildfire', 'design', 'residents_design']);
+    const fate = ['stays', 'comes down: its people move to a new quarter', 'new: a block in a new quarter'][this.cols.design?.[gid] ?? 0];
+    const rows = [['Residents (est.)', `${fmt(this.cols.residents[gid])}${this.cols.residents_design ? ` → ${fmt(this.cols.residents_design[gid])} in the redesign` : ''}`],
+      ['In the redesign', esc(fate)]];
     for (const c of this.meta.columns) {
       if (skip.has(c.id)) continue;
       const v = this.cols[c.id][gid];

@@ -178,7 +178,8 @@ async function tick() {
   if (!m.idx.length) {   // nothing wet: one degenerate triangle replaces the last mesh
     m.pos = new Float32Array(9); m.nrm = new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]); m.idx = new Uint32Array([0, 1, 2]);
   }
-  send(FLOOD_ID, { mat: 'floodWater', parts: splitIndexed(m.pos, m.nrm, m.idx) }, { op: 'part', id: FLOOD_ID });
+  // one mesh, not pieces: the renderer swaps a whole mesh in one upload, so the water never flickers
+  send(FLOOD_ID, { mat: 'floodWater', pos: m.pos, nrm: m.nrm, idx: m.idx }, { op: 'part', id: FLOOD_ID });
   const done = sim.scenario < 0 ? sim.wet === 0 : sim.t > SETTLED;
   postMessage({ op: 'flood', wet: sim.wet, t: sim.t, done });
   floodTimer = done ? 0 : setTimeout(tick, 66);
@@ -190,7 +191,7 @@ const EMPTY = () => ({ pos: new Float32Array(9), nrm: new Float32Array([0, 1, 0,
 function sendFire(m) {
   for (const [id, mat, mesh] of [['fire:burning', 'fireBurning', m.burning], ['fire:burnt', 'fireBurnt', m.burnt]]) {
     const x = mesh.idx.length ? mesh : EMPTY();
-    send(id, { mat, parts: splitIndexed(x.pos, x.nrm, x.idx) }, { op: 'part', id });
+    send(id, { mat, pos: x.pos, nrm: x.nrm, idx: x.idx }, { op: 'part', id });   // whole: no flicker
   }
 }
 async function fire(d) {
