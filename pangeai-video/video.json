@@ -30,7 +30,7 @@
     {
       "id": "flyin",
       "kind": "custom",
-      "dur": 4,
+      "dur": 3.5,
       "html": "custom/flyin.html",
       "css": "custom/flyin.css",
       "js": "custom/flyin.js",
@@ -42,7 +42,7 @@
     {
       "id": "flood",
       "kind": "custom",
-      "dur": 5.5,
+      "dur": 5,
       "html": "custom/flood.html",
       "css": "custom/flood.css",
       "js": "custom/flood.js",
@@ -54,7 +54,7 @@
     {
       "id": "wildfire",
       "kind": "custom",
-      "dur": 4.5,
+      "dur": 4,
       "html": "custom/wildfire.html",
       "css": "custom/wildfire.css",
       "js": "custom/wildfire.js",
@@ -66,7 +66,7 @@
     {
       "id": "model",
       "kind": "custom",
-      "dur": 4,
+      "dur": 3.5,
       "html": "custom/model.html",
       "css": "custom/model.css",
       "js": "custom/model.js",
@@ -76,21 +76,9 @@
       "sketch": "rlx model finds by class, SE Potsdam, push-in and orbit"
     },
     {
-      "id": "model_plan",
-      "kind": "custom",
-      "dur": 4,
-      "html": "custom/model_plan.html",
-      "css": "custom/model_plan.css",
-      "js": "custom/model_plan.js",
-      "media": "custom/model_plan.media.html",
-      "assets": "custom/model_plan_assets",
-      "caption": "The model finds what the plan moves.",
-      "sketch": "the same finds on the redesign's wetland and forest, pulling back"
-    },
-    {
       "id": "redesign",
       "kind": "custom",
-      "dur": 5.5,
+      "dur": 5,
       "html": "custom/redesign.html",
       "css": "custom/redesign.css",
       "js": "custom/redesign.js",
@@ -100,21 +88,9 @@
       "sketch": "flood-plain and forest homes sink, 15 quarters rise near rail"
     },
     {
-      "id": "green",
-      "kind": "custom",
-      "dur": 3,
-      "html": "custom/green.html",
-      "css": "custom/green.css",
-      "js": "custom/green.js",
-      "media": "custom/green.media.html",
-      "assets": "custom/green_assets",
-      "caption": "*3,122 ha* of flood plain turns wetland.",
-      "sketch": "long hop back to the river, lands on the new wetland"
-    },
-    {
       "id": "flood_again",
       "kind": "custom",
-      "dur": 5,
+      "dur": 4.5,
       "html": "custom/flood_again.html",
       "css": "custom/flood_again.css",
       "js": "custom/flood_again.js",
@@ -124,9 +100,21 @@
       "sketch": "same worst flood on the redesign, framing of the first flood shot"
     },
     {
-      "id": "fire_again",
+      "id": "flood_def",
       "kind": "custom",
       "dur": 4.5,
+      "html": "custom/flood_def.html",
+      "css": "custom/flood_def.css",
+      "js": "custom/flood_def.js",
+      "media": "custom/flood_def.media.html",
+      "assets": "custom/flood_def_assets",
+      "caption": "Barriers hold: *1,358 ha* flooded, not 2,044.",
+      "sketch": "pontoon streets lowered into channels; low glide past a flood gate and the bank barriers rising"
+    },
+    {
+      "id": "fire_again",
+      "kind": "custom",
+      "dur": 4,
       "html": "custom/fire_again.html",
       "css": "custom/fire_again.css",
       "js": "custom/fire_again.js",
@@ -136,9 +124,33 @@
       "sketch": "same fire, same rising move as the first fire shot"
     },
     {
-      "id": "finale",
+      "id": "fire_def",
       "kind": "custom",
       "dur": 4.5,
+      "html": "custom/fire_def.html",
+      "css": "custom/fire_def.css",
+      "js": "custom/fire_def.js",
+      "media": "custom/fire_def.media.html",
+      "assets": "custom/fire_def_assets",
+      "caption": "Sprinkler lines: the fire reaches *no* homes.",
+      "sketch": "low glide along the sprinkler line at the forest edge, jets on; sprayers along a channel"
+    },
+    {
+      "id": "heat_day",
+      "kind": "custom",
+      "dur": 4,
+      "html": "custom/heat_day.html",
+      "css": "custom/heat_day.css",
+      "js": "custom/heat_day.js",
+      "media": "custom/heat_day.media.html",
+      "assets": "custom/heat_day_assets",
+      "caption": "Hot day: channels cool the air *0.6 K*.",
+      "sketch": "pontoons lowered on a hot day; low glide along a channel with boats and vapour over the heat map"
+    },
+    {
+      "id": "finale",
+      "kind": "custom",
+      "dur": 4,
       "html": "custom/finale.html",
       "css": "custom/finale.css",
       "js": "custom/finale.js",
