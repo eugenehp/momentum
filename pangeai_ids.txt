@@ -1,0 +1,40 @@
+# pangeai IDs for this project. One per line: <id>	<kind>	<tool>	<date>	<note>
+# kind = call (tool call_id / receipt) | analysis (chat analysis_id) | ref (boundary/shapes ref)
+
+39e8dfc8fa4b7d2c	call	find_place	2026-12-05	Potsdam, Brandenburg, Germany: 188 km2
+a453cb4bd9b84973	call	list_layers	2026-12-05	11 layers: 11 available, 0 pending
+a1064478d4cc99c9	call	check_city	2026-12-05	203,777 residents (meets the 100,000 lock); 2 of 6 hazards reach the threshold; 1 cannot be judged
+3006536abf963ada	call	export_grid	2026-12-05	14 bands, 628 x 386 cells of 50 m over 188 km2
+ceb76eb93d0a927a	call	read_sites	2026-12-05	read 1 sites at 3 layers
+38180474ecad2fd5	call	export_grid	2026-12-05	11 bands, 628 x 386 cells of 50 m over 188 km2
+7c8cc0f11d6ada25	call	export_grid	2026-12-05	8 bands, 628 x 386 cells of 50 m over 188 km2
+8226f15d36a4e2ca	call	export_grid	2026-12-05	21 bands, 628 x 386 cells of 50 m over 188 km2
+655b43f5b4f678ce	call	export_features	2026-12-05	504 substations in 188 km2
+107352c4b77c0dd6	call	export_features	2026-12-05	83 power_lines in 188 km2
+4931421354de0439	call	export_features	2026-12-05	1 power_plants in 188 km2
+885546ad4f9a7c0a	call	export_features	2026-12-05	332 railways in 188 km2
+b3c53c99f3b28a19	call	export_features	2026-12-05	27 waterways in 188 km2
+2328ac5484a4d0f5	call	export_features	2026-12-05	17 protected_areas in 188 km2
+aede0cf708aea62c	call	read_sites	2026-12-05	probe: how read_sites counts a polygon's residents in a zone
+b17cb0cbcfe9de69	call	read_sites	2026-12-05	read 10 of 16 sites
+13863f9ec775ab09	call	read_sites	2026-12-05	design v1 new quarters quarter-01..10
+ccfd7be7a34029f5	call	read_sites	2026-12-05	design v1 new quarters quarter-11..12
+71c1432cf7261ac3	call	read_sites	2026-12-05	read 8 sites
+60f91a687677ac70	call	read_sites	2026-12-05	design v2 new quarters quarter-01..10
+1dcc350722a6f2a2	call	read_sites	2026-12-05	design v2 new quarters quarter-11..14
+b9bd66a0cd971fbe	ref	find_place	2026-12-05	Potsdam boundary_ref (admin level 6)
+7011f4c2-23fd-436d-9cca-fedd2cbd03b5	analysis	search_chats	2026-12-06	chat iwgdkqnep92vellpivyxw0k2: can u tile potsdam fore me
+72e9a36d-47a2-4b5b-852f-bd2c7a22e9d8	analysis	search_chats	2026-12-06	chat iwgdkqnep92vellpivyxw0k2: what is ur purpose
+331120f7-89ea-4b0a-b87c-d0634b9441c3	analysis	search_chats	2026-12-06	chat iwgdkqnep92vellpivyxw0k2: where is the platform? is there only a chatbot?
+52b8d72c-8af3-4f4a-87ae-5accd6c3f0fc	analysis	search_chats	2026-12-06	chat iwgdkqnep92vellpivyxw0k2: can i do the stuff withiout chat bot?
+dc212635-1490-4165-afc1-9238b2024517	analysis	search_chats	2026-12-06	chat iwgdkqnep92vellpivyxw0k2: what do ur customers do?
+33a10d2bfda5464d	ref	export_grid	2026-12-05	file_ref from export_grid call
+86e4f763cea189d7	ref	export_grid	2026-12-05	file_ref from export_grid call
+221ff1b3198d67c2	ref	export_grid	2026-12-05	file_ref from export_grid call
+9293783fd6f4a585	ref	export_grid	2026-12-05	file_ref from export_grid call
+cf167f7f706a57a0	ref	export_features	2026-12-05	file_ref from export_features call
+e22065bcf4b866e7	ref	export_features	2026-12-05	file_ref from export_features call
+06fe6586eeda9e82	ref	export_features	2026-12-05	file_ref from export_features call
+858ba4c8fa8521ae	ref	export_features	2026-12-05	file_ref from export_features call
+e02e3263d61d411a	ref	export_features	2026-12-05	file_ref from export_features call
+b4f45bab46f25f83	ref	export_features	2026-12-05	file_ref from export_features call
