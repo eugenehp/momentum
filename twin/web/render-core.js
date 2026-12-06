@@ -170,7 +170,15 @@ export class RenderCore {
       q.splice(at < 0 ? q.length : at, 0, [id, m]);
       return;
     }
-    if (!m.parts) { q.push([id, m]); return; }
+    if (!m.parts) {
+      // a whole mesh replaces what still waits under its id, in its place in the queue: meshes sent
+      // many times a second (flood water, traffic) never pile up behind a slow frame rate
+      const at = q.findIndex(e => e[0] === id);
+      if (at < 0) { q.push([id, m]); return; }
+      this.pending = q.filter((e, i) => i === at || e[0] !== id);
+      this.pending[this.pending.indexOf(q[at])] = [id, m];
+      return;
+    }
     const { parts, ...rest } = m;
     parts.forEach((pt, i) => q.push([id, { ...rest, ...pt, part: i }]));
   }

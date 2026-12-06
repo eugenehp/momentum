@@ -97,10 +97,10 @@ export class Damage {
   floodState(d) {
     const cities = this.cities();
     if (!cities.length || (d.scenario < 0 && !this.flood)) return;
-    const run = `${d.scenario}|${this.hz.design}`;
+    const run = `${d.scenario}|${this.hz.design}|${d.run ?? 0}`;   // (run: the worker restarted the flood, e.g. for new barriers)
     if (!this.flood || (d.scenario >= 0 && this.flood.run !== run)) this.flood = { run, t: new Map(), series: [] };   // a new flood, or a new city: count afresh
     const [now, today] = cities.map(S => this.floodTally(S, d));
-    this.flood = { ...this.flood, ...now, was: today || null, done: d.done, receding: d.scenario < 0 };
+    this.flood = { ...this.flood, ...now, was: today || null, done: d.done, receding: d.scenario < 0, baseKind: d.baseKind };
     this.flood.series.push([now.people, today ? today.people : null]);
     this.show();
   }
@@ -167,7 +167,7 @@ export class Damage {
     const on = this.hz.active, multi = this.hz.multi;
     const floodOn = F && (F.receding ? F.wet > 0 : multi || ['flood10', 'flood100', 'flood500'].some(s => on.has(s)));
     if (floodOn) {
-      const saved = F.costBase != null && F.costBase > F.cost ? ` · canals save <b>${eur(F.costBase - F.cost)}</b>` : '';
+      const saved = F.costBase != null && F.costBase > F.cost ? ` · ${F.baseKind === 'barriers' ? 'barriers' : 'canals'} save <b>${eur(F.costBase - F.cost)}</b>` : '';
       out.push(`<div class="hud-live-row"><span class="hud-live-tag flood">${F.done ? 'Flood settled' : F.receding ? 'Water receding' : 'Flood live'}</span>
         <b>${fmt(F.wet)}</b> buildings under water <small>(${fmt(F.shallow)} &lt; 0.5 m · ${fmt(F.knee)} to 1.5 m · ${fmt(F.deep)} deeper)</small>
         · <b>${fmt(F.people)}</b> people <small>peak ${fmt(F.peak)}${F.was ? ` <s>${fmt(F.was.peak)}</s>` : ''}</small>

@@ -73,6 +73,10 @@ export function carve(T, S, ways, depth) {
       }
     }
   }
+  // streets very close together become one canal: a gap of a cell between two carved cells is carved
+  // too (a closing of the carved cells: grown by a cell, then shrunk by a cell)
+  const gaps = mergeGaps(mask, touched, nx, nz);
+  for (const k of gaps) { mask[k] = 0xffff; touched.push(k); }
   let volume = 0, area = 0;
   const cut = touched.length ? (T.cut && T.cut.length === nx * nz ? T.cut.fill(0) : new Float32Array(nx * nz)) : null;
   for (const k of touched) {
@@ -85,6 +89,7 @@ export function carve(T, S, ways, depth) {
   }
   T.cut = cut;
   T.cutCells = Int32Array.from(touched);
+  T.gapCells = Int32Array.from(gaps.filter(k => cut && cut[k] > 0));
   // tiles share their edge vertices (overlap 1): a cell on a tile edge belongs to both
   const tileOf = new Map(T.meta.tiles.map((t, k) => [`${t.i0 / tc}_${t.j0 / tc}`, k]));
   const tiles = new Set();
@@ -95,22 +100,59 @@ export function carve(T, S, ways, depth) {
       if (t !== undefined) tiles.add(t);
     }
   }
-  return { tiles: [...tiles], cells: T.cutCells, volume, area };
+  return { tiles: [...tiles], cells: T.cutCells, volume, area, merged: T.gapCells.length };
+}
+
+/** The cells a closing (3 × 3) of the carved cells adds: gaps of one cell between canals. */
+function mergeGaps(mask, touched, nx, nz) {
+  const grown = new Uint8Array(nx * nz), near = [];
+  for (const k of touched) {
+    const i = k % nx, j = (k / nx) | 0;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
+      const ii = i + a, jj = j + b;
+      if (ii < 0 || jj < 0 || ii >= nx || jj >= nz) continue;
+      const q = jj * nx + ii;
+      if (!grown[q]) { grown[q] = 1; if (!mask[q]) near.push(q); }
+    }
+  }
+  const gaps = [];
+  for (const q of near) {   // stays after shrinking: all eight neighbours are in the grown set
+    const i = q % nx, j = (q / nx) | 0;
+    let all = i > 0 && j > 0 && i < nx - 1 && j < nz - 1;
+    for (let b = -1; b <= 1 && all; b++) for (let a = -1; a <= 1 && all; a++) all = grown[q + b * nx + a] === 1;
+    if (all) gaps.push(q);
+  }
+  return gaps;
+}
+
+/** The merged gap cells (carve: T.gapCells) as squares on the carved terrain, for the canal layer. */
+export function gapSquares(T) {
+  const { nx, cell: C, x0, z0 } = T, pos = [], idx = [], top = [];
+  for (const k of T.gapCells || []) {
+    const i = k % nx, j = (k / nx) | 0, cx = x0 + i * C, cz = z0 + j * C, b = pos.length / 3, y = T.at(i, j), t = T.at(i, j, true);
+    for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { pos.push(cx + dx * C / 2, Number.isFinite(y) ? y : 0, cz + dz * C / 2); top.push(Number.isFinite(t) ? t : 0); }
+    idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
+  }
+  const P = new Float32Array(pos), N = new Float32Array(P.length);
+  for (let i = 1; i < N.length; i += 3) N[i] = 1;
+  return { pos: P, nrm: N, idx: new Uint32Array(idx), top: new Float32Array(top) };
 }
 
 /**
  * What the flood fluid needs from the carved terrain, per H3 hex: the water the canals in it hold
- * (`V`, m³: the carved volume of its cells) and, per hex edge, the width of canal crossing it (`W`,
+ * (`V`, m³: the carved volume of its cells), their carved plan area (`A`, m²) and mean ground
+ * before carving (`G`, m: the street level, which the canal's water is drawn from), and, per hex edge, the width of canal crossing it (`W`,
  * m: where a canal leads from one hex into the next, water can flow along it below the ground).
  */
 export function hexCanals(hex, locate, T, S, ways) {
   const { n, nb } = hex, { nx, cell: C, x0, z0 } = T;
-  const V = new Float64Array(n), W = new Float32Array(n * 6);
+  const V = new Float64Array(n), A = new Float64Array(n), G = new Float64Array(n), W = new Float32Array(n * 6);
   for (const k of T.cutCells || []) {
     if (!T.cut[k]) continue;
-    const h = locate(x0 + (k % nx) * C, z0 + ((k / nx) | 0) * C);
-    if (h >= 0) V[h] += T.cut[k] * C * C;
+    const i = k % nx, j = (k / nx) | 0, h = locate(x0 + i * C, z0 + j * C);
+    if (h >= 0) { V[h] += T.cut[k] * C * C; A[h] += C * C; G[h] += T.at(i, j, true) * C * C; }
   }
+  for (let h = 0; h < n; h++) if (A[h] > 0) G[h] /= A[h];
   for (const w of ways) {
     const seen = new Set();
     let prev = -1;
@@ -132,15 +174,18 @@ export function hexCanals(hex, locate, T, S, ways) {
       }
     }
   }
-  return { V: Float32Array.from(V), W };
+  return { V: Float32Array.from(V), A: Float32Array.from(A), G: Float32Array.from(G), W };
 }
 
 /**
  * The canals as a ground layer: a ribbon as wide as each canal along its centreline, every 5 m,
- * draped on the carved terrain (mitred at bends, the miter capped as in the pipeline's streets).
+ * level across at the carved ground of its centreline: the bed of the trough, which a 10 m terrain cell
+ * carves deepest there (sampled at the edges, a narrow canal's bed would sit almost at street level
+ * and cover the trough). Mitred at bends, the miter capped as in the pipeline's streets.
+ * `surveyed`: at the ground as surveyed instead (the pontoons raised to street level).
  */
-export function canalRibbons(S, ways, T) {
-  const pos = [], idx = [];
+export function canalRibbons(S, ways, T, surveyed = false) {
+  const pos = [], idx = [], top = [];   // top: the street level (ground as surveyed) at each vertex's centreline point
   for (const w of ways) {
     const hw = S.width[w] / 2, line = [];
     for (let p = S.start[w]; p < S.start[w + 1] - 1; p++) {
@@ -158,10 +203,10 @@ export function canalRibbons(S, ways, T) {
       const ml = Math.hypot(mx, mz);
       if (ml < 1e-6) { mx = a[0]; mz = a[1]; } else { mx /= ml; mz /= ml; }
       const k = Math.min(hw / Math.max(0.4, mx * a[0] + mz * a[1]), 2.5 * hw);
+      const y = T.sample(line[i][0], line[i][1], surveyed), t = T.sample(line[i][0], line[i][1], true);
       for (const sgn of [1, -1]) {
-        const x = line[i][0] + sgn * mx * k, z = line[i][1] + sgn * mz * k;
-        const y = T.sample(x, z);
-        pos.push(x, Number.isFinite(y) ? y : 0, z);
+        pos.push(line[i][0] + sgn * mx * k, Number.isFinite(y) ? y : 0, line[i][1] + sgn * mz * k);
+        top.push(Number.isFinite(t) ? t : Number.isFinite(y) ? y : 0);
       }
     }
     for (let i = 0; i < line.length - 1; i++) {
@@ -171,5 +216,5 @@ export function canalRibbons(S, ways, T) {
   }
   const P = new Float32Array(pos), N = new Float32Array(P.length);
   for (let i = 1; i < N.length; i += 3) N[i] = 1;
-  return { pos: P, nrm: N, idx: new Uint32Array(idx) };
+  return { pos: P, nrm: N, idx: new Uint32Array(idx), top: new Float32Array(top) };
 }

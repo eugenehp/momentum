@@ -1,5 +1,27 @@
 # Agent instructions
 
+## The vision: pontoon streets
+
+Keep the code, the README and every write-up in line with this vision.
+
+- **What they are:** the wide streets of the redesigned Potsdam are floating pontoons. They rise and fall with the street level, and they can be locked in place.
+- **Street mode** (normal days): the pontoons are raised to street level and locked. They are streets, and cars drive on them.
+- **Channel mode** (floods): the pontoons are lowered to make room for channels. The channels take the flood water and carry it out through the flood gates into the rivers. Boats float on them, and people can swim in them.
+- **Wildfire:** the pontoons are lowered too. The channels are flooded on purpose, and water sprayers along them wet the land beside them, so the fire cannot spread there.
+- **Hot days:** the open water in the channels is a surface for evaporation, which cools the city around it.
+
+Where it lives:
+- `twin/web/traffic.js`: cars, boats and sprayers.
+- `twin/web/canals.js`: carving the channels.
+- `twin/web/flood-sim.js`: the channels and flood gates in the flood.
+- `twin/web/fire-sim.js`: the wet hexes in the fire.
+- `twin/web/hazards.js`: the Street / Channel / Auto switch.
+- `twin/web/heat-sim.js`: the hot day: evaporation off the channels and the cooling it brings (a simple model; README "A hot day").
+- `twin/web/films.js`: one film per hazard, flying low over the defences.
+- twin/POTSDAM.md, section "Pontoon streets" (the twin guide; README links to it).
+
+When something is not modelled (the pontoon structure, swimmers; for the heat: shade, the night, humidity), say so rather than implying it is.
+
 ## Log every pangeai ID
 
 Every call to the pangeai MCP server (`mcp.pangeai.com`) returns IDs that count as receipts for the challenge. Record each one in `pangeai_ids.txt` at the repo root, right after the call returns.
