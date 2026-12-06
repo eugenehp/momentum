@@ -300,3 +300,19 @@ d77963e20ff1aff0	call	read_sites	2026-12-06	fountains against the heat: green, c
 ea403e1fa4b1acbd	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 7
 bc7c7b8be725441f	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 14
 6e61e94e793e6729	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 21
+3bf49b8f9b5a6391	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 0
+ead5a82d02d1dbe5	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 8
+b7e762fc3279bdd0	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 16
+5aab5dd9531d00f7	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 23
+584b14b528eb1250	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 31
+b96906aad387333a	call	read_sites	2026-12-06	firesafe: the res-8 hexes with the most homes to retrofit at the forest edge, sites retrofit-01.. from 39
+b30a3659fdb143ab	call	read_sites	2026-12-06	firesafe: smoke-camera towers on the highest ground, elevation, trees and distance to power, sites tower-01.. from 0
+d6add03f27530fdb	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-01.. from 0
+98e2ab9de359da0b	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-01.. from 8
+ab14de1b01b13231	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-01.. from 16
+b74bec33e2ce0ed9	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-01.. from 24
+5b898061d60fa4b6	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-01.. from 32
+926405a3d843b10d	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-41.. from 0
+8e994640c1d8dd0e	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-41.. from 8
+3b4954374215dd6d	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-41.. from 16
+e42a1962e8882bba	call	read_sites	2026-12-06	firesafe: firefighting water points at the forest edge, flood depth, land cover and distance to water, sites fwater-41.. from 24

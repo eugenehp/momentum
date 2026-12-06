@@ -11,7 +11,9 @@
 //    the drainage pumping stations as blue squares labelled with their m³/s.
 //  - Sprinklers: while the wildfire is on in Redesign 2031, the wetting line along the forest edge
 //    (sprinklers.json, scripts/26_sprinklers.py) as cyan dots, one per 50 m cell, and each stretch's
-//    pump as a teal square labelled with its L/s.
+//    pump as a teal square labelled with its L/s; with it the fire-safe edge (firesafe.json,
+//    scripts/28_firesafe.py): smoke-camera towers as slate triangles, firefighting water as navy
+//    circles (suction points at open water) and diamonds (buried tanks).
 //  - Fountains: while the heat is on in Redesign 2031, the drinking and mist fountains (fountains.json,
 //    scripts/27_fountains.py) as sky-blue drops, labelled with the people within reach.
 //
@@ -40,6 +42,8 @@ const CSS = `#overlay { position: fixed; inset: 0; pointer-events: none; overflo
 #overlay .pump { fill: #1d6fd1; stroke: #fff; stroke-width: 2; }
 #overlay .spr { fill: #22d3ee; opacity: .85; }
 #overlay .spump { fill: #0e7490; stroke: #fff; stroke-width: 2; }
+#overlay .tower { fill: #1e293b; stroke: #fff; stroke-width: 2; }
+#overlay .fw { fill: #1e3a8a; stroke: #fff; stroke-width: 1.5; }
 #overlay .fount { fill: #0ea5e9; stroke: #fff; stroke-width: 2; }
 #overlay .rail { fill: none; stroke: #2d8a5b; stroke-width: 3; stroke-dasharray: 6 4; opacity: .9; }
 #overlay text { font: 700 11px system-ui, sans-serif; fill: #10261b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
@@ -75,12 +79,13 @@ export async function startOverlay(o) {
   const { hz } = o;
   if (!hz || document.getElementById('overlay')) return;
   await hz.load();
-  const [hexBuf, res, pumpData, sprData, fountData] = await Promise.all([
+  const [hexBuf, res, pumpData, sprData, fountData, safeData] = await Promise.all([
     fetch(o.url('hex.bin')).then(r => r.arrayBuffer()),
     fetch(o.url('resilience.geojson')).then(r => (r.ok ? r.json() : null)).catch(() => null),   // scripts/25_resilience.py
     fetch(o.url('pumps.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),           // the pumping stations (scripts/23_projects.py)
     fetch(o.url('sprinklers.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),      // the wildfire sprinklers (scripts/26_sprinklers.py)
     fetch(o.url('fountains.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),       // the heat fountains (scripts/27_fountains.py)
+    fetch(o.url('firesafe.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),        // towers and firefighting water (scripts/28_firesafe.py)
   ]);
   const hex = parseHexGrid(hexBuf);
   const C = hz.cols;
@@ -173,6 +178,18 @@ export async function startOverlay(o) {
     return { g, t };
   });
   const sprDotEls = sprDots.map(() => el('circle', { class: 'spr', r: 2.2 }, gSpr));
+  const towers = (safeData?.towers || []).map(t => { const [x, z] = xz([t.lon, t.lat]); return { x, z, id: t.id }; });
+  const fwater = (safeData?.water || []).map(w => { const [x, z] = xz([w.lon, w.lat]); return { x, z, id: w.id, tank: w.kind === 'tank' }; });
+  const fwEls = fwater.map(w => {
+    const e = w.tank ? el('rect', { class: 'fw', x: -4, y: -4, width: 8, height: 8, transform: 'rotate(45)' }, el('g', {}, gSpr)) : el('circle', { class: 'fw', r: 4.5 }, gSpr);
+    el('title', {}, e).textContent = w.tank ? `Firefighting water ${w.id}: buried tank` : `Firefighting water ${w.id}: suction point at open water`;
+    return w.tank ? e.parentNode : e;
+  });
+  const towerEls = towers.map(t => {
+    const g = el('g', {}, gSpr), e = el('path', { class: 'tower', d: 'M0,-11 L8,4 L-8,4 Z' }, g);
+    el('title', {}, e).textContent = `Smoke-camera tower ${t.id}: watches the forest within ${safeData.view_km} km`;
+    return g;
+  });
   const sprPumpEls = sprPumps.map(p => {
     const g = el('g', {}, gSpr), r = el('rect', { class: 'spump', x: -5, y: -5, width: 10, height: 10, rx: 2 }, g), t = el('text', { dx: 8, dy: 4 }, g);
     el('title', {}, r).textContent = `Sprinkler pump ${p.id}: ${p.heads} heads, ${p.q} L/s, ${p.kw} kW on its battery, ~${p.people.toLocaleString('en-US')} people near the forest`;
@@ -237,6 +254,14 @@ export async function startOverlay(o) {
         const p = P(x, ground(x, z) + 2, z);
         sprDotEls[i].setAttribute('transform', p ? `translate(${p[0].toFixed(1)},${p[1].toFixed(1)})` : 'scale(0)');
       });
+      fwater.forEach((w, i) => {
+        const pt = P(w.x, ground(w.x, w.z) + 3, w.z);
+        fwEls[i].setAttribute('transform', pt ? `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})` : 'scale(0)');
+      });
+      towers.forEach((t, i) => {
+        const pt = P(t.x, ground(t.x, t.z) + 40, t.z);
+        towerEls[i].setAttribute('transform', pt ? `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})` : 'scale(0)');
+      });
       sprPumps.forEach((p, i) => {
         const e = sprPumpEls[i], pt = P(p.x, ground(p.x, p.z) + 4, p.z);
         e.g.setAttribute('transform', pt ? `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})` : 'scale(0)');
@@ -255,8 +280,8 @@ export async function startOverlay(o) {
     key.textContent = showMove ? `Arcs: ${moved.toLocaleString('en-US')} people move from the flood plain and the forest edge to ${quarters.length} new quarters (illustrative)`
       : showInfra ? (hz.design ? `Green: ${subs.length} substations raised above the worst-case water, railway on embankments${pumps.length ? `; blue: ${pumps.length} pumping stations` : ''}` : `Red: ${subs.length} substations the worst-case flood reaches`)
       : showFount && !showSpr ? `Blue drops: ${founts.length} drinking and mist fountains, each within ${fountData.reach_m} m of the people on hot ground`
-      : showSpr ? `Cyan: sprinkler line along the forest edge, ${sprSystems.reduce((a, s) => a + s.heads, 0).toLocaleString('en-US')} heads; teal: ${sprPumps.length} pumps on batteries` : '';
+      : showSpr ? `Cyan: sprinkler line along the forest edge, ${sprSystems.reduce((a, s) => a + s.heads, 0).toLocaleString('en-US')} heads; teal: ${sprPumps.length} pumps on batteries${towers.length ? `; slate: ${towers.length} smoke-camera towers; navy: ${fwater.length} firefighting water points` : ''}` : '';
   }
   frame();
-  return { flows, quarters, subs, rails, pumps, sprinklers: sprPumps, fountains: founts };
+  return { flows, quarters, subs, rails, pumps, sprinklers: sprPumps, fountains: founts, towers, fwater };
 }

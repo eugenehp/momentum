@@ -140,7 +140,7 @@ cmd_validate() { std scripts/validate.py "$@"; }
 ## film        build the one-minute film (demoreel) and zip it into film/
 cmd_film() {
   need ffmpeg "brew install ffmpeg"; need node; need zip; need python3
-  python3 "$(demoreel)" build "$ROOT/pangeai-video" "$@"
+  DEMOREEL="$(demoreel)" python3 "$ROOT/pangeai-video/build_film.py" "$@"   # demoreel's build, with a shorter intro and outro
   local cut; cut="$(ls -t "$ROOT"/pangeai-video/out/*.mp4 | head -1)"
   mkdir -p "$ROOT/film"
   rm -f "$ROOT/film/$FILM.zip"
