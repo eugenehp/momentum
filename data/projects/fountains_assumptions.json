@@ -1,0 +1,34 @@
+{
+ "green_ndvi": {
+  "value": 0.4,
+  "why": "greenness (NDVI) under which a cell counts as hot ground (as the bonus model's park rule: 0.4 and up is green)"
+ },
+ "tree_m": {
+  "value": 3,
+  "why": "m of tree height under which a cell has no canopy to stand under"
+ },
+ "reach_m": {
+  "value": 250,
+  "why": "m to a fountain at most: a 3-4 minute walk on a hot afternoon"
+ },
+ "reach_target": {
+  "value": 0.95,
+  "why": "share of the people on hot ground a fountain is to be within reach_m of"
+ },
+ "min_gain": {
+  "value": 50,
+  "why": "people on hot ground a further fountain must newly reach, or the placing stops"
+ },
+ "mist_lph": {
+  "value": 60,
+  "why": "L/h of water a fountain's mist ring sprays (about 20 fog nozzles at 3 L/h each; assumption)"
+ },
+ "run_h": {
+  "value": 8,
+  "why": "hours a day the mist runs on a hot day (10:00-18:00)"
+ },
+ "pump_kw": {
+  "value": 0.5,
+  "why": "kW of a fountain's recirculating pump and mist pump, from the city's solar"
+ }
+}

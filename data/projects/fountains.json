@@ -1,0 +1,287 @@
+[
+ {
+  "id": "shade-fountains",
+  "system": "shade",
+  "also": [
+   "power"
+  ],
+  "name": "64 drinking and mist fountains within 250 m of the people on hot ground",
+  "why": "The 2041-2060 summers bring about 10 days a year above 35 \u00b0C. The people most exposed live where there is little green and no canopy, and in the new quarters, which are built up from day one. Each fountain stands on a square or street at the centre of an H3 hex: a drinking tap, a shallow splash basin that recirculates, and a mist ring that cools the air around it by evaporation on the hot afternoons. They are placed one by one where they bring the most of those people within a 250 m walk, none in the flood zone. They complement the shade project's trees: trees cool for decades once grown, fountains from the first summer.",
+  "sites": [
+   "fountain-001",
+   "fountain-002",
+   "fountain-003",
+   "fountain-004",
+   "fountain-005",
+   "fountain-006",
+   "fountain-007",
+   "fountain-008",
+   "fountain-009",
+   "fountain-010",
+   "fountain-011",
+   "fountain-012",
+   "fountain-013",
+   "fountain-014",
+   "fountain-015",
+   "fountain-016",
+   "fountain-017",
+   "fountain-018",
+   "fountain-019",
+   "fountain-020",
+   "fountain-021",
+   "fountain-022",
+   "fountain-023",
+   "fountain-024",
+   "fountain-025",
+   "fountain-026",
+   "fountain-027",
+   "fountain-028",
+   "fountain-029",
+   "fountain-030",
+   "fountain-031",
+   "fountain-032",
+   "fountain-033",
+   "fountain-034",
+   "fountain-035",
+   "fountain-036",
+   "fountain-037",
+   "fountain-038",
+   "fountain-039",
+   "fountain-040",
+   "fountain-041",
+   "fountain-042",
+   "fountain-043",
+   "fountain-044",
+   "fountain-045",
+   "fountain-046",
+   "fountain-047",
+   "fountain-048",
+   "fountain-049",
+   "fountain-050",
+   "fountain-051",
+   "fountain-052",
+   "fountain-053",
+   "fountain-054",
+   "fountain-055",
+   "fountain-056",
+   "fountain-057",
+   "fountain-058",
+   "fountain-059",
+   "fountain-060",
+   "fountain-061",
+   "fountain-062",
+   "fountain-063",
+   "fountain-064"
+  ],
+  "sites_file": "data/projects/fountains.geojson",
+  "evidence": [
+   {
+    "metric": "greenness at fountain-001",
+    "value": 0.6133000254631042,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.0.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-001",
+    "value": 0,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.0.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-002",
+    "value": 0.47450000047683716,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.1.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-002",
+    "value": 1,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.1.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-003",
+    "value": 0.6662999987602234,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.2.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-003",
+    "value": 0,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.2.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-004",
+    "value": 0.5425000190734863,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.3.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-004",
+    "value": 0,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.3.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-005",
+    "value": 0.32899999618530273,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.4.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-005",
+    "value": 0,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.4.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-006",
+    "value": 0.4465999901294708,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.5.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-006",
+    "value": 1,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.5.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-007",
+    "value": 0.5146999955177307,
+    "unit": "",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.6.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-007",
+    "value": 8,
+    "unit": "m",
+    "call_id": "c8ef817caf7e2eca",
+    "path": "payload.sites.6.values.tree_height.value"
+   },
+   {
+    "metric": "greenness at fountain-008",
+    "value": 0.6129999756813049,
+    "unit": "",
+    "call_id": "cd791197a8cba94f",
+    "path": "payload.sites.0.values.greenness.value"
+   },
+   {
+    "metric": "tallest trees at fountain-008",
+    "value": 3,
+    "unit": "m",
+    "call_id": "cd791197a8cba94f",
+    "path": "payload.sites.0.values.tree_height.value"
+   },
+   {
+    "metric": "days a year above 35 \u00b0C, 2041-2060",
+    "value": 10.117144584655762,
+    "unit": "days",
+    "call_id": "ceb76eb93d0a927a",
+    "path": "payload.sites.0.values.hot_days.value"
+   },
+   {
+    "metric": "2031 residents on hot ground",
+    "value": 151480.109,
+    "unit": "people",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin",
+     "data/projects/design_v2.geojson"
+    ],
+    "step": "scripts/27_fountains.py: \u03a3 2031 residents of cells under green_ndvi and tree_m, and of the new quarters' cells"
+   },
+   {
+    "metric": "fountains",
+    "value": 64,
+    "unit": "fountains",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "3006536abf963ada",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/27_fountains.py: greedy over res-9 hex centres off the flood zone, by people newly within reach_m"
+   },
+   {
+    "metric": "of them within reach_m",
+    "value": 144208.76,
+    "unit": "people",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/27_fountains.py: \u03a3 residents of hot cells within reach_m of a fountain"
+   },
+   {
+    "metric": "share of the people on hot ground within reach",
+    "value": 95.2,
+    "unit": "%",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/27_fountains.py: within reach / on hot ground"
+   },
+   {
+    "metric": "people per fountain",
+    "value": 2253.262,
+    "unit": "people",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/27_fountains.py: within reach / fountains"
+   },
+   {
+    "metric": "fountains read with no flood water at their spot",
+    "value": 63,
+    "unit": "fountains",
+    "source": [
+     "20101133198d8622",
+     "33ad4edac685bced",
+     "555d114de9e3404e",
+     "6e61e94e793e6729",
+     "95c6d1c05cd3f256",
+     "bc7c7b8be725441f",
+     "c8ef817caf7e2eca",
+     "cd791197a8cba94f",
+     "d77963e20ff1aff0",
+     "ea403e1fa4b1acbd"
+    ],
+    "step": "scripts/27_fountains.py: count with flood_river value 0 or none"
+   },
+   {
+    "metric": "mist water on the hot days, all fountains",
+    "value": 310.799,
+    "unit": "m\u00b3 a year",
+    "source": [
+     "ceb76eb93d0a927a"
+    ],
+    "step": "scripts/27_fountains.py: fountains \u00d7 mist_lph \u00d7 run_h \u00d7 hot days / 1000"
+   },
+   {
+    "metric": "pump power, all fountains at once",
+    "value": 32.0,
+    "unit": "kW",
+    "source": [
+     "data/projects/fountains_assumptions.json"
+    ],
+    "step": "scripts/27_fountains.py: fountains \u00d7 pump_kw"
+   }
+  ]
+ }
+]

@@ -157,7 +157,7 @@ def project_md(p):
 
 def projects(systems, script="scripts/23_projects.py", assumptions="data/projects/assumptions.json"):
     ps = []
-    for f in ("projects.json", "resilience.json", "sprinklers.json"):
+    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json"):
         p = ROOT / "data/projects" / f
         if p.exists():
             ps += [x for x in json.loads(p.read_text()) if x["system"] in systems]
@@ -231,7 +231,7 @@ def scorecard():
     today = {h["layer"]: h for h in cc["hazards"]}
     J = d["judged_totals"]
     ps = []
-    for f in ("projects.json", "resilience.json", "sprinklers.json"):
+    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json"):
         if (ROOT / "data/projects" / f).exists():
             ps += json.loads((ROOT / "data/projects" / f).read_text())
 
@@ -283,7 +283,8 @@ def scorecard():
             "receipts_log": f"{REPO}log/RECEIPTS.md", "rows": rows, "receipts": receipts}
 
 
-BLOCKS = {"locks": locks, "hazard": hazard, "smart": lambda: projects(["power", "transport", "shade", "shelters"]),
+BLOCKS = {"locks": locks, "hazard": hazard, "smart": lambda: projects(["power", "transport", "shade", "shelters"], ("scripts/23_projects.py", "scripts/27_fountains.py"),
+                                                   ("data/projects/assumptions.json", "data/projects/fountains_assumptions.json")),
           "resilience": lambda: projects(["resilience"], ("scripts/25_resilience.py", "scripts/26_sprinklers.py"),
                                          ("data/projects/resilience_assumptions.json", "data/projects/sprinklers_assumptions.json")), "sustainable": lambda: projects(["green"]), "bonus": bonus}
 

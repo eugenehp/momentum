@@ -209,6 +209,13 @@ def warp(src, src_t, src_crs, shape, dst_t, how, fill=0):
     return out
 
 
+def shapely_bounds(geoms):
+    """lon/lat bounds (w, s, e, n) of GeoJSON polygons."""
+    pts = [c for g in geoms for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]) for ring in poly for c in ring]
+    xs, ys = [c[0] for c in pts], [c[1] for c in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 def main():
     terrain = json.loads((WEB / "terrain.json").read_text())
     wms = json.loads((WEB / "basemap.json").read_text())["imagery"]["wms"]
@@ -233,11 +240,15 @@ def main():
     grids = grid_layers(geoms)
     data = [row for row in DATA if row[0] in grids]
     sets = {k: [] for k in [*SCENES, "landcover", "finds"] + [row[0] for row in data]}
+    gx0, gy0, gx1, gy1 = shapely_bounds(geoms)
+    written = set()
     for t in tiles:
         bx0, bz0, w, h = span(t)
         stem = Path(t["file"]).stem
         entry = {k: {} for k in sets}
-        for level, size, quality in LEVELS:
+        # the ring beyond the city (the pipeline's ground_margin_m) gets the coarse level only
+        in_city = lon(bx0) < gx1 and lon(bx0 + w) > gx0 and lat(bz0 + h) < gy1 and lat(bz0) > gy0
+        for level, size, quality in (LEVELS if in_city else LEVELS[:1]):
             sc = size / max(w, h)
             pw, ph = max(1, round(w * sc)), max(1, round(h * sc))
             dst_t = Affine(w * wms["lonPerM"] / pw, 0, lon(bx0), 0, -h * wms["latPerM"] / ph, lat(bz0))
@@ -269,6 +280,7 @@ def main():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 Image.fromarray(np.clip(im * shade, 0, 255).astype(np.uint8)).save(p, quality=quality)
                 entry[k][level] = {"file": rel, "w": pw, "h": ph}
+                written.add(p)
         for k in sets:
             sets[k].append(entry[k])
 
@@ -302,6 +314,9 @@ def main():
         meta["sets"].append(s)
     for s in meta["sets"]:
         s["tiles"] = sets[s["id"]]
+    for p in OUT.glob("*/*/*.jpg"):     # images of a level a tile no longer has
+        if p not in written:
+            p.unlink()
     (OUT / "layers.json").write_text(json.dumps(meta))
     size = sum(p.stat().st_size for p in OUT.rglob("*.jpg"))
     print(f"{len(tiles)} tiles x {len(sets)} sets, {size / 1e6:.1f} MB -> {OUT.relative_to(ROOT)}")

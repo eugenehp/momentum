@@ -1,0 +1,221 @@
+{
+ "step": "scripts/fire_compare.mjs: twin/web/fire-sim.js from 10 seeded fire starts on the DGM; residents of each hex burnt out (data/derived/people_hex10.json), mean over the starts",
+ "wet_hexes": 539,
+ "runs": [
+  {
+   "seed": 2026,
+   "today": {
+    "reached": 164416,
+    "burnt": 9302,
+    "ticks": 445,
+    "held": 0
+   },
+   "design": {
+    "reached": 43955,
+    "burnt": 8948,
+    "ticks": 297,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 19570,
+    "burnt": 8356,
+    "ticks": 366,
+    "held": 360
+   }
+  },
+  {
+   "seed": 2027,
+   "today": {
+    "reached": 96415,
+    "burnt": 4354,
+    "ticks": 186,
+    "held": 0
+   },
+   "design": {
+    "reached": 14779,
+    "burnt": 4252,
+    "ticks": 185,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 9685,
+    "burnt": 3924,
+    "ticks": 190,
+    "held": 220
+   }
+  },
+  {
+   "seed": 2028,
+   "today": {
+    "reached": 169030,
+    "burnt": 7659,
+    "ticks": 400,
+    "held": 0
+   },
+   "design": {
+    "reached": 50593,
+    "burnt": 7831,
+    "ticks": 374,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 17447,
+    "burnt": 6683,
+    "ticks": 353,
+    "held": 340
+   }
+  },
+  {
+   "seed": 2029,
+   "today": {
+    "reached": 166143,
+    "burnt": 8100,
+    "ticks": 358,
+    "held": 0
+   },
+   "design": {
+    "reached": 42988,
+    "burnt": 7843,
+    "ticks": 280,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 15436,
+    "burnt": 7342,
+    "ticks": 370,
+    "held": 304
+   }
+  },
+  {
+   "seed": 2030,
+   "today": {
+    "reached": 154400,
+    "burnt": 7005,
+    "ticks": 448,
+    "held": 0
+   },
+   "design": {
+    "reached": 51777,
+    "burnt": 6416,
+    "ticks": 423,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 23366,
+    "burnt": 4807,
+    "ticks": 486,
+    "held": 272
+   }
+  },
+  {
+   "seed": 2031,
+   "today": {
+    "reached": 168885,
+    "burnt": 7885,
+    "ticks": 509,
+    "held": 0
+   },
+   "design": {
+    "reached": 49908,
+    "burnt": 5451,
+    "ticks": 200,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 21772,
+    "burnt": 6926,
+    "ticks": 427,
+    "held": 389
+   }
+  },
+  {
+   "seed": 2032,
+   "today": {
+    "reached": 173774,
+    "burnt": 8015,
+    "ticks": 368,
+    "held": 0
+   },
+   "design": {
+    "reached": 52270,
+    "burnt": 7685,
+    "ticks": 318,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 25679,
+    "burnt": 6900,
+    "ticks": 335,
+    "held": 347
+   }
+  },
+  {
+   "seed": 2033,
+   "today": {
+    "reached": 163944,
+    "burnt": 7372,
+    "ticks": 404,
+    "held": 0
+   },
+   "design": {
+    "reached": 48081,
+    "burnt": 8066,
+    "ticks": 456,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 10624,
+    "burnt": 7182,
+    "ticks": 425,
+    "held": 322
+   }
+  },
+  {
+   "seed": 2034,
+   "today": {
+    "reached": 111972,
+    "burnt": 5236,
+    "ticks": 350,
+    "held": 0
+   },
+   "design": {
+    "reached": 18145,
+    "burnt": 4896,
+    "ticks": 182,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 8582,
+    "burnt": 4737,
+    "ticks": 236,
+    "held": 202
+   }
+  },
+  {
+   "seed": 2035,
+   "today": {
+    "reached": 165895,
+    "burnt": 7573,
+    "ticks": 314,
+    "held": 0
+   },
+   "design": {
+    "reached": 49163,
+    "burnt": 8159,
+    "ticks": 373,
+    "held": 0
+   },
+   "sprinklers": {
+    "reached": 11284,
+    "burnt": 7217,
+    "ticks": 381,
+    "held": 341
+   }
+  }
+ ],
+ "mean": {
+  "today": 153487,
+  "design": 42166,
+  "sprinklers": 16345
+ }
+}

@@ -206,6 +206,40 @@ Sites: 12 (`data/projects/shade.geojson`, project `shade-trees-water`).
 | street trees to plant | 4,099 trees | scripts/23_projects.py: Σ max(0, canopy_target - tree cover share) × area / tree_crown_m2; from `9a909856f5e0324d`, `afced62863442baf`, `6a3c9617fb2cf2fb` |
 | residents in the shaded hexes | 44,184 people | scripts/23_projects.py: 2031 residents (population of staying cells) in the 12 hexes; from `7c8cc0f11d6ada25` |
 
+### 64 drinking and mist fountains within 250 m of the people on hot ground
+
+The 2041-2060 summers bring about 10 days a year above 35 °C. The people most exposed live where there is little green and no canopy, and in the new quarters, which are built up from day one. Each fountain stands on a square or street at the centre of an H3 hex: a drinking tap, a shallow splash basin that recirculates, and a mist ring that cools the air around it by evaporation on the hot afternoons. They are placed one by one where they bring the most of those people within a 250 m walk, none in the flood zone. They complement the shade project's trees: trees cool for decades once grown, fountains from the first summer.
+
+Sites: 64 (`data/projects/shade.geojson`, project `shade-fountains`).
+
+| Number | Value | Backed by |
+|---|---:|---|
+| greenness at fountain-001 | 0.613 | receipt `c8ef817caf7e2eca` at `payload.sites.0.values.greenness.value` |
+| tallest trees at fountain-001 | 0 m | receipt `c8ef817caf7e2eca` at `payload.sites.0.values.tree_height.value` |
+| greenness at fountain-002 | 0.475 | receipt `c8ef817caf7e2eca` at `payload.sites.1.values.greenness.value` |
+| tallest trees at fountain-002 | 1 m | receipt `c8ef817caf7e2eca` at `payload.sites.1.values.tree_height.value` |
+| greenness at fountain-003 | 0.666 | receipt `c8ef817caf7e2eca` at `payload.sites.2.values.greenness.value` |
+| tallest trees at fountain-003 | 0 m | receipt `c8ef817caf7e2eca` at `payload.sites.2.values.tree_height.value` |
+| greenness at fountain-004 | 0.543 | receipt `c8ef817caf7e2eca` at `payload.sites.3.values.greenness.value` |
+| tallest trees at fountain-004 | 0 m | receipt `c8ef817caf7e2eca` at `payload.sites.3.values.tree_height.value` |
+| greenness at fountain-005 | 0.329 | receipt `c8ef817caf7e2eca` at `payload.sites.4.values.greenness.value` |
+| tallest trees at fountain-005 | 0 m | receipt `c8ef817caf7e2eca` at `payload.sites.4.values.tree_height.value` |
+| greenness at fountain-006 | 0.447 | receipt `c8ef817caf7e2eca` at `payload.sites.5.values.greenness.value` |
+| tallest trees at fountain-006 | 1 m | receipt `c8ef817caf7e2eca` at `payload.sites.5.values.tree_height.value` |
+| greenness at fountain-007 | 0.515 | receipt `c8ef817caf7e2eca` at `payload.sites.6.values.greenness.value` |
+| tallest trees at fountain-007 | 8 m | receipt `c8ef817caf7e2eca` at `payload.sites.6.values.tree_height.value` |
+| greenness at fountain-008 | 0.613 | receipt `cd791197a8cba94f` at `payload.sites.0.values.greenness.value` |
+| tallest trees at fountain-008 | 3 m | receipt `cd791197a8cba94f` at `payload.sites.0.values.tree_height.value` |
+| days a year above 35 °C, 2041-2060 | 10.12 days | receipt `ceb76eb93d0a927a` at `payload.sites.0.values.hot_days.value` |
+| 2031 residents on hot ground | 151,480 people | scripts/27_fountains.py: Σ 2031 residents of cells under green_ndvi and tree_m, and of the new quarters' cells; from `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin`, `data/projects/design_v2.geojson` |
+| fountains | 64 fountains | scripts/27_fountains.py: greedy over res-9 hex centres off the flood zone, by people newly within reach_m; from `7c8cc0f11d6ada25`, `3006536abf963ada`, `data/derived/design_v2_cells.bin` |
+| of them within reach_m | 144,209 people | scripts/27_fountains.py: Σ residents of hot cells within reach_m of a fountain; from `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| share of the people on hot ground within reach | 95.20 % | scripts/27_fountains.py: within reach / on hot ground; from `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| people per fountain | 2,253 people | scripts/27_fountains.py: within reach / fountains; from `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| fountains read with no flood water at their spot | 63 fountains | scripts/27_fountains.py: count with flood_river value 0 or none; from `20101133198d8622`, `33ad4edac685bced`, `555d114de9e3404e`, `6e61e94e793e6729`, `95c6d1c05cd3f256`, `bc7c7b8be725441f`, `c8ef817caf7e2eca`, `cd791197a8cba94f`, `d77963e20ff1aff0`, `ea403e1fa4b1acbd` |
+| mist water on the hot days, all fountains | 311 m³ a year | scripts/27_fountains.py: fountains × mist_lph × run_h × hot days / 1000; from `ceb76eb93d0a927a` |
+| pump power, all fountains at once | 32.00 kW | scripts/27_fountains.py: fountains × pump_kw; from `data/projects/fountains_assumptions.json` |
+
 ## Smart: shelters and routes out
 
 ### 5 shelters on safe ground, with routes out
@@ -1054,6 +1088,10 @@ Sites: 215 (`data/projects/resilience.geojson`, project `resilience-sprinklers`)
 | longest main from the water to its line | 1.49 km | scripts/26_sprinklers.py: distance from the line's centre to the nearest open-water cell; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
 | highest lift from the intake to the line | 33.76 m | scripts/26_sprinklers.py: highest front cell elevation − intake cell elevation; from `7c8cc0f11d6ada25` |
 | forest cleared for it | 0 ha | scripts/26_sprinklers.py: the line is laid only on home cells (people live there in 2031), on the home side of each forest cell's edge; no forest cell is used; from `38180474ecad2fd5`, `data/derived/design_v2_cells.bin` |
+| residents the twin's fire reaches, mean of 10 fire starts: today | 153,487 people | scripts/26_sprinklers.py: scripts/fire_compare.mjs: twin/web/fire-sim.js from 10 seeded fire starts on the DGM; residents of each hex burnt out (data/derived/people_hex10.json), mean over the starts; from `data/projects/fire_sim.json` |
+| the same, 2031 design without the sprinklers | 42,166 people | scripts/26_sprinklers.py: scripts/fire_compare.mjs: twin/web/fire-sim.js from 10 seeded fire starts on the DGM; residents of each hex burnt out (data/derived/people_hex10.json), mean over the starts; from `data/projects/fire_sim.json` |
+| the same, 2031 design with the sprinklers | 16,345 people | scripts/26_sprinklers.py: scripts/fire_compare.mjs: twin/web/fire-sim.js from 10 seeded fire starts on the DGM; residents of each hex burnt out (data/derived/people_hex10.json), mean over the starts; from `data/projects/fire_sim.json` |
+| fewer residents reached thanks to the sprinklers | 61.24 % | scripts/26_sprinklers.py: 1 − with / without; from `data/projects/fire_sim.json` |
 
 ## Assumptions
 

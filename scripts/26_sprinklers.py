@@ -18,7 +18,7 @@ Writes data/projects/sprinklers.json (the schema of projects.json), data/project
 data/projects/sprinklers_assumptions.json; with --twin also twin/web/data/potsdam/sprinklers.json, which the
 twin's overlay draws in the wildfire view (twin/web/overlay.js).
 
-    /tmp/simcity-venv/bin/python -I scripts/26_sprinklers.py [--twin] [--dry]     (needs numpy, h3; calls PangeAI)
+    /tmp/simcity-venv/bin/python -I scripts/26_sprinklers.py [--twin [--twin-dir DIR]] [--dry]     (needs numpy, h3; calls PangeAI)
     then: python3 scripts/pangeai.py replay --only <the call_ids it prints>
 """
 import json
@@ -290,13 +290,44 @@ def main():
     (out / "sprinklers.json").write_text(json.dumps([project], indent=1, default=float))
     (out / "sprinklers.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": geo}))
     (out / "sprinklers_assumptions.json").write_text(json.dumps({k: {"value": v, "why": w} for k, (v, w) in ASSUME.items()}, indent=1))
+    # residents per H3 res-10 hex, today and in 2031 (the hexes the twin's fire runs on), for scripts/fire_compare.mjs
+    ppl = {"source": [GRIDS["context"], DESIGN], "step": f"{STEP}: Σ 2025 population per res-10 hex; 2031 keeps the cells the design keeps (design 0)",
+           "today": defaultdict(float), "y2031": defaultdict(float)}
+    for j, i in zip(*np.nonzero(n(cx["population"]) > 0.5)):
+        c = h3.latlng_to_cell(lat[j], lon[i], 10)
+        ppl["today"][c] += float(cx["population"][j, i])
+        if pop31[j, i] > 0.5:
+            ppl["y2031"][c] += float(pop31[j, i])
+    (ROOT / "data/derived/people_hex10.json").write_text(json.dumps(ppl))
+    if (out / "fire_sim.json").exists():     # the twin's fire with and without the line (scripts/fire_compare.mjs)
+        fs = json.loads((out / "fire_sim.json").read_text())
+        m = fs["mean"]
+        project["evidence"] += [
+            own(f"residents the twin's fire reaches, mean of {len(fs['runs'])} fire starts: today", m["today"], "people", ["data/projects/fire_sim.json"], fs["step"]),
+            own("the same, 2031 design without the sprinklers", m["design"], "people", ["data/projects/fire_sim.json"], fs["step"]),
+            own("the same, 2031 design with the sprinklers", m["sprinklers"], "people", ["data/projects/fire_sim.json"], fs["step"]),
+            own("fewer residents reached thanks to the sprinklers", 100 * (1 - m["sprinklers"] / m["design"]), "%", ["data/projects/fire_sim.json"], "1 − with / without"),
+        ]
+        (out / "sprinklers.json").write_text(json.dumps([project], indent=1, default=float))
     if twin:
-        # the twin's overlay (twin/web/overlay.js) draws the line and the pumps in the wildfire view
-        tw = {"generated_by": STEP, "systems": [
+        # the twin's overlay (twin/web/overlay.js) draws the line and the pumps in the wildfire view; its
+        # fire (fire-sim.js) treats the hexes the line wets as wet fuel in the redesign: the H3 res-10 hex of
+        # each line cell and of the middle of each side it shares with the forest (the heads throw ~15 m)
+        wet = set()
+        for s in systems:
+            for j, i in s["front"]:
+                wet.add(h3.latlng_to_cell(lat[j], lon[i], 10))
+                for dj, di in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    jj, ii = j + dj, i + di
+                    if 0 <= jj < H and 0 <= ii < W and other_fuel[jj, ii]:
+                        wet.add(h3.latlng_to_cell((lat[j] + lat[jj]) / 2, (lon[i] + lon[ii]) / 2, 10))
+        tw = {"generated_by": STEP, "wet_h3": sorted(wet), "systems": [
             {"id": s["id"], "lon": s["pump"][0], "lat": s["pump"][1], "q_lps": round(s["q_lps"], 1), "kw": round(s["kw"], 1),
              "battery_kwh": round(s["kwh"]), "heads": s["heads"], "people": round(s["people"]),
              "line": [[round(float(lon[i]), 5), round(float(lat[j]), 5)] for j, i in s["front"]]} for s in systems]}
-        (ROOT / "twin/web/data/potsdam/sprinklers.json").write_text(json.dumps(tw, separators=(",", ":")))
+        dest = Path(sys.argv[sys.argv.index("--twin-dir") + 1]) if "--twin-dir" in sys.argv else ROOT / "twin/web/data/potsdam"
+        (dest / "sprinklers.json").write_text(json.dumps(tw, separators=(",", ":")))
+        print(f"twin: {len(wet)} wet hexes -> {dest / 'sprinklers.json'}")
     calls = sorted(line_cids + pump_cids)
     print(f"sprinklers.json: {project['name']} ({len(evidence)} numbers)")
     print("replay:", " ".join(calls))

@@ -4,6 +4,9 @@
 // its six neighbours with a chance that grows with their fuel (the WUI map's own vegetation
 // classes), with the wind behind it and uphill; a hex burns for a few ticks, then is burnt out.
 // Homes are reached where the scored wildfire zone holds, so the picture agrees with the numbers.
+// In the redesign the sprinkler line along the forest edge (sprinklers.json, scripts/26_sprinklers.py)
+// keeps the hexes it wets soaked: they light with a WET share of the chance, so the fire mostly stops at
+// the line instead of running into the homes behind it. The scored zone itself does not change.
 //
 // The toolkit has wind speed but not direction: the wind here is Potsdam's prevailing
 // west-southwesterly, an assumption the panel states. Seeded, so every run burns the same way.
@@ -17,6 +20,8 @@ const IGNITIONS = 6;         // fires started at once, in the deepest forest
 const WIND_FROM_DEG = 247.5; // west-southwest (compass, where the wind comes from)
 const WIND = 0.9;            // how much the wind favours spread downwind (0 = none)
 const LIFT_BURNING = 3.0, LIFT_BURNT = 0.8;   // m above the ground
+const WET = 0.1;             // share of the chance a hex the sprinklers wet still lights (assumption: soaked
+                             // gardens, roofs and forest edge catch from a neighbour's flames or embers rarely)
 
 function mulberry32(a) {
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -29,6 +34,7 @@ export class FireSim {
     this.state = new Uint8Array(hex.n);   // 0 unburnt, 1..BURN_TICKS burning, 255 burnt out
     this.on = false;
     this.burning = 0; this.burnt = 0; this.homesReached = 0;
+    this.wet = new Uint8Array(hex.n); this.wetHexes = 0; this.held = 0;   // held: lightings the wet line stopped
     const to = (WIND_FROM_DEG + 180) * Math.PI / 180;
     this.wind = [Math.sin(to), -Math.cos(to)];   // downwind, in x east / z south
   }
@@ -36,15 +42,22 @@ export class FireSim {
   /** In the redesign the new quarters are built up: no fuel there. */
   setDesign(on) { this.design = !!on; }
   fuelAt(i) { return this.design && this.h.quarter[i] ? 0 : this.h.fuel[i]; }
+  /** The H3 ids (hex strings) the sprinklers wet; they count in the redesign only. */
+  setWet(ids) {
+    const at = new Map();
+    for (let i = 0; i < this.h.n; i++) at.set(this.h.h3[i], i);
+    this.wet.fill(0); this.wetHexes = 0;
+    for (const id of ids || []) { const i = at.get(BigInt('0x' + id)); if (i !== undefined) { this.wet[i] = 1; this.wetHexes++; } }
+  }
 
-  /** Start (fires lit afresh, same places every time) or stop (everything clears). */
-  setOn(on, restart = false) {
+  /** Start (fires lit afresh, same places every time) or stop (everything clears). `seed`: other places (scripts/fire_compare.mjs). */
+  setOn(on, restart = false, seed = 2026) {
     if (on === this.on && !restart) return;
     this.on = on;
     this.state.fill(0);
-    this.burning = this.burnt = this.homesReached = 0;
+    this.burning = this.burnt = this.homesReached = this.held = 0;
     if (!on) return;
-    const { n, nb, fuel } = this.h, rnd = mulberry32(2026);
+    const { n, nb, fuel } = this.h, rnd = mulberry32(seed);
     // ignitions: random hexes of full fuel whose six neighbours are full forest too
     const deep = [];
     for (let i = 0; i < n; i++) {
@@ -71,7 +84,10 @@ export class FireSim {
         const ex = x[j] - x[i], ez = z[j] - z[i], dist = Math.hypot(ex, ez);
         const along = (ex * this.wind[0] + ez * this.wind[1]) / dist;
         const slope = Math.min(3, Math.max(0.4, Math.exp(3.5 * (b[j] - b[i]) / dist)));
-        if (rnd() < SPREAD * Math.pow(this.fuelAt(j), 1.2) * (1 + WIND * along) * slope) lit.push(j);
+        const p = SPREAD * Math.pow(this.fuelAt(j), 1.2) * (1 + WIND * along) * slope, r = rnd();
+        const wet = this.design && this.wet[j];
+        if (r < (wet ? p * WET : p)) lit.push(j);
+        else if (wet && r < p) this.held++;
       }
       state[i] = s >= BURN_TICKS ? 255 : s + 1;
       if (state[i] !== 255) burning++; else this.burnt++;

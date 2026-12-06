@@ -350,13 +350,16 @@ export class FloodSim {
   mesh() {
     const { b, d, shown } = this, src = this.h.source, { corner } = this.ground;
     const target = this.scenario >= 0 ? this.h.depth[this.scenario] : null;
+    let drawn = 0;
     for (let i = 0; i < this.h.n; i++) {
       // while a flood is on, only its own hexes are drawn: water spilling onto other land in the
       // pipes drains again, and drawing it would blink; draining (no flood) draws all that is left
       const may = !src[i] && (!target || target[i] > 0);
       const sd = this.standing(i);
       shown[i] = may && (shown[i] ? sd > HIDE : sd > SHOW) ? 1 : 0;
+      drawn += shown[i];
     }
+    this.drawn = drawn;   // hexes still drawn: they stay until HIDE, below the WET the wet count uses
     return hexMesh(this.h, i => shown[i] === 1, (i, m) => {
       const surface = b[i] + this.standing(i);
       return m < 0 ? surface : Math.max(surface, corner[i * 6 + m] + ABOVE_GROUND);

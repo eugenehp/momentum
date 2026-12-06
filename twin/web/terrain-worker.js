@@ -209,8 +209,9 @@ async function flood(d) {
   baseSim?.setScenario(d.scenario);
   if (!floodTimer) tick();
 }
-/** A fluid's own end: a flood settles after SETTLED; a receding one once dry, or (residual water) still. */
-const finished = s => s.scenario >= 0 ? s.t > SETTLED : s.residual ? s.settled : s.wet === 0;
+/** A fluid's own end: a flood settles after SETTLED; a receding one once dry and no hex is drawn any more
+ *  (a drawn hex stays until HIDE, under WET: stopping at wet 0 left its last mesh on screen), or (residual water) still. */
+const finished = s => s.scenario >= 0 ? s.t > SETTLED : s.residual ? s.settled : s.wet === 0 && !s.drawn;
 async function tick() {
   const sim = await floodSim;
   sim.step(SIM_PER_TICK);
@@ -286,7 +287,12 @@ function sendFire(m) {
   }
 }
 async function fire(d) {
-  fireSim ||= hexes(d.url).then(h => new FireSim(h, surveyed));
+  fireSim ||= hexes(d.url).then(async h => {
+    const sim = new FireSim(h, surveyed);
+    // the sprinklers' wet hexes (scripts/26_sprinklers.py), when the city has them
+    if (d.sprinklers) sim.setWet(await fetch(d.sprinklers).then(r => (r.ok ? r.json() : null)).then(j => j?.wet_h3).catch(() => null));
+    return sim;
+  });
   const sim = await fireSim;
   const redesign = !!d.design !== !!sim.design;
   sim.setDesign(d.design);
@@ -299,7 +305,7 @@ async function fireTick() {
   sim.step();
   sendFire(sim.meshes());
   const done = sim.burning === 0;
-  postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, done });
+  postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, held: sim.design ? sim.held : 0, wet: sim.design ? sim.wetHexes : 0, done });
   postFire(sim, done);
   fireTimer = done || !sim.on ? 0 : setTimeout(fireTick, 100);
 }

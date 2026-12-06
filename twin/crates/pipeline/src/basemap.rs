@@ -94,7 +94,11 @@ fn imagery(ctx: &Ctx, bm: &Basemap, terrain: &Value, proj: &Proj) -> Result<Valu
         let [east, south] = proj.inv([bx0 + w, bz0 + h]);
         let stem = t["file"].as_str().context("tile file")?.trim_start_matches("terrain/").trim_end_matches(".bin");
         let mut files = serde_json::Map::new();
-        for &(level, size, quality) in LEVELS {
+        // the ring beyond the city (City::ground_margin_m) gets the coarse level only: the browser
+        // asks the WMS for finer images near the camera anyway
+        let [cw, cs, ce, cn] = ctx.city.bbox;
+        let in_city = west < ce && east > cw && south < cn && north > cs;
+        for &(level, size, quality) in &LEVELS[..if in_city { LEVELS.len() } else { 1 }] {
             let s = size as f64 / w.max(h);
             let (pw, ph) = ((w * s).round().max(1.0) as u32, (h * s).round().max(1.0) as u32);
             let rel = format!("imagery/{level}/{stem}.jpg");
@@ -117,7 +121,19 @@ fn imagery(ctx: &Ctx, bm: &Basemap, terrain: &Value, proj: &Proj) -> Result<Valu
     }
     let bytes = |level: &str| -> u64 { out.iter().filter_map(|t| std::fs::metadata(ctx.out.join(t[level]["file"].as_str()?)).ok()).map(|m| m.len()).sum() };
     for &(level, size, _) in LEVELS {
-        println!("  imagery {level}: {} tiles, {size} px, {:.1} MB", out.len(), bytes(level) as f64 / 1e6);
+        let n = out.iter().filter(|t| t.get(level).is_some()).count();
+        println!("  imagery {level}: {n} tiles, {size} px, {:.1} MB", bytes(level) as f64 / 1e6);
+    }
+    // a level a tile no longer has (the ring's fine images from a build without it): removed
+    let keep: std::collections::HashSet<String> = out.iter().flat_map(|t| t.as_object().unwrap().values().filter_map(|f| f["file"].as_str().map(String::from))).collect();
+    for &(level, _, _) in LEVELS {
+        for e in std::fs::read_dir(ctx.out.join("imagery").join(level))? {
+            let p = e?.path();
+            let rel = format!("imagery/{level}/{}", p.file_name().unwrap().to_string_lossy());
+            if rel.ends_with(".jpg") && !keep.contains(&rel) {
+                std::fs::remove_file(&p)?;
+            }
+        }
     }
     // the browser asks the WMS itself for finer images near the camera (it sends CORS headers):
     // the city frame's lon/lat per metre for its bboxes (geom.rs Proj is linear)

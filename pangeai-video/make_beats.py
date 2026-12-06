@@ -49,6 +49,27 @@ open("custom/name.js", "w").write(
     "tl.fromTo('#gb', { x: 0, y: 0 }, { x: 80, y: -40, duration: 3.5, ease: 'none' }, 0);\n"
     "show('#eb', 0); rise('#ti .w', 0.12, 0.08); show('#sub', 0.9); show('#rc', 1.3);\n")
 
+# ---- team card: demoreel's team card (eyebrow, project, one-liner, names) plus the team's institutions.
+# Logos from Wikimedia Commons (public domain files): TUM, MIT, Hasso Plattner Institute; drawn white on the dark ground.
+_v = json.load(open("video.json"))
+open("custom/team.html", "w").write(
+    '<div class="glow" id="ga"></div><div class="glow" id="gb"></div>\n<div class="stack" style="gap:30px">'
+    '<p class="eb" id="eb"><span>Built at ' + _v["event"] + '</span></p>'
+    '<p class="ti" id="ti" style="font-size:140px">' + words("*" + _v["project"] + "*") + '</p>'
+    '<p class="sub" id="sub">' + _v["one_liner"] + '</p>'
+    '<p class="names" id="nm">' + "".join("<span>%s</span>" % t for t in _v["team"]) + '</p>'
+    '<div id="lgs"><img src="assets/tum.svg" alt="TUM"><img src="assets/mit.svg" alt="MIT">'
+    '<img src="assets/hpi.svg" alt="Hasso Plattner Institute"></div></div>\n')
+open("custom/team.css", "w").write(
+    "#lgs{display:flex;align-items:center;justify-content:center;gap:96px;margin-top:18px}"
+    "#lgs img{height:84px;width:auto;filter:brightness(0) invert(1);opacity:0}\n")
+open("custom/team.js", "w").write(
+    "tl.fromTo('#ga', { x: 0, y: 0 }, { x: -70, y: 50, duration: 3.5, ease: 'none' }, 0); "
+    "tl.fromTo('#gb', { x: 0, y: 0 }, { x: 80, y: -40, duration: 3.5, ease: 'none' }, 0);\n"
+    "show('#eb', 0); rise('#ti .w', 0.12, 0.08); show('#sub', 0.7); rise('#nm span', 1.0, 0.14);\n"
+    "tl.fromTo('#lgs img', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: O, stagger: 0.12 }, 1.3);\n")
+
+
 # ---- recording steps
 # window.__fx: a dark veil to fade (dip to / from the title cards' ground), a year scrub, and a hazard switch.
 # .fx-clean hides the app's chrome for full-frame shots.
@@ -211,7 +232,11 @@ WUI = [("#9b1c1c", "Homes among forest"), ("#e0532b", "Homes next to forest"),
 FIRE = [("#ff5a1f", "Ground on fire"), ("#8a776a", "Ground burnt out")]
 GROUND = [("#8cc9b0", "Flood plain → wetland"), ("#5f9a63", "Forest plots → forest")]
 GRID = [("#e09f00", "Power lines"), ("#7b2cbf", "Substations")]
-MOVES = [("#7c3aed", "Where people move (illustrative)")]   # overlay.js .mv   # INFRA in hazards.js; the purple dots are substations
+MOVES = [("#7c3aed", "Where people move (illustrative)")]   # overlay.js .mv
+SUB_RISK = ("#b4232a", "Substation the flood reaches")       # overlay.js .sub.risk (today)
+SUB_SAFE = ("#2d8a5b", "Substation raised on a plinth")      # overlay.js .sub.safe (redesign)
+DRAIN_PUMPS = ("#1d6fd1", "Drainage pumping station")           # overlay.js .pump (redesign, flood on)
+SPRINKLERS = [("#22d3ee", "Sprinkler line on the forest edge"), ("#0e7490", "Sprinkler pumps")]   # overlay.js, wildfire in Redesign   # INFRA in hazards.js; the purple dots are substations
 RLX = [("#e63946", "Buildings · 68"), ("#8338ec", "Liveable: paved, streets, yards · 71"),
        ("#ffbe0b", "Building sites · 6"), ("#06d6a0", "Parks and green near homes · 1,339")]   # model-finds.js FIND_CLASSES; lighter = less sure
 LEGEND_CSS = (
@@ -312,7 +337,7 @@ v["beats"] = [
          stat=dict(kicker="Potsdam, Germany", value=188, suffix=" km²", label="every building in 3D, live in any modern browser",
                    source="WebGPU, WebGL2 fallback · LGB 1 m terrain · boundary b9bd66a0cd971fbe")),
     twin("flood", "Today: *32,484* people in the worst flood.", "low orbit; water rises out of the Havel: 1-in-10, 1-in-100, 1-in-500", 5.5,
-         [("Buildings by flood depth", DEPTH), ("Simulated", [FLOOD_WATER]), ("The grid", GRID)],
+         [("Buildings by flood depth", DEPTH), ("Simulated", [FLOOD_WATER]), ("The grid", GRID + [SUB_RISK])],
          stat=dict(kicker="Today · river flood, 1-in-500 years", value=32484, label="people live in the flood zone",
                    source=SRC_TODAY)),
     twin("wildfire", "Today: *201,632* live where forest meets city.", "fire starts in the forests; camera rises to show its reach", 4.5,
@@ -338,18 +363,19 @@ v["beats"] = [
          stat=dict(kicker="Redesign 2031 · land given back", value=3122, suffix=" ha", label="of flood plain becomes wetland",
                    source="data/projects/design_v2.json")),
     twin("flood_again", "Same flood: *32,484 → 0* people.", "same worst flood on the redesign, framing of the first flood shot", 5,
-         [("Redesign 2031", GROUND), ("Simulated", [FLOOD_WATER]), ("The grid", GRID)],
+         [("Redesign 2031", GROUND), ("Simulated", [FLOOD_WATER]), ("The grid", GRID + [SUB_SAFE, DRAIN_PUMPS])],
          stat=dict(kicker="Same flood, 1-in-500 · today → 2031", before=32484, value=0, label="people in the flood zone",
                    source=SRC_JUDGED)),
     twin("fire_again", "Same fire: *144,234* fewer in the zone.", "same fire, same rising move as the first fire shot", 4.5,
-         [("Homes still in the zone", WUI), ("Redesign 2031", GROUND), ("Simulated", FIRE)],
+         [("Homes still in the zone", WUI), ("Redesign 2031", GROUND + SPRINKLERS), ("Simulated", FIRE)],
          stat=dict(kicker="Same wildfire · today → 2031", before=201632, value=57398, label="people in the wildfire zone · 144,234 fewer",
                    source=SRC_JUDGED)),
     twin("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4.5,
-         [("Simulated", [FLOOD_WATER] + FIRE), ("Redesign 2031", GROUND)],
+         [("Simulated", [FLOOD_WATER] + FIRE), ("Redesign 2031", GROUND + [DRAIN_PUMPS])],
          stat=dict(kicker="Every worst case on · 2031", value=203777, label="residents, every one still housed",
                    source="PangeAI check_city a1064478d4cc99c9 · plan " + "9580d5520d8e91c5"), out=True),
-    {"id": "team", "kind": "team", "dur": 3.5},
+    {"id": "team", "kind": "custom", "dur": 3.5, "html": "custom/team.html", "css": "custom/team.css", "js": "custom/team.js",
+     "assets": "custom/team_assets", "sketch": "team card: project, one-liner, Team Ambrosia, TUM / MIT / HPI logos"},
 ]
 json.dump(v, open("video.json", "w"), indent=2, ensure_ascii=False)
 print("beats", sum(b["dur"] for b in v["beats"]) + 8, "s with intro and outro")
