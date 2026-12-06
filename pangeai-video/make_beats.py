@@ -54,7 +54,7 @@ open("custom/name.js", "w").write(
 # .fx-clean hides the app's chrome for full-frame shots.
 FX = ("(() => { const c = window.__city, h = c.hz; c.setScheme('night'); "
       "const css = document.createElement('style'); css.textContent = '.fx-clean .leftcol,.fx-clean .modes,.fx-clean .tally,"
-      ".fx-clean #hud,.fx-clean .howto,.fx-clean .card,.fx-clean .model-panel,.fx-clean .model-legend,.fx-clean #__hv_cur{display:none!important}'; document.head.append(css); "
+      ".fx-clean #hud,.fx-clean .howto,.fx-clean .card,.fx-nooverlay #overlay,.fx-clean .model-panel,.fx-clean .model-legend,.fx-clean #__hv_cur{display:none!important}'; document.head.append(css); "
       "const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;background:#0A0B0B;pointer-events:none;z-index:999;opacity:0'; "
       "document.body.append(d); "
       "const tween = (s, f) => { let t0 = null; const st = now => { t0 ??= now; const t = Math.min(1, (now - t0) / (s * 1000)); "
@@ -64,11 +64,13 @@ FX = ("(() => { const c = window.__city, h = c.hz; c.setScheme('night'); "
       "set: (act, design) => { h.multi = false; h.active = new Set(act); if (design !== undefined) h.setDesign(design); h.recolor(); } }; })()")
 
 
-def setup(view, act=(), design=False, clean=True, dark=False):
+def setup(view, act=(), design=False, clean=True, dark=False, overlay=True):
     s = [{"wait": 8}, {"click": "[data-m=map]"}, {"eval": FX},
          {"eval": "window.__city.setMode(4); window.__fx.set(%s, %s)" % (json.dumps(list(act)), str(design).lower())}]
     if clean:
         s.append({"eval": "document.documentElement.classList.add('fx-clean')"})
+    if not overlay:   # overlay.js: the movers' arcs and raised infrastructure, kept for the redesign shot only
+        s.append({"eval": "document.documentElement.classList.add('fx-nooverlay')"})
     if dark:
         s.append({"eval": "window.__fx.dark(1)"})
     if view:
@@ -80,66 +82,118 @@ def setup(view, act=(), design=False, clean=True, dark=False):
     return s + [{"wait": 6}]
 
 
-def fly(v, t):
-    return {"eval": "void window.__city.flyTo(%s, %s)" % (json.dumps(v), t)}
-
-
 def ev(js):
     return {"eval": js}
 
 
-# camera poses (metres and degrees, like the twin's URL hash)
-HIGH = {"x": -1500, "z": -1500, "distance": 22000, "azimuth": -5, "elevation": 68}
-HAVEL = {"x": -600, "z": -200, "distance": 4200, "azimuth": 20, "elevation": 38}
-FLOOD = {"x": -600, "z": -200, "distance": 3600, "azimuth": 38, "elevation": 34}
-WIDE = {"x": -1500, "z": -1500, "distance": 14000, "azimuth": 30, "elevation": 55}
-QUART = {"x": -2500, "z": -6500, "distance": 13000, "azimuth": 15, "elevation": 50}
-GREEN = {"x": -600, "z": -200, "distance": 3400, "azimuth": 48, "elevation": 40}
-END = {"x": -1500, "z": -2500, "distance": 21000, "azimuth": 70, "elevation": 64}
-MODEL = {"x": 3450, "z": 3350, "distance": 2600, "azimuth": 8, "elevation": 52}      # SE: all four rlx classes in the flood and fire zones
-MODEL_END = {"x": 3450, "z": 3350, "distance": 2000, "azimuth": 32, "elevation": 46}
-MODEL_WIDE = {"x": 2600, "z": 2400, "distance": 6200, "azimuth": 40, "elevation": 55}
+# ---- the camera: one continuous path through the film
+# Every twin shot is one move from pose A to pose B over T seconds, started LEAD seconds before the clip's cut, so a
+# clip opens already moving and is cut while still moving. x, z and elevation ease (sine in-out), distance eases in
+# log space with the twin's own pull-back on long hops, and azimuth turns at a constant rate, always the same way
+# round, so the orbit never stops. A shot that continues the one before starts on that shot's pose at its cut.
+import math
+
+LEAD = 1.0   # seconds of each recording before its cut starts
+
+
+def pose_at(A, B, T, t):
+    u = min(1.0, max(0.0, t / T))
+    e = 0.5 - 0.5 * math.cos(math.pi * u)
+    hop = math.hypot(B["x"] - A["x"], B["z"] - A["z"])
+    mid = math.sqrt(A["distance"] * B["distance"])
+    arc = math.log(max(1.0, min(4.0, 0.9 * hop / mid)))
+    p = {k: A[k] + (B[k] - A[k]) * e for k in ("x", "z", "elevation")}
+    p["azimuth"] = A["azimuth"] + (B["azimuth"] - A["azimuth"]) * u
+    p["distance"] = A["distance"] * (B["distance"] / A["distance"]) ** e * math.exp(arc * math.sin(math.pi * e))
+    return {k: round(v, 2) for k, v in p.items()}
+
+
+MOVE_JS = ("(() => { const c = window.__city, R = Math.PI / 180; "
+           "window.__fx.pose = p => c.mapCam.setView({ x: p.x, z: p.z, distance: p.distance, azimuth: p.azimuth * R, elevation: p.elevation * R }, true); "
+           "window.__fx.move = (A, B, T) => { let t0 = null; const hop = Math.hypot(B.x - A.x, B.z - A.z), mid = Math.sqrt(A.distance * B.distance), "
+           "arc = Math.log(Math.max(1, Math.min(4, 0.9 * hop / mid))); const st = now => { t0 ??= now; const u = Math.min(1, (now - t0) / (T * 1000)), "
+           "e = 0.5 - 0.5 * Math.cos(Math.PI * u), L = (k) => A[k] + (B[k] - A[k]) * e; "
+           "window.__fx.pose({ x: L('x'), z: L('z'), elevation: L('elevation'), azimuth: A.azimuth + (B.azimuth - A.azimuth) * u, "
+           "distance: A.distance * Math.pow(B.distance / A.distance, e) * Math.exp(arc * Math.sin(Math.PI * e)) }); "
+           "if (u < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }; })()")
+
+
+def P(x, z, distance, azimuth, elevation):
+    return dict(x=x, z=z, distance=distance, azimuth=azimuth, elevation=elevation)
+
+
+# (name, A or None to continue from `after`, B as a function of A, T, clip seconds, after)
+# Pivots the camera keeps coming back to: St Nikolai church in the old town (building 27446, 63 m, its dome
+# easy to spot), the new quarters in the south, and the rlx model's district in the south-east.
+CHURCH = (-240, -622)          # bbox centre of building 27446 in twin metres (origin 52.3906 N, 13.0645 E)
+QUARTERS = (-2500, -6500)
+FINDS = (3450, 3350)
+SHOTS = [
+    # in: from high over the city straight down onto the church
+    ("flyin", P(*CHURCH, 22000, -10, 68), lambda A: P(*CHURCH, 1100, 20, 32), 5.4, 4, None),
+    # out: from the church, rising as the river does, to see the water around the old town
+    ("flood", None, lambda A: P(-420, -400, 3300, A["azimuth"] + 40, 30), 7.0, 5.5, "flyin"),
+    # out: climb away as the fire spreads, to see its reach
+    ("wildfire", None, lambda A: P(-1500, -1500, 15000, A["azimuth"] + 22, 56), 6.0, 4.5, "flood"),
+    # in: from a district view down to single finds
+    ("model", P(*FINDS, 6500, 0, 56), lambda A: P(*FINDS, 1500, 28, 42), 5.5, 4, None),
+    # out: the same finds over the cleared land, pulling back to show the spread
+    ("model_plan", None, lambda A: P(2600, 2400, 7500, A["azimuth"] + 18, 55), 5.5, 4, "model"),
+    # in: from the fire's wide view towards the new quarters while the city changes
+    ("redesign", None, lambda A: P(*QUARTERS, 7000, A["azimuth"] + 20, 48), 7.0, 5.5, "wildfire"),
+    # hop: pull back mid-flight, then down onto the church again, now with wetland along the river
+    ("green", None, lambda A: P(*CHURCH, 1400, A["azimuth"] + 20, 34), 4.5, 3, "redesign"),
+    # out: the first flood shot's move again, from the church to the same distance and height
+    ("flood_again", None, lambda A: P(-420, -400, 3300, A["azimuth"] + 40, 30), 6.5, 5, "green"),
+    # out: the same climb as the first fire shot
+    ("fire_again", None, lambda A: P(-1500, -1500, 15000, A["azimuth"] + 22, 56), 6.0, 4.5, "flood_again"),
+    # out: both worst cases, climbing away from the whole city
+    ("finale", None, lambda A: P(-1500, -2500, 26000, A["azimuth"] + 25, 66), 6.0, 4.5, "fire_again"),
+]
+CAM = {}
+for name, A, Bf, T, dur, after in SHOTS:
+    if A is None:
+        pA, pB, pT, pdur = CAM[after]
+        A = pose_at(pA, pB, pT, LEAD + pdur)
+    CAM[name] = (A, Bf(A), T, dur)
+
+
+def shot(name, events=(), **kw):
+    """Steps for one twin shot: set up on pose A, start recording, run the move and the timed events."""
+    A, B, T, dur = CAM[name]
+    s = setup(None, **kw) + [ev(MOVE_JS), ev("window.__fx.pose(%s)" % json.dumps(A)), {"wait": 1.5},
+                             {"start": True}, ev("window.__fx.move(%s, %s, %s)" % (json.dumps(A), json.dumps(B), T))]
+    t = 0.0
+    for at, js in sorted(events):
+        s += [{"wait": round(at - t, 2)}, ev(js)]
+        t = at
+    return s + [{"wait": round(LEAD + dur + 0.4 - t, 2)}]
+
 
 steps = {
-    # fades up from the name card's dark ground while the camera dives to the Havel
-    "flyin": setup(HIGH, dark=True) + [{"start": True}, ev("window.__fx.fade(0, 0.9)"), fly(HAVEL, 4.7), {"wait": 4.8}],
+    # fades up from the name card's dark ground as the cut opens, while the camera dives to the Havel
+    "flyin": shot("flyin", [(LEAD - 0.1, "window.__fx.fade(0, 0.9)")], dark=True),
     # the river rises in three steps while the camera orbits low
-    "flood": setup(HAVEL) + [{"start": True}, fly(FLOOD, 6.3), {"wait": 0.3}, ev("window.__fx.set(['flood10'])"), {"wait": 1.7},
-                             ev("window.__fx.set(['flood100'])"), {"wait": 1.7}, ev("window.__fx.set(['flood500'])"), {"wait": 2.6}],
+    "flood": shot("flood", [(0.3, "window.__fx.set(['flood10'])"), (2.0, "window.__fx.set(['flood100'])"),
+                            (3.7, "window.__fx.set(['flood500'])")]),
     # the fire starts and spreads while the camera rises to show its reach
-    "wildfire": setup(FLOOD) + [{"start": True}, fly(WIDE, 4.8), {"wait": 0.2}, ev("window.__fx.set(['wildfire'])"), {"wait": 4.6}],
-    # the bonus model: what it found standing in the hazard zones from one Sentinel-2 image; pulls back to the wide shot
-    # the rlx model's finds (loaded with ?finds) on the dark map (the Sentinel-2 tiles load too late headless), push-in and orbit
-    "model": setup(MODEL) + [{"start": True}, fly(MODEL_END, 5.2), {"wait": 5.4}],
+    "wildfire": shot("wildfire", [(0.2, "window.__fx.set(['wildfire'])")]),
+    # the rlx model's finds (loaded with ?finds) on the dark map (the Sentinel-2 tiles load too late headless)
+    "model": shot("model"),
     # the same finds on the redesign: most sit on the land the plan clears; pulls back to show the spread
-    "model_plan": setup(MODEL_END, design=True) + [{"start": True}, fly(MODEL_WIDE, 4.2), {"wait": 4.3}],
+    "model_plan": shot("model_plan", design=True, overlay=False),
     # 2031: vacated homes sink, the quarters rise (year scrubbed slowly across the change), camera glides to the quarters
-    "redesign": setup(WIDE) + [{"start": True}, fly(QUART, 6.8), {"wait": 0.4},
-                               ev("window.__fx.set([], true); window.__city.glideTo(2030.9)"), {"wait": 0.4},
-                               ev("window.__fx.year(2030.9, 2032, 3.2)"), {"wait": 6}],
-    # long hop back to the river: flyTo pulls back mid-flight, then lands on the new wetland
-    "green": setup(QUART, design=True) + [{"start": True}, fly(GREEN, 3.8), {"wait": 3.7}],
-    # same flood, ending on the exact framing of the first flood shot, like for like
-    "flood_again": setup(GREEN, design=True) + [{"start": True}, fly(FLOOD, 5.8), {"wait": 0.3},
-                                                ev("window.__fx.set(['flood500'])"), {"wait": 5.4}],
-    # same fire, same camera move as the first fire shot
-    "fire_again": setup(FLOOD, design=True) + [{"start": True}, fly(WIDE, 5.3), {"wait": 0.2},
-                                               ev("window.__fx.set(['wildfire'])"), {"wait": 5.1}],
-    # insert: the app itself, a building card with its receipts (UI left on)
-    "proof": setup({"x": -900, "z": -700, "distance": 1800, "azimuth": 35, "elevation": 48}, design=True, clean=False)
-             + [{"start": True}, {"wait": 0.3},
-                # find a building near the middle of the view, glide the pointer to it, pin its card and open the fold
-                ev("(() => { const c = window.__city, cur = document.getElementById('__hv_cur'); let hit = null; "
-                   "for (let r = 0; r < 400 && !hit; r += 20) for (let a = 0; a < 6.28 && !hit; a += 0.5) { "
-                   "const x = 1000 + r * Math.cos(a), y = 450 + r * Math.sin(a), h = c.pickAt(x, y); if (h && h.gid >= 0) hit = [h.gid, x, y]; } "
-                   "if (!hit) return; cur.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)'; "
-                   "cur.style.transform = `translate(${hit[1] - 4}px,${hit[2] - 2}px)`; "
-                   "setTimeout(() => c.select(hit[0], hit[1], hit[2]), 900); "
-                   "setTimeout(() => document.querySelector('#card details')?.setAttribute('open', ''), 1900); })()"),
-                {"wait": 4.4}],
+    "redesign": shot("redesign", [(0.4, "window.__fx.set([], true); window.__city.glideTo(2030.9)"),
+                                  (0.8, "window.__fx.year(2030.9, 2032, 3.2)")]),
+    # long hop back to the river, pulling back mid-flight, landing on the new wetland
+    "green": shot("green", design=True, overlay=False),
+    # same flood on the redesign, framed like the first flood shot
+    "flood_again": shot("flood_again", [(0.3, "window.__fx.set(['flood500'])")], design=True),
+    # same fire, same rising move as the first fire shot
+    "fire_again": shot("fire_again", [(0.2, "window.__fx.set(['wildfire'])")], design=True),
     # both worst cases at once on the redesign, camera climbs away, dips to the team card's dark ground
-    "finale": setup(WIDE, design=True) + [{"start": True}, ev("window.__fx.set(['flood500', 'wildfire'])"), fly(END, 4.9),
-                                          {"wait": 3.8}, ev("window.__fx.fade(1, 0.7)"), {"wait": 0.9}],
+    "finale": shot("finale", [(0.0, "window.__fx.set(['flood500', 'wildfire'])"), (LEAD + 4.5 - 0.75, "window.__fx.fade(1, 0.7)")],
+                   design=True),
 }
 for k, s in steps.items():
     json.dump(s, open(f"rec/{k}.steps.json", "w"))
@@ -156,7 +210,8 @@ WUI = [("#9b1c1c", "Homes among forest"), ("#e0532b", "Homes next to forest"),
        ("#c9822b", "Homes among grassland"), ("#f2b134", "Homes next to grassland")]
 FIRE = [("#ff5a1f", "Ground on fire"), ("#8a776a", "Ground burnt out")]
 GROUND = [("#8cc9b0", "Flood plain → wetland"), ("#5f9a63", "Forest plots → forest")]
-GRID = [("#e09f00", "Power lines"), ("#7b2cbf", "Substations")]   # INFRA in hazards.js; the purple dots are substations
+GRID = [("#e09f00", "Power lines"), ("#7b2cbf", "Substations")]
+MOVES = [("#7c3aed", "Where people move (illustrative)")]   # overlay.js .mv   # INFRA in hazards.js; the purple dots are substations
 RLX = [("#e63946", "Buildings · 68"), ("#8338ec", "Liveable: paved, streets, yards · 71"),
        ("#ffbe0b", "Building sites · 6"), ("#06d6a0", "Parks and green near homes · 1,339")]   # model-finds.js FIND_CLASSES; lighter = less sure
 LEGEND_CSS = (
@@ -214,7 +269,7 @@ def stat_js(s):
             "show('#st .sl', 0.7); show('#st .ss', 1.0);\n" % (fmt_js(s.get("suffix", "")), start, s["value"]))
 
 
-def twin(i, cap, sketch, dur, groups=(), note="", stat=None):
+def twin(i, cap, sketch, dur, groups=(), note="", stat=None, out=False):
     """A full-frame twin recording with a big stat (or a caption), like a demoreel "full" clip, plus a legend of the colours on screen."""
     import os, shutil
     ad = f"custom/{i}_assets"
@@ -233,6 +288,8 @@ def twin(i, cap, sketch, dur, groups=(), note="", stat=None):
     if groups:
         html += legend_html(groups, note)
         js += "show('#lg', 0.3); tl.fromTo('#lg .lgi', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.45, ease: O, stagger: 0.06 }, 0.45);\n"
+    if out:   # the clip dips to black at its end: take the graphics down with it
+        js += "tl.to(['#st', '#lg', '#shade'], { opacity: 0, duration: 0.6, ease: 'power2.in' }, %s);\n" % round(dur - 0.75, 2)
     open(f"custom/{i}.html", "w").write(html + "\n")
     open(f"custom/{i}.css", "w").write(LEGEND_CSS + STAT_CSS)
     open(f"custom/{i}.js", "w").write(js)
@@ -248,7 +305,7 @@ v = json.load(open("video.json"))
 v["beats"] = [
     {"id": "hook", "kind": "custom", "dur": 2.5, "html": "custom/hook.html", "js": "custom/hook.js", "media": "custom/hook.media.html",
      "assets": "custom/hook_assets", "sketch": "PangeAI's own wildfire footage (pangeai.com hero), slow push; title rises; dips to black"},
-    {"id": "name", "kind": "custom", "dur": 3.5, "html": "custom/name.html", "css": "custom/name.css", "js": "custom/name.js",
+    {"id": "name", "kind": "custom", "dur": 3, "html": "custom/name.html", "css": "custom/name.css", "js": "custom/name.js",
      "sketch": "dark ground: Potsdam vs the Earth / *203,777* people. Two real hazards. / checked with [PangeAI logo] / receipt"},
     twin("flyin", "Potsdam: 188 km² on *real terrain*.", "fade up from black; camera dives from high above to the Havel", 4,
          [("The grid", GRID)],
@@ -269,11 +326,11 @@ v["beats"] = [
                    source="1,479 of 1,484 on mapped buildings or built-up land (Overture, GHSL) · model/report.json")),
     twin("model_plan", "The model finds what the plan moves.", "the same finds on the redesign's wetland and forest, pulling back", 4,
          [("What the rlx model finds", RLX), ("Redesign 2031", GROUND)],
-         stat=dict(kicker="rlx model × Redesign 2031", value=93, suffix="%",
-                   label="of the buildings it found stand on land the plan clears (63 of 68)",
+         stat=dict(kicker="rlx model × Redesign 2031 · 63 of 68 buildings", value=93, suffix="%",
+                   label="of the buildings it found are on land the plan clears",
                    source="1,299 of 1,484 finds on cleared land · pangeai-video/film_numbers.json")),
     twin("redesign", "2031: *144,656* people move to safe ground.", "flood-plain and forest homes sink, 15 quarters rise near rail", 5.5,
-         [("Redesign 2031", GROUND), ("The grid", GRID)],
+         [("Redesign 2031", GROUND + MOVES), ("The grid", GRID)],
          stat=dict(kicker="Redesign 2031", value=144656, label="people move to 15 new quarters on safe ground",
                    source=SRC_PLAN)),
     twin("green", "*3,122 ha* of flood plain turns wetland.", "long hop back to the river, lands on the new wetland", 3,
@@ -291,7 +348,7 @@ v["beats"] = [
     twin("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4.5,
          [("Simulated", [FLOOD_WATER] + FIRE), ("Redesign 2031", GROUND)],
          stat=dict(kicker="Every worst case on · 2031", value=203777, label="residents, every one still housed",
-                   source="PangeAI check_city a1064478d4cc99c9 · plan " + "9580d5520d8e91c5")),
+                   source="PangeAI check_city a1064478d4cc99c9 · plan " + "9580d5520d8e91c5"), out=True),
     {"id": "team", "kind": "team", "dur": 3.5},
 ]
 json.dump(v, open("video.json", "w"), indent=2, ensure_ascii=False)

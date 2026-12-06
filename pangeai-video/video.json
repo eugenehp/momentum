@@ -21,7 +21,7 @@
     {
       "id": "name",
       "kind": "custom",
-      "dur": 3.5,
+      "dur": 3,
       "html": "custom/name.html",
       "css": "custom/name.css",
       "js": "custom/name.js",
@@ -76,6 +76,18 @@
       "sketch": "rlx model finds by class, SE Potsdam, push-in and orbit"
     },
     {
+      "id": "model_plan",
+      "kind": "custom",
+      "dur": 4,
+      "html": "custom/model_plan.html",
+      "css": "custom/model_plan.css",
+      "js": "custom/model_plan.js",
+      "media": "custom/model_plan.media.html",
+      "assets": "custom/model_plan_assets",
+      "caption": "The model finds what the plan moves.",
+      "sketch": "the same finds on the redesign's wetland and forest, pulling back"
+    },
+    {
       "id": "redesign",
       "kind": "custom",
       "dur": 5.5,
@@ -122,15 +134,6 @@
       "assets": "custom/fire_again_assets",
       "caption": "Same fire: *144,234* fewer in the zone.",
       "sketch": "same fire, same rising move as the first fire shot"
-    },
-    {
-      "id": "proof",
-      "kind": "clip",
-      "src": "clips/proof.mp4",
-      "dur": 3.5,
-      "frame": "full",
-      "caption": "Every building opens to its *PangeAI data*.",
-      "sketch": "the app's own panel: click a building, its card and PangeAI values"
     },
     {
       "id": "finale",

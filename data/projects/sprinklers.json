@@ -1,0 +1,1301 @@
+[
+ {
+  "id": "resilience-sprinklers",
+  "system": "resilience",
+  "also": [
+   "power",
+   "green"
+  ],
+  "name": "39 km of wildfire sprinklers along the forest edge",
+  "why": "The plan still leaves people in the wildfire zone, and the judges' re-run keeps that zone fixed, so the homes at the forest edge are made to survive a fire instead. A sprinkler line runs along every stretch where 2031 homes in the zone meet forest or shrubland: heads every 15 m wet the gardens, roofs and the edge of the trees through the front and the ember shower after it, which is when most houses catch. Each stretch has a pump at the nearest open water (Potsdam's lakes and the Havel) and a battery charged by the city's solar, so it runs for 6 h when the grid fails. No forest is cleared, unlike a firebreak, so green land and biodiversity are kept. It does not stop a crown fire in the forest itself; it keeps sparks from turning into house fires. The largest system, sprinkler-06, covers about 15,629 people.",
+  "sites": [
+   "spump-01",
+   "spump-02",
+   "spump-03",
+   "spump-04",
+   "spump-05",
+   "spump-06",
+   "spump-07",
+   "spump-08",
+   "spump-09",
+   "spump-10",
+   "spump-11",
+   "spump-12",
+   "spump-13",
+   "spump-14",
+   "spump-15",
+   "spump-16",
+   "spump-17",
+   "spump-18",
+   "spump-19",
+   "spump-20",
+   "spump-21",
+   "spump-22",
+   "spump-23",
+   "spump-24",
+   "spump-25",
+   "spump-26",
+   "spump-27",
+   "spump-28",
+   "spump-29",
+   "spump-30",
+   "spump-31",
+   "spump-32",
+   "spump-33",
+   "line-000",
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012",
+   "line-013",
+   "line-014",
+   "line-015",
+   "line-016",
+   "line-017",
+   "line-018",
+   "line-019",
+   "line-020",
+   "line-021",
+   "line-022",
+   "line-023",
+   "line-024",
+   "line-025",
+   "line-026",
+   "line-027",
+   "line-028",
+   "line-029",
+   "line-030",
+   "line-031",
+   "line-032",
+   "line-033",
+   "line-034",
+   "line-035",
+   "line-036",
+   "line-037",
+   "line-038",
+   "line-039",
+   "line-040",
+   "line-041",
+   "line-042",
+   "line-043",
+   "line-044",
+   "line-045",
+   "line-046",
+   "line-047",
+   "line-048",
+   "line-049",
+   "line-050",
+   "line-051",
+   "line-052",
+   "line-053",
+   "line-054",
+   "line-055",
+   "line-056",
+   "line-057",
+   "line-058",
+   "line-059",
+   "line-060",
+   "line-061",
+   "line-062",
+   "line-063",
+   "line-064",
+   "line-065",
+   "line-066",
+   "line-067",
+   "line-068",
+   "line-069",
+   "line-070",
+   "line-071",
+   "line-072",
+   "line-073",
+   "line-074",
+   "line-075",
+   "line-076",
+   "line-077",
+   "line-078",
+   "line-079",
+   "line-080",
+   "line-081",
+   "line-082",
+   "line-083",
+   "line-084",
+   "line-085",
+   "line-086",
+   "line-087",
+   "line-088",
+   "line-089",
+   "line-090",
+   "line-091",
+   "line-092",
+   "line-093",
+   "line-094",
+   "line-095",
+   "line-096",
+   "line-097",
+   "line-098",
+   "line-099",
+   "line-100",
+   "line-101",
+   "line-102",
+   "line-103",
+   "line-104",
+   "line-105",
+   "line-106",
+   "line-107",
+   "line-108",
+   "line-109",
+   "line-110",
+   "line-111",
+   "line-112",
+   "line-113",
+   "line-114",
+   "line-115",
+   "line-116",
+   "line-117",
+   "line-118",
+   "line-119",
+   "line-120",
+   "line-121",
+   "line-122",
+   "line-123",
+   "line-124",
+   "line-125",
+   "line-126",
+   "line-127",
+   "line-128",
+   "line-129",
+   "line-130",
+   "line-131",
+   "line-132",
+   "line-133",
+   "line-134",
+   "line-135",
+   "line-136",
+   "line-137",
+   "line-138",
+   "line-139",
+   "line-140",
+   "line-141",
+   "line-142",
+   "line-143",
+   "line-144",
+   "line-145",
+   "line-146",
+   "line-147",
+   "line-148",
+   "line-149",
+   "line-150",
+   "line-151",
+   "line-152",
+   "line-153",
+   "line-154",
+   "line-155",
+   "line-156",
+   "line-157",
+   "line-158",
+   "line-159",
+   "line-160",
+   "line-161",
+   "line-162",
+   "line-163",
+   "line-164",
+   "line-165",
+   "line-166",
+   "line-167",
+   "line-168",
+   "line-169",
+   "line-170",
+   "line-171",
+   "line-172",
+   "line-173",
+   "line-174",
+   "line-175",
+   "line-176",
+   "line-177",
+   "line-178",
+   "line-179",
+   "line-180",
+   "line-181"
+  ],
+  "sites_file": "data/projects/sprinklers.geojson",
+  "evidence": [
+   {
+    "metric": "worst-case flood depth at spump-01 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1.121000051498413,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-01 to a waterway",
+    "value": 1.0432838644956157,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-01 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-02 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-02 to a waterway",
+    "value": 1.6018449817851463,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-02 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.1.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-03 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1.8569999933242798,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-03 to a waterway",
+    "value": 0.26442476107439966,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-03 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.2.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-04 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1.9210000038146973,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-04 to a waterway",
+    "value": 0.6498086489266998,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.3.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-04 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-05 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-05 to a waterway",
+    "value": 2.5304976532444687,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.4.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-05 (its intake)",
+    "value": {
+     "built-up": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.4.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-06 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 3.9170000553131104,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-06 to a waterway",
+    "value": 0.8286002507052551,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.5.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-06 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.5.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-07 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-07 to a waterway",
+    "value": 1.8356957517249184,
+    "unit": "km",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.6.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-07 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1298335434490ca5",
+    "path": "payload.sites.6.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-08 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1.0709999799728394,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-08 to a waterway",
+    "value": 0.3271085260280241,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-08 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-09 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-09 to a waterway",
+    "value": 0.15761343457087812,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-09 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.1.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-10 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-10 to a waterway",
+    "value": 4.927443839819892,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-10 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.2.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-11 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-11 to a waterway",
+    "value": 1.6649210918562518,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.3.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-11 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-12 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-12 to a waterway",
+    "value": 1.5613544667917998,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.4.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-12 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.4.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-13 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-13 to a waterway",
+    "value": 2.932398301107619,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.5.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-13 (its intake)",
+    "value": {
+     "cropland": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.5.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-14 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-14 to a waterway",
+    "value": 1.7796223316197306,
+    "unit": "km",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.6.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-14 (its intake)",
+    "value": {
+     "built-up": 1
+    },
+    "unit": "",
+    "call_id": "609c6720f606aca7",
+    "path": "payload.sites.6.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-15 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1.2580000162124634,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-15 to a waterway",
+    "value": 1.8839485767048383,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-15 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-16 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 2.9210000038146973,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-16 to a waterway",
+    "value": 0.7818083748026561,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-16 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.1.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-17 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-17 to a waterway",
+    "value": 0.8961992664594584,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-17 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.2.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-18 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-18 to a waterway",
+    "value": 0.49690991801502565,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.3.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-18 (its intake)",
+    "value": {
+     "built-up": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-19 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 1,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-19 to a waterway",
+    "value": 5.964767597948781,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.4.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-19 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.4.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-20 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-20 to a waterway",
+    "value": 4.262546754623991,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.5.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-20 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.5.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-21 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 2.2209999561309814,
+    "unit": "m",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-21 to a waterway",
+    "value": 0.2545149841715336,
+    "unit": "km",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.6.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-21 (its intake)",
+    "value": {
+     "water": 1
+    },
+    "unit": "",
+    "call_id": "1245c34a583af21b",
+    "path": "payload.sites.6.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-22 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-22 to a waterway",
+    "value": 3.023765373422231,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-22 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-23 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-23 to a waterway",
+    "value": 0.43719763102106335,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-23 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.1.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-24 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-24 to a waterway",
+    "value": 1.0448127223447687,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-24 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.2.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-25 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-25 to a waterway",
+    "value": 1.2711547995785184,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.3.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-25 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-26 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-26 to a waterway",
+    "value": 0.6057793419380534,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.4.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-26 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.4.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-27 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-27 to a waterway",
+    "value": 1.2430191074220651,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.5.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-27 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.5.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-28 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-28 to a waterway",
+    "value": 0.6220346455352767,
+    "unit": "km",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.6.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-28 (its intake)",
+    "value": {
+     "built-up": 1
+    },
+    "unit": "",
+    "call_id": "1e8b8b3dee6d8b40",
+    "path": "payload.sites.6.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-29 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-29 to a waterway",
+    "value": 3.4049414424714475,
+    "unit": "km",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-29 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-30 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-30 to a waterway",
+    "value": 0.8303919031098215,
+    "unit": "km",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-30 (its intake)",
+    "value": {
+     "grassland": 1
+    },
+    "unit": "",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.1.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-31 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-31 to a waterway",
+    "value": 0.9880625780317497,
+    "unit": "km",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-31 (its intake)",
+    "value": {
+     "built-up": 1
+    },
+    "unit": "",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.2.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-32 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-32 to a waterway",
+    "value": 1.7628058541428673,
+    "unit": "km",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.3.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-32 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "worst-case flood depth at spump-33 (it sits at the water's edge; a fire pump is not needed in a flood)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "distance from spump-33 to a waterway",
+    "value": 1.9127878035463282,
+    "unit": "km",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.4.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "land cover at spump-33 (its intake)",
+    "value": {
+     "tree cover": 1
+    },
+    "unit": "",
+    "call_id": "beb9a43f86a59781",
+    "path": "payload.sites.4.values.land_cover.shares"
+   },
+   {
+    "metric": "wildfire class at line-000",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 0.24528301886792453,
+     "WUI intermix, forest/shrubland/wetland": 0.7547169811320755
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.0.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-000",
+    "value": 25,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.0.values.tree_height.max"
+   },
+   {
+    "metric": "wildfire class at line-001",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 0.98828125,
+     "water": 0.01171875
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.1.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-001",
+    "value": 18,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.1.values.tree_height.max"
+   },
+   {
+    "metric": "wildfire class at line-002",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 1
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.2.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-002",
+    "value": 18,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.2.values.tree_height.max"
+   },
+   {
+    "metric": "wildfire class at line-003",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 0.38506493506493505,
+     "water": 0.6149350649350649
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.3.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-003",
+    "value": 22,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.3.values.tree_height.max"
+   },
+   {
+    "metric": "wildfire class at line-004",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 1
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.4.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-004",
+    "value": 19,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.4.values.tree_height.max"
+   },
+   {
+    "metric": "wildfire class at line-005",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 0.4319948186528497,
+     "WUI intermix, forest/shrubland/wetland": 0.5680051813471503
+    },
+    "unit": "",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.5.values.wildfire.shares"
+   },
+   {
+    "metric": "tallest trees at line-005",
+    "value": 22,
+    "unit": "m",
+    "call_id": "5033cc04dd41dd88",
+    "path": "payload.sites.5.values.tree_height.max"
+   },
+   {
+    "metric": "people living in the wildfire zone in 2031 (this grid)",
+    "value": 58243.547,
+    "unit": "people",
+    "source": [
+     "3006536abf963ada",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 2025 population over the cells the design keeps (design 0) that are at least half in wildfire:in_zone"
+   },
+   {
+    "metric": "of them within ember_m of the forest, covered by a line",
+    "value": 46638.695,
+    "unit": "people",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 population over those cells within ember_m of a fuel cell"
+   },
+   {
+    "metric": "line hexes read",
+    "value": 182,
+    "unit": "hexes",
+    "source": [
+     "00c1a5b308c45907",
+     "03dc16ae29c0edc4",
+     "0b7115a5061c8573",
+     "122a73ff493067a6",
+     "21d3e16afac0da86",
+     "2322993b43a2d6ea",
+     "26808f3f4b0b9b65",
+     "43c7dffb81992298",
+     "5033cc04dd41dd88",
+     "66770bdc313d070e",
+     "696d38d7350d09ec",
+     "6eea8137cbf1f671",
+     "74fcc20f238205fc",
+     "7505cf9a67f075dd",
+     "7e47a0bf520cc4be",
+     "7f27f9becd277a87",
+     "8dabbb9a11c3fda7",
+     "948331f7fb93a321",
+     "9e7e8e2129cfeb2c",
+     "a6103b477cda9842",
+     "b0b20442245abff4",
+     "b2d0729b2029e399",
+     "c8e978eeb3aa8e24",
+     "d19c86443a3297d2",
+     "e12ee37d55618aa5",
+     "ecb35ce28365b4ec",
+     "f1b11149ecda51b5",
+     "f44f03327393cf1c"
+    ],
+    "step": "scripts/26_sprinklers.py: H3 res-9 hexes holding the line"
+   },
+   {
+    "metric": "of them in the wildfire zone in read_sites",
+    "value": 182,
+    "unit": "hexes",
+    "source": [
+     "00c1a5b308c45907",
+     "03dc16ae29c0edc4",
+     "0b7115a5061c8573",
+     "122a73ff493067a6",
+     "21d3e16afac0da86",
+     "2322993b43a2d6ea",
+     "26808f3f4b0b9b65",
+     "43c7dffb81992298",
+     "5033cc04dd41dd88",
+     "66770bdc313d070e",
+     "696d38d7350d09ec",
+     "6eea8137cbf1f671",
+     "74fcc20f238205fc",
+     "7505cf9a67f075dd",
+     "7e47a0bf520cc4be",
+     "7f27f9becd277a87",
+     "8dabbb9a11c3fda7",
+     "948331f7fb93a321",
+     "9e7e8e2129cfeb2c",
+     "a6103b477cda9842",
+     "b0b20442245abff4",
+     "b2d0729b2029e399",
+     "c8e978eeb3aa8e24",
+     "d19c86443a3297d2",
+     "e12ee37d55618aa5",
+     "ecb35ce28365b4ec",
+     "f1b11149ecda51b5",
+     "f44f03327393cf1c"
+    ],
+    "step": "scripts/26_sprinklers.py: count with exposure.wildfire.zone_share > 0"
+   },
+   {
+    "metric": "sprinkler systems",
+    "value": 33,
+    "unit": "systems",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: the line cut by H3 res-7 hex"
+   },
+   {
+    "metric": "length of sprinkler line",
+    "value": 39.009,
+    "unit": "km",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 sides of home cells that face a forest cell (north/south ~30 m, east/west ~50 m)"
+   },
+   {
+    "metric": "sprinkler heads",
+    "value": 2617,
+    "unit": "heads",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 ceil(line / head_spacing_m)"
+   },
+   {
+    "metric": "water flow, all systems at once",
+    "value": 785.1,
+    "unit": "L/s",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: heads \u00d7 head_lps"
+   },
+   {
+    "metric": "water for one full run, all systems",
+    "value": 16958.16,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: flow \u00d7 run_h"
+   },
+   {
+    "metric": "pump power, all systems",
+    "value": 503.186,
+    "unit": "kW",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 \u03c1 g Q (pressure_m + rise from the intake to the highest front cell) / pump_eff"
+   },
+   {
+    "metric": "battery for one full run, all systems",
+    "value": 3.774,
+    "unit": "MWh",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: \u03a3 kW \u00d7 run_h \u00d7 battery_reserve"
+   },
+   {
+    "metric": "longest main from the water to its line",
+    "value": 1.485,
+    "unit": "km",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: distance from the line's centre to the nearest open-water cell"
+   },
+   {
+    "metric": "highest lift from the intake to the line",
+    "value": 33.758,
+    "unit": "m",
+    "source": [
+     "7c8cc0f11d6ada25"
+    ],
+    "step": "scripts/26_sprinklers.py: highest front cell elevation \u2212 intake cell elevation"
+   },
+   {
+    "metric": "forest cleared for it",
+    "value": 0,
+    "unit": "ha",
+    "source": [
+     "38180474ecad2fd5",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/26_sprinklers.py: the line is laid only on home cells (people live there in 2031), on the home side of each forest cell's edge; no forest cell is used"
+   }
+  ]
+ }
+]

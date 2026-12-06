@@ -1,0 +1,46 @@
+{
+ "fuel_share": {
+  "value": 0.5,
+  "why": "share of tree cover plus shrubland (ESA WorldCover in PangeAI land_cover) from which a 50 m cell counts as forest fuel"
+ },
+ "ember_m": {
+  "value": 100,
+  "why": "m from the forest within which homes get the thickest ember shower and are counted as covered (assumption; embers fly farther, but the first 30 m round a house decide most ignitions, the 'home ignition zone')"
+ },
+ "head_spacing_m": {
+  "value": 15,
+  "why": "m between sprinkler heads along the line, so their wetted circles overlap"
+ },
+ "head_lps": {
+  "value": 0.3,
+  "why": "L/s per head: about 18 L/min, an impact sprinkler at 3 bar (assumption)"
+ },
+ "pressure_m": {
+  "value": 30,
+  "why": "m of head at the nozzle (3 bar)"
+ },
+ "run_h": {
+  "value": 6,
+  "why": "hours the line runs: from the warning (about 1 h, data/projects/resilience_assumptions.json fire_lead_h) through the front and the ember shower after it (assumption)"
+ },
+ "pump_eff": {
+  "value": 0.7,
+  "why": "wire-to-water efficiency of the pump (as for the drainage pumps, data/projects/assumptions.json)"
+ },
+ "battery_reserve": {
+  "value": 1.25,
+  "why": "battery sized at this many times the run's energy, so it still runs when the grid is down and the sky is smoky"
+ },
+ "tank_below_m": {
+  "value": 300,
+  "why": "m of line under which a stretch gets a buried tank beside it instead of a main from open water"
+ },
+ "main_max_m": {
+  "value": 1500,
+  "why": "m of main from open water at most; farther, the stretch gets a tank (filled from the mains between fires)"
+ },
+ "water_share": {
+  "value": 0.5,
+  "why": "share of open water (land_cover) from which a 50 m cell is a pump's intake"
+ }
+}

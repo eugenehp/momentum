@@ -257,3 +257,36 @@ b43d44a487162ccb	call	read_sites	2026-12-06	drainage pumping stations at the flo
 992cd2c940cac432	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 3
 dc0169e5d36f6a05	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 6
 d8d35c4920075b66	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 9
+5033cc04dd41dd88	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 0
+122a73ff493067a6	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 7
+ecb35ce28365b4ec	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 14
+26808f3f4b0b9b65	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 21
+7e47a0bf520cc4be	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 28
+7505cf9a67f075dd	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-000.. from 35
+a6103b477cda9842	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 0
+2322993b43a2d6ea	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 7
+b0b20442245abff4	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 14
+66770bdc313d070e	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 21
+c8e978eeb3aa8e24	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 28
+03dc16ae29c0edc4	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-040.. from 35
+21d3e16afac0da86	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 0
+e12ee37d55618aa5	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 7
+74fcc20f238205fc	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 14
+6eea8137cbf1f671	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 21
+43c7dffb81992298	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 28
+7f27f9becd277a87	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-080.. from 35
+9e7e8e2129cfeb2c	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 0
+696d38d7350d09ec	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 8
+f44f03327393cf1c	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 15
+b2d0729b2029e399	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 22
+d19c86443a3297d2	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 29
+f1b11149ecda51b5	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-120.. from 36
+8dabbb9a11c3fda7	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-160.. from 0
+948331f7fb93a321	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-160.. from 7
+0b7115a5061c8573	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-160.. from 14
+00c1a5b308c45907	call	read_sites	2026-12-06	sprinklers: the forest-edge line hexes, wildfire class, land cover and trees, sites line-160.. from 21
+1298335434490ca5	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 0
+609c6720f606aca7	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 7
+1245c34a583af21b	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 14
+1e8b8b3dee6d8b40	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 21
+beb9a43f86a59781	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 28

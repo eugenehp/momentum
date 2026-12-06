@@ -1,0 +1,29 @@
+{
+ "inputs": {
+  "finds": "model/finds.geojson",
+  "cleared_land": "data/projects/design_v2_green.geojson",
+  "scene": "6c597a14529ecf56",
+  "plan": "9580d5520d8e91c5"
+ },
+ "rule": "a find is on cleared land when its representative point lies in the plan's wetland or forest given back",
+ "finds": 1484,
+ "finds_on_cleared_land": 1299,
+ "by_class": {
+  "park": {
+   "finds": 1339,
+   "on_cleared_land": 1177
+  },
+  "building site": {
+   "finds": 6,
+   "on_cleared_land": 5
+  },
+  "liveable": {
+   "finds": 71,
+   "on_cleared_land": 54
+  },
+  "building": {
+   "finds": 68,
+   "on_cleared_land": 63
+  }
+ }
+}

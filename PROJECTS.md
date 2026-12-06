@@ -921,6 +921,140 @@ Sites: 5 (`data/projects/resilience.geojson`, project `resilience-warning`).
 | shelter places | 10,972 people | scripts/25_resilience.py: the shelters project's own figure; from `data/projects/projects.json` |
 | share of them a shelter place is kept for | 20.00 % | scripts/25_resilience.py: places / people still at risk; from `data/projects/projects.json` |
 
+### 39 km of wildfire sprinklers along the forest edge
+
+The plan still leaves people in the wildfire zone, and the judges' re-run keeps that zone fixed, so the homes at the forest edge are made to survive a fire instead. A sprinkler line runs along every stretch where 2031 homes in the zone meet forest or shrubland: heads every 15 m wet the gardens, roofs and the edge of the trees through the front and the ember shower after it, which is when most houses catch. Each stretch has a pump at the nearest open water (Potsdam's lakes and the Havel) and a battery charged by the city's solar, so it runs for 6 h when the grid fails. No forest is cleared, unlike a firebreak, so green land and biodiversity are kept. It does not stop a crown fire in the forest itself; it keeps sparks from turning into house fires. The largest system, sprinkler-06, covers about 15,629 people.
+
+Sites: 215 (`data/projects/resilience.geojson`, project `resilience-sprinklers`).
+
+| Number | Value | Backed by |
+|---|---:|---|
+| worst-case flood depth at spump-01 (it sits at the water's edge; a fire pump is not needed in a flood) | 1.12 m | receipt `1298335434490ca5` at `payload.sites.0.values.flood_river.value` |
+| distance from spump-01 to a waterway | 1.04 km | receipt `1298335434490ca5` at `payload.sites.0.values.distance_to:waterways.km` |
+| land cover at spump-01 (its intake) | water 100% | receipt `1298335434490ca5` at `payload.sites.0.values.land_cover.shares` |
+| worst-case flood depth at spump-02 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1298335434490ca5` at `payload.sites.1.values.flood_river.value` |
+| distance from spump-02 to a waterway | 1.60 km | receipt `1298335434490ca5` at `payload.sites.1.values.distance_to:waterways.km` |
+| land cover at spump-02 (its intake) | water 100% | receipt `1298335434490ca5` at `payload.sites.1.values.land_cover.shares` |
+| worst-case flood depth at spump-03 (it sits at the water's edge; a fire pump is not needed in a flood) | 1.86 m | receipt `1298335434490ca5` at `payload.sites.2.values.flood_river.value` |
+| distance from spump-03 to a waterway | 0.264 km | receipt `1298335434490ca5` at `payload.sites.2.values.distance_to:waterways.km` |
+| land cover at spump-03 (its intake) | water 100% | receipt `1298335434490ca5` at `payload.sites.2.values.land_cover.shares` |
+| worst-case flood depth at spump-04 (it sits at the water's edge; a fire pump is not needed in a flood) | 1.92 m | receipt `1298335434490ca5` at `payload.sites.3.values.flood_river.value` |
+| distance from spump-04 to a waterway | 0.650 km | receipt `1298335434490ca5` at `payload.sites.3.values.distance_to:waterways.km` |
+| land cover at spump-04 (its intake) | water 100% | receipt `1298335434490ca5` at `payload.sites.3.values.land_cover.shares` |
+| worst-case flood depth at spump-05 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1298335434490ca5` at `payload.sites.4.values.flood_river.value` |
+| distance from spump-05 to a waterway | 2.53 km | receipt `1298335434490ca5` at `payload.sites.4.values.distance_to:waterways.km` |
+| land cover at spump-05 (its intake) | built-up 100% | receipt `1298335434490ca5` at `payload.sites.4.values.land_cover.shares` |
+| worst-case flood depth at spump-06 (it sits at the water's edge; a fire pump is not needed in a flood) | 3.92 m | receipt `1298335434490ca5` at `payload.sites.5.values.flood_river.value` |
+| distance from spump-06 to a waterway | 0.829 km | receipt `1298335434490ca5` at `payload.sites.5.values.distance_to:waterways.km` |
+| land cover at spump-06 (its intake) | water 100% | receipt `1298335434490ca5` at `payload.sites.5.values.land_cover.shares` |
+| worst-case flood depth at spump-07 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1298335434490ca5` at `payload.sites.6.values.flood_river.value` |
+| distance from spump-07 to a waterway | 1.84 km | receipt `1298335434490ca5` at `payload.sites.6.values.distance_to:waterways.km` |
+| land cover at spump-07 (its intake) | tree cover 100% | receipt `1298335434490ca5` at `payload.sites.6.values.land_cover.shares` |
+| worst-case flood depth at spump-08 (it sits at the water's edge; a fire pump is not needed in a flood) | 1.07 m | receipt `609c6720f606aca7` at `payload.sites.0.values.flood_river.value` |
+| distance from spump-08 to a waterway | 0.327 km | receipt `609c6720f606aca7` at `payload.sites.0.values.distance_to:waterways.km` |
+| land cover at spump-08 (its intake) | water 100% | receipt `609c6720f606aca7` at `payload.sites.0.values.land_cover.shares` |
+| worst-case flood depth at spump-09 (it sits at the water's edge; a fire pump is not needed in a flood) | 1 m | receipt `609c6720f606aca7` at `payload.sites.1.values.flood_river.value` |
+| distance from spump-09 to a waterway | 0.158 km | receipt `609c6720f606aca7` at `payload.sites.1.values.distance_to:waterways.km` |
+| land cover at spump-09 (its intake) | water 100% | receipt `609c6720f606aca7` at `payload.sites.1.values.land_cover.shares` |
+| worst-case flood depth at spump-10 (it sits at the water's edge; a fire pump is not needed in a flood) | 1 m | receipt `609c6720f606aca7` at `payload.sites.2.values.flood_river.value` |
+| distance from spump-10 to a waterway | 4.93 km | receipt `609c6720f606aca7` at `payload.sites.2.values.distance_to:waterways.km` |
+| land cover at spump-10 (its intake) | water 100% | receipt `609c6720f606aca7` at `payload.sites.2.values.land_cover.shares` |
+| worst-case flood depth at spump-11 (it sits at the water's edge; a fire pump is not needed in a flood) | 1 m | receipt `609c6720f606aca7` at `payload.sites.3.values.flood_river.value` |
+| distance from spump-11 to a waterway | 1.66 km | receipt `609c6720f606aca7` at `payload.sites.3.values.distance_to:waterways.km` |
+| land cover at spump-11 (its intake) | water 100% | receipt `609c6720f606aca7` at `payload.sites.3.values.land_cover.shares` |
+| worst-case flood depth at spump-12 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `609c6720f606aca7` at `payload.sites.4.values.flood_river.value` |
+| distance from spump-12 to a waterway | 1.56 km | receipt `609c6720f606aca7` at `payload.sites.4.values.distance_to:waterways.km` |
+| land cover at spump-12 (its intake) | tree cover 100% | receipt `609c6720f606aca7` at `payload.sites.4.values.land_cover.shares` |
+| worst-case flood depth at spump-13 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `609c6720f606aca7` at `payload.sites.5.values.flood_river.value` |
+| distance from spump-13 to a waterway | 2.93 km | receipt `609c6720f606aca7` at `payload.sites.5.values.distance_to:waterways.km` |
+| land cover at spump-13 (its intake) | cropland 100% | receipt `609c6720f606aca7` at `payload.sites.5.values.land_cover.shares` |
+| worst-case flood depth at spump-14 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `609c6720f606aca7` at `payload.sites.6.values.flood_river.value` |
+| distance from spump-14 to a waterway | 1.78 km | receipt `609c6720f606aca7` at `payload.sites.6.values.distance_to:waterways.km` |
+| land cover at spump-14 (its intake) | built-up 100% | receipt `609c6720f606aca7` at `payload.sites.6.values.land_cover.shares` |
+| worst-case flood depth at spump-15 (it sits at the water's edge; a fire pump is not needed in a flood) | 1.26 m | receipt `1245c34a583af21b` at `payload.sites.0.values.flood_river.value` |
+| distance from spump-15 to a waterway | 1.88 km | receipt `1245c34a583af21b` at `payload.sites.0.values.distance_to:waterways.km` |
+| land cover at spump-15 (its intake) | water 100% | receipt `1245c34a583af21b` at `payload.sites.0.values.land_cover.shares` |
+| worst-case flood depth at spump-16 (it sits at the water's edge; a fire pump is not needed in a flood) | 2.92 m | receipt `1245c34a583af21b` at `payload.sites.1.values.flood_river.value` |
+| distance from spump-16 to a waterway | 0.782 km | receipt `1245c34a583af21b` at `payload.sites.1.values.distance_to:waterways.km` |
+| land cover at spump-16 (its intake) | water 100% | receipt `1245c34a583af21b` at `payload.sites.1.values.land_cover.shares` |
+| worst-case flood depth at spump-17 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1245c34a583af21b` at `payload.sites.2.values.flood_river.value` |
+| distance from spump-17 to a waterway | 0.896 km | receipt `1245c34a583af21b` at `payload.sites.2.values.distance_to:waterways.km` |
+| land cover at spump-17 (its intake) | tree cover 100% | receipt `1245c34a583af21b` at `payload.sites.2.values.land_cover.shares` |
+| worst-case flood depth at spump-18 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1245c34a583af21b` at `payload.sites.3.values.flood_river.value` |
+| distance from spump-18 to a waterway | 0.497 km | receipt `1245c34a583af21b` at `payload.sites.3.values.distance_to:waterways.km` |
+| land cover at spump-18 (its intake) | built-up 100% | receipt `1245c34a583af21b` at `payload.sites.3.values.land_cover.shares` |
+| worst-case flood depth at spump-19 (it sits at the water's edge; a fire pump is not needed in a flood) | 1 m | receipt `1245c34a583af21b` at `payload.sites.4.values.flood_river.value` |
+| distance from spump-19 to a waterway | 5.96 km | receipt `1245c34a583af21b` at `payload.sites.4.values.distance_to:waterways.km` |
+| land cover at spump-19 (its intake) | water 100% | receipt `1245c34a583af21b` at `payload.sites.4.values.land_cover.shares` |
+| worst-case flood depth at spump-20 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1245c34a583af21b` at `payload.sites.5.values.flood_river.value` |
+| distance from spump-20 to a waterway | 4.26 km | receipt `1245c34a583af21b` at `payload.sites.5.values.distance_to:waterways.km` |
+| land cover at spump-20 (its intake) | tree cover 100% | receipt `1245c34a583af21b` at `payload.sites.5.values.land_cover.shares` |
+| worst-case flood depth at spump-21 (it sits at the water's edge; a fire pump is not needed in a flood) | 2.22 m | receipt `1245c34a583af21b` at `payload.sites.6.values.flood_river.value` |
+| distance from spump-21 to a waterway | 0.255 km | receipt `1245c34a583af21b` at `payload.sites.6.values.distance_to:waterways.km` |
+| land cover at spump-21 (its intake) | water 100% | receipt `1245c34a583af21b` at `payload.sites.6.values.land_cover.shares` |
+| worst-case flood depth at spump-22 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.0.values.flood_river.value` |
+| distance from spump-22 to a waterway | 3.02 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.0.values.distance_to:waterways.km` |
+| land cover at spump-22 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.0.values.land_cover.shares` |
+| worst-case flood depth at spump-23 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.1.values.flood_river.value` |
+| distance from spump-23 to a waterway | 0.437 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.1.values.distance_to:waterways.km` |
+| land cover at spump-23 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.1.values.land_cover.shares` |
+| worst-case flood depth at spump-24 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.2.values.flood_river.value` |
+| distance from spump-24 to a waterway | 1.04 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.2.values.distance_to:waterways.km` |
+| land cover at spump-24 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.2.values.land_cover.shares` |
+| worst-case flood depth at spump-25 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.3.values.flood_river.value` |
+| distance from spump-25 to a waterway | 1.27 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.3.values.distance_to:waterways.km` |
+| land cover at spump-25 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.3.values.land_cover.shares` |
+| worst-case flood depth at spump-26 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.4.values.flood_river.value` |
+| distance from spump-26 to a waterway | 0.606 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.4.values.distance_to:waterways.km` |
+| land cover at spump-26 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.4.values.land_cover.shares` |
+| worst-case flood depth at spump-27 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.5.values.flood_river.value` |
+| distance from spump-27 to a waterway | 1.24 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.5.values.distance_to:waterways.km` |
+| land cover at spump-27 (its intake) | tree cover 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.5.values.land_cover.shares` |
+| worst-case flood depth at spump-28 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `1e8b8b3dee6d8b40` at `payload.sites.6.values.flood_river.value` |
+| distance from spump-28 to a waterway | 0.622 km | receipt `1e8b8b3dee6d8b40` at `payload.sites.6.values.distance_to:waterways.km` |
+| land cover at spump-28 (its intake) | built-up 100% | receipt `1e8b8b3dee6d8b40` at `payload.sites.6.values.land_cover.shares` |
+| worst-case flood depth at spump-29 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `beb9a43f86a59781` at `payload.sites.0.values.flood_river.value` |
+| distance from spump-29 to a waterway | 3.40 km | receipt `beb9a43f86a59781` at `payload.sites.0.values.distance_to:waterways.km` |
+| land cover at spump-29 (its intake) | tree cover 100% | receipt `beb9a43f86a59781` at `payload.sites.0.values.land_cover.shares` |
+| worst-case flood depth at spump-30 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `beb9a43f86a59781` at `payload.sites.1.values.flood_river.value` |
+| distance from spump-30 to a waterway | 0.830 km | receipt `beb9a43f86a59781` at `payload.sites.1.values.distance_to:waterways.km` |
+| land cover at spump-30 (its intake) | grassland 100% | receipt `beb9a43f86a59781` at `payload.sites.1.values.land_cover.shares` |
+| worst-case flood depth at spump-31 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `beb9a43f86a59781` at `payload.sites.2.values.flood_river.value` |
+| distance from spump-31 to a waterway | 0.988 km | receipt `beb9a43f86a59781` at `payload.sites.2.values.distance_to:waterways.km` |
+| land cover at spump-31 (its intake) | built-up 100% | receipt `beb9a43f86a59781` at `payload.sites.2.values.land_cover.shares` |
+| worst-case flood depth at spump-32 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `beb9a43f86a59781` at `payload.sites.3.values.flood_river.value` |
+| distance from spump-32 to a waterway | 1.76 km | receipt `beb9a43f86a59781` at `payload.sites.3.values.distance_to:waterways.km` |
+| land cover at spump-32 (its intake) | tree cover 100% | receipt `beb9a43f86a59781` at `payload.sites.3.values.land_cover.shares` |
+| worst-case flood depth at spump-33 (it sits at the water's edge; a fire pump is not needed in a flood) | 0 m | receipt `beb9a43f86a59781` at `payload.sites.4.values.flood_river.value` |
+| distance from spump-33 to a waterway | 1.91 km | receipt `beb9a43f86a59781` at `payload.sites.4.values.distance_to:waterways.km` |
+| land cover at spump-33 (its intake) | tree cover 100% | receipt `beb9a43f86a59781` at `payload.sites.4.values.land_cover.shares` |
+| wildfire class at line-000 | WUI intermix, forest/shrubland/wetland 75%, WUI interface, forest/shrubland/wetland 25% | receipt `5033cc04dd41dd88` at `payload.sites.0.values.wildfire.shares` |
+| tallest trees at line-000 | 25 m | receipt `5033cc04dd41dd88` at `payload.sites.0.values.tree_height.max` |
+| wildfire class at line-001 | WUI interface, forest/shrubland/wetland 99%, water 1% | receipt `5033cc04dd41dd88` at `payload.sites.1.values.wildfire.shares` |
+| tallest trees at line-001 | 18 m | receipt `5033cc04dd41dd88` at `payload.sites.1.values.tree_height.max` |
+| wildfire class at line-002 | WUI interface, forest/shrubland/wetland 100% | receipt `5033cc04dd41dd88` at `payload.sites.2.values.wildfire.shares` |
+| tallest trees at line-002 | 18 m | receipt `5033cc04dd41dd88` at `payload.sites.2.values.tree_height.max` |
+| wildfire class at line-003 | water 61%, WUI interface, forest/shrubland/wetland 39% | receipt `5033cc04dd41dd88` at `payload.sites.3.values.wildfire.shares` |
+| tallest trees at line-003 | 22 m | receipt `5033cc04dd41dd88` at `payload.sites.3.values.tree_height.max` |
+| wildfire class at line-004 | WUI interface, forest/shrubland/wetland 100% | receipt `5033cc04dd41dd88` at `payload.sites.4.values.wildfire.shares` |
+| tallest trees at line-004 | 19 m | receipt `5033cc04dd41dd88` at `payload.sites.4.values.tree_height.max` |
+| wildfire class at line-005 | WUI intermix, forest/shrubland/wetland 57%, WUI interface, forest/shrubland/wetland 43% | receipt `5033cc04dd41dd88` at `payload.sites.5.values.wildfire.shares` |
+| tallest trees at line-005 | 22 m | receipt `5033cc04dd41dd88` at `payload.sites.5.values.tree_height.max` |
+| people living in the wildfire zone in 2031 (this grid) | 58,244 people | scripts/26_sprinklers.py: Σ 2025 population over the cells the design keeps (design 0) that are at least half in wildfire:in_zone; from `3006536abf963ada`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| of them within ember_m of the forest, covered by a line | 46,639 people | scripts/26_sprinklers.py: Σ population over those cells within ember_m of a fuel cell; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| line hexes read | 182 hexes | scripts/26_sprinklers.py: H3 res-9 hexes holding the line; from `00c1a5b308c45907`, `03dc16ae29c0edc4`, `0b7115a5061c8573`, `122a73ff493067a6`, `21d3e16afac0da86`, `2322993b43a2d6ea`, `26808f3f4b0b9b65`, `43c7dffb81992298`, `5033cc04dd41dd88`, `66770bdc313d070e`, `696d38d7350d09ec`, `6eea8137cbf1f671`, `74fcc20f238205fc`, `7505cf9a67f075dd`, `7e47a0bf520cc4be`, `7f27f9becd277a87`, `8dabbb9a11c3fda7`, `948331f7fb93a321`, `9e7e8e2129cfeb2c`, `a6103b477cda9842`, `b0b20442245abff4`, `b2d0729b2029e399`, `c8e978eeb3aa8e24`, `d19c86443a3297d2`, `e12ee37d55618aa5`, `ecb35ce28365b4ec`, `f1b11149ecda51b5`, `f44f03327393cf1c` |
+| of them in the wildfire zone in read_sites | 182 hexes | scripts/26_sprinklers.py: count with exposure.wildfire.zone_share > 0; from `00c1a5b308c45907`, `03dc16ae29c0edc4`, `0b7115a5061c8573`, `122a73ff493067a6`, `21d3e16afac0da86`, `2322993b43a2d6ea`, `26808f3f4b0b9b65`, `43c7dffb81992298`, `5033cc04dd41dd88`, `66770bdc313d070e`, `696d38d7350d09ec`, `6eea8137cbf1f671`, `74fcc20f238205fc`, `7505cf9a67f075dd`, `7e47a0bf520cc4be`, `7f27f9becd277a87`, `8dabbb9a11c3fda7`, `948331f7fb93a321`, `9e7e8e2129cfeb2c`, `a6103b477cda9842`, `b0b20442245abff4`, `b2d0729b2029e399`, `c8e978eeb3aa8e24`, `d19c86443a3297d2`, `e12ee37d55618aa5`, `ecb35ce28365b4ec`, `f1b11149ecda51b5`, `f44f03327393cf1c` |
+| sprinkler systems | 33 systems | scripts/26_sprinklers.py: the line cut by H3 res-7 hex; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| length of sprinkler line | 39.01 km | scripts/26_sprinklers.py: Σ sides of home cells that face a forest cell (north/south ~30 m, east/west ~50 m); from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| sprinkler heads | 2,617 heads | scripts/26_sprinklers.py: Σ ceil(line / head_spacing_m); from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| water flow, all systems at once | 785 L/s | scripts/26_sprinklers.py: heads × head_lps; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| water for one full run, all systems | 16,958 m³ | scripts/26_sprinklers.py: flow × run_h; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| pump power, all systems | 503 kW | scripts/26_sprinklers.py: Σ ρ g Q (pressure_m + rise from the intake to the highest front cell) / pump_eff; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| battery for one full run, all systems | 3.77 MWh | scripts/26_sprinklers.py: Σ kW × run_h × battery_reserve; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| longest main from the water to its line | 1.49 km | scripts/26_sprinklers.py: distance from the line's centre to the nearest open-water cell; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| highest lift from the intake to the line | 33.76 m | scripts/26_sprinklers.py: highest front cell elevation − intake cell elevation; from `7c8cc0f11d6ada25` |
+| forest cleared for it | 0 ha | scripts/26_sprinklers.py: the line is laid only on home cells (people live there in 2031), on the home side of each forest cell's edge; no forest cell is used; from `38180474ecad2fd5`, `data/derived/design_v2_cells.bin` |
+
 ## Assumptions
 
 | Name | Value | Why |

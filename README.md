@@ -2,7 +2,7 @@
 
 *Build Hard or Die Trying* hackathon, TUM.ai Summit. **Team Ambrosia.** PangeAI organization: **porefi's Organization** (`xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS`), where every call below was made.
 
-- **Plan for re-scoring:** shapes ref `d449d018933a16af`, GeoJSON [data/projects/design_v2.geojson](data/projects/design_v2.geojson) (see [Hazard-proof](#hazard-proof-30))
+- **Plan for re-scoring:** shapes ref `9580d5520d8e91c5` (saved with `save_shapes`, receipts `091900bc4544ae8f`, `bac1de4b53173880`, `4af3a4ab440db485`), GeoJSON [data/projects/design_v2.geojson](data/projects/design_v2.geojson) (see [Hazard-proof](#hazard-proof-30))
 - **Twin:** run `./cli.sh`, see [Run the twin](#run-the-twin)
 - **Film:** [film/potsdam-vs-the-earth.zip](film/) (one minute, MP4)
 - **Every PangeAI ID, step by step:** [log/RECEIPTS.md](log/RECEIPTS.md), each receipt with what it was for, its arguments, its raw reply, its verified re-run and where the repo cites it
@@ -127,7 +127,7 @@ Every number below comes from a receipt or from a named step in [scripts/23_proj
 The design moves people out of harm's way; the substations, railway and power lines stay where they are. As the organizers suggested, each is raised above PangeAI's worst-case water at its spot plus freeboard, each depth read with `read_sites` ([scripts/25_resilience.py](scripts/25_resilience.py), sites in [data/projects/resilience.geojson](data/projects/resilience.geojson)).
 
 <!-- report:resilience -->
-Every number below comes from a receipt or from a named step in [scripts/25_resilience.py](scripts/25_resilience.py); assumptions are in [data/projects/resilience_assumptions.json](data/projects/resilience_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
+Every number below comes from a receipt or from a named step in [scripts/25_resilience.py](scripts/25_resilience.py) and [scripts/26_sprinklers.py](scripts/26_sprinklers.py); assumptions are in [data/projects/resilience_assumptions.json](data/projects/resilience_assumptions.json) and [data/projects/sprinklers_assumptions.json](data/projects/sprinklers_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
 
 **10 drainage pumping stations at the flood's edge.** Where the 1-in-500 flood borders what stays in 2031 (homes, the new quarters, substations), each station stands on dry ground next to it and lifts the water the flood leaves behind, in hollows and behind the canals' flood gates, back into the river: its catchment's share of the 1-in-100 flood in 48 hours. Pumps cannot hold a river back at its peak, so they do not change who is in the zone; they shorten how long streets, cellars and substations stand in water.
 
@@ -197,6 +197,27 @@ Every number below comes from a receipt or from a named step in [scripts/25_resi
 | share of them a shelter place is kept for | 20 % | data/projects/projects.json |
 
 5 sites in [data/projects/shelters.geojson](data/projects/shelters.geojson).
+
+**39 km of wildfire sprinklers along the forest edge.** The plan still leaves people in the wildfire zone, and the judges' re-run keeps that zone fixed, so the homes at the forest edge are made to survive a fire instead. A sprinkler line runs along every stretch where 2031 homes in the zone meet forest or shrubland: heads every 15 m wet the gardens, roofs and the edge of the trees through the front and the ember shower after it, which is when most houses catch. Each stretch has a pump at the nearest open water (Potsdam's lakes and the Havel) and a battery charged by the city's solar, so it runs for 6 h when the grid fails. No forest is cleared, unlike a firebreak, so green land and biodiversity are kept. It does not stop a crown fire in the forest itself; it keeps sparks from turning into house fires. The largest system, sprinkler-06, covers about 15,629 people.
+
+| | Value | From |
+|---|---:|---|
+| people living in the wildfire zone in 2031 (this grid) | 58,244 people | `3006536abf963ada`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| of them within ember_m of the forest, covered by a line | 46,639 people | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| line hexes read | 182 hexes | `00c1a5b308c45907`; `03dc16ae29c0edc4`; `0b7115a5061c8573`; `122a73ff493067a6`; `21d3e16afac0da86`; `2322993b43a2d6ea`; `26808f3f4b0b9b65`; `43c7dffb81992298`; `66770bdc313d070e`; `696d38d7350d09ec`; `6eea8137cbf1f671`; `74fcc20f238205fc`; `7505cf9a67f075dd`; `7e47a0bf520cc4be`; `7f27f9becd277a87`; `8dabbb9a11c3fda7`; `948331f7fb93a321`; `9e7e8e2129cfeb2c`; `a6103b477cda9842`; `b0b20442245abff4`; `b2d0729b2029e399`; `c8e978eeb3aa8e24`; `d19c86443a3297d2`; `e12ee37d55618aa5`; `ecb35ce28365b4ec`; `f1b11149ecda51b5`; `f44f03327393cf1c`; the 1 site reads below |
+| of them in the wildfire zone in read_sites | 182 hexes | `00c1a5b308c45907`; `03dc16ae29c0edc4`; `0b7115a5061c8573`; `122a73ff493067a6`; `21d3e16afac0da86`; `2322993b43a2d6ea`; `26808f3f4b0b9b65`; `43c7dffb81992298`; `66770bdc313d070e`; `696d38d7350d09ec`; `6eea8137cbf1f671`; `74fcc20f238205fc`; `7505cf9a67f075dd`; `7e47a0bf520cc4be`; `7f27f9becd277a87`; `8dabbb9a11c3fda7`; `948331f7fb93a321`; `9e7e8e2129cfeb2c`; `a6103b477cda9842`; `b0b20442245abff4`; `b2d0729b2029e399`; `c8e978eeb3aa8e24`; `d19c86443a3297d2`; `e12ee37d55618aa5`; `ecb35ce28365b4ec`; `f1b11149ecda51b5`; `f44f03327393cf1c`; the 1 site reads below |
+| sprinkler systems | 33 systems | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| length of sprinkler line | 39.0 km | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| sprinkler heads | 2,617 heads | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| water flow, all systems at once | 785 L/s | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| water for one full run, all systems | 16,958 m³ | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| pump power, all systems | 503 kW | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| battery for one full run, all systems | 3.77 MWh | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| longest main from the water to its line | 1.49 km | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| highest lift from the intake to the line | 33.8 m | `7c8cc0f11d6ada25` |
+| forest cleared for it | 0 ha | `38180474ecad2fd5`; data/derived/design_v2_cells.bin |
+
+215 sites in [data/projects/sprinklers.geojson](data/projects/sprinklers.geojson), each read with `read_sites` (`1245c34a583af21b`, `1298335434490ca5`, `1e8b8b3dee6d8b40`, `5033cc04dd41dd88`, `609c6720f606aca7`, `beb9a43f86a59781`).
 <!-- /report:resilience -->
 
 ## Sustainable (15)

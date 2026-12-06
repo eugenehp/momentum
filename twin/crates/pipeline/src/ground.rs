@@ -73,7 +73,7 @@ impl Dem {
     }
 }
 
-/// A lon/lat raster over the city bbox: row 0 at the northern edge, cell
+/// A lon/lat raster over the city's ground bbox (bbox plus margin): row 0 at the northern edge, cell
 /// (0, 0) spanning [w, w + dlon] x [n - dlat, n]; NaN = no data.
 struct Mosaic {
     h: Vec<f32>,
@@ -85,7 +85,7 @@ struct Mosaic {
 
 fn dem(ctx: &Ctx) -> Result<()> {
     let city = ctx.city;
-    let [w, s, e, n] = city.bbox;
+    let [w, s, e, n] = city.ground_bbox();
     let cell = city.ground_cell_m;
     let Mosaic { h: mosaic, wpx, hpx, dlon, dlat } = match city.dem {
         DemSource::Usgs3dep => mosaic_3dep(ctx)?,
@@ -216,7 +216,7 @@ fn dem(ctx: &Ctx) -> Result<()> {
 
 fn mosaic_3dep(ctx: &Ctx) -> Result<Mosaic> {
     let city = ctx.city;
-    let [w, s, e, n] = city.bbox;
+    let [w, s, e, n] = city.ground_bbox();
     let cell = city.ground_cell_m;
     // Source raster in lon/lat, ~1.5 px per output cell.
     // The ImageServer forces square pixels (it widens the bbox otherwise),
@@ -297,7 +297,7 @@ const GLO30_URL: &str = "https://copernicus-dem-30m.s3.amazonaws.com";
 /// Copernicus GLO-30 1x1 degree COG tiles (public AWS open data), resampled
 /// (nearest) onto a lon/lat grid at the tiles' own spacing.
 fn mosaic_glo30(ctx: &Ctx) -> Result<Mosaic> {
-    let [w, s, e, n] = ctx.city.bbox;
+    let [w, s, e, n] = ctx.city.ground_bbox();
     let dir = ctx.cache.join("dem");
     std::fs::create_dir_all(&dir)?;
     let a = agent();
@@ -364,7 +364,7 @@ fn mosaic_glo30(ctx: &Ctx) -> Result<Mosaic> {
 /// to ~1.5 px per output cell, fetched in cached chunks (each a GeoTIFF with its own tie point).
 fn mosaic_bb_dgm(ctx: &Ctx) -> Result<Mosaic> {
     const CHUNK: usize = 1000;
-    let [w, s, e, n] = ctx.city.bbox;
+    let [w, s, e, n] = ctx.city.ground_bbox();
     let dir = ctx.cache.join("dgm");
     std::fs::create_dir_all(&dir)?;
     let lat_m = 111_132.954 - 559.822 * (2.0 * ((s + n) / 2.0).to_radians()).cos();
@@ -429,10 +429,14 @@ fn layers(ctx: &Ctx) -> Result<()> {
         .or_else(|_| std::fs::read_to_string(ctx.root_cache().join("bay").join("overture_release.txt")))
         .map(|s| s.trim().to_string())
         .unwrap_or_else(|_| "2026-09-23.1".to_string());
-    let [w, s, e, n] = city.bbox;
+    let [w, s, e, n] = city.ground_bbox();
     let proj = Proj::new(city.origin);
     for (name, ty, filter) in LAYERS {
-        let pq = ctx.cache.join(format!("ground_{name}.parquet"));
+        // the margin in the name: a wider ring is a new query, not the old cache
+        let pq = ctx.cache.join(match city.ground_margin_m {
+            m if m > 0.0 => format!("ground_{name}_m{m:.0}.parquet"),
+            _ => format!("ground_{name}.parquet"),
+        });
         if !pq.exists() {
             let tmp = pq.with_extension("tmp");
             let sql = format!(

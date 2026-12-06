@@ -10,7 +10,7 @@
   ],
   "cell_m": 50
  },
- "verified": "2026-12-06T03:52:25+00:00",
+ "verified": "2026-12-06T06:48:24+00:00",
  "data_version": "2026-12-02b",
  "reply": {
   "ok": true,
@@ -84,8 +84,8 @@
     "name": "grid_50m_86e4f763.tif",
     "media_type": "image/tiff",
     "ref": "86e4f763cea189d7",
-    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/86e4f763cea189d7/grid_50m_86e4f763.tif?Expires=1796529445&KeyName=pangeai-prod-cdn-signing-key&Signature=PEJBn9jmvAy3HGrj6_CsRME7k8k",
-    "url_expires_at": "2026-12-06T03:57:25.742Z"
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/86e4f763cea189d7/grid_50m_86e4f763.tif?Expires=1796540004&KeyName=pangeai-prod-cdn-signing-key&Signature=LRCuAv1Ns6bW-oJG9E7HDaPdvNA",
+    "url_expires_at": "2026-12-06T06:53:24.595Z"
    }
   ],
   "pending": [],

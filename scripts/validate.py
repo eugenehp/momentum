@@ -222,8 +222,9 @@ def projects():
     if not check("projects", "data/projects/projects.json exists", p.exists()):
         return
     ps = json.loads(p.read_text())
-    if (ROOT / "data/projects/resilience.json").exists():
-        ps += json.loads((ROOT / "data/projects/resilience.json").read_text())
+    for extra in ("resilience.json", "sprinklers.json"):     # scripts/25_resilience.py, scripts/26_sprinklers.py
+        if (ROOT / "data/projects" / extra).exists():
+            ps += json.loads((ROOT / "data/projects" / extra).read_text())
     systems = {x.get("system") for x in ps}
     for need in ("power", "transport", "shade", "shelters"):
         check("projects", f"a {need} project", need in systems)

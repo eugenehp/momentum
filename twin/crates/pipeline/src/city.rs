@@ -35,6 +35,9 @@ pub struct City {
     pub floors_priority: &'static [u8],
     /// Terrain grid cell and ground-layer simplification (m).
     pub ground_cell_m: f64,
+    /// Ring (m) the terrain, imagery and ground layers reach beyond `bbox`, so the city does not end
+    /// at a hard edge; buildings, hazards and data layers stay inside `bbox`.
+    pub ground_margin_m: f64,
     /// Where the terrain heightmap comes from.
     pub dem: DemSource,
     pub ground_simplify_m: f64,
@@ -68,6 +71,7 @@ pub static CITIES: &[City] = &[
         height_priority: &[S_SF_FOOTPRINTS],
         floors_priority: &[S_SF_ASSESSOR, S_NSI],
         ground_cell_m: 10.0,
+        ground_margin_m: 0.0,
         dem: DemSource::Usgs3dep,
         ground_simplify_m: 2.0,
         fetch: sources::sf::fetch,
@@ -98,6 +102,7 @@ pub static CITIES: &[City] = &[
             S_SF_ASSESSOR, S_CUPERTINO, S_NAPA, S_SOLANO_PARCELS, S_ALAMEDA, S_ZONE7, S_OVT_OTHER, S_NSI,
         ],
         ground_cell_m: 60.0,
+        ground_margin_m: 0.0,
         dem: DemSource::Usgs3dep,
         ground_simplify_m: 10.0,
         fetch: sources::bay::fetch,
@@ -119,6 +124,7 @@ pub static CITIES: &[City] = &[
         height_priority: &[S_NYC_FP, S_NYC_HISTORIC],
         floors_priority: &[S_NYC_PLUTO, S_NSI],
         ground_cell_m: 15.0,
+        ground_margin_m: 0.0,
         dem: DemSource::Usgs3dep,
         ground_simplify_m: 2.0,
         fetch: sources::nyc::fetch,
@@ -138,6 +144,7 @@ pub static CITIES: &[City] = &[
         height_priority: &[S_BOSTON_ROOFS, S_CAMBRIDGE_FP, S_FEMA],
         floors_priority: &[S_BOSTON_ASSESS, S_CAMBRIDGE_PROP, S_MASSGIS_L3, S_NSI],
         ground_cell_m: 10.0,
+        ground_margin_m: 0.0,
         dem: DemSource::Usgs3dep,
         ground_simplify_m: 2.0,
         fetch: sources::boston::fetch,
@@ -157,6 +164,7 @@ pub static CITIES: &[City] = &[
         height_priority: &[S_OVT_OSM, S_OVT_ESRI, S_OVT_OTHER, S_OVT_MSFT],
         floors_priority: &[S_OVT_OTHER],
         ground_cell_m: 10.0,
+        ground_margin_m: 5120.0,
         dem: DemSource::BrandenburgDgm,
         ground_simplify_m: 4.0,
         fetch: sources::potsdam::fetch,
@@ -170,6 +178,16 @@ pub struct Ctx {
     pub cache: PathBuf,
     /// web/data/<city>/
     pub out: PathBuf,
+}
+
+impl City {
+    /// `bbox` widened by `ground_margin_m` on every side: what the terrain, imagery and ground layers cover.
+    pub fn ground_bbox(&self) -> [f64; 4] {
+        let [w, s, e, n] = self.bbox;
+        let dlat = self.ground_margin_m / 111_320.0;
+        let dlon = dlat / ((s + n) / 2.0).to_radians().cos();
+        [w - dlon, s - dlat, e + dlon, n + dlat]
+    }
 }
 
 impl Ctx {
