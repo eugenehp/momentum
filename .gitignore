@@ -20,3 +20,5 @@ model/cache/
 # Vercel build output (vercel.json) and project link
 /public/
 .vercel/
+pangeai-video/brand_short/brand
+pangeai-video/brand_short/fonts

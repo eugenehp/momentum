@@ -237,6 +237,7 @@ SUB_RISK = ("#b4232a", "Substation the flood reaches")       # overlay.js .sub.r
 SUB_SAFE = ("#2d8a5b", "Substation raised on a plinth")      # overlay.js .sub.safe (redesign)
 DRAIN_PUMPS = ("#1d6fd1", "Drainage pumping station")           # overlay.js .pump (redesign, flood on)
 SPRINKLERS = [("#22d3ee", "Sprinkler line on the forest edge"), ("#0e7490", "Sprinkler pumps")]   # overlay.js, wildfire in Redesign   # INFRA in hazards.js; the purple dots are substations
+FIRESAFE = [("#1e293b", "Smoke-camera tower"), ("#1e3a8a", "Firefighting water")]   # overlay.js .tower, .fw (scripts/28_firesafe.py)
 RLX = [("#e63946", "Buildings · 68"), ("#8338ec", "Liveable: paved, streets, yards · 71"),
        ("#ffbe0b", "Building sites · 6"), ("#06d6a0", "Parks and green near homes · 1,339")]   # model-finds.js FIND_CLASSES; lighter = less sure
 LEGEND_CSS = (
@@ -367,7 +368,7 @@ v["beats"] = [
          stat=dict(kicker="Same flood, 1-in-500 · today → 2031", before=32484, value=0, label="people in the flood zone",
                    source=SRC_JUDGED)),
     twin("fire_again", "Same fire: *144,234* fewer in the zone.", "same fire, same rising move as the first fire shot", 4.5,
-         [("Homes still in the zone", WUI), ("Redesign 2031", GROUND + SPRINKLERS), ("Simulated", FIRE)],
+         [("Homes still in the zone", WUI), ("Redesign 2031", GROUND + SPRINKLERS + FIRESAFE), ("Simulated", FIRE)],
          stat=dict(kicker="Same wildfire · today → 2031", before=201632, value=57398, label="people in the wildfire zone · 144,234 fewer",
                    source=SRC_JUDGED)),
     twin("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4.5,
@@ -378,4 +379,4 @@ v["beats"] = [
      "assets": "custom/team_assets", "sketch": "team card: project, one-liner, Team Ambrosia, TUM / MIT / HPI logos"},
 ]
 json.dump(v, open("video.json", "w"), indent=2, ensure_ascii=False)
-print("beats", sum(b["dur"] for b in v["beats"]) + 8, "s with intro and outro")
+print("beats", sum(b["dur"] for b in v["beats"]) + 2.5 + 3.5, "s with intro and outro (build_film.py)")

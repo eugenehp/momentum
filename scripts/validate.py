@@ -257,7 +257,7 @@ def projects():
     if not check("projects", "data/projects/projects.json exists", p.exists()):
         return
     ps = json.loads(p.read_text())
-    for extra in ("resilience.json", "sprinklers.json", "fountains.json"):     # scripts/25_resilience.py, scripts/26_sprinklers.py
+    for extra in ("resilience.json", "sprinklers.json", "fountains.json", "firesafe.json"):     # scripts/25_resilience.py, scripts/26_sprinklers.py
         if (ROOT / "data/projects" / extra).exists():
             ps += json.loads((ROOT / "data/projects" / extra).read_text())
     systems = {x.get("system") for x in ps}
@@ -303,7 +303,7 @@ def twin(run):
         check("twin", f"twin data {f}", (data / f).exists())
     # the projects drawn in the twin's overlay (twin/web/overlay.js), from the scripts that place them
     for f, script, key in (("pumps.json", "scripts/twin_pumps.py", "stations"), ("sprinklers.json", "scripts/26_sprinklers.py --twin", "systems"),
-                           ("fountains.json", "scripts/27_fountains.py --twin", "fountains")):
+                           ("fountains.json", "scripts/27_fountains.py --twin", "fountains"), ("firesafe.json", "scripts/28_firesafe.py --twin", "water")):
         n = len(json.loads((data / f).read_text()).get(key, [])) if (data / f).exists() else 0
         check("twin", f"the twin draws {f} ({script})", n, f"{n} {key}")
     if not run:
@@ -337,7 +337,7 @@ def film():
                                          capture_output=True, text=True).stdout.strip() or 0)
             finally:
                 tmp.unlink(missing_ok=True)
-            check("film", "about one minute (55-62 s)", 55 <= d <= 62, f"{d:.1f} s")
+            check("film", "one minute at most (55-60 s)", 55 <= d <= 60.05, f"{d:.1f} s")
 
 
 def bonus():

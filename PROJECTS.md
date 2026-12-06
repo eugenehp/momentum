@@ -1093,6 +1093,80 @@ Sites: 215 (`data/projects/resilience.geojson`, project `resilience-sprinklers`)
 | the same, 2031 design with the sprinklers | 16,345 people | scripts/26_sprinklers.py: scripts/fire_compare.mjs: twin/web/fire-sim.js from 10 seeded fire starts on the DGM; residents of each hex burnt out (data/derived/people_hex10.json), mean over the starts; from `data/projects/fire_sim.json` |
 | fewer residents reached thanks to the sprinklers | 61.24 % | scripts/26_sprinklers.py: 1 − with / without; from `data/projects/fire_sim.json` |
 
+### Fire-resistant retrofits for 8,631 homes in the wildfire zone
+
+Most houses lost in a wildfire catch from embers and small flames at the walls, not from the front itself. Every home that stays in the wildfire zone in 2031 gets ember-proof mesh on its vents, gutter guards, sealed eaves and a 1.5 m strip of gravel round the walls, with nothing that burns in it; the 7,313 within 100 m of the forest go first. It is cheap per house and the trees stay. The new quarters are built to the same standard from the start.
+
+Sites: 40 (`data/projects/resilience.geojson`, project `resilience-retrofits`).
+
+| Number | Value | Backed by |
+|---|---:|---|
+| tallest trees in retrofit-01 | 25 m | receipt `3bf49b8f9b5a6391` at `payload.sites.0.values.tree_height.max` |
+| tallest trees in retrofit-02 | 22 m | receipt `3bf49b8f9b5a6391` at `payload.sites.1.values.tree_height.max` |
+| tallest trees in retrofit-03 | 19 m | receipt `3bf49b8f9b5a6391` at `payload.sites.2.values.tree_height.max` |
+| tallest trees in retrofit-04 | 24 m | receipt `3bf49b8f9b5a6391` at `payload.sites.3.values.tree_height.max` |
+| homes that stay in the wildfire zone in 2031 | 8,631 homes | scripts/28_firesafe.py: PangeAI building footprints of at least min_house_m2 whose centre lies on a 2031 home cell (design 0) at least half in wildfire:in_zone; from `0bbec20fe355bb6d`, `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| of them within ember_m of the forest, first | 7,313 homes | scripts/28_firesafe.py: those within ember_m of a forest or shrubland cell; from `0bbec20fe355bb6d`, `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| cost of the retrofits | 51.79 M€ | scripts/28_firesafe.py: homes × retrofit_eur; from `0bbec20fe355bb6d`, `data/projects/firesafe_assumptions.json` |
+| cost of the first round | 43.88 M€ | scripts/28_firesafe.py: first homes × retrofit_eur; from `0bbec20fe355bb6d`, `data/projects/firesafe_assumptions.json` |
+| residents in the wildfire zone today (2025) in the hexes read, per PangeAI | 96,201 people | scripts/28_firesafe.py: Σ exposure.wildfire.residents_in_zone over the res-8 hexes with the most first-round homes; from `3bf49b8f9b5a6391`, `584b14b528eb1250`, `5aab5dd9531d00f7`, `b7e762fc3279bdd0`, `b96906aad387333a`, `ead5a82d02d1dbe5` |
+| forest cleared for it | 0 ha | scripts/28_firesafe.py: the work is on the houses and the 1.5 m round them; from `data/derived/design_v2_cells.bin` |
+
+### 5 smoke-camera towers over the forests
+
+A fire found sooner is a smaller fire and a longer warning. Cameras on 40 m towers on the highest ground watch every forest and shrubland cell in the wildfire zone within 8 km and raise the alarm in about 10 minutes, where a call from the public takes about 30. That adds time to the 1 h warning the shelters' routes are planned for (data/projects/resilience_assumptions.json), and the fire brigade reaches the fire while it is still small.
+
+Sites: 5 (`data/projects/resilience.geojson`, project `resilience-detection`).
+
+| Number | Value | Backed by |
+|---|---:|---|
+| ground height at tower-01 | 77 m | receipt `b30a3659fdb143ab` at `payload.sites.0.values.elevation.value` |
+| ground height at tower-02 | 63 m | receipt `b30a3659fdb143ab` at `payload.sites.1.values.elevation.value` |
+| ground height at tower-03 | 84 m | receipt `b30a3659fdb143ab` at `payload.sites.2.values.elevation.value` |
+| ground height at tower-04 | 69 m | receipt `b30a3659fdb143ab` at `payload.sites.3.values.elevation.value` |
+| ground height at tower-05 | 93 m | receipt `b30a3659fdb143ab` at `payload.sites.4.values.elevation.value` |
+| distance from tower-01 to a substation (its power) | 0.254 km | receipt `b30a3659fdb143ab` at `payload.sites.0.values.distance_to:substations.km` |
+| distance from tower-02 to a substation (its power) | 0.785 km | receipt `b30a3659fdb143ab` at `payload.sites.1.values.distance_to:substations.km` |
+| distance from tower-03 to a substation (its power) | 0.952 km | receipt `b30a3659fdb143ab` at `payload.sites.2.values.distance_to:substations.km` |
+| distance from tower-04 to a substation (its power) | 0.404 km | receipt `b30a3659fdb143ab` at `payload.sites.3.values.distance_to:substations.km` |
+| distance from tower-05 to a substation (its power) | 1.40 km | receipt `b30a3659fdb143ab` at `payload.sites.4.values.distance_to:substations.km` |
+| smoke-camera towers | 5 towers | scripts/28_firesafe.py: greedy: the highest cell per res-7 hex that sees the most still-unwatched forest cells within view_km, until none is left; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25` |
+| forest and shrubland cells in the wildfire zone watched | 100 % | scripts/28_firesafe.py: watched cells / forest or shrubland cells at least half in wildfire:in_zone; from `3006536abf963ada`, `38180474ecad2fd5` |
+| warning gained | 20 min | scripts/28_firesafe.py: report_min − detect_min; from `data/projects/firesafe_assumptions.json` |
+
+### 117 ha of forest edge thinned and grazed, not cleared
+
+Along the sprinkler line the first 30 m of forest is thinned of its undergrowth, dead wood and low branches, and grazed by sheep and goats in turns through the season, with mown grass between the gardens and the trees. A ground fire there stays low and slow and cannot climb into the crowns or throw as many embers at the houses. The canopy stays, so the green land, the shade and almost all of the carbon stay; the carbon in the undergrowth taken out is counted in the table below.
+
+| Number | Value | Backed by |
+|---|---:|---|
+| forest edge along the homes | 39.01 km | scripts/28_firesafe.py: Σ sides of 2031 home cells in the zone that face a forest cell (as the sprinkler line); from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| forest thinned and grazed | 117 ha | scripts/28_firesafe.py: edge × strip_m; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin`, `data/projects/firesafe_assumptions.json` |
+| biomass carbon in the edge forest | 3.82 t C/ha | scripts/28_firesafe.py: mean biomass over the forest cells next to 2031 homes in the zone; from `7c8cc0f11d6ada25`, `38180474ecad2fd5` |
+| biomass carbon removed with the undergrowth | 44.68 t C | scripts/28_firesafe.py: ha × t C/ha × understory_share; from `7c8cc0f11d6ada25`, `data/projects/firesafe_assumptions.json` |
+| green land lost | 0 ha | scripts/28_firesafe.py: the canopy is kept: no land changes class; from `38180474ecad2fd5` |
+| grazing animals | 234 sheep or goats | scripts/28_firesafe.py: ha × graze_per_ha; from `data/projects/firesafe_assumptions.json` |
+
+### Firefighting water within 300 m of the whole forest edge
+
+A fire engine carries a few thousand litres. Every stretch of the forest edge where 2031 homes stand gets firefighting water within 300 m: a suction point with a hard standing for the engines at the nearest lake or the Havel where it is that close (the sprinkler pumps draw from the same water), or else a buried tank of 192 m³, 96 m³/h for 2 h, the German fire-water rule for homes (DVGW W 405).
+
+Sites: 68 (`data/projects/resilience.geojson`, project `resilience-firewater`).
+
+| Number | Value | Backed by |
+|---|---:|---|
+| worst-case flood depth at fwater-01 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.0.values.flood_river.value` |
+| worst-case flood depth at fwater-02 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.1.values.flood_river.value` |
+| worst-case flood depth at fwater-03 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.2.values.flood_river.value` |
+| worst-case flood depth at fwater-04 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.3.values.flood_river.value` |
+| worst-case flood depth at fwater-05 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.4.values.flood_river.value` |
+| worst-case flood depth at fwater-06 | 0 m | receipt `d6add03f27530fdb` at `payload.sites.5.values.flood_river.value` |
+| water points along the forest edge | 68 points | scripts/28_firesafe.py: one per H3 res-8 hex holding forest edge; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| of them suction points at open water | 9 points | scripts/28_firesafe.py: nearest open-water cell within reach_m of the stretch's middle; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| of them buried tanks | 59 tanks | scripts/28_firesafe.py: the rest; from `3006536abf963ada`, `38180474ecad2fd5`, `7c8cc0f11d6ada25`, `data/derived/design_v2_cells.bin` |
+| water in the tanks | 11,328 m³ | scripts/28_firesafe.py: tanks × fire_m3h × supply_h; from `data/projects/firesafe_assumptions.json` |
+| water points read | 68 points | scripts/28_firesafe.py: read_sites on every point; from `3b4954374215dd6d`, `5b898061d60fa4b6`, `8e994640c1d8dd0e`, `926405a3d843b10d`, `98e2ab9de359da0b`, `ab14de1b01b13231`, `b74bec33e2ce0ed9`, `d6add03f27530fdb`, `e42a1962e8882bba` |
+
 ## Assumptions
 
 | Name | Value | Why |

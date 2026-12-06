@@ -1,0 +1,533 @@
+[
+ {
+  "id": "resilience-retrofits",
+  "system": "resilience",
+  "also": [
+   "shelters"
+  ],
+  "name": "Fire-resistant retrofits for 8,631 homes in the wildfire zone",
+  "why": "Most houses lost in a wildfire catch from embers and small flames at the walls, not from the front itself. Every home that stays in the wildfire zone in 2031 gets ember-proof mesh on its vents, gutter guards, sealed eaves and a 1.5 m strip of gravel round the walls, with nothing that burns in it; the 7,313 within 100 m of the forest go first. It is cheap per house and the trees stay. The new quarters are built to the same standard from the start.",
+  "sites": [
+   "retrofit-01",
+   "retrofit-02",
+   "retrofit-03",
+   "retrofit-04",
+   "retrofit-05",
+   "retrofit-06",
+   "retrofit-07",
+   "retrofit-08",
+   "retrofit-09",
+   "retrofit-10",
+   "retrofit-11",
+   "retrofit-12",
+   "retrofit-13",
+   "retrofit-14",
+   "retrofit-15",
+   "retrofit-16",
+   "retrofit-17",
+   "retrofit-18",
+   "retrofit-19",
+   "retrofit-20",
+   "retrofit-21",
+   "retrofit-22",
+   "retrofit-23",
+   "retrofit-24",
+   "retrofit-25",
+   "retrofit-26",
+   "retrofit-27",
+   "retrofit-28",
+   "retrofit-29",
+   "retrofit-30",
+   "retrofit-31",
+   "retrofit-32",
+   "retrofit-33",
+   "retrofit-34",
+   "retrofit-35",
+   "retrofit-36",
+   "retrofit-37",
+   "retrofit-38",
+   "retrofit-39",
+   "retrofit-40"
+  ],
+  "sites_file": "data/projects/firesafe.geojson",
+  "evidence": [
+   {
+    "metric": "tallest trees in retrofit-01",
+    "value": 25,
+    "unit": "m",
+    "call_id": "3bf49b8f9b5a6391",
+    "path": "payload.sites.0.values.tree_height.max"
+   },
+   {
+    "metric": "tallest trees in retrofit-02",
+    "value": 22,
+    "unit": "m",
+    "call_id": "3bf49b8f9b5a6391",
+    "path": "payload.sites.1.values.tree_height.max"
+   },
+   {
+    "metric": "tallest trees in retrofit-03",
+    "value": 19,
+    "unit": "m",
+    "call_id": "3bf49b8f9b5a6391",
+    "path": "payload.sites.2.values.tree_height.max"
+   },
+   {
+    "metric": "tallest trees in retrofit-04",
+    "value": 24,
+    "unit": "m",
+    "call_id": "3bf49b8f9b5a6391",
+    "path": "payload.sites.3.values.tree_height.max"
+   },
+   {
+    "metric": "homes that stay in the wildfire zone in 2031",
+    "value": 8631,
+    "unit": "homes",
+    "source": [
+     "0bbec20fe355bb6d",
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: PangeAI building footprints of at least min_house_m2 whose centre lies on a 2031 home cell (design 0) at least half in wildfire:in_zone"
+   },
+   {
+    "metric": "of them within ember_m of the forest, first",
+    "value": 7313,
+    "unit": "homes",
+    "source": [
+     "0bbec20fe355bb6d",
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: those within ember_m of a forest or shrubland cell"
+   },
+   {
+    "metric": "cost of the retrofits",
+    "value": 51.786,
+    "unit": "M\u20ac",
+    "source": [
+     "0bbec20fe355bb6d",
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: homes \u00d7 retrofit_eur"
+   },
+   {
+    "metric": "cost of the first round",
+    "value": 43.878,
+    "unit": "M\u20ac",
+    "source": [
+     "0bbec20fe355bb6d",
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: first homes \u00d7 retrofit_eur"
+   },
+   {
+    "metric": "residents in the wildfire zone today (2025) in the hexes read, per PangeAI",
+    "value": 96200.976,
+    "unit": "people",
+    "source": [
+     "3bf49b8f9b5a6391",
+     "584b14b528eb1250",
+     "5aab5dd9531d00f7",
+     "b7e762fc3279bdd0",
+     "b96906aad387333a",
+     "ead5a82d02d1dbe5"
+    ],
+    "step": "scripts/28_firesafe.py: \u03a3 exposure.wildfire.residents_in_zone over the res-8 hexes with the most first-round homes"
+   },
+   {
+    "metric": "forest cleared for it",
+    "value": 0,
+    "unit": "ha",
+    "source": [
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: the work is on the houses and the 1.5 m round them"
+   }
+  ]
+ },
+ {
+  "id": "resilience-detection",
+  "system": "resilience",
+  "also": [
+   "shelters",
+   "power"
+  ],
+  "name": "5 smoke-camera towers over the forests",
+  "why": "A fire found sooner is a smaller fire and a longer warning. Cameras on 40 m towers on the highest ground watch every forest and shrubland cell in the wildfire zone within 8 km and raise the alarm in about 10 minutes, where a call from the public takes about 30. That adds time to the 1 h warning the shelters' routes are planned for (data/projects/resilience_assumptions.json), and the fire brigade reaches the fire while it is still small.",
+  "sites": [
+   "tower-01",
+   "tower-02",
+   "tower-03",
+   "tower-04",
+   "tower-05"
+  ],
+  "sites_file": "data/projects/firesafe.geojson",
+  "evidence": [
+   {
+    "metric": "ground height at tower-01",
+    "value": 77,
+    "unit": "m",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.0.values.elevation.value"
+   },
+   {
+    "metric": "ground height at tower-02",
+    "value": 63,
+    "unit": "m",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.1.values.elevation.value"
+   },
+   {
+    "metric": "ground height at tower-03",
+    "value": 84,
+    "unit": "m",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.2.values.elevation.value"
+   },
+   {
+    "metric": "ground height at tower-04",
+    "value": 69,
+    "unit": "m",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.3.values.elevation.value"
+   },
+   {
+    "metric": "ground height at tower-05",
+    "value": 93,
+    "unit": "m",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.4.values.elevation.value"
+   },
+   {
+    "metric": "distance from tower-01 to a substation (its power)",
+    "value": 0.2542387906981795,
+    "unit": "km",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.0.values.distance_to:substations.km"
+   },
+   {
+    "metric": "distance from tower-02 to a substation (its power)",
+    "value": 0.784584797163355,
+    "unit": "km",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.1.values.distance_to:substations.km"
+   },
+   {
+    "metric": "distance from tower-03 to a substation (its power)",
+    "value": 0.9521077521476156,
+    "unit": "km",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.2.values.distance_to:substations.km"
+   },
+   {
+    "metric": "distance from tower-04 to a substation (its power)",
+    "value": 0.40358041893808233,
+    "unit": "km",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.3.values.distance_to:substations.km"
+   },
+   {
+    "metric": "distance from tower-05 to a substation (its power)",
+    "value": 1.3954511225733148,
+    "unit": "km",
+    "call_id": "b30a3659fdb143ab",
+    "path": "payload.sites.4.values.distance_to:substations.km"
+   },
+   {
+    "metric": "smoke-camera towers",
+    "value": 5,
+    "unit": "towers",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25"
+    ],
+    "step": "scripts/28_firesafe.py: greedy: the highest cell per res-7 hex that sees the most still-unwatched forest cells within view_km, until none is left"
+   },
+   {
+    "metric": "forest and shrubland cells in the wildfire zone watched",
+    "value": 100.0,
+    "unit": "%",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5"
+    ],
+    "step": "scripts/28_firesafe.py: watched cells / forest or shrubland cells at least half in wildfire:in_zone"
+   },
+   {
+    "metric": "warning gained",
+    "value": 20,
+    "unit": "min",
+    "source": [
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: report_min \u2212 detect_min"
+   }
+  ]
+ },
+ {
+  "id": "resilience-fuel",
+  "system": "resilience",
+  "also": [
+   "green"
+  ],
+  "name": "117 ha of forest edge thinned and grazed, not cleared",
+  "why": "Along the sprinkler line the first 30 m of forest is thinned of its undergrowth, dead wood and low branches, and grazed by sheep and goats in turns through the season, with mown grass between the gardens and the trees. A ground fire there stays low and slow and cannot climb into the crowns or throw as many embers at the houses. The canopy stays, so the green land, the shade and almost all of the carbon stay; the carbon in the undergrowth taken out is counted in the table below.",
+  "sites": [],
+  "sites_file": "data/projects/firesafe.geojson",
+  "evidence": [
+   {
+    "metric": "forest edge along the homes",
+    "value": 39.009,
+    "unit": "km",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: \u03a3 sides of 2031 home cells in the zone that face a forest cell (as the sprinkler line)"
+   },
+   {
+    "metric": "forest thinned and grazed",
+    "value": 117.026,
+    "unit": "ha",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin",
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: edge \u00d7 strip_m"
+   },
+   {
+    "metric": "biomass carbon in the edge forest",
+    "value": 3.818,
+    "unit": "t C/ha",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "38180474ecad2fd5"
+    ],
+    "step": "scripts/28_firesafe.py: mean biomass over the forest cells next to 2031 homes in the zone"
+   },
+   {
+    "metric": "biomass carbon removed with the undergrowth",
+    "value": 44.683,
+    "unit": "t C",
+    "source": [
+     "7c8cc0f11d6ada25",
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: ha \u00d7 t C/ha \u00d7 understory_share"
+   },
+   {
+    "metric": "green land lost",
+    "value": 0,
+    "unit": "ha",
+    "source": [
+     "38180474ecad2fd5"
+    ],
+    "step": "scripts/28_firesafe.py: the canopy is kept: no land changes class"
+   },
+   {
+    "metric": "grazing animals",
+    "value": 234.052,
+    "unit": "sheep or goats",
+    "source": [
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: ha \u00d7 graze_per_ha"
+   }
+  ]
+ },
+ {
+  "id": "resilience-firewater",
+  "system": "resilience",
+  "also": [],
+  "name": "Firefighting water within 300 m of the whole forest edge",
+  "why": "A fire engine carries a few thousand litres. Every stretch of the forest edge where 2031 homes stand gets firefighting water within 300 m: a suction point with a hard standing for the engines at the nearest lake or the Havel where it is that close (the sprinkler pumps draw from the same water), or else a buried tank of 192 m\u00b3, 96 m\u00b3/h for 2 h, the German fire-water rule for homes (DVGW W 405).",
+  "sites": [
+   "fwater-01",
+   "fwater-02",
+   "fwater-03",
+   "fwater-04",
+   "fwater-05",
+   "fwater-06",
+   "fwater-07",
+   "fwater-08",
+   "fwater-09",
+   "fwater-10",
+   "fwater-11",
+   "fwater-12",
+   "fwater-13",
+   "fwater-14",
+   "fwater-15",
+   "fwater-16",
+   "fwater-17",
+   "fwater-18",
+   "fwater-19",
+   "fwater-20",
+   "fwater-21",
+   "fwater-22",
+   "fwater-23",
+   "fwater-24",
+   "fwater-25",
+   "fwater-26",
+   "fwater-27",
+   "fwater-28",
+   "fwater-29",
+   "fwater-30",
+   "fwater-31",
+   "fwater-32",
+   "fwater-33",
+   "fwater-34",
+   "fwater-35",
+   "fwater-36",
+   "fwater-37",
+   "fwater-38",
+   "fwater-39",
+   "fwater-40",
+   "fwater-41",
+   "fwater-42",
+   "fwater-43",
+   "fwater-44",
+   "fwater-45",
+   "fwater-46",
+   "fwater-47",
+   "fwater-48",
+   "fwater-49",
+   "fwater-50",
+   "fwater-51",
+   "fwater-52",
+   "fwater-53",
+   "fwater-54",
+   "fwater-55",
+   "fwater-56",
+   "fwater-57",
+   "fwater-58",
+   "fwater-59",
+   "fwater-60",
+   "fwater-61",
+   "fwater-62",
+   "fwater-63",
+   "fwater-64",
+   "fwater-65",
+   "fwater-66",
+   "fwater-67",
+   "fwater-68"
+  ],
+  "sites_file": "data/projects/firesafe.geojson",
+  "evidence": [
+   {
+    "metric": "worst-case flood depth at fwater-01",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at fwater-02",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at fwater-03",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at fwater-04",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at fwater-05",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at fwater-06",
+    "value": 0,
+    "unit": "m",
+    "call_id": "d6add03f27530fdb",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "water points along the forest edge",
+    "value": 68,
+    "unit": "points",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: one per H3 res-8 hex holding forest edge"
+   },
+   {
+    "metric": "of them suction points at open water",
+    "value": 9,
+    "unit": "points",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: nearest open-water cell within reach_m of the stretch's middle"
+   },
+   {
+    "metric": "of them buried tanks",
+    "value": 59,
+    "unit": "tanks",
+    "source": [
+     "3006536abf963ada",
+     "38180474ecad2fd5",
+     "7c8cc0f11d6ada25",
+     "data/derived/design_v2_cells.bin"
+    ],
+    "step": "scripts/28_firesafe.py: the rest"
+   },
+   {
+    "metric": "water in the tanks",
+    "value": 11328,
+    "unit": "m\u00b3",
+    "source": [
+     "data/projects/firesafe_assumptions.json"
+    ],
+    "step": "scripts/28_firesafe.py: tanks \u00d7 fire_m3h \u00d7 supply_h"
+   },
+   {
+    "metric": "water points read",
+    "value": 68,
+    "unit": "points",
+    "source": [
+     "3b4954374215dd6d",
+     "5b898061d60fa4b6",
+     "8e994640c1d8dd0e",
+     "926405a3d843b10d",
+     "98e2ab9de359da0b",
+     "ab14de1b01b13231",
+     "b74bec33e2ce0ed9",
+     "d6add03f27530fdb",
+     "e42a1962e8882bba"
+    ],
+    "step": "scripts/28_firesafe.py: read_sites on every point"
+   }
+  ]
+ }
+]

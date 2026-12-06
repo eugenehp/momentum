@@ -38,6 +38,7 @@ PangeAI's own re-run of the plan puts 0 residents in the 1-in-500 flood zone (to
   - every project number has a receipt or a named step;
   - the twin draws every project;
   - the film is about a minute long and opens with the PangeAI logo.
+- **The twin:** `./cli.sh validate --twin` serves it, opens it in headless Chrome and switches on each worst case and the heat, in Today and in Redesign 2031 ([scripts/twin_check.cjs](scripts/twin_check.cjs)). It fails on any page error, on a flood with no water, on a fire that doesn't start, or on a 2031 project the map doesn't draw.
 - **Every logged call:** `./cli.sh replay` re-runs every logged call against PangeAI.
 - **The README's numbers:** the results between `report:` markers are written by `./cli.sh report` ([scripts/report.py](scripts/report.py)) from verified receipts only, and `./cli.sh report --check` fails if a number is edited by hand.
 
@@ -69,9 +70,12 @@ No one moves into another zone: `check_city` has 0 residents in quake_pga, lique
 
 Rebuild the table's inputs without calls: `./cli.sh judge --from-log`.
 
-| Wildfire today | Wildfire in 2031 |
+**Each solved hazard in the twin, today and then on the 2031 plan** (the counts are the judged ones from the table above: `check_city` `a1064478d4cc99c9` today, `read_sites` over the plan):
+
+| River flood, 1-in-500 years | Wildfire |
 |---|---|
-| ![Fire spreading through the WUI fuel into today's homes at the forest edge](docs/img/film_wildfire.jpg) | ![The same fire on the 2031 plan, with fewer homes at the forest edge](docs/img/film_fire_again.jpg) |
+| ![River flood: today the water stands between the old town's buildings, with the flooded homes in pink by depth; on the 2031 plan the flood plain is wetland and the homes have moved out](docs/img/flood.gif) | ![Wildfire: today the fire's reach colours the city's homes orange; on the 2031 plan the forest-edge homes are gone, the fire burns in the forest, and the sprinkler line, camera towers and firefighting water guard the homes that stay](docs/img/wildfire.gif) |
+| 32,484 residents in the zone today, **0** in the plan | 201,632 residents in the zone today, **57,398** in the plan |
 
 ![Redesign 2031: arcs carry 144,656 people from the flood plain and the forest edge to the 15 new quarters by the railway](docs/img/film_redesign.jpg)
 
@@ -189,10 +193,12 @@ The design moves people out of harm's way, but the substations, railway and powe
 
 The homes left at the forest edge get a sprinkler line ([scripts/26_sprinklers.py](scripts/26_sprinklers.py)). Its effect is simulated in the twin's own fire: the same fire from 10 starting points, on today, the plan, and the plan with sprinklers ([scripts/fire_compare.mjs](scripts/fire_compare.mjs)).
 
-![The twin's fire on the 2031 plan: the sprinkler line (cyan) and its battery pumps (teal) hold the fire at the forest edge, and the readout counts the people it reaches](docs/img/twin_fire_2031.jpg)
+Four more measures make the people who stay survive a fire ([scripts/28_firesafe.py](scripts/28_firesafe.py)): fire-resistant retrofits of the homes in the zone, smoke-camera towers for an earlier warning, fuel management along the edge without clear-cutting, and firefighting water within 300 m of the whole forest edge. Like the sprinklers, none of them changes the judged count, since the wildfire zone is fixed. They are the case, with data and working, that the organizers said they would weigh, and no forest is cleared for any of them.
+
+![The twin's fire on the 2031 plan: the sprinkler line (cyan) and its battery pumps (teal) along the forest edge, the smoke-camera towers (slate triangles) and the firefighting water points (navy), with the readout counting the people the fire reaches](docs/img/twin_fire_2031.jpg)
 
 <!-- report:resilience -->
-Every number below comes from a receipt or from a named step in [scripts/25_resilience.py](scripts/25_resilience.py) and [scripts/26_sprinklers.py](scripts/26_sprinklers.py); assumptions are in [data/projects/resilience_assumptions.json](data/projects/resilience_assumptions.json) and [data/projects/sprinklers_assumptions.json](data/projects/sprinklers_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
+Every number below comes from a receipt or from a named step in [scripts/25_resilience.py](scripts/25_resilience.py), [scripts/26_sprinklers.py](scripts/26_sprinklers.py) and [scripts/28_firesafe.py](scripts/28_firesafe.py); assumptions are in [data/projects/resilience_assumptions.json](data/projects/resilience_assumptions.json), [data/projects/sprinklers_assumptions.json](data/projects/sprinklers_assumptions.json) and [data/projects/firesafe_assumptions.json](data/projects/firesafe_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
 
 **10 drainage pumping stations at the flood's edge.** Where the 1-in-500 flood borders what stays in 2031 (homes, the new quarters, substations), each station stands on dry ground next to it and lifts the water the flood leaves behind, in hollows and behind the canals' flood gates, back into the river: its catchment's share of the 1-in-100 flood in 48 hours. Pumps cannot hold a river back at its peak, so they do not change who is in the zone; they shorten how long streets, cellars and substations stand in water.
 
@@ -287,6 +293,52 @@ Every number below comes from a receipt or from a named step in [scripts/25_resi
 | fewer residents reached thanks to the sprinklers | 61.2 % | data/projects/fire_sim.json |
 
 215 sites in [data/projects/sprinklers.geojson](data/projects/sprinklers.geojson), each read with `read_sites` (`1245c34a583af21b`, `1298335434490ca5`, `1e8b8b3dee6d8b40`, `5033cc04dd41dd88`, `609c6720f606aca7`, `beb9a43f86a59781`).
+
+**Fire-resistant retrofits for 8,631 homes in the wildfire zone.** Most houses lost in a wildfire catch from embers and small flames at the walls, not from the front itself. Every home that stays in the wildfire zone in 2031 gets ember-proof mesh on its vents, gutter guards, sealed eaves and a 1.5 m strip of gravel round the walls, with nothing that burns in it; the 7,313 within 100 m of the forest go first. It is cheap per house and the trees stay. The new quarters are built to the same standard from the start.
+
+| | Value | From |
+|---|---:|---|
+| homes that stay in the wildfire zone in 2031 | 8,631 homes | `0bbec20fe355bb6d`; `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| of them within ember_m of the forest, first | 7,313 homes | `0bbec20fe355bb6d`; `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| cost of the retrofits | 51.8 M€ | `0bbec20fe355bb6d`; data/projects/firesafe_assumptions.json |
+| cost of the first round | 43.9 M€ | `0bbec20fe355bb6d`; data/projects/firesafe_assumptions.json |
+| residents in the wildfire zone today (2025) in the hexes read, per PangeAI | 96,201 people | `584b14b528eb1250`; `5aab5dd9531d00f7`; `b7e762fc3279bdd0`; `b96906aad387333a`; `ead5a82d02d1dbe5`; the 1 site reads below |
+| forest cleared for it | 0 ha | data/derived/design_v2_cells.bin |
+
+40 sites in [data/projects/firesafe.geojson](data/projects/firesafe.geojson), each read with `read_sites` (`3bf49b8f9b5a6391`).
+
+**5 smoke-camera towers over the forests.** A fire found sooner is a smaller fire and a longer warning. Cameras on 40 m towers on the highest ground watch every forest and shrubland cell in the wildfire zone within 8 km and raise the alarm in about 10 minutes, where a call from the public takes about 30. That adds time to the 1 h warning the shelters' routes are planned for (data/projects/resilience_assumptions.json), and the fire brigade reaches the fire while it is still small.
+
+| | Value | From |
+|---|---:|---|
+| smoke-camera towers | 5 towers | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25` |
+| forest and shrubland cells in the wildfire zone watched | 100 % | `3006536abf963ada`; `38180474ecad2fd5` |
+| warning gained | 20 min | data/projects/firesafe_assumptions.json |
+
+5 sites in [data/projects/firesafe.geojson](data/projects/firesafe.geojson), each read with `read_sites` (`b30a3659fdb143ab`).
+
+**117 ha of forest edge thinned and grazed, not cleared.** Along the sprinkler line the first 30 m of forest is thinned of its undergrowth, dead wood and low branches, and grazed by sheep and goats in turns through the season, with mown grass between the gardens and the trees. A ground fire there stays low and slow and cannot climb into the crowns or throw as many embers at the houses. The canopy stays, so the green land, the shade and almost all of the carbon stay; the carbon in the undergrowth taken out is counted in the table below.
+
+| | Value | From |
+|---|---:|---|
+| forest edge along the homes | 39.0 km | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| forest thinned and grazed | 117 ha | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin; data/projects/firesafe_assumptions.json |
+| biomass carbon in the edge forest | 3.82 t C/ha | `7c8cc0f11d6ada25`; `38180474ecad2fd5` |
+| biomass carbon removed with the undergrowth | 44.7 t C | `7c8cc0f11d6ada25`; data/projects/firesafe_assumptions.json |
+| green land lost | 0 ha | `38180474ecad2fd5` |
+| grazing animals | 234 sheep or goats | data/projects/firesafe_assumptions.json |
+
+**Firefighting water within 300 m of the whole forest edge.** A fire engine carries a few thousand litres. Every stretch of the forest edge where 2031 homes stand gets firefighting water within 300 m: a suction point with a hard standing for the engines at the nearest lake or the Havel where it is that close (the sprinkler pumps draw from the same water), or else a buried tank of 192 m³, 96 m³/h for 2 h, the German fire-water rule for homes (DVGW W 405).
+
+| | Value | From |
+|---|---:|---|
+| water points along the forest edge | 68 points | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| of them suction points at open water | 9 points | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| of them buried tanks | 59 tanks | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| water in the tanks | 11,328 m³ | data/projects/firesafe_assumptions.json |
+| water points read | 68 points | `3b4954374215dd6d`; `5b898061d60fa4b6`; `8e994640c1d8dd0e`; `926405a3d843b10d`; `98e2ab9de359da0b`; `ab14de1b01b13231`; `b74bec33e2ce0ed9`; `e42a1962e8882bba`; the 1 site reads below |
+
+68 sites in [data/projects/firesafe.geojson](data/projects/firesafe.geojson), each read with `read_sites` (`d6add03f27530fdb`).
 <!-- /report:resilience -->
 
 ## Sustainable (15)
@@ -327,12 +379,12 @@ Everything below is in the twin itself, not only in the film:
   - the new quarters rise on safe farmland at a rail line;
   - the flood plain turns to wetland and the forest plots to forest;
   - every hazard re-plays on the new city, with today struck through beside it.
-- **The 2031 defences, drawn and simulated.** In the plan's flood view you see the 10 drainage pumping stations, the substations on plinths and the railway on embankments. In the fire view you see the 39 km sprinkler line with its 33 battery pumps; the twin's fire stops at the wet line, and the plan with sprinklers reaches 61% fewer residents than without them. In the heat view you see the 64 drinking and mist fountains within 250 m of 95% of the people on hot ground.
+- **The 2031 defences, drawn and simulated.** In the plan's flood view you see the 10 drainage pumping stations, the substations on plinths and the railway on embankments. In the fire view you see the 39 km sprinkler line with its 33 battery pumps, 5 smoke-camera towers and 68 firefighting water points; the twin's fire stops at the wet line, and the plan with sprinklers reaches 61% fewer residents than without them. In the heat view you see the 64 drinking and mist fountains within 250 m of 95% of the people on hot ground.
 - **Streets into canals.** A slider turns every street wider than X m into a canal, carved into the terrain grid itself. The flood fluid finds it, and the twin shows the water the canals hold and the flooded land they save (−10% of the 1-in-10 flood for every street ≥ 3 m, 5 m deep). The details are in [twin/POTSDAM.md](twin/POTSDAM.md#canals).
 - **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)). Each was placed by a script from PangeAI data and read back with `read_sites`.
 - **A scorecard with receipts** (`twin/web/scorecard.js`): today → 2031 for each judged category, each number with chips that open its PangeAI receipt.
 - **Every PangeAI layer on the ground.** Sentinel-2 2025 and 2021, 10 m land cover, the model's finds and 21 more PangeAI grids are draped on the terrain under the 3D city, each with its legend and receipts. The aerial photos go down to 0.3 m a pixel near the camera ([twin/POTSDAM.md](twin/POTSDAM.md#pangeai-layers)).
-- **The film** ([film/potsdam-vs-the-earth.zip](film/), made with [pangeai-video/make_beats.py](pangeai-video/make_beats.py) from screen recordings of the twin). Every number on screen comes from a receipt or a file in the repo:
+- **The film** ([film/potsdam-vs-the-earth.zip](film/), 59.5 s, made with [pangeai-video/make_beats.py](pangeai-video/make_beats.py) from screen recordings of the twin). Every number on screen comes from a receipt or a file in the repo:
   - 188 km²: `find_place` receipt `39e8dfc8fa4b7d2c`.
   - Today, 32,484 in the flood zone, 201,632 in the wildfire zone and 203,777 residents: `check_city` receipt `a1064478d4cc99c9`.
   - In 2031, 0 and 57,398, so 144,234 fewer in the wildfire zone: `read_sites` over plan `9580d5520d8e91c5`, receipts `1ebd7452ffe51ca2` and the 16 after it in [data/projects/design.json](data/projects/design.json).
@@ -428,6 +480,7 @@ These project scripts are run on their own. Each calls PangeAI through `scripts/
 - [scripts/25_resilience.py](scripts/25_resilience.py): substations, railway, power lines, defensible space and warning.
 - [scripts/26_sprinklers.py](scripts/26_sprinklers.py): the sprinkler line. `--twin` writes the twin's copy.
 - [scripts/27_fountains.py](scripts/27_fountains.py): the fountains. `--twin` writes the twin's copy.
+- [scripts/28_firesafe.py](scripts/28_firesafe.py): retrofits, camera towers, fuel management and firefighting water. `--twin` writes the twin's copy.
 
 Three more steps make no calls:
 - `node scripts/fire_compare.mjs` runs the fire comparison.

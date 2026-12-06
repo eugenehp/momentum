@@ -1,0 +1,2758 @@
+{
+ "call_id": "3bf49b8f9b5a6391",
+ "tool": "read_sites",
+ "args": {
+  "sites": [
+   {
+    "type": "Feature",
+    "id": "retrofit-01",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.096962,
+        52.398616
+       ],
+       [
+        13.094773,
+        52.394362
+       ],
+       [
+        13.100075,
+        52.391408
+       ],
+       [
+        13.107567,
+        52.392706
+       ],
+       [
+        13.109758,
+        52.39696
+       ],
+       [
+        13.104455,
+        52.399915
+       ],
+       [
+        13.096962,
+        52.398616
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 1020
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-02",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.084167,
+        52.400271
+       ],
+       [
+        13.081979,
+        52.396017
+       ],
+       [
+        13.087281,
+        52.393063
+       ],
+       [
+        13.094773,
+        52.394362
+       ],
+       [
+        13.096962,
+        52.398616
+       ],
+       [
+        13.09166,
+        52.401571
+       ],
+       [
+        13.084167,
+        52.400271
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 473
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-03",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.100075,
+        52.391408
+       ],
+       [
+        13.097886,
+        52.387153
+       ],
+       [
+        13.103187,
+        52.384198
+       ],
+       [
+        13.110678,
+        52.385496
+       ],
+       [
+        13.112869,
+        52.389751
+       ],
+       [
+        13.107567,
+        52.392706
+       ],
+       [
+        13.100075,
+        52.391408
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 468
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-04",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.039544,
+        52.419634
+       ],
+       [
+        13.037358,
+        52.415381
+       ],
+       [
+        13.042663,
+        52.41243
+       ],
+       [
+        13.050155,
+        52.413733
+       ],
+       [
+        13.052342,
+        52.417986
+       ],
+       [
+        13.047036,
+        52.420937
+       ],
+       [
+        13.039544,
+        52.419634
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 423
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-05",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.125663,
+        52.388093
+       ],
+       [
+        13.123471,
+        52.383838
+       ],
+       [
+        13.128772,
+        52.380881
+       ],
+       [
+        13.136264,
+        52.382179
+       ],
+       [
+        13.138456,
+        52.386433
+       ],
+       [
+        13.133156,
+        52.38939
+       ],
+       [
+        13.125663,
+        52.388093
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 411
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-06",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.05546,
+        52.410781
+       ],
+       [
+        13.053273,
+        52.406527
+       ],
+       [
+        13.058577,
+        52.403575
+       ],
+       [
+        13.066068,
+        52.404877
+       ],
+       [
+        13.068256,
+        52.40913
+       ],
+       [
+        13.062952,
+        52.412083
+       ],
+       [
+        13.05546,
+        52.410781
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 394
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-07",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.026746,
+        52.421282
+       ],
+       [
+        13.02456,
+        52.417028
+       ],
+       [
+        13.029866,
+        52.414078
+       ],
+       [
+        13.037358,
+        52.415381
+       ],
+       [
+        13.039544,
+        52.419634
+       ],
+       [
+        13.034238,
+        52.422585
+       ],
+       [
+        13.026746,
+        52.421282
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 392
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-08",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.045781,
+        52.405225
+       ],
+       [
+        13.043595,
+        52.400971
+       ],
+       [
+        13.048899,
+        52.398019
+       ],
+       [
+        13.05639,
+        52.399321
+       ],
+       [
+        13.058577,
+        52.403575
+       ],
+       [
+        13.053273,
+        52.406527
+       ],
+       [
+        13.045781,
+        52.405225
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 387
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-09",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.058577,
+        52.403575
+       ],
+       [
+        13.05639,
+        52.399321
+       ],
+       [
+        13.061693,
+        52.396369
+       ],
+       [
+        13.069184,
+        52.39767
+       ],
+       [
+        13.071372,
+        52.401924
+       ],
+       [
+        13.066068,
+        52.404877
+       ],
+       [
+        13.058577,
+        52.403575
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 375
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-10",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.00115,
+        52.424571
+       ],
+       [
+        12.998966,
+        52.420318
+       ],
+       [
+        13.004273,
+        52.417369
+       ],
+       [
+        13.011763,
+        52.418674
+       ],
+       [
+        13.013948,
+        52.422927
+       ],
+       [
+        13.008641,
+        52.425876
+       ],
+       [
+        13.00115,
+        52.424571
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 323
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-11",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.109758,
+        52.39696
+       ],
+       [
+        13.107567,
+        52.392706
+       ],
+       [
+        13.112869,
+        52.389751
+       ],
+       [
+        13.120361,
+        52.391049
+       ],
+       [
+        13.122553,
+        52.395303
+       ],
+       [
+        13.117251,
+        52.398259
+       ],
+       [
+        13.109758,
+        52.39696
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 282
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-12",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.036424,
+        52.426838
+       ],
+       [
+        13.034238,
+        52.422585
+       ],
+       [
+        13.039544,
+        52.419634
+       ],
+       [
+        13.047036,
+        52.420937
+       ],
+       [
+        13.049223,
+        52.42519
+       ],
+       [
+        13.043917,
+        52.42814
+       ],
+       [
+        13.036424,
+        52.426838
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 260
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-13",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.042663,
+        52.41243
+       ],
+       [
+        13.040477,
+        52.408177
+       ],
+       [
+        13.045781,
+        52.405225
+       ],
+       [
+        13.053273,
+        52.406527
+       ],
+       [
+        13.05546,
+        52.410781
+       ],
+       [
+        13.050155,
+        52.413733
+       ],
+       [
+        13.042663,
+        52.41243
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 229
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-14",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.017692,
+        52.470036
+       ],
+       [
+        13.015506,
+        52.465786
+       ],
+       [
+        13.020815,
+        52.462839
+       ],
+       [
+        13.028312,
+        52.464142
+       ],
+       [
+        13.030499,
+        52.468393
+       ],
+       [
+        13.025189,
+        52.47134
+       ],
+       [
+        13.017692,
+        52.470036
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 166
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-15",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.093849,
+        52.405824
+       ],
+       [
+        13.09166,
+        52.401571
+       ],
+       [
+        13.096962,
+        52.398616
+       ],
+       [
+        13.104455,
+        52.399915
+       ],
+       [
+        13.106646,
+        52.404169
+       ],
+       [
+        13.101343,
+        52.407123
+       ],
+       [
+        13.093849,
+        52.405824
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 135
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-16",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.049223,
+        52.42519
+       ],
+       [
+        13.047036,
+        52.420937
+       ],
+       [
+        13.052342,
+        52.417986
+       ],
+       [
+        13.059835,
+        52.419288
+       ],
+       [
+        13.062022,
+        52.42354
+       ],
+       [
+        13.056717,
+        52.426492
+       ],
+       [
+        13.049223,
+        52.42519
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 132
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-17",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.106646,
+        52.404169
+       ],
+       [
+        13.104455,
+        52.399915
+       ],
+       [
+        13.109758,
+        52.39696
+       ],
+       [
+        13.117251,
+        52.398259
+       ],
+       [
+        13.119442,
+        52.402512
+       ],
+       [
+        13.114139,
+        52.405467
+       ],
+       [
+        13.106646,
+        52.404169
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 126
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-18",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        12.976142,
+        52.482153
+       ],
+       [
+        12.973958,
+        52.477903
+       ],
+       [
+        12.97927,
+        52.474959
+       ],
+       [
+        12.986766,
+        52.476264
+       ],
+       [
+        12.988951,
+        52.480514
+       ],
+       [
+        12.983638,
+        52.483459
+       ],
+       [
+        12.976142,
+        52.482153
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 121
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-19",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.048899,
+        52.398019
+       ],
+       [
+        13.046713,
+        52.393765
+       ],
+       [
+        13.052017,
+        52.390812
+       ],
+       [
+        13.059506,
+        52.392114
+       ],
+       [
+        13.061693,
+        52.396369
+       ],
+       [
+        13.05639,
+        52.399321
+       ],
+       [
+        13.048899,
+        52.398019
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 120
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-20",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.068256,
+        52.40913
+       ],
+       [
+        13.066068,
+        52.404877
+       ],
+       [
+        13.071372,
+        52.401924
+       ],
+       [
+        13.078864,
+        52.403224
+       ],
+       [
+        13.081053,
+        52.407478
+       ],
+       [
+        13.075749,
+        52.410431
+       ],
+       [
+        13.068256,
+        52.40913
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 91
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-21",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.029866,
+        52.414078
+       ],
+       [
+        13.027681,
+        52.409824
+       ],
+       [
+        13.032986,
+        52.406874
+       ],
+       [
+        13.040477,
+        52.408177
+       ],
+       [
+        13.042663,
+        52.41243
+       ],
+       [
+        13.037358,
+        52.415381
+       ],
+       [
+        13.029866,
+        52.414078
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 86
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-22",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.023625,
+        52.428484
+       ],
+       [
+        13.021439,
+        52.424231
+       ],
+       [
+        13.026746,
+        52.421282
+       ],
+       [
+        13.034238,
+        52.422585
+       ],
+       [
+        13.036424,
+        52.426838
+       ],
+       [
+        13.031117,
+        52.429787
+       ],
+       [
+        13.023625,
+        52.428484
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 85
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-23",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.010825,
+        52.430129
+       ],
+       [
+        13.008641,
+        52.425876
+       ],
+       [
+        13.013948,
+        52.422927
+       ],
+       [
+        13.021439,
+        52.424231
+       ],
+       [
+        13.023625,
+        52.428484
+       ],
+       [
+        13.018318,
+        52.431433
+       ],
+       [
+        13.010825,
+        52.430129
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 73
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-24",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.122553,
+        52.395303
+       ],
+       [
+        13.120361,
+        52.391049
+       ],
+       [
+        13.125663,
+        52.388093
+       ],
+       [
+        13.133156,
+        52.38939
+       ],
+       [
+        13.135348,
+        52.393644
+       ],
+       [
+        13.130046,
+        52.3966
+       ],
+       [
+        13.122553,
+        52.395303
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 73
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-25",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.007702,
+        52.43733
+       ],
+       [
+        13.005518,
+        52.433077
+       ],
+       [
+        13.010825,
+        52.430129
+       ],
+       [
+        13.018318,
+        52.431433
+       ],
+       [
+        13.020503,
+        52.435686
+       ],
+       [
+        13.015195,
+        52.438634
+       ],
+       [
+        13.007702,
+        52.43733
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 70
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-26",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        12.998026,
+        52.431772
+       ],
+       [
+        12.995842,
+        52.427519
+       ],
+       [
+        13.00115,
+        52.424571
+       ],
+       [
+        13.008641,
+        52.425876
+       ],
+       [
+        13.010825,
+        52.430129
+       ],
+       [
+        13.005518,
+        52.433077
+       ],
+       [
+        12.998026,
+        52.431772
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 68
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-27",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.11598,
+        52.38254
+       ],
+       [
+        13.113789,
+        52.378286
+       ],
+       [
+        13.11909,
+        52.375329
+       ],
+       [
+        13.126581,
+        52.376627
+       ],
+       [
+        13.128772,
+        52.380881
+       ],
+       [
+        13.123471,
+        52.383838
+       ],
+       [
+        13.11598,
+        52.38254
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 64
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-28",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.077937,
+        52.414684
+       ],
+       [
+        13.075749,
+        52.410431
+       ],
+       [
+        13.081053,
+        52.407478
+       ],
+       [
+        13.088546,
+        52.408778
+       ],
+       [
+        13.090735,
+        52.413031
+       ],
+       [
+        13.085431,
+        52.415984
+       ],
+       [
+        13.077937,
+        52.414684
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 62
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-29",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.052342,
+        52.417986
+       ],
+       [
+        13.050155,
+        52.413733
+       ],
+       [
+        13.05546,
+        52.410781
+       ],
+       [
+        13.062952,
+        52.412083
+       ],
+       [
+        13.06514,
+        52.416336
+       ],
+       [
+        13.059835,
+        52.419288
+       ],
+       [
+        13.052342,
+        52.417986
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 53
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-30",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.001759,
+        52.478874
+       ],
+       [
+        12.999574,
+        52.474624
+       ],
+       [
+        13.004885,
+        52.471679
+       ],
+       [
+        13.012381,
+        52.472983
+       ],
+       [
+        13.014568,
+        52.477233
+       ],
+       [
+        13.009256,
+        52.480179
+       ],
+       [
+        13.001759,
+        52.478874
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 53
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-31",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.10111,
+        52.4729
+       ],
+       [
+        13.098918,
+        52.468651
+       ],
+       [
+        13.104226,
+        52.4657
+       ],
+       [
+        13.111726,
+        52.466998
+       ],
+       [
+        13.113919,
+        52.471247
+       ],
+       [
+        13.108611,
+        52.474199
+       ],
+       [
+        13.10111,
+        52.4729
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 53
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-32",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.013948,
+        52.422927
+       ],
+       [
+        13.011763,
+        52.418674
+       ],
+       [
+        13.01707,
+        52.415724
+       ],
+       [
+        13.02456,
+        52.417028
+       ],
+       [
+        13.026746,
+        52.421282
+       ],
+       [
+        13.021439,
+        52.424231
+       ],
+       [
+        13.013948,
+        52.422927
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 50
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-33",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.087281,
+        52.393063
+       ],
+       [
+        13.085093,
+        52.388808
+       ],
+       [
+        13.090395,
+        52.385854
+       ],
+       [
+        13.097886,
+        52.387153
+       ],
+       [
+        13.100075,
+        52.391408
+       ],
+       [
+        13.094773,
+        52.394362
+       ],
+       [
+        13.087281,
+        52.393063
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 30
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-34",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.01707,
+        52.415724
+       ],
+       [
+        13.014885,
+        52.411471
+       ],
+       [
+        13.020191,
+        52.408521
+       ],
+       [
+        13.027681,
+        52.409824
+       ],
+       [
+        13.029866,
+        52.414078
+       ],
+       [
+        13.02456,
+        52.417028
+       ],
+       [
+        13.01707,
+        52.415724
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 24
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-35",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.06514,
+        52.416336
+       ],
+       [
+        13.062952,
+        52.412083
+       ],
+       [
+        13.068256,
+        52.40913
+       ],
+       [
+        13.075749,
+        52.410431
+       ],
+       [
+        13.077937,
+        52.414684
+       ],
+       [
+        13.072633,
+        52.417637
+       ],
+       [
+        13.06514,
+        52.416336
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 23
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-36",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.112869,
+        52.389751
+       ],
+       [
+        13.110678,
+        52.385496
+       ],
+       [
+        13.11598,
+        52.38254
+       ],
+       [
+        13.123471,
+        52.383838
+       ],
+       [
+        13.125663,
+        52.388093
+       ],
+       [
+        13.120361,
+        52.391049
+       ],
+       [
+        13.112869,
+        52.389751
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 20
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-37",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.128772,
+        52.380881
+       ],
+       [
+        13.126581,
+        52.376627
+       ],
+       [
+        13.131881,
+        52.373669
+       ],
+       [
+        13.139372,
+        52.374966
+       ],
+       [
+        13.141565,
+        52.379221
+       ],
+       [
+        13.136264,
+        52.382179
+       ],
+       [
+        13.128772,
+        52.380881
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 10
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-38",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        12.988951,
+        52.480514
+       ],
+       [
+        12.986766,
+        52.476264
+       ],
+       [
+        12.992077,
+        52.473319
+       ],
+       [
+        12.999574,
+        52.474624
+       ],
+       [
+        13.001759,
+        52.478874
+       ],
+       [
+        12.996447,
+        52.481819
+       ],
+       [
+        12.988951,
+        52.480514
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 9
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-39",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        12.975554,
+        52.427855
+       ],
+       [
+        12.973372,
+        52.423602
+       ],
+       [
+        12.978679,
+        52.420654
+       ],
+       [
+        12.986169,
+        52.42196
+       ],
+       [
+        12.988352,
+        52.426214
+       ],
+       [
+        12.983044,
+        52.429161
+       ],
+       [
+        12.975554,
+        52.427855
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 9
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "retrofit-40",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        13.032986,
+        52.406874
+       ],
+       [
+        13.030801,
+        52.40262
+       ],
+       [
+        13.036105,
+        52.399668
+       ],
+       [
+        13.043595,
+        52.400971
+       ],
+       [
+        13.045781,
+        52.405225
+       ],
+       [
+        13.040477,
+        52.408177
+       ],
+       [
+        13.032986,
+        52.406874
+       ]
+      ]
+     ]
+    },
+    "properties": {
+     "homes_first": 7
+    }
+   }
+  ],
+  "layers": [
+   "wildfire",
+   "land_cover",
+   "tree_height"
+  ],
+  "boundary_ref": "b9bd66a0cd971fbe"
+ },
+ "verified": "2026-12-06T14:20:08+00:00",
+ "data_version": "2026-12-02b",
+ "reply": {
+  "ok": true,
+  "call_id": "3bf49b8f9b5a6391",
+  "data_version": "2026-12-02b",
+  "summary": "read 8 of 40 sites at 3 layers: call again with offset=8 for the rest",
+  "payload": {
+   "next_offset": 8,
+   "sites": [
+    {
+     "area_m2": 659582.58462286,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 177919.80628850448,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 4864.038901143048,
+       "zone_share": 1
+      }
+     },
+     "id": "retrofit-01",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 1020
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.4245204336947456,
+        "grassland": 0.013437123528866649,
+        "tree cover": 0.5620424427763877
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 25,
+       "mean": 13.631034439675446,
+       "min": 4,
+       "p90": 20,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 1
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659541.827141285,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 9942.95424389563,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 218.87810269970188,
+       "zone_share": 0.11851371386212009
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 147408.71316659273,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 3240.092151803437,
+       "zone_share": 1
+      }
+     },
+     "id": "retrofit-02",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 473
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.4433839881393625,
+        "grassland": 0.18244996293550778,
+        "tree cover": 0.3741660489251297
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 22,
+       "mean": 13.447351337627197,
+       "min": 2,
+       "p90": 18,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.7051519644180875,
+        "WUI intermix, forest/shrubland/wetland": 0.2379540400296516,
+        "WUI intermix, grassland": 0.056893995552260934
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659714.374735117,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 29929.880406661287,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 412.2563325998781,
+       "zone_share": 0.13168381058289316
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 181431.88876059753,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 4454.43910166165,
+       "zone_share": 1
+      }
+     },
+     "id": "retrofit-03",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 468
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.5377629506069873,
+        "grassland": 0.0206653692892225,
+        "tree cover": 0.4415716801037902
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 19,
+       "mean": 11.973586150182701,
+       "min": 3,
+       "p90": 15,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 1
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659079.3299720287,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 149934.31973315997,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 3719.8661562875623,
+       "zone_share": 0.9995365220615499
+      }
+     },
+     "id": "retrofit-04",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 423
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.44410456062291437,
+        "cropland": 0.0003707823507601038,
+        "grassland": 0.2992213570634038,
+        "tree cover": 0.2563032999629218
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 24,
+       "mean": 11.181854062623248,
+       "min": 3,
+       "p90": 15,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.42380422691879865,
+        "WUI interface, grassland": 0.5757322951427513,
+        "water": 0.0004634779384501298
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659887.6143074036,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 1812.9805337954658,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 35.397615383422796,
+       "zone_share": 0.013713862120088955
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 136483.26837973547,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 3312.354280682597,
+       "zone_share": 1
+      }
+     },
+     "id": "retrofit-05",
+     "outside_boundary": true,
+     "properties": {
+      "homes_first": 411
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.20283543365455894,
+        "grassland": 0.02622312824314307,
+        "tree cover": 0.770941438102298
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 23,
+       "mean": 15.238941778439122,
+       "min": 6,
+       "p90": 18,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.760470719051149,
+        "WUI intermix, forest/shrubland/wetland": 0.239529280948851
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659267.2251064777,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 2868.0338049933225,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 49.26465232655177,
+       "zone_share": 0.06063415538661227
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 158182.23843813196,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 5355.8085305485,
+       "zone_share": 0.9632857407750788
+      }
+     },
+     "id": "retrofit-06",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 394
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "built-up": 0.4447431856109772,
+        "grassland": 0.10281846838494345,
+        "tree cover": 0.41804190617467085,
+        "water": 0.034396439829408494
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 26,
+       "mean": 15.2340940199442,
+       "min": 3,
+       "p90": 20,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.6962729464120155,
+        "WUI interface, grassland": 0.17652512516224736,
+        "WUI intermix, forest/shrubland/wetland": 0.09048766920081587,
+        "water": 0.03671425922492119
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659081.551346302,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 98811.64281720098,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 1703.6776307761527,
+       "zone_share": 1
+      }
+     },
+     "id": "retrofit-07",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 392
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "bare": 0.0004633490872022982,
+        "built-up": 0.18682235195996663,
+        "cropland": 0.0633861551292744,
+        "grassland": 0.14428690575479566,
+        "tree cover": 0.605041238068761
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 24,
+       "mean": 12.16791012994653,
+       "min": 0,
+       "p90": 16,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.11889537577610972,
+        "WUI interface, grassland": 0.4740987860253915,
+        "WUI intermix, forest/shrubland/wetland": 0.4070058381984987
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": 659348.7292468548,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 212224.7748361747,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 8480.152282912584,
+       "zone_share": 0.9996292863762744
+      }
+     },
+     "id": "retrofit-08",
+     "outside_boundary": false,
+     "properties": {
+      "homes_first": 387
+     },
+     "residents": null,
+     "values": {
+      "land_cover": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "bare": 0.0002780352177942539,
+        "built-up": 0.7232622798887859,
+        "grassland": 0.019555143651529192,
+        "tree cover": 0.2561631139944393,
+        "water": 0.0007414272474513438
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "tree_height": {
+       "km": null,
+       "max": 21,
+       "mean": 13.030603602071372,
+       "min": 3,
+       "p90": 17,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      },
+      "wildfire": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 0.9865616311399444,
+        "WUI interface, grassland": 0.013067655236329936,
+        "water": 0.0003707136237256719
+       },
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    }
+   ],
+   "total_units": {},
+   "units": {
+    "land_cover": "share of the site (0-1) by class",
+    "tree_height": "m",
+    "wildfire": "share of the site (0-1) by class"
+   }
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+    "layer": "sea_level_2100",
+    "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+   },
+   {
+    "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+    "layer": "storm_tide_rp1000",
+    "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+   },
+   {
+    "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+    "layer": "quake_pga",
+    "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+    "layer": "liquefaction",
+    "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+   },
+   {
+    "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+    "layer": "landslide",
+    "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+   },
+   {
+    "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+    "layer": "hot_days",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   },
+   {
+    "dataset_id": "tiff/ghsl_pop_2025_global_100m/ghsl_pop_2025_global_100m.vrt",
+    "layer": "population",
+    "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+   },
+   {
+    "dataset_id": "tiff/ghsl_built_2025_global_100m/ghsl_built_2025_global_100m.vrt",
+    "layer": "built_surface",
+    "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+   },
+   {
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "layer": "land_cover",
+    "licence": "ESA WorldCover 2021 v200, CC BY 4.0"
+   },
+   {
+    "dataset_id": "tiff/eth_canopyheight_2020_global_10m/eth_canopyheight_2020_global_10m.vrt",
+    "layer": "tree_height",
+    "licence": "ETH Zurich global canopy height; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "water_occurrence",
+    "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

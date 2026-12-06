@@ -1,0 +1,58 @@
+{
+ "min_house_m2": {
+  "value": 30,
+  "why": "m\u00b2 of footprint from which a building is a home to retrofit (smaller ones are sheds and garages)"
+ },
+ "retrofit_eur": {
+  "value": 6000,
+  "why": "\u20ac per house: ember-proof mesh on vents, gutter guards, sealed eaves and a 1.5 m gravel strip round the walls (assumption, order of magnitude; most German roofs are already hard roofing under the building codes, so roofs are replaced only where they are not)"
+ },
+ "ember_m": {
+  "value": 100,
+  "why": "m from the forest within which homes go first (as the sprinklers, data/projects/sprinklers_assumptions.json)"
+ },
+ "read_hexes": {
+  "value": 40,
+  "why": "H3 res-8 hexes with the most homes to retrofit, read with read_sites"
+ },
+ "view_km": {
+  "value": 8,
+  "why": "km a smoke camera on a tower above the canopy sees a smoke plume (assumption; automated systems in Brandenburg's forests work at this range or more), line of sight not modelled"
+ },
+ "tower_m": {
+  "value": 40,
+  "why": "m tower height, above the tallest trees"
+ },
+ "detect_min": {
+  "value": 10,
+  "why": "min from ignition to an automated camera alarm (assumption)"
+ },
+ "report_min": {
+  "value": 30,
+  "why": "min from ignition to the first call from the public without cameras (assumption)"
+ },
+ "strip_m": {
+  "value": 30,
+  "why": "m of forest along the sprinkler line thinned of its undergrowth (the home ignition zone's outer ring)"
+ },
+ "understory_share": {
+  "value": 0.1,
+  "why": "share of a forest cell's biomass carbon in undergrowth and dead wood that thinning removes (assumption)"
+ },
+ "graze_per_ha": {
+  "value": 2,
+  "why": "sheep or goats grazing the strip per ha, in turns through the season (assumption)"
+ },
+ "reach_m": {
+  "value": 300,
+  "why": "m from the forest edge within which firefighting water must be (fire-water supply within 300 m, DVGW W 405)"
+ },
+ "fire_m3h": {
+  "value": 96,
+  "why": "m\u00b3/h of firefighting water for 2 h (DVGW W 405, residential areas)"
+ },
+ "supply_h": {
+  "value": 2,
+  "why": "hours the supply must last (DVGW W 405)"
+ }
+}

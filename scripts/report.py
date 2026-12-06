@@ -157,11 +157,13 @@ def project_md(p):
 
 def projects(systems, script="scripts/23_projects.py", assumptions="data/projects/assumptions.json"):
     ps = []
-    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json"):
+    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json", "firesafe.json"):
         p = ROOT / "data/projects" / f
         if p.exists():
             ps += [x for x in json.loads(p.read_text()) if x["system"] in systems]
-    links = lambda xs: " and ".join(f"[{x}]({x})" for x in ([xs] if isinstance(xs, str) else xs))
+    def links(xs):
+        ls = [f"[{x}]({x})" for x in ([xs] if isinstance(xs, str) else xs)]
+        return ", ".join(ls[:-1]) + " and " + ls[-1] if len(ls) > 1 else ls[0]
     head = (f"Every number below comes from a receipt or from a named step in {links(script)}; assumptions are in "
             f"{links(assumptions)}, the full list in [PROJECTS.md](PROJECTS.md).")
     blocks = [head]
@@ -231,7 +233,7 @@ def scorecard():
     today = {h["layer"]: h for h in cc["hazards"]}
     J = d["judged_totals"]
     ps = []
-    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json"):
+    for f in ("projects.json", "resilience.json", "sprinklers.json", "fountains.json", "firesafe.json"):
         if (ROOT / "data/projects" / f).exists():
             ps += json.loads((ROOT / "data/projects" / f).read_text())
 
@@ -285,8 +287,9 @@ def scorecard():
 
 BLOCKS = {"locks": locks, "hazard": hazard, "smart": lambda: projects(["power", "transport", "shade", "shelters"], ("scripts/23_projects.py", "scripts/27_fountains.py"),
                                                    ("data/projects/assumptions.json", "data/projects/fountains_assumptions.json")),
-          "resilience": lambda: projects(["resilience"], ("scripts/25_resilience.py", "scripts/26_sprinklers.py"),
-                                         ("data/projects/resilience_assumptions.json", "data/projects/sprinklers_assumptions.json")), "sustainable": lambda: projects(["green"]), "bonus": bonus}
+          "resilience": lambda: projects(["resilience"], ("scripts/25_resilience.py", "scripts/26_sprinklers.py", "scripts/28_firesafe.py"),
+                                         ("data/projects/resilience_assumptions.json", "data/projects/sprinklers_assumptions.json",
+                                          "data/projects/firesafe_assumptions.json")), "sustainable": lambda: projects(["green"]), "bonus": bonus}
 
 
 def main():
