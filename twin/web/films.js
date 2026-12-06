@@ -121,7 +121,8 @@ function clean(hz) {
   hz.setDesign(false);
   hz.multi = false;
   hz.active = new Set();
-  hz.o.onDrainage({ reset: true });
+  hz.flood = -1;   // no flood: the fluid is told with the reset (one message, so the order holds)
+  hz.o.onDrainage({ reset: true, scenario: -1 });
 }
 
 // ---------- the flood ----------
@@ -146,7 +147,7 @@ async function flood(hz, f) {
     hz.o.onRise({ go: true });
     await f.orbit(35, 5);
   } else hz.o.onRise({ go: true });
-  f.say(`Bank barriers: a wall along every river and lake edge, ${H} m over the land behind`, () => `${fmt(hz.walls.length)} bank edges and ${fmt(hz.gates.length)} gates; the flood gates' mode applies to them (water out, never in)`);
+  f.say(`Bank barriers: a wall along every river and lake edge, ${H} m over the land behind`, () => `${fmt(hz.gates.length)} gates, the walls on the real shore; the flood gates' mode applies to them (water out, never in)`);
   await f.glide(path, { speed: 40, inS: 3 });
   // the flood
   hz.active = new Set(['flood500']);

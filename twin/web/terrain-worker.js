@@ -127,6 +127,7 @@ self.onmessage = async ({ data: d }) => {
       let poly = null;
       try { poly = await loadPolys(j.url, j.gz ?? gz); } catch { }   // gz: false for blob meshes made in the page
       found[j.name] = !!poly;
+      if (j.name === 'water' && poly?.idx.length) { shore = shoreOf(poly); bankWalls = null; if (liveFlood) { gateKey = ''; gatesPosted = ''; sendGates(liveFlood); } }
       if (!poly?.idx.length || (j.name === 'land' && T)) continue;   // land only where there is no DEM
       const p = j.sub && T ? subdivide(poly.xz, poly.idx, T.cell * 4) : poly;
       const m = drape(p, T, 0, j.minY);
@@ -422,26 +423,64 @@ function placeGates(sim) {
   }
   return best.map((b, n) => b || { x: sim.gates[n].x, z: sim.gates[n].z, ux: 1, uz: 0, w: 8 });
 }
-// The bank barriers (flood-sim.js bankBarriers): a wall along each hex edge from the land to a river or
-// lake, up to the crest the fluid uses (barrierH over the land hex's ground); orange where the river
-// spills over it.
-let bankWalls = null;
+// The bank barriers (flood-sim.js bankBarriers): the fluid holds the water at each hex edge from the land
+// to a river or lake, but the hex edges zigzag across the water and the land. On the map the barriers
+// stand on the real shore instead: the outline of the water polygons (water.bin), cut into pieces of
+// SHORE_PIECE m, each piece belonging to the nearest bank edge of its own hex (within SHORE_NEAR m), so
+// it shows that edge's state; up to the crest the fluid uses (barrierH over the land hex's ground),
+// orange where the river spills over it. Before the water polygons are in, the hex edges stand in.
+const SHORE_PIECE = 20, SHORE_NEAR = 120;
+let bankWalls = null, shore = null;
+/** The water polygons' outline: the triangle edges only one triangle has (shared edges cancel, also between polygons). */
+function shoreOf({ xz, idx }) {
+  const seen = new Map(), r = v => Math.round(v * 10);
+  for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+    const u = idx[t + e], v = idx[t + (e + 1) % 3];
+    const a = `${r(xz[2 * u])},${r(xz[2 * u + 1])}`, b = `${r(xz[2 * v])},${r(xz[2 * v + 1])}`;
+    const k = a < b ? a + '|' + b : b + '|' + a;
+    if (seen.has(k)) seen.delete(k); else seen.set(k, [xz[2 * u], xz[2 * u + 1], xz[2 * v], xz[2 * v + 1]]);
+  }
+  const out = [];
+  for (const [ax, az, bx, bz] of seen.values()) {
+    const len = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(len / SHORE_PIECE));
+    for (let s = 0; s < n; s++) out.push([ax + (bx - ax) * s / n, az + (bz - az) * s / n, ax + (bx - ax) * (s + 1) / n, az + (bz - az) * (s + 1) / n]);
+  }
+  return out;
+}
+/** The hex edge of bank edge k: its two shared corners, or null. */
+function bankEdgeLine(sim, { i, j }) {
+  const { corners } = sim.h, near = (m, p) => Math.hypot(corners[i * 12 + 2 * m] - corners[j * 12 + 2 * p], corners[i * 12 + 2 * m + 1] - corners[j * 12 + 2 * p + 1]) < 1;
+  const shared = [];
+  for (let m = 0; m < 6; m++) for (let p = 0; p < 6; p++) if (near(m, p)) shared.push([corners[i * 12 + 2 * m], corners[i * 12 + 2 * m + 1]]);
+  return shared.length >= 2 ? { a: shared[0], b: shared[1] } : null;
+}
+const segDist = (x, z, [ax, az], [bx, bz]) => {
+  const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz, s = l2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)) : 0;
+  return Math.hypot(x - ax - s * dx, z - az - s * dz);
+};
+/** The walls on the map: [{ k (bank edge), a: [x, z], b: [x, z] }]. */
 function wallsOf(sim) {
   if (bankWalls) return bankWalls;
-  const { corners } = sim.h, near = (k, m, q, p) => Math.hypot(corners[k * 12 + 2 * m] - corners[q * 12 + 2 * p], corners[k * 12 + 2 * m + 1] - corners[q * 12 + 2 * p + 1]) < 1;
-  return bankWalls = sim.bankEdges().map(({ i, j }) => {
-    const shared = [];
-    for (let m = 0; m < 6; m++) for (let p = 0; p < 6; p++) if (near(i, m, j, p)) shared.push([corners[i * 12 + 2 * m], corners[i * 12 + 2 * m + 1]]);
-    return shared.length >= 2 ? { a: shared[0], b: shared[1] } : null;
-  });
+  const bank = sim.bankEdges(), lines = bank.map(e => bankEdgeLine(sim, e));
+  if (!shore || !locate) return lines.map((l, k) => l && { k, ...l }).filter(Boolean);   // not cached: the shore comes later
+  const byHex = new Map();
+  bank.forEach((e, k) => { for (const h of [e.i, e.j]) (byHex.get(h) || byHex.set(h, []).get(h)).push(k); });
+  const out = [];
+  for (const [ax, az, bx, bz] of shore) {
+    const x = (ax + bx) / 2, z = (az + bz) / 2, list = byHex.get(locate(x, z));
+    if (!list) continue;
+    let best = -1, bd = SHORE_NEAR;
+    for (const k of list) { const l = lines[k]; if (!l) continue; const d = segDist(x, z, l.a, l.b); if (d < bd) { bd = d; best = k; } }
+    if (best >= 0) out.push({ k: best, a: [ax, az], b: [bx, bz] });
+  }
+  return bankWalls = out;
 }
 function bankMeshes(sim) {
   const hold = new Builder(), over = new Builder(), f = riseFactor();
   if (sim.bankBarriers && f > 0) {
     const walls = wallsOf(sim), bank = sim.bankEdges(), ground = (x, z) => { const y = T?.sample(x, z, true); return Number.isFinite(y) ? y : NaN; };
-    walls.forEach((w, k) => {
-      if (!w) return;
-      const [ax, az] = w.a, [bx, bz] = w.b, len = Math.hypot(bx - ax, bz - az);
+    walls.forEach(w => {
+      const k = w.k, [ax, az] = w.a, [bx, bz] = w.b, len = Math.hypot(bx - ax, bz - az);
       const ga = ground(ax, az), gb = ground(bx, bz);
       if (!(len > 0) || Number.isNaN(ga) || Number.isNaN(gb)) return;
       const y0 = Math.min(ga, gb) - 0.3, top = Math.max(sim.b[bank[k].i] + sim.barrierH, Math.max(ga, gb) + 0.3);
@@ -462,7 +501,7 @@ function sendGates(sim) {
   // where they are, for the panel's "fly to a gate" and the films (the bank barriers' midpoints too)
   if (placesKey !== gatesPosted) {
     gatesPosted = placesKey;
-    const walls = sim.bankBarriers ? wallsOf(sim).filter(Boolean).map(w => withY((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) : [];
+    const walls = sim.bankBarriers ? wallsOf(sim).filter((w, n) => n % 3 === 0).map(w => withY((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) : [];
     postMessage({ op: 'gates', list: gatePlaces.map((g, n) => [g.x, g.z, sim.gateOpen[n], groundY(g.x, g.z)]), walls });
   }
   const open = new Builder(), shut = new Builder();
@@ -663,6 +702,8 @@ async function setDrainage(d) {
   // barriers and gates change where the water can go: the flood runs again from the start, so
   // their effect shows (the residual water rule alone changes the running fluid)
   if (d.barriers !== undefined || d.barrierH !== undefined || d.gates !== undefined || d.reset) {
+    // a clean city (the films): no flood on, nothing on the land, and the locks hold the channels
+    if (d.scenario !== undefined) { sim.setScenario(d.scenario); baseSim?.setScenario(d.scenario); }
     sim.reset();
     if (sim.pump > 0) sim.pumpBusy = true;   // the pumps fill the channels again
     floodRun++;
