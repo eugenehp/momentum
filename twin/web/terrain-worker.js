@@ -3,19 +3,28 @@
 // straight to the render worker when there is a port to it (gfx.js worker mode), else back to the
 // page. The page keeps only the tile list and which tiles are in (for its level-of-detail choice).
 //
-//   { op: 'init', meta?, dir, version, gz }      meta: terrain.json, or none (polygons only)
+//   { op: 'init', meta?, dir, version, gz, imagery? }  meta: terrain.json, or none (polygons only);
+//                                                 imagery: basemap.json's (pipeline basemap)
 //   { op: 'fetch', order }                        -> { op: 'tile', k } per tile, then { op: 'all' }
-//   { op: 'mesh', k, step, id }                   -> { op: 'mesh', id, k, step, empty, spec? }
+//   { op: 'mesh', k, step, id, sat?, node?, texNode?, hidden? } -> { op: 'mesh', id, k, step, empty, spec? }
+//                                                 node: a quadtree node of tile k ({ id, i0, j0, nx, nz }
+//                                                 in grid cells; default the whole tile, id = k).
+//                                                 sat: textured with texNode's image ('tex:<id>'; default
+//                                                 node's own), which covers node: uv into its part
+//   { op: 'imagery', id, k, level } / { op: 'imagery', id, node, px }
+//                                                 -> the image to the renderer (setTexture), then
+//                                                 { op: 'imagery', id, ok }: a level of the tile's
+//                                                 own images, or `node` fetched from the WMS at px
 //   { op: 'polys', jobs: [{ name, url, minY, sub, mat, id }] } -> { op: 'polys', found, ms, specs? }
 //   { op: 'port', port }
 
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
-import { setDataVersion } from './dataurl.js';
+import { setDataVersion, dataUrl } from './dataurl.js';
 
-let T = null, port = null, gz = false;
+let T = null, port = null, gz = false, imagery = null, dir = '';
 const PART_VERTS = 100000;
 
-const buffersOf = spec => (spec.parts || [spec]).flatMap(q => [q.pos.buffer, q.nrm.buffer, q.idx.buffer]);
+const buffersOf = spec => (spec.parts || [spec]).flatMap(q => [q.pos, q.nrm, q.idx, q.uv]).filter(Boolean).map(a => a.buffer);
 /** Hand a finished mesh to the renderer: straight to the render worker, or back to the page. */
 function send(id, spec, reply) {
   if (port) { port.postMessage({ op: 'addMesh', args: [id, spec] }, buffersOf(spec)); postMessage(reply); }
@@ -25,7 +34,7 @@ function send(id, spec, reply) {
 self.onmessage = async ({ data: d }) => {
   if (d.op === 'port') { port = d.port; return; }
   if (d.op === 'init') {
-    setDataVersion(d.version); gz = d.gz;
+    setDataVersion(d.version); gz = d.gz; imagery = d.imagery || null; dir = d.dir;
     if (d.meta) {
       T = new Terrain(d.meta, new Uint16Array(d.meta.nx * d.meta.nz).fill(d.meta.nodata));
       T.dir = d.dir; T.gz = gz;
@@ -35,10 +44,36 @@ self.onmessage = async ({ data: d }) => {
   }
   if (d.op === 'fetch') { await T.fetchTiles(d.order); postMessage({ op: 'all' }); return; }
   if (d.op === 'mesh') {
-    const m = T.tileMesh(T.meta.tiles[d.k], d.step);
+    const m = T.tileMesh(d.node || T.meta.tiles[d.k], d.step);
     if (!m.idx.length) { postMessage({ op: 'mesh', id: d.id, k: d.k, step: d.step, empty: true }); return; }
-    send(d.id, { mat: 'terrain', pos: m.pos, nrm: m.nrm, idx: m.idx, position: [m.origin[0], 0, m.origin[1]] },
+    const sat = d.sat && imagery?.tiles[d.k];
+    const n = d.node, tn = d.texNode;
+    if (sat && n && tn && tn.id !== n.id) {
+      const su = (n.nx - 1) / (tn.nx - 1), sv = (n.nz - 1) / (tn.nz - 1), ou = (n.i0 - tn.i0) / (tn.nx - 1), ov = (n.j0 - tn.j0) / (tn.nz - 1);
+      for (let i = 0; i < m.uv.length; i += 2) { m.uv[i] = ou + m.uv[i] * su; m.uv[i + 1] = ov + m.uv[i + 1] * sv; }
+    }
+    send(d.id, { mat: sat ? `tex:${tn?.id ?? n?.id ?? d.k}` : 'terrain', pos: m.pos, nrm: m.nrm, idx: m.idx, uv: sat ? m.uv : undefined, position: [m.origin[0], 0, m.origin[1]], hidden: !!d.hidden },
       { op: 'mesh', id: d.id, k: d.k, step: d.step });
+    return;
+  }
+  if (d.op === 'imagery') {
+    let ok = false;
+    try {
+      const r = await fetch(d.node ? wmsUrl(d.node, d.px) : dataUrl(dir + imagery.tiles[d.k][d.level].file));
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const bmp = await createImageBitmap(await r.blob());
+      const c = new OffscreenCanvas(bmp.width, bmp.height), g = c.getContext('2d');
+      g.drawImage(bmp, 0, 0);
+      bmp.close();
+      // row 0 is the tile's northern edge, which is uv v = 0 (terrain.js tileMesh)
+      const px = new Uint8Array(g.getImageData(0, 0, c.width, c.height).data.buffer);
+      hillshade(px, c.width, c.height, d.node || T.meta.tiles[d.k]);
+      const args = [String(d.id), c.width, c.height, px];
+      if (port) port.postMessage({ op: 'setTexture', args }, [px.buffer]);
+      else postMessage({ op: 'texture', args }, [px.buffer]);
+      ok = true;
+    } catch { /* the tile keeps what it had */ }
+    postMessage({ op: 'imagery', id: d.id, ok });
     return;
   }
   if (d.op === 'polys') {
@@ -55,6 +90,43 @@ self.onmessage = async ({ data: d }) => {
     postMessage({ op: 'polys', found, ms: performance.now() - t0 });
   }
 };
+
+// The photos are drawn unlit (render-core.js), so hills would look flat: shade them from the
+// terrain, as the Map ground is (GROUND_FRAGMENT's light and strength), relief a little steeper.
+const SHADE = 0.6, SHADE_Z = 1.6, LIGHT = (l => l.map(v => v / Math.hypot(...l)))([-0.55, 0.75, 0.62]);
+/** Multiply an RGBA image covering grid rect n ({ i0, j0, nx, nz }) by the terrain's hillshade. */
+function hillshade(px, W, H, n) {
+  const C = T.cell, at = (i, j) => { const h = T.at(i, j); return Number.isNaN(h) ? null : h; };
+  const flat = Math.min(1.15, 0.55 + 0.6 * LIGHT[1]);
+  const S = new Float32Array(n.nx * n.nz);
+  for (let b = 0; b < n.nz; b++) for (let a = 0; a < n.nx; a++) {
+    const i = n.i0 + a, j = n.j0 + b, h = at(i, j) ?? 0;
+    const hx = ((at(i + 1, j) ?? h) - (at(i - 1, j) ?? h)) * SHADE_Z, hz = ((at(i, j + 1) ?? h) - (at(i, j - 1) ?? h)) * SHADE_Z;
+    const l = Math.hypot(hx, 2 * C, hz);
+    const s = (-hx * LIGHT[0] + 2 * C * LIGHT[1] - hz * LIGHT[2]) / l;
+    S[b * n.nx + a] = 1 - SHADE + SHADE * Math.min(1.15, Math.max(0, 0.55 + 0.6 * s)) / flat;
+  }
+  for (let y = 0; y < H; y++) {
+    const fj = (y + 0.5) / H * (n.nz - 1), j = Math.min(n.nz - 2, fj | 0), v = fj - j;
+    for (let x = 0; x < W; x++) {
+      const fi = (x + 0.5) / W * (n.nx - 1), i = Math.min(n.nx - 2, fi | 0), u = fi - i, k = j * n.nx + i;
+      const f = (S[k] * (1 - u) + S[k + 1] * u) * (1 - v) + (S[k + n.nx] * (1 - u) + S[k + n.nx + 1] * u) * v;
+      const o = (y * W + x) * 4;
+      px[o] = Math.min(255, px[o] * f); px[o + 1] = Math.min(255, px[o + 1] * f); px[o + 2] = Math.min(255, px[o + 2] * f);
+    }
+  }
+}
+
+/** WMS GetMap for a quadtree node: its vertices' extent, north-up, the long side `px` pixels. */
+function wmsUrl(n, px) {
+  const w = imagery.wms, C = T.cell;
+  const x0 = T.x0 + n.i0 * C, z0 = T.z0 + n.j0 * C, x1 = x0 + (n.nx - 1) * C, z1 = z0 + (n.nz - 1) * C;
+  const lon = x => w.lon0 + x * w.lonPerM, lat = z => w.lat0 - z * w.latPerM;
+  const s = px / Math.max(x1 - x0, z1 - z0);
+  const W = Math.max(1, Math.round((x1 - x0) * s)), H = Math.max(1, Math.round((z1 - z0) * s));
+  return `${w.url}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${w.layer}&STYLES=&CRS=EPSG:4326` +
+    `&BBOX=${lat(z1)},${lon(x0)},${lat(z0)},${lon(x1)}&WIDTH=${W}&HEIGHT=${H}&FORMAT=image/jpeg`;
+}
 
 /**
  * An indexed mesh in pieces of at most PART_VERTS vertices (triangles in order, each piece with

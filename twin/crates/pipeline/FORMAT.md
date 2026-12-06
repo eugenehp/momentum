@@ -228,6 +228,33 @@ Draw at y ≈ terrain height (or flat at 0 without terrain): land under water un
 Cambridge, Solano), otherwise the lowest DEM sample under the footprint, so buildings sit on
 (or slightly into) the terrain mesh.
 
+## Basemap (`pipeline <city> basemap`)
+
+For the Map / Satellite / Hybrid switch. Only cities listed in `basemap.rs` (`BASEMAPS`); needs
+`ground` first. Potsdam: DOP20c aerial imagery from LGB Brandenburg (WMS
+`isk.geobasis-bb.de/mapproxy/dop20c`, dl-de/by-2-0, credit "© GeoBasis-DE/LGB" and, for the Berlin
+part of the bbox, "© Geoportal Berlin"); streets from OpenStreetMap via Overpass (ODbL), cached in
+`cache/<city>/osm_roads.json`.
+
+### basemap.json
+
+- `imagery.levels`: level names, coarse to fine (`lo` 256 px, `hi` 1024 px on a tile's long side).
+- `imagery.tiles[k]`: per level `{ file, w, h }` for terrain tile `k` (same order as
+  `terrain.json` `tiles`). The image covers the tile's vertices exactly: pixel row 0 is the
+  northern edge (`z0 + j0·cell`), column 0 the western edge, so a vertex at `(lx, lz)` in the
+  tile has uv `(lx / ((nx-1)·cell), lz / ((nz-1)·cell))`.
+- `imagery.wms`: `{ url, layer, lon0, lat0, lonPerM, latPerM }`: the WMS the browser asks for
+  sharper images near the camera (EPSG:4326, WMS 1.3.0), and the city frame's linear lon/lat per
+  metre (`lon = lon0 + x·lonPerM`, `lat = lat0 − z·latPerM`) for its bboxes.
+- `roads[]`: `{ class, file, halfWidth, km }` for `major` (motorway to secondary), `minor`
+  (tertiary, residential, service, …) and `paths` (footway, cycleway, track, …). Tunnels are left out.
+- `attribution`: the text to show while imagery or streets are on.
+
+### imagery/<level>/t_<ti>_<tj>.jpg, roads_<class>.bin
+
+JPEGs as the WMS sent them. The roads are SFL1 triangle meshes like `land.bin`: ribbons
+`halfWidth` wide (service roads 0.7×) along centrelines simplified to 1 m, mitred at bends.
+
 ## Serving (`pipeline <city> compress`)
 
 - **Compressed copies:** `compress` writes `<file>.br` (brotli 11) and `<file>.gz` (gzip 9) next to every `.bin` and `.json`. The API server (`api` crate) sends them as they are.

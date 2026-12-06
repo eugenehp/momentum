@@ -7,12 +7,14 @@
 //   state({ cam, uniforms, ground, shadow, waterY })   per frame, only what changed
 //   setStorage(slot, data) / setStorageRange(slot, offset, data)
 //   addMesh(id, spec) / removeMesh(id) / setVisible(id, on)
+//   setTexture(id, w, h, rgba) / dropTexture(id)       imagery for meshes with mat 'tex:<id>'
 //   attrsRuns(runs)                                    storage-0 runs [offset, Float32Array]
 //   setBackground(rgb) / resize(w, h, aspect)
 //   render()                                           inline mode: the page's frame loop calls it
 //
 // Mesh spec: { mat: 'building' | ground material name, pos, uv?, nrm?, idx, position?: [x, y, z],
-// castShadow? }. Ground materials are created by name in init (`ground: { name: shade-uniforms }`).
+// castShadow? }. Ground materials are created by name in init (`ground: { name: shade-uniforms }`);
+// 'tex:<id>' is an unlit textured material, made on first use, its image set by setTexture.
 
 import { U, UNIFORM_FLOATS, BUILDING_VERTEX, BUILDING_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX } from './shaders.js';
 
@@ -122,6 +124,27 @@ export class RenderCore {
     if (s.waterY !== undefined) { const w = this.meshes.get('water'); if (w) w[0].position.y = s.waterY; }
   }
 
+  // Aerial imagery (pipeline basemap): one unlit textured material per terrain tile. The photo is
+  // already lit by the sun it was taken in, so the shaders' hillshade would light it twice.
+  _texMat(id) {
+    return this.mats[`tex:${id}`] ||= this._texMaterial(new this.THREE.DataTexture(new Uint8Array([138, 143, 128, 255]), 1, 1, 'srgb'));
+  }
+  _texMaterial(map) { return new this.THREE.MeshBasicMaterial({ map, side: this.THREE.DoubleSide }); }
+  /**
+   * Set the image of 'tex:<id>' (a coarse one first, a finer one later). A mesh keeps the material
+   * it was made with (threers copies it into the mesh), so this makes a new material: the tile's
+   * meshes take it when they are next added.
+   */
+  setTexture(id, w, h, rgba) {
+    this.mats[`tex:${id}`] = this._texMaterial(new this.THREE.DataTexture(rgba, w, h, 'srgb'));
+  }
+  /** Forget 'tex:<id>' (its meshes are removed first). */
+  dropTexture(id) {
+    const m = this.mats[`tex:${id}`];
+    delete this.mats[`tex:${id}`];
+    try { m?.map?._w?.free?.(); m?._w?.free?.(); } catch { }
+  }
+
   setStorage(slot, data) { this.buildingMat.setStorage(slot, data); }
   setStorageRange(slot, offset, data) { this.buildingMat.setStorageRange(slot, offset, data); }
   attrsRuns(runs) { for (const [off, run] of runs) this.buildingMat.setStorageRange(0, off, run); }
@@ -134,8 +157,16 @@ export class RenderCore {
   // a burst of packs arriving together would otherwise stall one frame for all of them.
   // A mesh may come in pieces (`parts`, from worker.js): they are added a few a frame, under
   // UPLOAD_VERTS vertices, because the GPU buffers are made on a mesh's first draw.
+  // Terrain tiles go first, in order, a newer one replacing a waiting one of the same id: the page
+  // hides the ground they replace soon after it hands them over.
   addMesh(id, m) {
-    const q = (this.pending ||= []);
+    let q = (this.pending ||= []);
+    if (id.startsWith('terrain:')) {
+      q = this.pending = q.filter(e => e[0] !== id);
+      const at = q.findIndex(e => !e[0].startsWith('terrain:'));
+      q.splice(at < 0 ? q.length : at, 0, [id, m]);
+      return;
+    }
     if (!m.parts) { q.push([id, m]); return; }
     const { parts, ...rest } = m;
     parts.forEach((pt, i) => q.push([id, { ...rest, ...pt, part: i }]));
@@ -147,7 +178,7 @@ export class RenderCore {
     if (m.uv) g.setAttribute('uv', new T.BufferAttribute(m.uv, 2));
     if (m.nrm) g.setAttribute('normal', new T.BufferAttribute(m.nrm, 3));
     g.setIndex(new T.BufferAttribute(m.idx, 1));
-    const mesh = new T.Mesh(g, this.mats[m.mat]);
+    const mesh = new T.Mesh(g, this.mats[m.mat] ?? (m.mat.startsWith('tex:') ? this._texMat(m.mat.slice(4)) : undefined));
     if (m.position) mesh.position.set(m.position[0], m.position[1], m.position[2]);
     mesh.castShadow = !!m.castShadow && this.o.shadows;
     if (m.hidden) mesh.visible = false;
