@@ -114,8 +114,17 @@ steps = {
     "fire_again": setup(FLOOD, design=True) + [{"start": True}, fly(WIDE, 5.3), {"wait": 0.2},
                                                ev("window.__fx.set(['wildfire'])"), {"wait": 5.1}],
     # insert: the app itself, a building card with its receipts (UI left on)
-    "proof": setup(None, design=True, clean=False) + [{"move": [1100, 300]}, {"start": True}, {"wait": 0.3},
-                                                      {"click": [760, 420]}, {"wait": 3.9}],
+    "proof": setup({"x": -900, "z": -700, "distance": 1800, "azimuth": 35, "elevation": 48}, design=True, clean=False)
+             + [{"start": True}, {"wait": 0.3},
+                # find a building near the middle of the view, glide the pointer to it, pin its card and open the fold
+                ev("(() => { const c = window.__city, cur = document.getElementById('__hv_cur'); let hit = null; "
+                   "for (let r = 0; r < 400 && !hit; r += 20) for (let a = 0; a < 6.28 && !hit; a += 0.5) { "
+                   "const x = 1000 + r * Math.cos(a), y = 450 + r * Math.sin(a), h = c.pickAt(x, y); if (h && h.gid >= 0) hit = [h.gid, x, y]; } "
+                   "if (!hit) return; cur.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)'; "
+                   "cur.style.transform = `translate(${hit[1] - 4}px,${hit[2] - 2}px)`; "
+                   "setTimeout(() => c.select(hit[0], hit[1], hit[2]), 900); "
+                   "setTimeout(() => document.querySelector('#card details')?.setAttribute('open', ''), 1900); })()"),
+                {"wait": 4.4}],
     # both worst cases at once on the redesign, camera climbs away, dips to the team card's dark ground
     "finale": setup(WIDE, design=True) + [{"start": True}, ev("window.__fx.set(['flood500', 'wildfire'])"), fly(END, 4.9),
                                           {"wait": 3.8}, ev("window.__fx.fade(1, 0.7)"), {"wait": 0.9}],
@@ -139,9 +148,9 @@ v["beats"] = [
     clip("wildfire", "Today: *201,632* live where forest meets city.", "flood clears, fire starts in the forests; camera rises to show its reach", 4.5),
     clip("redesign", "2031: *79,679* people move to safe ground.", "same wide shot: flood-plain and forest homes sink, 14 quarters rise near rail; glide south", 6.5),
     clip("green", "*3,122 ha* of flood plain turns wetland.", "long hop back to the river, lands on the new wetland", 3.5),
-    clip("flood_again", "Same flood: *32,484 → 10* people.", "same worst flood, ends on the exact framing of the first flood shot", 5.5),
-    clip("fire_again", "Same fire: *80,273* fewer in the zone.", "same fire, same rising move as the first fire shot", 5),
-    clip("proof", "Every number carries its *receipt*.", "the app's own panel: click a building, card with every PangeAI value and receipt", 4),
+    clip("flood_again", "Same flood: *32,484 → 0* people.", "same worst flood, ends on the exact framing of the first flood shot", 5.5),
+    clip("fire_again", "Same fire: *80,464* fewer in the zone.", "same fire, same rising move as the first fire shot", 5),
+    clip("proof", "Every building opens to its *PangeAI data*.", "the app's own panel: click a building, card with every PangeAI value and receipt", 4),
     clip("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4.5),
     {"id": "team", "kind": "team", "dur": 3.5},
 ]

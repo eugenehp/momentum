@@ -1,0 +1,1039 @@
+{
+ "tool": "read_sites",
+ "args": {
+  "sites_ref": "b49d3f761dceffdb",
+  "layers": [
+   "flood_river",
+   "wildfire",
+   "hot_days"
+  ],
+  "boundary_ref": "b9bd66a0cd971fbe",
+  "offset": 42
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "d77ab98a2b935e2b",
+  "data_version": "2026-12-02b",
+  "summary": "read 8 of 180 sites at 3 layers: call again with offset=50 for the rest",
+  "payload": {
+   "sites": [
+    {
+     "id": "stay-16-03",
+     "properties": {
+      "built_m2": 148485.1,
+      "kind": "staying city",
+      "residents": 2736.3
+     },
+     "outside_boundary": false,
+     "area_m2": 405312.9989620745,
+     "residents": 2736.3,
+     "built_m2": 148485.1,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "WUI interface, forest/shrubland/wetland": 1
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 2825.2681770443346,
+       "built_m2_in_zone": 151911.2210451215,
+       "zone_share": 1,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-17-03",
+     "properties": {
+      "built_m2": 117664.7,
+      "kind": "staying city",
+      "residents": 3268.4
+     },
+     "outside_boundary": true,
+     "area_m2": 568459.2676631192,
+     "residents": 3268.4,
+     "built_m2": 117664.7,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "WUI intermix, forest/shrubland/wetland": 0.21739599051519723,
+        "WUI interface, forest/shrubland/wetland": 0.7826040094848028
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 3131.2296533859426,
+       "built_m2_in_zone": 112909.92764665771,
+       "zone_share": 1,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-07-04",
+     "properties": {
+      "built_m2": 684.2,
+      "kind": "staying city",
+      "residents": 5.9
+     },
+     "outside_boundary": false,
+     "area_m2": 947178.8666466428,
+     "residents": 5.9,
+     "built_m2": 684.2,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "non-WUI wildland, forest/shrubland/wetland": 1
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.067418098449707,
+       "mean": 10.080039933819137,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-08-04",
+     "properties": {
+      "built_m2": 34013.9,
+      "kind": "staying city",
+      "residents": 448.5
+     },
+     "outside_boundary": false,
+     "area_m2": 436235.36461610347,
+     "residents": 448.5,
+     "built_m2": 34013.9,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "WUI intermix, forest/shrubland/wetland": 0.3929119575833682,
+        "WUI interface, forest/shrubland/wetland": 0.26119715362076185,
+        "non-WUI wildland, forest/shrubland/wetland": 0.34589088879586993
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.11714458465576,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 430.42800998411303,
+       "built_m2_in_zone": 32511.919368085804,
+       "zone_share": 0.6541091112041301,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-09-04",
+     "properties": {
+      "built_m2": 44462.6,
+      "kind": "staying city",
+      "residents": 578.1
+     },
+     "outside_boundary": false,
+     "area_m2": 313168.9279345572,
+     "residents": 578.1,
+     "built_m2": 44462.6,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 1.9274102905919972,
+       "max": 4.986000061035156,
+       "p90": 4.986000061035156,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "water": 0.43228962818003913,
+        "WUI intermix, forest/shrubland/wetland": 0.014090019569471625,
+        "WUI interface, forest/shrubland/wetland": 0.5536203522504892
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 608.199818651646,
+       "built_m2_in_zone": 46207.307315931765,
+       "zone_share": 0.5677103718199609,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-10-04",
+     "properties": {
+      "built_m2": 5110.9,
+      "kind": "staying city",
+      "residents": 22.8
+     },
+     "outside_boundary": false,
+     "area_m2": 139506.14965883642,
+     "residents": 22.8,
+     "built_m2": 5110.9,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 3.2507003850869474,
+       "max": 4.986000061035156,
+       "p90": 4.986000061035156,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "water": 0.6933567971843378,
+        "WUI intermix, forest/shrubland/wetland": 0.13902331720193578,
+        "WUI interface, forest/shrubland/wetland": 0.16761988561372634
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 21.161963682450114,
+       "built_m2_in_zone": 4743.14778457264,
+       "zone_share": 0.3066432028156621,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-12-04",
+     "properties": {
+      "built_m2": 1023.7,
+      "kind": "staying city",
+      "residents": 14.7
+     },
+     "outside_boundary": false,
+     "area_m2": 179930.9526012987,
+     "residents": 14.7,
+     "built_m2": 1023.7,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "WUI intermix, forest/shrubland/wetland": 1
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 1.319833952120975,
+       "built_m2_in_zone": 84.30616897635697,
+       "zone_share": 1,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    },
+    {
+     "id": "stay-13-04",
+     "properties": {
+      "built_m2": 30633.4,
+      "kind": "staying city",
+      "residents": 408.4
+     },
+     "outside_boundary": false,
+     "area_m2": 133821.8314337507,
+     "residents": 408.4,
+     "built_m2": 30633.4,
+     "values": {
+      "flood_river": {
+       "value": null,
+       "min": 0,
+       "mean": 0,
+       "max": 0,
+       "p90": 0,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "wildfire": {
+       "value": null,
+       "min": null,
+       "mean": null,
+       "max": null,
+       "p90": null,
+       "shares": {
+        "WUI intermix, forest/shrubland/wetland": 0.0683371298405467,
+        "WUI interface, forest/shrubland/wetland": 0.9316628701594533
+       },
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      },
+      "hot_days": {
+       "value": null,
+       "min": 10.117144584655762,
+       "mean": 10.117144584655762,
+       "max": 10.117144584655762,
+       "p90": 10.117144584655762,
+       "shares": null,
+       "station_km": null,
+       "km": null,
+       "suspect": [],
+       "reason": null
+      }
+     },
+     "exposure": {
+      "flood_river": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "flood_coast": {
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "built_m2_in_zone": null,
+       "zone_share": null,
+       "approx": false
+      },
+      "quake_pga": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "liquefaction": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "landslide": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      },
+      "wildfire": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 392.4724605588017,
+       "built_m2_in_zone": 29386.9123324346,
+       "zone_share": 1,
+       "approx": false
+      },
+      "hot_days": {
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "built_m2_in_zone": 0,
+       "zone_share": 0,
+       "approx": false
+      }
+     }
+    }
+   ],
+   "next_offset": 50,
+   "units": {
+    "flood_river": "m",
+    "wildfire": "share of the site (0-1) by class",
+    "hot_days": "days per year"
+   },
+   "total_units": {}
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "layer": "flood_river",
+    "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "layer": "flood_river",
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "layer": "flood_coast",
+    "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "layer": "flood_coast",
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "layer": "flood_coast",
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "layer": "sea_level_2100",
+    "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+    "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+   },
+   {
+    "layer": "storm_tide_rp1000",
+    "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+    "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+   },
+   {
+    "layer": "quake_pga",
+    "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+    "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "layer": "liquefaction",
+    "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+    "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+   },
+   {
+    "layer": "landslide",
+    "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+    "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "wildfire",
+    "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "layer": "hot_days",
+    "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   },
+   {
+    "layer": "population",
+    "dataset_id": "tiff/ghsl_pop_2025_global_100m/ghsl_pop_2025_global_100m.vrt",
+    "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+   },
+   {
+    "layer": "built_surface",
+    "dataset_id": "tiff/ghsl_built_2025_global_100m/ghsl_built_2025_global_100m.vrt",
+    "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+   },
+   {
+    "layer": "water_occurrence",
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

@@ -118,6 +118,12 @@ cmd_projects() { "$(sci_python)" -I "$ROOT/scripts/23_projects.py" "$@" && std s
 ## model       bonus model: Sentinel-2 -> model/finds.geojson (model/train.py)
 cmd_model() { sci model/train.py "$@"; }
 
+## sentinel    pull a Sentinel-2 scene (find_scenes, logged) into data/raw/scenes and the twin: [--year Y | --start D --end D] [--list]
+cmd_sentinel() { sci model/sentinel.py "$@"; }
+
+## twinlayers  rebuild the twin's Sentinel-2, land cover, model and PangeAI grid layers (model/twin_layers.py, no calls)
+cmd_twinlayers() { sci model/twin_layers.py "$@"; }
+
 # ------------------------------------------------------------------ the submission
 ## report      write the README's results from the verified receipts; --check only compares
 cmd_report() { std scripts/report.py "$@"; }
@@ -137,6 +143,16 @@ cmd_film() {
   rm -f "$ROOT/film/$FILM.zip"
   (cd "$(dirname "$cut")" && zip -q -j "$ROOT/film/$FILM.zip" "$(basename "$cut")")
   echo "==> film/$FILM.zip ($(basename "$cut"))"
+}
+
+## site        build the static site as Vercel does (twin/build_site.py -> public/) and serve it
+cmd_site() {
+  need python3
+  python3 -I "$TWIN/build_site.py" --out "$ROOT/public"
+  claim_port
+  echo "==> static site on $URL  (Ctrl-C to stop)"
+  open_later
+  cd "$ROOT/public" && exec python3 -m http.server "$PORT"
 }
 
 ## help        this list

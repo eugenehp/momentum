@@ -13,14 +13,14 @@
   "density_actual_per_ha": 250.0,
   "vacated_hexes": {
     "flood": 5617,
-    "forest": 1803
+    "forest": 1800
   },
   "vacated_ha": {
     "flood_plain_to_wetland": 3121.8,
-    "forest_plots_to_forest": 2423.1
+    "forest_plots_to_forest": 2418.8
   },
-  "features": 179,
-  "vertices": 6213,
+  "features": 180,
+  "vertices": 6941,
   "estimated_in_zone": {
     "flood_river": 0,
     "wildfire": 123234

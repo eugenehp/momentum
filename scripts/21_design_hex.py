@@ -14,6 +14,7 @@ PangeAI exports (data/raw, receipts in log/calls.jsonl). Writes:
     /tmp/simcity-venv/bin/python -I scripts/21_design_hex.py      (needs numpy, shapely, h3)
 """
 import json
+from math import fsum   # exactly rounded: sums over sets of hexes come out the same whatever their order
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -31,6 +32,7 @@ from grid import Grid  # noqa: E402
 RES = 10               # H3 resolution: the twin's hexes (twin/crates/pipeline/src/hazards.rs HEX_RES)
 DENSITY = 250          # people per hectare of open land built on: dense city blocks
 FOOTPRINT_M2 = 8.0     # building footprint per resident: ~40 m² of floor, 5 storeys
+FLOORS = 5             # storeys of the new quarters (FOOTPRINT_M2 x FLOORS = 40 m² of floor a resident)
 MIN_QUARTER_HA = 5     # smaller clusters are dropped (a quarter, not scattered plots)
 TILE_DEG = (0.0147, 0.0090)   # ~1 km tiles for the staying city's shapes
 HA_DEG2 = 10_000 / (111_320 * np.cos(np.radians(52.4)) * 111_320)
@@ -107,7 +109,7 @@ rail_m = dict(zip(cand, dist * m_per_deg))
 cap = {c: h_open[c] * h_ha[c] * DENSITY for c in cand}
 order = sorted(cand, key=lambda c: rail_m[c])
 
-target = sum(h_pop[c] for c in flood_hex) + sum(h_pop[c] for c in forest_all)
+target = fsum(h_pop[c] for c in flood_hex) + fsum(h_pop[c] for c in forest_all)
 excluded = set()
 for _ in range(10):
     chosen, placed = [], 0.0
@@ -133,13 +135,13 @@ for _ in range(10):
                     seen.add(nb)
                     stack.append(nb)
         clusters.append(cl)
-    small = [cl for cl in clusters if sum(h_ha[c] for c in cl) < MIN_QUARTER_HA]
+    small = [cl for cl in clusters if fsum(h_ha[c] for c in cl) < MIN_QUARTER_HA]
     if not small:
         break
     for cl in small:
         excluded.update(cl)
 room = sum(cap[c] for c in chosen)
-flood_people = sum(h_pop[c] for c in flood_hex)
+flood_people = fsum(h_pop[c] for c in flood_hex)
 if room < flood_people:
     sys.exit(f"not enough safe land even for the flood zone: {room:,.0f} places for {flood_people:,.0f}")
 forest_hex, left = set(), room - flood_people
@@ -148,7 +150,7 @@ for c in forest_all:
         forest_hex.add(c)
         left -= h_pop[c]
 vacated = flood_hex | forest_hex
-moved = sum(h_pop[c] for c in vacated)
+moved = fsum(h_pop[c] for c in vacated)
 scale = moved / room                               # never denser than DENSITY
 
 # ---- 4. shapes
@@ -158,12 +160,28 @@ for q, cl in enumerate(sorted(clusters, key=lambda cl: -len(cl)), start=1):
     res = {c: cap[c] * scale + h_pop[c] for c in cl}   # newcomers, plus the few who live there today
     g = unary_union([hex_poly(c) for c in cl])
     r = sum(res.values())
-    feats.append({"id": qid, "kind": "new quarter", "geometry": g, "residents": r, "built_m2": r * FOOTPRINT_M2,
-                  "area_ha": sum(h_ha[c] for c in cl), "hexes": len(cl), "rail_m": min(rail_m[c] for c in cl)})
+    feats.append({"id": qid, "kind": "new quarter", "geometry": g, "residents": r, "built_m2": r * FOOTPRINT_M2, "floors": FLOORS,
+                  "area_ha": fsum(h_ha[c] for c in cl), "hexes": len(cl), "rail_m": min(rail_m[c] for c in cl)})
     for c in cl:
         hex_feats.append({"type": "Feature", "id": c, "properties": {"quarter": qid, "h3": c, "residents": round(res[c], 1)},
                           "geometry": mapping(hex_poly(c))})
 vacated_shape = unary_union([hex_poly(c) for c in vacated]).buffer(0.00002)
+# The flood zone's own 50 m cells, a quarter cell wider: read_sites counts a shape's residents in the
+# zone by today's people on its grid, so a hex-edged shape that still overlaps a flood cell's edge keeps
+# a few people "in" the flood. Cutting the cells themselves out of every shape takes that to none.
+fj, fi = np.nonzero(fz > 0)
+dx, dy = hz.scale
+flood_cells = unary_union([box(hz.tie[0] + i * dx, hz.tie[1] - (j + 1) * dy, hz.tie[0] + (i + 1) * dx, hz.tie[1] - j * dy)
+                           for j, i in zip(fj, fi)]).buffer(dx / 4, join_style="mitre")
+def dry(g):
+    """g without the flood's cells, its slivers dropped (the largest part always stays)."""
+    d = g.difference(flood_cells)
+    parts = [p for p in getattr(d, "geoms", [d]) if p.geom_type == "Polygon" and not p.is_empty]
+    if not parts:
+        return g
+    return unary_union([p for p in parts if p.area >= 0.5 * HA_DEG2] or [max(parts, key=lambda p: p.area)]).simplify(0.00002)
+for f in feats:
+    f["geometry"] = dry(f["geometry"])
 quarters_shape = unary_union([f["geometry"] for f in feats])
 gone_or_new = vacated | {c for cl in clusters for c in cl}
 stay_pop = np.array([0.0 if c in gone_or_new else p for c, p in zip(cell_hex.ravel(), pop.ravel())]).reshape(H, W)
@@ -183,6 +201,7 @@ for ty in range(ny):
             orphans.append((t.centroid, r))
             continue
         g = unary_union([p for p in polys if p.area >= 2 * HA_DEG2] or [max(polys, key=lambda p: p.area)])
+        g = dry(g)
         built = float(n(cx["built_surface"])[mask].ravel()[[c not in gone_or_new for c in cell_hex[mask].ravel()]].sum())
         feats.append({"id": f"stay-{tx:02d}-{ty:02d}", "kind": "staying city", "geometry": g, "residents": r, "built_m2": built})
 staying = [f for f in feats if f["kind"] == "staying city"]
@@ -209,7 +228,7 @@ for j in range(H):
 with open(ROOT / "data/derived/design_v2_cells.bin", "wb") as fh:
     fh.write(b"DSG1" + np.array([W, H], "<u4").tobytes() + np.array([hz.tie[0], hz.tie[1], hz.scale[0], hz.scale[1]], "<f8").tobytes() + cells.tobytes())
 lived = {c for c in vacated if h_pop[c] > 0}
-green = [{"type": "Feature", "id": f"green-{kind}", "properties": {"kind": kind, "area_ha": round(sum(h_ha[c] for c in hs), 1), "hexes": len(hs)},
+green = [{"type": "Feature", "id": f"green-{kind}", "properties": {"kind": kind, "area_ha": round(fsum(h_ha[c] for c in hs), 1), "hexes": len(hs)},
           "geometry": mapping(unary_union([hex_poly(c) for c in hs]))}
          for kind, hs in (("wetland", flood_hex & lived), ("forest", forest_hex & lived))]
 summary = {
@@ -218,13 +237,13 @@ summary = {
     "residents_total": round(sum(f["residents"] for f in feats)),
     "moved": round(moved),
     "moved_from_flood": round(flood_people),
-    "moved_from_forest": round(sum(h_pop[c] for c in forest_hex)),
-    "staying_among_forest": round(sum(h_pop[c] for c in forest_all if c not in forest_hex)),
+    "moved_from_forest": round(fsum(h_pop[c] for c in forest_hex)),
+    "staying_among_forest": round(fsum(h_pop[c] for c in forest_all if c not in forest_hex)),
     "quarters": len(clusters),
     "quarter_hexes": sum(len(cl) for cl in clusters),
-    "quarters_ha": round(sum(h_ha[c] for cl in clusters for c in cl), 1),
+    "quarters_ha": round(fsum(h_ha[c] for cl in clusters for c in cl), 1),
     "density_per_ha": DENSITY,
-    "density_actual_per_ha": round(moved / sum(h_open[c] * h_ha[c] for cl in clusters for c in cl), 1),
+    "density_actual_per_ha": round(moved / fsum(h_open[c] * h_ha[c] for cl in clusters for c in cl), 1),
     "vacated_hexes": {"flood": len(flood_hex), "forest": len(forest_hex)},
     "vacated_ha": {"flood_plain_to_wetland": green[0]["properties"]["area_ha"], "forest_plots_to_forest": green[1]["properties"]["area_ha"]},
     "features": len(feats),

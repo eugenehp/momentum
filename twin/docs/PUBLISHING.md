@@ -52,3 +52,20 @@ The site works under a project path (`https://<you>.github.io/<repo>/`): all its
 To try it locally, serve `site/` from any static server under a subpath, e.g.
 `mkdir -p /tmp/p && ln -s "$PWD/site" /tmp/p/map && (cd /tmp/p && python3 -m http.server 8124)`,
 then open http://localhost:8124/map/. Service workers need https or localhost.
+
+## Vercel
+
+The repository deploys to Vercel from GitHub: import it in Vercel (Add New → Project) and keep the
+defaults, with the root directory at the repository root. `vercel.json` there sets everything:
+
+- **Build:** `python3 twin/build_site.py --out public`. This is `pipeline site` written with only the
+  Python standard library, because Vercel's build image has no Rust. It gzips the binaries itself,
+  since the `.gz` files are ignored by git. It takes a few seconds, and nothing needs installing.
+- **Headers:** `sw.js` and each city's `index.json` are never cached, so a deploy shows up at once;
+  `.gz` files go out as `application/octet-stream` and the browser unpacks them.
+
+Every push to `main` deploys to production and every other branch gets a preview URL. Only what is
+committed gets published: a city or layer that is only on disk isn't in the site. To check the
+build locally, run `./cli.sh site` (it builds `public/` and serves it). `build_site.py` refuses a
+city whose `layers.json` has layers for local use only. Build those with `pipeline site`, which can
+take them out of `layers.bin`.

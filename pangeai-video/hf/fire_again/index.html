@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Onest";font-weight:100 900;src:url("assets/fonts/onest-var.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0B0B}
+#root{position:relative;width:1920px;height:1080px;font-family:"Onest",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;background:#0A0B0B;overflow:hidden}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.glow{position:absolute;width:1500px;height:1500px;border-radius:50%}
+#ga{right:-620px;top:-760px;background:radial-gradient(closest-side,rgba(172,200,147,.30),rgba(172,200,147,0))}
+#gb{left:-700px;bottom:-820px;background:radial-gradient(closest-side,rgba(55,225,251,.24),rgba(55,225,251,0))}
+.g{background:linear-gradient(100deg,#37E1FB,#ACC893);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* gradient text is painted only inside the line box: pad it so descenders (g, p, y) are not cut */
+.g,.eb span,.kick span{padding:.14em 0 .24em;margin:-.14em 0 -.24em}
+.ti,.sub,.cap,.names{text-wrap:balance}
+.w{display:inline-block;white-space:pre;opacity:0}
+.stack{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;padding-bottom:20px}
+.eb{text-align:center;font-size:30px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:0}
+.eb span{background:linear-gradient(100deg,#37E1FB,#ACC893);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ti{width:1560px;text-align:center;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+.sub{width:1400px;text-align:center;font-size:46px;font-weight:400;line-height:1.25;opacity:0}
+.cap{position:absolute;left:160px;width:1600px;text-align:center;font-size:56px;font-weight:500;letter-spacing:-.01em;opacity:0}
+.kick{position:absolute;left:0;width:1920px;text-align:center;font-size:28px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:0}
+.panel{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 50px 140px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.10);object-fit:cover;background:#111}
+.np{position:absolute;left:110px;bottom:104px;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.npl{position:absolute;left:160px;width:1600px;text-align:center;font-size:34px;font-weight:500;opacity:0}
+.np .n{font-size:46px;font-weight:600;letter-spacing:-.01em}.np .r{font-size:30px;font-weight:400;margin-top:6px}
+.names{width:1600px;text-align:center;font-size:48px;font-weight:500;line-height:1.5}
+.names span{display:inline-block;margin:0 26px;opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.95" data-width="1920" data-height="1080">
+  <video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="4.95" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+  <div id="film" class="clip full" data-start="0" data-duration="4.95" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+<div class="full" style="background:linear-gradient(180deg,rgba(8,12,12,0) 48%,rgba(8,12,12,.55) 72%,rgba(8,12,12,.92))"></div><p class="cap" id="cap" style="top:930px;text-shadow:0 2px 24px rgba(0,0,0,.5)"><span style="opacity:1" class="w">Same </span><span style="opacity:1" class="w">fire: </span><span style="opacity:1" class="w g">80,464</span><span style="opacity:1" class="w"> fewer </span><span style="opacity:1" class="w">in </span><span style="opacity:1" class="w">the </span><span style="opacity:1" class="w">zone.</span></p>
+  </div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+var tl = gsap.timeline({ paused: true });
+var O = 'expo.out', IO = 'expo.inOut';
+function rise(sel, at, each) { tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.7, ease: O, stagger: each || 0.07 }, at); }
+function show(sel, at) { tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: O }, at); }
+show('#cap', 0.15);
+
+tl.to({}, { duration: 0.01 }, 4.94);
+window.__timelines["main"] = tl;
+</script>
+</body></html>

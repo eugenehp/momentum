@@ -78,7 +78,7 @@
       "src": "clips/flood_again.mp4",
       "dur": 5.5,
       "frame": "full",
-      "caption": "Same flood: *32,484 → 10* people.",
+      "caption": "Same flood: *32,484 → 0* people.",
       "sketch": "same worst flood, ends on the exact framing of the first flood shot"
     },
     {
@@ -87,7 +87,7 @@
       "src": "clips/fire_again.mp4",
       "dur": 5,
       "frame": "full",
-      "caption": "Same fire: *80,273* fewer in the zone.",
+      "caption": "Same fire: *80,464* fewer in the zone.",
       "sketch": "same fire, same rising move as the first fire shot"
     },
     {
@@ -96,7 +96,7 @@
       "src": "clips/proof.mp4",
       "dur": 4,
       "frame": "full",
-      "caption": "Every number carries its *receipt*.",
+      "caption": "Every building opens to its *PangeAI data*.",
       "sketch": "the app's own panel: click a building, card with every PangeAI value and receipt"
     },
     {

@@ -42,6 +42,8 @@ def n(v, d=0):
 
 def pct(a, b):
     """Change from a to b, with enough digits that a near-total cut does not read as -100%."""
+    if round(b) == 0:
+        return "−100%"        # the table shows the rounded value: none left
     c = (b - a) / a
     d = 1
     while d < 4 and round(abs(c) * 100, d) in (0, 100) and c != 0:

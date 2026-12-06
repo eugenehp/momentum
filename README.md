@@ -1,6 +1,6 @@
 # Utopia vs the Earth: Potsdam
 
-*Build Hard or Die Trying* hackathon, TUM.ai Summit. **Team Ambrosia.**
+*Build Hard or Die Trying* hackathon, TUM.ai Summit. **Team Ambrosia.** PangeAI organization: **porefi's Organization** (`xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS`), where every call below was made.
 
 - **Plan for re-scoring:** shapes ref `d449d018933a16af`, GeoJSON [data/projects/design_v2.geojson](data/projects/design_v2.geojson) (see [Hazard-proof](#hazard-proof-30))
 - **Twin:** run `./cli.sh`, see [Run the twin](#run-the-twin)
@@ -18,14 +18,14 @@ Potsdam (boundary `b9bd66a0cd971fbe`, 188 km²): **203,777 residents** in 2025, 
 
 ## Hazard-proof (30)
 <!-- report:hazard -->
-**Plan for re-scoring:** shapes ref **`d449d018933a16af`**, saved with `save_shapes` in 4 appended batches (receipts `f3b6aa47fa836d9e`, `7a659b0a39fd87ef`, `8330ebd1881abc96`, `2d74797c77dc12e2`). GeoJSON: [data/projects/design_v2.geojson](data/projects/design_v2.geojson). It is the whole city: 14 new quarter parts, 165 staying city parts, each with `residents` and `built_m2` (building footprint, the GHSL measure). Residents placed: 203,776 of 203,777, so everyone stays. Emptied land is left out.
+**Plan for re-scoring:** shapes ref **`b49d3f761dceffdb`**, saved with `save_shapes` in 4 appended batches (receipts `ceeac1acecdbec73`, `1b7dbcfb5c4b778d`, `aef5954734e12995`, `beabed846ba5dfd2`). GeoJSON: [data/projects/design_v2.geojson](data/projects/design_v2.geojson). It is the whole city: 14 new quarter parts, 166 staying city parts, each with `residents` and `built_m2` (building footprint, the GHSL measure). Residents placed: 203,776 of 203,777, so everyone stays. Emptied land is left out.
 
-Judged with `read_sites` at the worst-case layers (23 pages, receipts in [data/projects/design.json](data/projects/design.json), first `3909162095bb1f12`); today from `check_city` (`a1064478d4cc99c9`).
+Judged with `read_sites` at the worst-case layers (23 pages, receipts in [data/projects/design.json](data/projects/design.json), first `a1684b8d7c7f52b9`); today from `check_city` (`a1064478d4cc99c9`).
 
 | Hazard | Residents in zone today | In the plan | Footprint in zone today | In the plan |
 |---|---:|---:|---:|---:|
-| River flood, 1-in-500 | 32,484 | **10** (−99.97%) | 2,121,424 m² | **700 m²** (−99.97%) |
-| Wildfire (WUI 2020 + 2017–24 burns) | 201,632 | **121,359** (−39.8%) | 11,499,881 m² | **5,697,562 m²** (−50.5%) |
+| River flood, 1-in-500 | 32,484 | **0** (−100%) | 2,121,424 m² | **2 m²** (−99.9999%) |
+| Wildfire (WUI 2020 + 2017–24 burns) | 201,632 | **121,168** (−39.9%) | 11,499,881 m² | **5,686,752 m²** (−50.5%) |
 
 No one moves into another zone: `check_city` has 0 residents in quake_pga, liquefaction, landslide, hot_days today, and the new quarters sit outside all of them. flood_coast: no number (inland).
 <!-- /report:hazard -->
@@ -152,6 +152,7 @@ What we added beyond the minimum, all of it in the twin, not only in the film:
 - **Streets into canals.** A slider turns every street wider than X m into a canal, carved into the terrain grid itself, so the flood fluid finds it and the twin shows how much water the canals hold and how much flooded land they save (−10% of the 1-in-10 flood for every street ≥ 3 m, 5 m deep). The judged counts stay JRC's fixed zones; the canals are our case for drainage, with the numbers (see [Canals](#canals)).
 - **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)), each placed by a script from PangeAI data and read back with `read_sites`.
 - **Satellite view.** DOP20 aerial photos at up to 0.3 m a pixel, fetched live near the camera, under the buildings; a bonus model that reads Sentinel-2 on its own.
+- **Every PangeAI layer on the ground.** Sentinel-2 2025 and 2021, 10 m land cover, the model's finds over the hazard zones, and 21 more PangeAI grids (people, buildings, land, energy, climate, hazards) draped on the terrain under the 3D city, each with its legend and receipts (see [PangeAI layers](#pangeai-layers)).
 - **Proof built in.** `./cli.sh validate` re-checks the whole submission against the brief; `./cli.sh replay` re-runs every logged call and requires the same `call_id` back.
 
 ## Bonus model
@@ -193,6 +194,8 @@ Run it: `./cli.sh model` (needs `./cli.sh venv`).
 ./cli.sh judge      # save_shapes + read_sites over the design (--from-log: no calls)
 ./cli.sh projects   # power, transport, shade, shelters, green
 ./cli.sh model      # bonus model on Sentinel-2
+./cli.sh sentinel   # pull a Sentinel-2 scene (find_scenes, logged): --year 2023, --start/--end, --list
+./cli.sh twinlayers # rebuild the twin's Sentinel-2, land cover, model and PangeAI grid layers (no calls)
 ./cli.sh report     # README results from the verified receipts (--check)
 ./cli.sh validate   # the whole submission against the brief
 ./cli.sh replay     # re-run every logged call: the same call_id must come back
@@ -228,6 +231,36 @@ The switch at the top right picks the ground under the buildings:
 - **Hybrid:** the photos plus OpenStreetMap streets drawn on the ground: major roads in yellow, other streets in white, paths in beige.
 
 The choice is remembered in the browser; `?basemap=satellite` (or `map`, `hybrid`) sets it in the URL. The data comes from `pipeline potsdam basemap` (see `twin/crates/pipeline/FORMAT.md`, "Basemap"). The photos are unlit and do not fade into the haze at a distance.
+
+### PangeAI layers
+A second row under Map / Satellite / Hybrid drapes the bonus model's data and every PangeAI grid in the repo on the terrain, under the buildings. A legend under the picker gives each layer's source, scale or classes, and the receipts it came from. Everything outside the city boundary (`39e8dfc8fa4b7d2c`) is dimmed.
+
+| Layer | What | Receipts |
+|---|---|---|
+| **Sentinel-2 2025** | the image the bonus model reads: 10 m true colour, 2025-07-01 | `6c597a14529ecf56` |
+| **Sentinel-2 2021** | the same tile, 2021-09-03: land bare now but not built then is a building site | `b0e5af4ee0ff9711` |
+| **Land cover 10 m** | ESA WorldCover 2021, the class with the largest share of each 10 m cell | 12 `export_grid` boxes, `ece0443d8bdfb412` … `1608e6ea18d25b2f` |
+| **Model finds** | the model's finds on the 2025 scene, with the 1-in-500 river flood and wildfire zones | `6c597a14529ecf56`, `3006536abf963ada` |
+| **More layers…** | residents, built-up surface, building height; tree height, greenness, biomass carbon, surface water, elevation, slope; solar yield, sunshine, wind speed and power, cooling degree days, hot days; river flood 1-in-500/100/10, wildfire interface classes, landslide, liquefaction | `7c8cc0f11d6ada25`, `1d1ca4ffbeee2ad1`, `8226f15d36a4e2ca`, `3006536abf963ada` |
+
+Continuous layers are coloured from their 2nd to 98th percentile inside the boundary (flood depth from 0 to its 99th), over the 2025 scene in grey. Climate layers (cooling degree days, hot days) are ~28 km cells, so they barely change across the city. Earthquake shaking is 0 everywhere in Potsdam and is left out.
+
+`./cli.sh twinlayers` (`model/twin_layers.py`) cuts all of it to the terrain tiles: `twin/web/data/potsdam/model/layers.json` plus one image per tile and layer (10 m a pixel; the Sentinel-2, land cover and finds layers also at 5 m). No PangeAI calls. `?basemap=s2_2025` (or any layer id) picks one in the URL.
+
+**◎ Finds** opens the bonus model's panel and draws its finds on the map, over any basemap, coloured by confidence:
+- **Scorecard:** how many finds, how many an Overture building or GHSL built-up surface confirms, finds per hazard zone, and the held-out precision and recall per class. All of it updates as the **confidence slider** moves, and the map redraws with it.
+- **Click a find**, where no building is, for its card: class, confidence, area, zones, what Overture and GHSL say there, and its receipts. Finds no independent data confirms are flagged. "See it" switches between the model's view (Sentinel-2) and the truth (aerial photo); the find stays outlined in yellow.
+- **Judge 10** flies to ten random finds in turn, the way the judges check them; **The report's 10** replays the sample in `model/report.json`.
+
+`model/twin_finds.py` (run by `./cli.sh twinlayers`) writes the shapes and cards: `twin/web/data/potsdam/model/finds.bin` and `twin/web/data/potsdam/model/finds.json`. `?finds` opens the panel from the URL.
+
+To add another Sentinel-2 scene:
+```sh
+./cli.sh sentinel --year 2023                          # least cloudy scene of summer 2023
+./cli.sh sentinel --start 2024-03-01 --end 2024-04-30  # any period up to 10 years
+./cli.sh sentinel --list                               # the scenes pulled so far
+```
+`model/sentinel.py` asks `find_scenes` through `scripts/pangeai.py`, so the call and its receipt are logged. A period already asked for is not asked again. It saves the scene clipped to the city as `data/raw/scenes/<key>_<date>.tif` (10 m, UTM, the receipt in its tags), lists it in `model/scenes.json` and rebuilds the layers, so the twin gets a "Sentinel-2 <year>" button.
 
 ### Use the simulator
 The **Hazards** tab opens on the simulator:
@@ -292,13 +325,14 @@ Every PangeAI call behind the data is in `log/calls.jsonl`, with its receipt.
 |---|---|
 | `cli.sh` | Run, rebuild and test the twin (`./cli.sh help`) |
 | `data/boundary/` | City boundary and every saved ref |
-| `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate |
-| `data/raw/features/` | PangeAI features: substations, power lines, power plants, railways, waterways, protected areas |
+| `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate, building height; `10m/`: land cover at 10 m in 12 boxes |
+| `data/raw/scenes/` | Sentinel-2 scenes from `find_scenes`, clipped to the city (`./cli.sh sentinel`) |
+| `data/raw/features/` | PangeAI features: buildings, roads, substations, power lines, power plants, railways, waterways, protected areas |
 | `data/derived/` | Our own computed data (made by `scripts/`) |
 | `data/projects/` | The 2031 design, its judged totals and every project with its numbers and receipts |
 | `log/RECEIPTS.md` | Every PangeAI ID, step by step, with links to its reply and re-run |
 | `log/calls.jsonl` | Every tool call with its `call_id` |
 | `scripts/` | PangeAI client, design, judge, projects, report and validation, numbered in run order |
 | `twin/` | The 3D digital twin (static site) |
-| `model/` | Bonus satellite model |
+| `model/` | Bonus satellite model, the Sentinel-2 puller (`sentinel.py`) and the twin's layers (`twin_layers.py`) |
 | `film/` | One-minute film |

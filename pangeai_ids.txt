@@ -130,3 +130,36 @@ e6166fc011baafa7	ref	export_grid	2026-12-06	ref from export_grid call ce700e5b37
 1608e6ea18d25b2f	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 3,2 of 4x3
 651135a2d06a094e	ref	export_grid	2026-12-06	ref from export_grid call 1608e6ea18d25b2f
 b0e5af4ee0ff9711	call	find_scenes	2026-12-06	bonus model: least cloudy summer-2021 Sentinel-2 scene, compared with 2025 to find building sites
+1d1ca4ffbeee2ad1	call	export_grid	2026-12-06	twin layers: building height (100 m) over the boundary, the last live grid layer not yet exported
+6686b9eb28d6ea99	ref	export_grid	2026-12-06	ref from export_grid call 1d1ca4ffbeee2ad1
+ceeac1acecdbec73	call	save_shapes	2026-12-06	design v2 batch 1: quarter-01..stay-13-04
+906751707e0d5aa5	ref	save_shapes	2026-12-06	ref from save_shapes call ceeac1acecdbec73
+1b7dbcfb5c4b778d	call	save_shapes	2026-12-06	design v2 batch 2: stay-15-04..stay-13-08
+e25df024e19fd247	ref	save_shapes	2026-12-06	ref from save_shapes call 1b7dbcfb5c4b778d
+aef5954734e12995	call	save_shapes	2026-12-06	design v2 batch 3: stay-14-08..stay-06-13
+8d32cb64ad458f86	ref	save_shapes	2026-12-06	ref from save_shapes call aef5954734e12995
+beabed846ba5dfd2	call	save_shapes	2026-12-06	design v2 batch 4: stay-07-13..stay-05-18
+b49d3f761dceffdb	ref	save_shapes	2026-12-06	ref from save_shapes call beabed846ba5dfd2
+a1684b8d7c7f52b9	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 0
+f1fb630e8f2fa038	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 9
+1c8ebadc04d85635	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 18
+92510778fbf7f152	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 26
+08e31f90a6271872	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 34
+d77ab98a2b935e2b	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 42
+366f85990a22ba36	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 50
+5726ccc11162cc94	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 58
+ef0286d9cefee60a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 66
+d39c747978723b5c	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 74
+b5f5187881cc84a3	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 82
+56275f5abe5b6fcc	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 90
+7ae6ec8e7a6a0cb8	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 98
+3e92a5e5d5b58352	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 106
+7ae46ecd78d018ee	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 114
+a4a6d91153db837f	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 122
+254a99f3c8c00705	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 130
+baa8d7764eb3a893	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 138
+5684320c3247659e	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 146
+28c7d2d2a0c7b475	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 154
+afcebb397525c353	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 162
+883ff954e3446884	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 170
+3b5276402195876e	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 178

@@ -55,7 +55,8 @@ def main():
     for f in json.loads(SHAPES.read_text())["features"]:
         p = f["properties"]
         feats.append({"type": "Feature", "id": p["id"], "geometry": f["geometry"],
-                      "properties": {"kind": p["kind"], "residents": p["residents"], "built_m2": p["built_m2"]}})
+                      "properties": {"kind": p["kind"], "residents": p["residents"], "built_m2": p["built_m2"],
+                                     **({"floors": p["floors"]} if p.get("floors") else {})}})
     ref, saves = None, []
     for i, b in enumerate(batches(feats)):
         args = {"features": b, **({"append_to": ref} if ref else {})}

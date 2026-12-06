@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "data/projects"
 SYSTEMS = [("power", "Smart: power"), ("transport", "Smart: transport"), ("shade", "Smart: shade, trees and water"),
-           ("shelters", "Smart: shelters and routes out"), ("green", "Sustainable: land kept green")]
+           ("shelters", "Smart: shelters and routes out"), ("green", "Sustainable: land kept green"),
+           ("resilience", "Withstand: infrastructure, warnings and evacuation")]
 
 
 def fmt(v):
@@ -25,6 +26,8 @@ def fmt(v):
 
 def main():
     ps = json.loads((P / "projects.json").read_text())
+    if (P / "resilience.json").exists():     # withstand measures (scripts/25_resilience.py), same schema
+        ps += json.loads((P / "resilience.json").read_text())
     assume = json.loads((P / "assumptions.json").read_text())
     notes = json.loads((P / "data_notes.json").read_text())
     design = json.loads((P / "design.json").read_text())

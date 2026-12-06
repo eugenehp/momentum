@@ -3,6 +3,7 @@ import { MapCamera } from './map-camera.js';
 import { PickIndex } from './picking.js';
 import { Layers, LAYER_PALETTE_OFFSET } from './layers.js';
 import { Hazards, INFRA, DESIGN_GROUND } from './hazards.js';
+import { ModelFinds, FIND_BUCKETS, FIND_SELECTED } from './model-finds.js';
 import { parseHexGrid } from './hex-grid.js';
 import { setDataVersion, dataVersion, dataUrl, binUrl, GZ } from './dataurl.js';
 import { rankPacks, viewRanker } from './view.js';
@@ -360,6 +361,9 @@ const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.7, 0.0022]).color = k.color;
 // the redesign's vacated land given back (wetland, forest), shown in Redesign
 for (const k of DESIGN_GROUND) groundMaterial(`infra_${k.kind}`, 'park', 0.3, [0.5, 0.0015]).color = k.color;
+// the bonus model's finds (model-finds.js), over the flood and fire so a find stays visible in them
+for (const b of FIND_BUCKETS) groundMaterial(`find_${b.id}`, 'land', 0, [1.15, 0.0032]).color = b.color;
+groundMaterial('find_sel', 'land', 0, [1.2, 0.0033]).color = FIND_SELECTED;
 // streets over the aerial imagery (Hybrid): under the infrastructure, major roads on top
 const ROAD_CLASSES = [
   { cls: 'paths', color: '#e9dfcc', lift: [0.3, 0.0010] },
@@ -373,7 +377,8 @@ groundMaterial('canal', 'water', 0.2, [0.6, 0.0019]).color = '#2c7fb8';
 groundMaterial('gateOpen', 'land', 0, [1.1, 0.0031]).color = '#2a9d55';
 groundMaterial('gateShut', 'land', 0, [1.1, 0.0031]).color = '#d62828';
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
-groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0004]).color = '#3a78b5';   // little vertical lift (the pull toward the camera keeps it apart): flooded buildings stay visible above the water 
+groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0008]).color = '#3a78b5';
+groundMats.at(-1).u[14] = 30;   // ...but pulled hard toward the camera: it wins over the terrain in ponds and hollows   // little vertical lift (the pull toward the camera keeps it apart): flooded buildings stay visible above the water 
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
 groundMaterial('fireBurning', 'land', 0, [1.3, 0.0034]).color = '#ff5a1f';
 groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#8a776a';   // light enough that the city reads under the scar
@@ -435,6 +440,7 @@ const photo = () => basemap !== 'map' && !!basemapMeta;
 // the bonus model's layers (model/layers.json): id -> set; drawn like the photos, from their own tiles
 const modelSets = new Map();
 let modelLevels = [], imagerySrc = 'aerial';
+let modelFinds = null;   // the finds on the map and their panel (model-finds.js)
 const aerial = () => photo() && !modelSets.has(basemap);
 // Near the camera a tile is split into a quadtree of smaller nodes, each meshed on its own: a node
 // gets its own image from the WMS at FINE_PX, so the smallest (~320 m) has ~0.3 m a pixel. A node in
@@ -567,7 +573,8 @@ function updateTerrain(now) {
   });
 }
 function wantImagery(k, d) {
-  const levels = (modelSets.get(basemap) ? modelLevels : basemapMeta.imagery?.levels) || [];
+  const set = modelSets.get(basemap);
+  const levels = (set ? set.levels || modelLevels : basemapMeta.imagery?.levels) || [];
   const level = d < IMAGERY_HI_M ? levels[levels.length - 1] : levels[0];
   const had = imageryLevel.get(k);
   if (!level || had === level || had === levels[levels.length - 1] || imageryBusy >= 3) return;
@@ -593,8 +600,11 @@ function setBasemap(m) {
   for (const n of ['water', 'parks', 'land']) gfx.setVisible(`poly:${n}`, !sat);
   for (const r of ROAD_CLASSES) gfx.setVisible(`poly:roads_${r.cls}`, sat && basemap === 'hybrid');
   terrainDue = 0;
-  document.querySelectorAll('.basemap-pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  document.querySelectorAll('.basemap-pick button[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  const list = $('.layer-pick');
+  if (list) { list.value = modelSets.get(m)?.group ? m : ''; list.classList.toggle('on', !!list.value); }
   modelLegend(modelSets.get(m));
+  if (modelFinds?.on) $('.model-legend').hidden = true;   // the finds panel stands in for it
   status.basemap = m;
 }
 /** The picked model layer's legend and receipts under the picker (none: hidden). */
@@ -603,8 +613,11 @@ function modelLegend(s) {
   if (!el) return;
   el.hidden = !s;
   if (!s) return;
+  const num = v => Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en') : +v.toPrecision(3);
   el.innerHTML = `<b>${esc(s.name)}</b> <span>${esc(s.about)}</span>` +
     (s.legend ? `<ul>${s.legend.map(l => `<li><i style="background:${esc(l.color)}"></i>${esc(l.name)}</li>`).join('')}</ul>` : '') +
+    (s.ramp ? `<div class="ramp" style="background:linear-gradient(90deg,${s.ramp.colors.map(esc).join(',')})"></div>` +
+      `<div class="ramp-ends"><span>${num(s.ramp.min)}</span><span>${esc(s.ramp.unit)}</span><span>${num(s.ramp.max)}</span></div>` : '') +
     `<small>${esc(s.attribution)}. PangeAI receipt${s.receipts.length > 1 ? 's' : ''} ${s.receipts.map(r => `<code>${esc(r)}</code>`).join(' ')}</small>`;
 }
 // water / parks (and land, where there is no DEM) polygons, draped on the terrain in the ground worker
@@ -640,11 +653,25 @@ terrainP.then(async t => {
     if (model?.sets?.length && model.sets.every(s => s.tiles.length === basemapMeta.imagery?.tiles?.length)) {
       modelLevels = model.levels;
       for (const s of model.sets) modelSets.set(s.id, s);
+      // the Sentinel-2 scenes and the model as buttons; every other PangeAI grid in a list, by group
+      const groups = Map.groupBy(model.sets.filter(s => s.group), s => s.group);
       const row = $('.model-pick');
-      row.innerHTML = model.sets.map(s => `<button data-m="${esc(s.id)}" aria-pressed="false" title="${esc(s.about)}">${esc(s.name)}</button>`).join('');
+      row.innerHTML = '<button class="finds-toggle" aria-pressed="false" title="The model\'s finds on the map, its scorecard and Judge 10" hidden>◎ Finds</button>' +
+        model.sets.filter(s => !s.group).map(s => `<button data-m="${esc(s.id)}" aria-pressed="false" title="${esc(s.about)}">${esc(s.name)}</button>`).join('') +
+        (groups.size ? `<select class="layer-pick" aria-label="More PangeAI layers"><option value="">More layers…</option>${[...groups].map(([g, ss]) =>
+          `<optgroup label="${esc(g)}">${ss.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</optgroup>`).join('')}</select>` : '');
       row.hidden = false;
+      const list = row.querySelector('.layer-pick');
+      if (list) list.onchange = () => setBasemap(list.value || 'map');
+      modelFinds = new ModelFinds({
+        dir, groundAsk, gfx, flyTo, esc, el: $('.model-panel'), toggle: row.querySelector('.finds-toggle'), legend: $('.model-legend'),
+        legendHadSet: () => modelSets.has(basemap),
+        groundPoint: (x, y) => mapCam.groundPoint(x, y), setBasemap, basemap: () => basemap, hasBasemap: id => modelSets.has(id),
+      });
+      status.modelFinds = modelFinds;
+      modelFinds.load().then(ok => ok && Q.has('finds') && modelFinds.show(true));
     }
-    document.querySelectorAll('.basemap-pick button').forEach(b => b.onclick = () => setBasemap(b.dataset.m));
+    document.querySelectorAll('.basemap-pick button[data-m]').forEach(b => b.onclick = () => setBasemap(b.dataset.m));
     let saved = null;
     try { saved = localStorage.getItem('basemap'); } catch { }
     setBasemap(Q.get('basemap') || saved || 'map');
@@ -656,7 +683,7 @@ terrainP.then(async t => {
     .sort((a, b) => a.dist - b.dist).map(e => e.k);
   await groundAsk('fetch', { order });
   status.terrainAt = performance.now();
-}).then(loadGroundPolys)
+}).then(loadGroundPolys).then(() => modelFinds?.start())
   .catch(e => report(`ground: ${e}`))
   .finally(() => { groundPending = false; waterM.role = 'water'; applyGroundColors(); scheduleGround(); });
 let landMesh = null, groundVersionBuilt = -1, groundTimer = 0;
@@ -1062,6 +1089,7 @@ canvas.addEventListener('pointerup', e => {
   const hit = pickAt(e.clientX, e.clientY);
   const gid = hit ? hit.gid : -1;
   lastHit = hit;
+  if (gid < 0 && modelFinds?.clickAt(e.clientX, e.clientY)) return;   // a find, where no building is
   select(gid === selectedGid ? -1 : gid, e.clientX, e.clientY);
 });
 function pickAt(x, y) {

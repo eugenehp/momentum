@@ -16,3 +16,7 @@ twin/web/data/**/*.gz
 
 # bonus model: clipped Sentinel-2 image (rebuilt by model/train.py from the find_scenes link)
 model/cache/
+
+# Vercel build output (vercel.json) and project link
+/public/
+.vercel/

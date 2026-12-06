@@ -16,7 +16,7 @@
 //                                                 { op: 'imagery', id, ok }: a level of the tile's
 //                                                 own images, or `node` fetched from the WMS at px
 //   { op: 'imagerySet', tiles }                   the tiles' own images come from this list from now on
-//   { op: 'polys', jobs: [{ name, url, minY, sub, mat, id }] } -> { op: 'polys', found, ms, specs? }
+//   { op: 'polys', jobs: [{ name, url, minY, sub, mat, id, gz? }] } -> { op: 'polys', found, ms, specs? }
 //   { op: 'port', port }
 //   { op: 'canals', url, hexUrl, on, minWidth, depth } -> carves the streets at least minWidth m wide
 //                                                 into the terrain as canals depth m deep (canals.js), or
@@ -108,7 +108,7 @@ self.onmessage = async ({ data: d }) => {
     const t0 = performance.now(), found = {};
     for (const j of d.jobs) {
       let poly = null;
-      try { poly = await loadPolys(j.url, gz); } catch { }
+      try { poly = await loadPolys(j.url, j.gz ?? gz); } catch { }   // gz: false for blob meshes made in the page
       found[j.name] = !!poly;
       if (!poly?.idx.length || (j.name === 'land' && T)) continue;   // land only where there is no DEM
       const p = j.sub && T ? subdivide(poly.xz, poly.idx, T.cell * 4) : poly;
