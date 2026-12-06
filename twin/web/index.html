@@ -24,7 +24,8 @@ try { document.documentElement.dataset.scheme = new URLSearchParams(location.sea
 {
   const v = /[?&]gl=1/.test(location.search) || !navigator.gpu ? 'threers-gl' : 'threers';
   const add = (rel, href, extra) => { const l = document.createElement('link'); Object.assign(l, { rel, href, ...extra }); document.head.append(l); };
-  for (const f of ['threejs-shim.js', 'pkg/threers.js', 'deps/Earcut.js', 'deps/meshopt_decoder.module.js', 'video-export.js']) add('modulepreload', `${v}/${f}`);
+  for (const f of ['threejs-shim.js', 'pkg/threers.js', 'deps/meshopt_decoder.module.js', 'video-export.js']) add('modulepreload', `${v}/${f}`);
+  add('modulepreload', 'vendor/Earcut.js');   // the pack parser's triangulator (worker.js)
   const gz = window.__SITE?.gz && typeof DecompressionStream !== 'undefined';
   add('preload', `${v}/pkg/threers_bg.wasm${gz ? '.gz' : ''}`, { as: 'fetch', crossOrigin: 'anonymous' });
   // the render worker (gfx.js): started here, so it fetches and compiles the renderer while app.js loads
@@ -49,7 +50,7 @@ try { document.documentElement.dataset.scheme = new URLSearchParams(location.sea
 <div class="leftcol">
 <header class="masthead">
   <h1 id="title">Potsdam vs the Earth</h1>
-  <p class="dek">Every building in Potsdam, and the worst the Earth can do to it: the 1-in-500-year river flood and wildfire. Hazard data: PangeAI.</p>
+  <p class="dek">Every building in Potsdam, and the worst the Earth can do to it: the 1-in-500-year river flood, wildfire and summer heat. Data: PangeAI.</p>
   <nav class="city-pick" id="city" aria-label="City"></nav>
 </header>
 <aside id="panel" class="panel"><div id="panel-body"></div></aside>

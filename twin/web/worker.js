@@ -1,4 +1,4 @@
-import { Earcut } from './threers/deps/Earcut.js';
+import { Earcut } from './vendor/Earcut.js';
 import { fetchBin, gunzip } from './dataurl.js';
 
 // Turns one pack of binary building tiles (SFT2-SFT6, see data/<city>/FORMAT.md) into

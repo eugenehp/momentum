@@ -1,0 +1,207 @@
+// Hazard simulator for the twin: scenarios (each river flood, wildfire, heat, all at once) colour
+// the buildings through the layer palette, and their impact (buildings, residents, floor area,
+// infrastructure) is computed here from the per-building table the pipeline writes
+// (hazards.json + hazards.bin, see crates/pipeline/src/hazards.rs). The same sums will score a
+// redesigned city.
+
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+export const SCENARIOS = [
+  { id: 'flood10', name: 'River flood, 1-in-10 years', short: 'Flood 1-in-10', layer: 'flood10' },
+  { id: 'flood100', name: 'River flood, 1-in-100 years', short: 'Flood 1-in-100', layer: 'flood100' },
+  { id: 'flood500', name: 'River flood, 1-in-500 years', short: 'Flood 1-in-500', layer: 'flood500', worst: true },
+  { id: 'wildfire', name: 'Wildfire', short: 'Wildfire', layer: 'wildfire', worst: true },
+  { id: 'heat', name: 'Summer heat (proxy)', short: 'Heat', layer: 'heat' },
+];
+// when several are on, a building takes the colour of the first that reaches it
+const PRIORITY = ['flood10', 'flood100', 'flood500', 'heat', 'wildfire'];
+
+export const INFRA = [
+  { kind: 'substations', name: 'Substations', color: '#7b2cbf', unit: 'count' },
+  { kind: 'power_plants', name: 'Power plant', color: '#d00000', unit: 'count' },
+  { kind: 'power_lines', name: 'Power lines', color: '#e09f00', unit: 'km' },
+  { kind: 'railways', name: 'Railways', color: '#2b2b2b', unit: 'km' },
+  { kind: 'waterways', name: 'Waterways', color: '#1f78b4', unit: 'km' },
+  { kind: 'protected_areas', name: 'Protected areas', color: '#2d6a4f', unit: 'area' },
+];
+
+export class Hazards {
+  /**
+   * @param o.dir      data directory URL prefix
+   * @param o.url      (file) => versioned URL
+   * @param o.layers   the Layers instance (palette bits and the colour channel)
+   * @param o.onInfra  (kind, on) => show / hide an infrastructure ground layer
+   */
+  constructor(o) {
+    this.o = o;
+    this.active = new Set(['flood500']);
+    this.multi = false;
+    this.infraOn = new Set(['substations', 'power_plants', 'power_lines', 'railways']);
+    this.loaded = null;
+  }
+
+  load() {
+    return this.loaded ||= (async () => {
+      const [meta, buf] = await Promise.all([
+        fetch(this.o.url('hazards.json')).then(r => r.json()),
+        fetch(this.o.url('hazards.bin')).then(r => r.arrayBuffer()),
+      ]);
+      this.meta = meta;
+      this.n = meta.count;
+      this.cols = {};
+      meta.columns.forEach((c, i) => { this.cols[c.id] = new Float32Array(buf, 8 + i * this.n * 4, this.n); });
+      return this;
+    })();
+  }
+
+  /** The palette bit of a layer's category, once the layers are in. */
+  bit(layerId, catId) {
+    const l = this.o.layers.layers?.find(x => x.id === layerId);
+    return l?.categories.find(c => c.id === catId)?.bit ?? -1;
+  }
+  depthClass(d) { const t = this.meta.thresholds; return d >= t.deep ? 'deep' : d >= t.mid ? 'mid' : 'shallow'; }
+  /** The category a scenario gives building g, or null if it does not reach it. */
+  classOf(s, g) {
+    const C = this.cols;
+    if (s.startsWith('flood')) {
+      const d = C[s][g];
+      return C.flood_zone[g] > 0 && d > 0 ? `${s}_${this.depthClass(d)}` : null;
+    }
+    if (s === 'wildfire') {
+      const k = C.wildfire[g];
+      return k < 0 ? null : ['intermix_forest', 'interface_forest', 'intermix_grass', 'interface_grass', 'burned'][k];
+    }
+    if (s === 'heat') { const h = C.heat[g], t = this.meta.thresholds; return h >= t.hot ? 'hot' : h >= t.warm ? 'warm' : null; }
+    return null;
+  }
+  hits(s, g) { return this.classOf(s, g) !== null; }
+
+  recolor() {
+    if (!this.meta || !this.o.layers.layers) return;
+    const L = this.o.layers, colors = L.colors;
+    colors.fill(-1);
+    const on = PRIORITY.filter(s => this.active.has(s));
+    let shown = 0;
+    for (let g = 0; g < this.n; g++) {
+      if (this.multi) {
+        const k = (this.cols.flood_zone[g] > 0) + (this.cols.wildfire[g] >= 0) + (this.cols.heat[g] >= this.meta.thresholds.warm);
+        if (k) { colors[g] = this.bit('multi', `multi${k}`); shown++; }
+        continue;
+      }
+      for (const s of on) {
+        const c = this.classOf(s, g);
+        if (c) { colors[g] = this.bit(s, c); shown++; break; }
+      }
+    }
+    this.shown = shown;
+    L.layerAt = performance.now() / 1000;   // cross-fade into the new colours
+    L.onChange(colors);
+  }
+
+  /** Buildings, residents, floor area and infrastructure a set of scenarios reaches (union). */
+  impact(ids) {
+    const C = this.cols, r = { buildings: 0, residents: 0, floor: 0, infra: {} };
+    for (let g = 0; g < this.n; g++) {
+      if (!ids.some(s => this.hits(s, g))) continue;
+      r.buildings++; r.residents += C.residents[g]; r.floor += C.floor_m2[g];
+    }
+    const idx = ids.map(s => this.meta.scenarios.indexOf(s));
+    for (const { kind } of INFRA) {
+      const fs = this.meta.infra[kind]?.features || [];
+      if (fs[0]?.hits) r.infra[kind] = fs.filter(f => idx.some(i => f.hits[i])).length;
+      // a line's metres in the union: the most any one scenario covers (zones nest, so this is
+      // exact for floods and a lower bound when mixing hazards)
+      else if (fs[0]?.hits_m) r.infra[kind] = fs.reduce((a, f) => a + Math.max(0, ...idx.map(i => f.hits_m[i])), 0) / 1000;
+    }
+    return r;
+  }
+
+  // ---------- panel ----------
+  renderPanel(el, rerender) {
+    if (!this.meta || !this.o.layers.layers) {
+      el.innerHTML = '<h2>Simulate</h2><p class="note">Loading hazard data…</p>';
+      Promise.all([this.load(), this.o.layers.load()]).then(() => { this.recolor(); rerender(); });
+      return;
+    }
+    const L = this.o.layers;
+    const layerOf = id => L.layers.find(l => l.id === id);
+    const swatches = id => (layerOf(id)?.categories || []).filter(c => c.n).map(c =>
+      `<li><i style="background:${c.color}"></i>${esc(c.name)}<span class="n">${fmt(c.n)}</span></li>`).join('');
+    const row = s => {
+      const on = !this.multi && this.active.has(s.id), im = this.impact([s.id]);
+      return `<div class="hz-row${on ? ' on' : ''}">
+        <button class="hz-toggle" data-s="${s.id}" aria-pressed="${on}">${esc(s.name)}${s.worst ? ' <small>worst case</small>' : ''}</button>
+        <div class="hz-stats"><b>${fmt(im.buildings)}</b> buildings · <b>${fmt(im.residents)}</b> people</div>
+        ${on ? `<ul class="hz-legend">${swatches(s.layer)}</ul>` : ''}
+      </div>`;
+    };
+    const ids = this.multi ? ['flood500', 'wildfire', 'heat'] : PRIORITY.filter(s => this.active.has(s));
+    const im = ids.length ? this.impact(ids) : null;
+    const J = this.meta.judged;
+    const judged = [
+      ids.includes('flood500') ? `river flood <b>${fmt(J.flood500.residents)}</b>` : '',
+      ids.includes('wildfire') ? `wildfire <b>${fmt(J.wildfire.residents)}</b>` : '',
+    ].filter(Boolean).join(' · ');
+    const infraVal = (k, v) => k.unit === 'km' ? `${v.toFixed(1)} km` : fmt(v);
+    const infraTotals = Object.fromEntries(INFRA.map(k => {
+      const fs = this.meta.infra[k.kind]?.features || [];
+      return [k.kind, fs[0]?.length_m !== undefined ? fs.reduce((a, f) => a + f.length_m, 0) / 1000 : fs.length];
+    }));
+
+    el.innerHTML = `<h2>Simulate the Earth</h2>
+      <p class="note">Switch hazards on to see what they reach. Several at once colour each building by the first that reaches it.</p>
+      <div class="hz-all">
+        <button class="btn" data-act="all">All on</button>
+        <button class="btn" data-act="none">All off</button>
+        <button class="btn${this.multi ? ' on' : ''}" data-act="multi" aria-pressed="${this.multi}">Count hazards per building</button>
+      </div>
+      ${this.multi ? `<ul class="hz-legend">${swatches('multi')}</ul>` : ''}
+      <div class="hz-list">${SCENARIOS.map(row).join('')}</div>
+      ${im ? `<section class="hz-impact"><h3>Impact${ids.length > 1 ? ' of these together' : ''}</h3>
+        <dl>
+          <dt>Buildings</dt><dd>${fmt(im.buildings)}</dd>
+          <dt>Residents (est.)</dt><dd>${fmt(im.residents)}</dd>
+          <dt>Floor area</dt><dd>${fmt(im.floor / 1e4)} ha</dd>
+          ${INFRA.filter(k => k.unit !== 'area').map(k => `<dt>${esc(k.name)}</dt><dd>${infraVal(k, im.infra[k.kind] || 0)} <small>of ${infraVal(k, infraTotals[k.kind])}</small></dd>`).join('')}
+        </dl>
+        ${judged ? `<p class="note">Judged residents (check_city, 100 m, receipt ${esc(J.call)}): ${judged}.</p>` : ''}
+      </section>` : ''}
+      <section class="hz-infra"><h3>Infrastructure</h3><div class="swatches">${INFRA.map(k => `
+        <button class="swatch" data-k="${k.kind}" aria-pressed="${this.infraOn.has(k.kind)}">
+          <i style="background:${k.color}"></i><span>${esc(k.name)}</span><span class="n">${k.unit === 'area' ? fmt(infraTotals[k.kind]) : infraVal(k, infraTotals[k.kind])}</span></button>`).join('')}</div></section>
+      <section class="hz-none"><h3>Not a hazard here</h3><ul>${this.meta.notHere.map(x => `<li><b>${esc(x.hazard)}</b>: ${esc(x.why)}</li>`).join('')}</ul></section>`;
+
+    const apply = () => { this.recolor(); rerender(); };
+    el.querySelectorAll('.hz-toggle').forEach(b => b.onclick = () => {
+      const s = b.dataset.s;
+      this.multi = false;
+      this.active.has(s) ? this.active.delete(s) : this.active.add(s);
+      apply();
+    });
+    el.querySelector('[data-act=all]').onclick = () => { this.multi = false; SCENARIOS.forEach(s => this.active.add(s.id)); INFRA.forEach(k => this.setInfra(k.kind, true)); apply(); };
+    el.querySelector('[data-act=none]').onclick = () => { this.multi = false; this.active.clear(); INFRA.forEach(k => this.setInfra(k.kind, false)); apply(); };
+    el.querySelector('[data-act=multi]').onclick = () => { this.multi = !this.multi; apply(); };
+    el.querySelectorAll('.hz-infra .swatch').forEach(b => b.onclick = () => { this.setInfra(b.dataset.k, !this.infraOn.has(b.dataset.k)); rerender(); });
+  }
+  setInfra(kind, on) {
+    on ? this.infraOn.add(kind) : this.infraOn.delete(kind);
+    this.o.onInfra(kind, on);
+  }
+
+  /** Card rows: every PangeAI value at the building. */
+  facts(gid) {
+    if (!this.meta) return [];
+    const skip = new Set(['residents', 'floor_m2', 'flood_zone', 'wildfire']);
+    const rows = [['Residents (est.)', fmt(this.cols.residents[gid])]];
+    for (const c of this.meta.columns) {
+      if (skip.has(c.id)) continue;
+      const v = this.cols[c.id][gid];
+      if (!Number.isFinite(v)) continue;
+      if (c.id.startsWith('flood') && !(this.cols.flood_zone[gid] > 0)) continue;
+      const unit = c.unit === '0-1' || c.unit === 'share' || c.unit === 'bool' || !c.unit ? '' : ` ${c.unit}`;
+      rows.push([c.name, `${v.toFixed(c.digits)}${esc(unit)} <span class="est" title="PangeAI receipt">${esc(c.call)}</span>`]);
+    }
+    return rows;
+  }
+}

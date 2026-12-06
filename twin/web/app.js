@@ -2,6 +2,7 @@
 import { MapCamera } from './map-camera.js';
 import { PickIndex } from './picking.js';
 import { Layers, LAYER_PALETTE_OFFSET } from './layers.js';
+import { Hazards, INFRA } from './hazards.js';
 import { setDataVersion, dataVersion, dataUrl, binUrl, GZ } from './dataurl.js';
 import { rankPacks, viewRanker } from './view.js';
 import { SCHEMES, SOURCE_SLOTS, pickScheme, rememberScheme, periodColors } from './schemes.js';
@@ -110,6 +111,8 @@ const gfxP = createGfx($('#scene'), { msaa: MSAA, gz: GZ, forceGl: FORCE_GL, asp
   { worker: !Q.has('inline') });
 const { m: rawManifest, dir } = await loadManifest();
 const M = normalize(rawManifest, dir);
+// no construction years: the hazard twin (Potsdam), which shows the worst case instead of a timeline
+const noYearsCity = !Object.keys(M.yearHist).some(y => +y > 0);
 if (M.flags.tractYear) FLAG.tract = M.flags.tractYear;
 if (M.flags.tractMedianYear) FLAG.tract = M.flags.tractMedianYear;
 const RELIEF = Q.has('flat') ? 0 : M.relief;
@@ -280,6 +283,12 @@ const layers = new Layers({
     return hit ? hit.gid : -1;
   },
 });
+// the hazard twin (a city with hazards.json): scenarios drive the layer colours instead of the legend
+const hz = noYearsCity ? new Hazards({
+  url: f => dataUrl(dir + f), layers,
+  onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
+}) : null;
+if (hz) layers.recolor = () => hz.recolor();
 
 // lift: [metres, metres per metre of camera distance] — see GROUND_VERTEX
 // role: which scheme colour it takes ('land', 'water', 'park'; see applyScheme)
@@ -301,6 +310,8 @@ terrainM.u[13] = 1;
 const waterPolyM = groundMaterial('waterPoly', 'water', 0, [0.2, 0.0006]);
 const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
+// infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
+for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.6, 0.0016]).color = k.color;
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane
@@ -381,6 +392,7 @@ async function loadGroundPolys() {
     { name: 'land', minY: -Infinity, sub: false, mat: 'flatLand' },
     { name: 'water', minY: 0.3, sub: false, mat: 'waterPoly' },
     { name: 'parks', minY: -Infinity, sub: true, mat: 'park' },
+    ...(hz ? INFRA.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.infraOn.has(k.kind) })) : []),
   ].map(j => ({ ...j, url: dataUrl(`${dir}${j.name}.bin`), id: `poly:${j.name}` }));
   const { found } = await groundAsk('polys', { jobs });
   if (!found.land && !found.water && !found.parks) return;
@@ -693,6 +705,7 @@ function cardHtml(gid, pinned) {
     RELIEF ? ['Ground', `${B.base.toFixed(0)} m`] : null,
     typeof srcIdx === 'number' && sourceName(srcIdx) ? ['Source', esc(sourceName(srcIdx))] : null,
     ...extraFacts(extra),
+    ...(hz ? hz.facts(gid) : []),
   ].filter(Boolean);
   return `
     ${pinned ? '<button class="card-close" aria-label="Close">×</button>' : ''}
@@ -817,7 +830,7 @@ function renderPanel() {
       <div class="swatch"><i style="background:${S.uses[i] || S.unknown}"></i><span>${esc(u[0].toUpperCase() + u.slice(1))}</span></div>`).join('')}</div>
       <p class="note">Main use from the land-use record of the parcel.</p>`;
   } else if (mode === 4) {
-    layers.renderPanel(panel, renderPanel);
+    hz ? hz.renderPanel(panel, renderPanel) : layers.renderPanel(panel, renderPanel);
   } else {
     const ids = [...sourceCounts.entries()].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
     const any = ids.some(([i]) => i !== NO_SOURCE);
@@ -830,7 +843,7 @@ function renderPanel() {
 // ---------- colour scheme ----------
 function applyGroundColors() {
   for (const g of groundMats) {
-    g.u.set(hex3(S[g.role]), 0); g.u.set(hex3(S.sky), 8); g.u.set(hex3(S.water), 16);
+    g.u.set(hex3(g.color || S[g.role]), 0); g.u.set(hex3(S.sky), 8); g.u.set(hex3(S.water), 16);
     g.sent = false;   // uploaded by frame()
   }
 }
@@ -906,7 +919,7 @@ function visibleCount() {
 let histW = hist.clientWidth, histH = hist.clientHeight, histKey = '';
 new ResizeObserver(([e]) => { histW = e.contentRect.width; histH = e.contentRect.height; drawHist(); }).observe(hist);
 // a city with no construction years (the hazard twin) shows the worst case and every building
-const noYears = !Object.keys(M.yearHist).some(y => +y > 0);
+const noYears = noYearsCity;
 function updateTally() {
   const Y = uniforms[U.YEAR];
   $('#year').textContent = noYears ? 'Worst case' : Y > lastYear ? 'Today' : Math.round(Y);

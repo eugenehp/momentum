@@ -923,6 +923,8 @@ pub(crate) fn similar(a: &str, b: &str) -> bool {
 pub(crate) struct Bldg {
     pub(crate) rings: Vec<Vec<Vec<[f64; 2]>>>, // parts -> rings
     pub(crate) c: [f64; 2],
+    pub(crate) floors: u8,
+    pub(crate) use_: u8,
 }
 
 pub(crate) fn load_buildings(ctx: &Ctx) -> Result<(Vec<Bldg>, Vec<String>)> {
@@ -965,7 +967,7 @@ fn decode_tile(b: &[u8]) -> Vec<(u32, Bldg)> {
                 })
                 .collect();
             let c = centroid(&parts);
-            (t.gid0 + i as u32, Bldg { rings: parts, c })
+            (t.gid0 + i as u32, Bldg { rings: parts, c, floors: t.floors[i], use_: t.use_[i] })
         })
         .collect()
 }

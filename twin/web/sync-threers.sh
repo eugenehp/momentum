@@ -4,11 +4,11 @@
 # WebGL2 fallback). The app picks ./threers-gl with ?gl=1, or automatically
 # when navigator.gpu is missing.
 #
-#   THREERS=/path/to/threers ./sync-threers.sh        # default: the shader-persist worktree
+#   THREERS=/path/to/threers ./sync-threers.sh        # default: the GitHub clone (github.com/eugenehp/threers)
 #   SKIP_BUILD=1 ./sync-threers.sh                    # only copy what is already in pkg-out/
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-THREERS="${THREERS:-/Users/Shared/threers-wt/shader-persist}"
+THREERS="${THREERS:-/Users/Shared/threers}"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$THREERS/target-sfweb}"
 OUT="$HERE/.threers-build"
 mkdir -p "$OUT"

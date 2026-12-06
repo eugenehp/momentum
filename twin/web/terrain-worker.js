@@ -50,7 +50,7 @@ self.onmessage = async ({ data: d }) => {
       if (!poly?.idx.length || (j.name === 'land' && T)) continue;   // land only where there is no DEM
       const p = j.sub && T ? subdivide(poly.xz, poly.idx, T.cell * 4) : poly;
       const m = drape(p, T, 0, j.minY);
-      send(j.id, { mat: j.mat, parts: splitIndexed(m.pos, m.nrm, m.idx) }, { op: 'part', id: j.id });
+      send(j.id, { mat: j.mat, hidden: !!j.hidden, parts: splitIndexed(m.pos, m.nrm, m.idx) }, { op: 'part', id: j.id });
     }
     postMessage({ op: 'polys', found, ms: performance.now() - t0 });
   }
