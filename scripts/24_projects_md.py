@@ -26,7 +26,7 @@ def fmt(v):
 
 def main():
     ps = json.loads((P / "projects.json").read_text())
-    for extra in ("resilience.json", "sprinklers.json"):     # withstand measures (scripts/25_resilience.py, 26_sprinklers.py), same schema
+    for extra in ("resilience.json", "sprinklers.json", "fountains.json"):     # withstand measures (scripts/25_resilience.py, 26_sprinklers.py), same schema
         if (P / extra).exists():
             ps += json.loads((P / extra).read_text())
     assume = json.loads((P / "assumptions.json").read_text())

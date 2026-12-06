@@ -1,15 +1,45 @@
 # Utopia vs the Earth: Potsdam
 
-*Build Hard or Die Trying* hackathon, TUM.ai Summit. **Team Ambrosia.** PangeAI organization: **porefi's Organization** (`xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS`), where every call below was made.
+**Team Ambrosia**, *Build Hard or Die Trying* hackathon, TUM.ai Summit. PangeAI organization: **porefi's Organization** (`xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS`), where every call in this repo was made.
 
-- **Plan for re-scoring:** shapes ref `9580d5520d8e91c5` (saved with `save_shapes`, receipts `091900bc4544ae8f`, `bac1de4b53173880`, `4af3a4ab440db485`), GeoJSON [data/projects/design_v2.geojson](data/projects/design_v2.geojson) (see [Hazard-proof](#hazard-proof-30))
-- **Twin:** run `./cli.sh`, see [Run the twin](#run-the-twin)
-- **Film:** [film/potsdam-vs-the-earth.zip](film/) (one minute, MP4)
-- **Every PangeAI ID, step by step:** [log/RECEIPTS.md](log/RECEIPTS.md), each receipt with what it was for, its arguments, its raw reply, its verified re-run and where the repo cites it
-- **Every PangeAI call:** [log/calls.jsonl](log/calls.jsonl) (arguments, raw replies in `log/raw/`, re-runs in `log/verified/`) and [pangeai_ids.txt](pangeai_ids.txt)
-- **Check it all:** `./cli.sh validate` holds the repo to the brief, rule by rule
+Potsdam has 203,777 people and two real hazards, the Havel's river flood and wildfire at the forest edge. Our 2031 plan keeps everyone in the city:
+- **Move people out of the hazard zones.** Everyone in the worst-case flood zone, and the most exposed homes at the forest edge, moves to 15 new quarters on safe farmland next to the railway.
+- **Give the land back.** The flood plain becomes wetland and the forest plots return to forest.
+- **Protect who and what stays.** Smart systems cover those who stay, and the substations, railway and power lines that cannot move are raised above the worst-case water.
 
-The results sections below between `report:` markers are written by `./cli.sh report` (`scripts/report.py`) from verified receipts only; `./cli.sh report --check` fails if anyone edits a number by hand.
+PangeAI's own re-run of the plan puts 0 residents in the 1-in-500 flood zone (today 32,484) and 57,398 in the wildfire zone (today 201,632).
+
+| Today: the 1-in-500 flood reaches 9,642 buildings | 2031: the same flood, 0 buildings and 0 people in its zone |
+|---|---|
+| ![The twin today, 1-in-500 river flood on: the water reaches the old town and the substations show red](docs/img/twin_flood_today.jpg) | ![The twin in Redesign 2031, the same flood: the flood plain is wetland, the substations are raised (green), and the pumping stations are blue squares](docs/img/twin_flood_2031.jpg) |
+
+## For the judges
+
+| The brief asks for | Where it is |
+|---|---|
+| **Plan for re-scoring** (shapes ref, GeoJSON, team/org) | shapes ref **`9580d5520d8e91c5`**, saved with `save_shapes` (receipts `091900bc4544ae8f`, `bac1de4b53173880`, `4af3a4ab440db485`). The GeoJSON is [data/projects/design_v2.geojson](data/projects/design_v2.geojson): the whole city, `residents` and `built_m2` (footprint) on every shape. Team and organization are above. |
+| **Locks:** 100,000+ people, 2+ real hazards, everyone stays, worst case only | [Locks](#locks) |
+| **Hazard-proof (30):** fewer people and buildings in each worst case, hazard by hazard | [Hazard-proof](#hazard-proof-30), judged by PangeAI's `read_sites` over the saved plan |
+| **Smart (15):** power, transport, shade, shelters, each citing its numbers | [Smart](#smart-15), plus [Resilience](#resilience-the-grid-and-the-railway-above-the-flood-and-the-warning). Every number is listed in [PROJECTS.md](PROJECTS.md). |
+| **Sustainable (15)** | [Sustainable](#sustainable-15) |
+| **Flair (40)** | [Flair](#flair-40) |
+| **Bonus model (+10):** finds from imagery alone, 10 checked at random | [Bonus model](#bonus-model-10): code in [model/](model/), finds in [model/finds.geojson](model/finds.geojson) |
+| **3D twin** you can fly through and click, every worst case switchable | `./cli.sh`, see [Run the twin](#run-the-twin) and the guide [twin/POTSDAM.md](twin/POTSDAM.md) |
+| **One-minute film** (zipped MP4, PangeAI intro) | [film/potsdam-vs-the-earth.zip](film/), recorded from the twin |
+| **Every receipt** (call_id) | [log/calls.jsonl](log/calls.jsonl) holds each call's arguments; raw replies are in `log/raw/` and re-runs in `log/verified/`. [pangeai_ids.txt](pangeai_ids.txt) lists every ID. [log/RECEIPTS.md](log/RECEIPTS.md) gives each receipt step by step, with what it was for and where the repo cites it. |
+| **City boundary, data, code** | [data/boundary/](data/boundary/), [data/raw/](data/raw/), [scripts/](scripts/), [twin/](twin/), see [Repo map](#repo-map) |
+
+**How to check us:**
+- **The whole submission:** `./cli.sh validate` holds the repo to the brief and to the organizers' answers, rule by rule ([scripts/validate.py](scripts/validate.py)). It checks:
+  - the README points to every part;
+  - every receipt was re-run and gave back the same call_id;
+  - the plan's ref holds every shape;
+  - each hazard is lower than today and no other hazard rises;
+  - every project number has a receipt or a named step;
+  - the twin draws every project;
+  - the film is about a minute long and opens with the PangeAI logo.
+- **Every logged call:** `./cli.sh replay` re-runs every logged call against PangeAI.
+- **The README's numbers:** the results between `report:` markers are written by `./cli.sh report` ([scripts/report.py](scripts/report.py)) from verified receipts only, and `./cli.sh report --check` fails if a number is edited by hand.
 
 ## Locks
 <!-- report:locks -->
@@ -30,11 +60,26 @@ Judged with `read_sites` at the worst-case layers (17 pages, receipts in [data/p
 No one moves into another zone: `check_city` has 0 residents in quake_pga, liquefaction, landslide, hot_days today, and the new quarters sit outside all of them. flood_coast: no number (inland).
 <!-- /report:hazard -->
 
-The wildfire zone is fixed in the judges' re-run (WUI 2020 + 2017–24 burns), so firebreaks would not change its number: people move away from the forest edge instead, and the forest stays (clearing it would cost the Sustainable score). Rebuild the table's inputs without calls: `./cli.sh judge --from-log`.
+**How the plan gets there:**
+- **Flood:** everyone in an H3 hex the worst-case flood touches moves to a new quarter.
+- **Wildfire:** the homes most exposed at the forest edge move next.
+- **The judged zones are fixed** (JRC flood depth, WUI 2020 + 2017–24 burns), so only where people live changes the score.
+- **The defences are on top of that.** The canals, raised substations, pumps and sprinklers below are our own case, made with PangeAI data, and do not change the judged counts.
+- **No forest is cleared** for firebreaks, which would cost the Sustainable score.
+
+Rebuild the table's inputs without calls: `./cli.sh judge --from-log`.
+
+| Wildfire today | Wildfire in 2031 |
+|---|---|
+| ![Fire spreading through the WUI fuel into today's homes at the forest edge](docs/img/film_wildfire.jpg) | ![The same fire on the 2031 plan, with fewer homes at the forest edge](docs/img/film_fire_again.jpg) |
+
+![Redesign 2031: arcs carry 144,656 people from the flood plain and the forest edge to the 15 new quarters by the railway](docs/img/film_redesign.jpg)
 
 ## Smart (15)
+![The 64 drinking and mist fountains (blue drops) in the twin's 2031 heat view, each within 250 m of the people on hot ground](docs/img/twin_heat_2031.jpg)
+
 <!-- report:smart -->
-Every number below comes from a receipt or from a named step in [scripts/23_projects.py](scripts/23_projects.py); assumptions are in [data/projects/assumptions.json](data/projects/assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
+Every number below comes from a receipt or from a named step in [scripts/23_projects.py](scripts/23_projects.py) and [scripts/27_fountains.py](scripts/27_fountains.py); assumptions are in [data/projects/assumptions.json](data/projects/assumptions.json) and [data/projects/fountains_assumptions.json](data/projects/fountains_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
 
 **Demand, sized for the hottest years.** Everyone's household power plus cooling in the 2041-2060 heat, the peak met by heat pumps at COP 3.
 
@@ -112,6 +157,22 @@ Every number below comes from a receipt or from a named step in [scripts/23_proj
 
 12 sites in [data/projects/shade.geojson](data/projects/shade.geojson), each read with `read_sites` (`9a909856f5e0324d`, `afced62863442baf`).
 
+**64 drinking and mist fountains within 250 m of the people on hot ground.** The 2041-2060 summers bring about 10 days a year above 35 °C. The people most exposed live where there is little green and no canopy, and in the new quarters, which are built up from day one. Each fountain stands on a square or street at the centre of an H3 hex: a drinking tap, a shallow splash basin that recirculates, and a mist ring that cools the air around it by evaporation on the hot afternoons. They are placed one by one where they bring the most of those people within a 250 m walk, none in the flood zone. They complement the shade project's trees: trees cool for decades once grown, fountains from the first summer.
+
+| | Value | From |
+|---|---:|---|
+| days a year above 35 °C, 2041-2060 | 10.1 days | `ceb76eb93d0a927a` |
+| 2031 residents on hot ground | 151,480 people | `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin; data/projects/design_v2.geojson |
+| fountains | 64 fountains | `7c8cc0f11d6ada25`; `3006536abf963ada`; data/derived/design_v2_cells.bin |
+| of them within reach_m | 144,209 people | `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| share of the people on hot ground within reach | 95.2 % | `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| people per fountain | 2,253 people | `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| fountains read with no flood water at their spot | 63 fountains | `20101133198d8622`; `33ad4edac685bced`; `555d114de9e3404e`; `6e61e94e793e6729`; `95c6d1c05cd3f256`; `bc7c7b8be725441f`; `d77963e20ff1aff0`; `ea403e1fa4b1acbd`; the 2 site reads below |
+| mist water on the hot days, all fountains | 311 m³ a year | `ceb76eb93d0a927a` |
+| pump power, all fountains at once | 32 kW | data/projects/fountains_assumptions.json |
+
+64 sites in [data/projects/fountains.geojson](data/projects/fountains.geojson), each read with `read_sites` (`c8ef817caf7e2eca`, `cd791197a8cba94f`).
+
 **5 shelters on safe ground, with routes out.** One per res-7 district with 1,000 or more people still in a hazard zone in 2031 (mostly homes that stay near forest): the largest existing building outside both zones on flat ground, nearest those people. Each route follows the roads and never crosses the 1-in-500 flood.
 
 | | Value | From |
@@ -124,7 +185,11 @@ Every number below comes from a receipt or from a named step in [scripts/23_proj
 <!-- /report:smart -->
 
 ### Resilience: the grid and the railway above the flood, and the warning
-The design moves people out of harm's way; the substations, railway and power lines stay where they are. As the organizers suggested, each is raised above PangeAI's worst-case water at its spot plus freeboard, each depth read with `read_sites` ([scripts/25_resilience.py](scripts/25_resilience.py), sites in [data/projects/resilience.geojson](data/projects/resilience.geojson)).
+The design moves people out of harm's way, but the substations, railway and power lines stay where they are. As the organizers suggested, each is raised above PangeAI's worst-case water at its spot plus freeboard, with each depth read by `read_sites` ([scripts/25_resilience.py](scripts/25_resilience.py), sites in [data/projects/resilience.geojson](data/projects/resilience.geojson)).
+
+The homes left at the forest edge get a sprinkler line ([scripts/26_sprinklers.py](scripts/26_sprinklers.py)). Its effect is simulated in the twin's own fire: the same fire from 10 starting points, on today, the plan, and the plan with sprinklers ([scripts/fire_compare.mjs](scripts/fire_compare.mjs)).
+
+![The twin's fire on the 2031 plan: the sprinkler line (cyan) and its battery pumps (teal) hold the fire at the forest edge, and the readout counts the people it reaches](docs/img/twin_fire_2031.jpg)
 
 <!-- report:resilience -->
 Every number below comes from a receipt or from a named step in [scripts/25_resilience.py](scripts/25_resilience.py) and [scripts/26_sprinklers.py](scripts/26_sprinklers.py); assumptions are in [data/projects/resilience_assumptions.json](data/projects/resilience_assumptions.json) and [data/projects/sprinklers_assumptions.json](data/projects/sprinklers_assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
@@ -216,6 +281,10 @@ Every number below comes from a receipt or from a named step in [scripts/25_resi
 | longest main from the water to its line | 1.49 km | `3006536abf963ada`; `38180474ecad2fd5`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
 | highest lift from the intake to the line | 33.8 m | `7c8cc0f11d6ada25` |
 | forest cleared for it | 0 ha | `38180474ecad2fd5`; data/derived/design_v2_cells.bin |
+| residents the twin's fire reaches, mean of 10 fire starts: today | 153,487 people | data/projects/fire_sim.json |
+| the same, 2031 design without the sprinklers | 42,166 people | data/projects/fire_sim.json |
+| the same, 2031 design with the sprinklers | 16,345 people | data/projects/fire_sim.json |
+| fewer residents reached thanks to the sprinklers | 61.2 % | data/projects/fire_sim.json |
 
 215 sites in [data/projects/sprinklers.geojson](data/projects/sprinklers.geojson), each read with `read_sites` (`1245c34a583af21b`, `1298335434490ca5`, `1e8b8b3dee6d8b40`, `5033cc04dd41dd88`, `609c6720f606aca7`, `beb9a43f86a59781`).
 <!-- /report:resilience -->
@@ -242,19 +311,37 @@ Every number below comes from a receipt or from a named step in [scripts/23_proj
 <!-- /report:sustainable -->
 
 ## Flair (40)
-What we added beyond the minimum, all of it in the twin, not only in the film:
+Everything below is in the twin itself, not only in the film:
 
-- **A twin you can break.** 53,634 buildings on the LGB's 1 m laser terrain, the worst cases switched on one by one or together: the river rises through 1-in-10, 1-in-100 and 1-in-500 years as a flowing fluid on H3 hexes; fire spreads through the WUI fuel; heat builds where nothing shades. Click any building for its residents and every PangeAI value at its spot, each with its receipt. While a flood or fire runs, the readout counts the damage live: buildings under water by depth, people, euros of damage on JRC's depth-damage curve, buildings in the fire and people moved out, with today's city struck through beside the redesign's.
-- **Today ↔ 2031.** One switch plays the redesign: homes on the flood plain and among the forest sink, the new quarters rise on safe farmland at a rail line, the vacated flood plain turns to wetland and the forest plots to forest. Every hazard then re-plays on the new city, with the counts before and after.
-- **Streets into canals.** A slider turns every street wider than X m into a canal, carved into the terrain grid itself, so the flood fluid finds it and the twin shows how much water the canals hold and how much flooded land they save (−10% of the 1-in-10 flood for every street ≥ 3 m, 5 m deep). The judged counts stay JRC's fixed zones; the canals are our case for drainage, with the numbers (see [Canals](#canals)).
-- **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)), each placed by a script from PangeAI data and read back with `read_sites`.
-- **The change, drawn on the map** (`twin/web/overlay.js`). In Redesign 2031, arcs carry the people who move from the flood plain and the forest edge to the new quarters (illustrative: each district goes to the nearest quarter with room). With a flood on, the 95 substations it reaches show red today and green, labelled with their plinth, in 2031, and the railway raised on embankments shows as green lines (`scripts/25_resilience.py`).
-- **A scorecard with receipts** (`twin/web/scorecard.js`, data written by `./cli.sh report`): today → 2031 for each judged category, each number with chips that open its PangeAI receipt.
-- **Satellite view.** DOP20 aerial photos at up to 0.3 m a pixel, fetched live near the camera, under the buildings; a bonus model that reads Sentinel-2 on its own.
-- **Every PangeAI layer on the ground.** Sentinel-2 2025 and 2021, 10 m land cover, the model's finds over the hazard zones, and 21 more PangeAI grids (people, buildings, land, energy, climate, hazards) draped on the terrain under the 3D city, each with its legend and receipts (see [PangeAI layers](#pangeai-layers)).
-- **Proof built in.** `./cli.sh validate` re-checks the whole submission against the brief; `./cli.sh replay` re-runs every logged call and requires the same `call_id` back.
+| The 1-in-500 flood as a fluid in the 3D city | Both worst cases at once on the 2031 city |
+|---|---|
+| ![Flood water standing between the buildings of the 3D twin](docs/img/film_flood_again.jpg) | ![The finale: flood and fire together on the redesigned city](docs/img/film_finale.jpg) |
 
-## Bonus model
+- **A twin you can break.**
+  - **The city:** 53,634 buildings on the LGB's 1 m laser terrain, in a 5 km ring of the surrounding landscape.
+  - **The hazards:** switch the worst cases on one by one or together. The river rises through 1-in-10, 1-in-100 and 1-in-500 years as a flowing fluid on H3 hexes; fire spreads through the WUI fuel; heat builds where nothing shades.
+  - **Click any building** for its residents and every PangeAI value at its spot, each with its receipt.
+  - **Live damage:** while a flood or fire runs, the readout counts buildings under water by depth, people, and euros of damage on JRC's depth-damage curve.
+- **Today ↔ 2031.** One switch plays the redesign:
+  - homes on the flood plain and among the forest sink;
+  - the new quarters rise on safe farmland at a rail line;
+  - the flood plain turns to wetland and the forest plots to forest;
+  - every hazard re-plays on the new city, with today struck through beside it.
+- **The 2031 defences, drawn and simulated.** In the plan's flood view you see the 10 drainage pumping stations, the substations on plinths and the railway on embankments. In the fire view you see the 39 km sprinkler line with its 33 battery pumps; the twin's fire stops at the wet line, and the plan with sprinklers reaches 61% fewer residents than without them. In the heat view you see the 64 drinking and mist fountains within 250 m of 95% of the people on hot ground.
+- **Streets into canals.** A slider turns every street wider than X m into a canal, carved into the terrain grid itself. The flood fluid finds it, and the twin shows the water the canals hold and the flooded land they save (−10% of the 1-in-10 flood for every street ≥ 3 m, 5 m deep). The details are in [twin/POTSDAM.md](twin/POTSDAM.md#canals).
+- **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)). Each was placed by a script from PangeAI data and read back with `read_sites`.
+- **A scorecard with receipts** (`twin/web/scorecard.js`): today → 2031 for each judged category, each number with chips that open its PangeAI receipt.
+- **Every PangeAI layer on the ground.** Sentinel-2 2025 and 2021, 10 m land cover, the model's finds and 21 more PangeAI grids are draped on the terrain under the 3D city, each with its legend and receipts. The aerial photos go down to 0.3 m a pixel near the camera ([twin/POTSDAM.md](twin/POTSDAM.md#pangeai-layers)).
+- **The film** ([film/potsdam-vs-the-earth.zip](film/), made with [pangeai-video/make_beats.py](pangeai-video/make_beats.py) from screen recordings of the twin). Every number on screen comes from a receipt or a file in the repo:
+  - 188 km²: `find_place` receipt `39e8dfc8fa4b7d2c`.
+  - Today, 32,484 in the flood zone, 201,632 in the wildfire zone and 203,777 residents: `check_city` receipt `a1064478d4cc99c9`.
+  - In 2031, 0 and 57,398, so 144,234 fewer in the wildfire zone: `read_sites` over plan `9580d5520d8e91c5`, receipts `1ebd7452ffe51ca2` and the 16 after it in [data/projects/design.json](data/projects/design.json).
+  - 144,656 people move to 15 quarters, and 3,122 ha of flood plain become wetland: [data/projects/design_v2.json](data/projects/design_v2.json).
+  - The rlx model's 1,484 finds, 84.7% of held-out pixels right, and 1,479 of the finds on mapped buildings or built-up land: [model/report.json](model/report.json).
+  - 63 of the 68 building finds (93%) lie on land the plan clears: [pangeai-video/film_numbers.json](pangeai-video/film_numbers.json).
+- **Proof built in.** `./cli.sh validate` and `./cli.sh replay` (see [For the judges](#for-the-judges)).
+
+## Bonus model (+10)
 <!-- report:bonus -->
 Models that read imagery alone, code in [model/aerial.py](model/aerial.py), [model/sentinel.py](model/sentinel.py), [model/train.py](model/train.py), [model/train_rlx.py](model/train_rlx.py), [model/twin_finds.py](model/twin_finds.py), [model/twin_layers.py](model/twin_layers.py). The judges draw 10 finds at random; ten drawn the same way, with our own check of each, are in [model/report.json](model/report.json).
 
@@ -311,248 +398,58 @@ Run it: `./cli.sh model`.
 - **Bonus model labels** are WorldCover 2021 at 50 m, so the model learns 50 m-pure classes; a patch it calls built-up can be a car park or a yard as well as a roof.
 
 ## Run the twin
+The built Potsdam data and the renderer are committed, so no build is needed: `./cli.sh` serves the twin on http://localhost:8124/ with only `python3`. Open it in a browser with WebGPU (recent Chrome, Edge or Safari). `?gl=1` forces the WebGL2 fallback.
 
-### One command
+The full guide is [twin/POTSDAM.md](twin/POTSDAM.md). It covers the simulator, the 2031 projects on the map, the map, satellite and PangeAI layers, the canals, rebuilding the data and the tests.
+
 ```sh
 ./cli.sh            # serve the committed build on http://localhost:8124/ and open it
 ./cli.sh api        # same, with the Rust API server (/api/v1, marks)
-./cli.sh build      # rebuild all Potsdam data, then serve
-./cli.sh hazards    # rebuild only the hazard layers, then serve
+./cli.sh build      # rebuild all Potsdam data (Rust, duckdb, network), then serve
 ./cli.sh test       # Rust tests + headless-Chrome check
 
 ./cli.sh venv       # Python packages for the data scripts and the model (.venv, uv)
 ./cli.sh login      # sign in to PangeAI once
 ./cli.sh design     # the 2031 design from the PangeAI exports (no calls)
 ./cli.sh judge      # save_shapes + read_sites over the design (--from-log: no calls)
-./cli.sh projects   # power, transport, shade, shelters, green
-./cli.sh model      # bonus model on Sentinel-2
-./cli.sh sentinel   # pull a Sentinel-2 scene (find_scenes, logged): --year 2023, --start/--end, --list
-./cli.sh twinlayers # rebuild the twin's Sentinel-2, land cover, model and PangeAI grid layers (no calls)
+./cli.sh projects   # power, transport, shade, shelters, green (calls PangeAI)
+./cli.sh model      # bonus model on Sentinel-2 (--source dop: the 2 m aerial version)
+./cli.sh sentinel   # pull a Sentinel-2 scene (find_scenes, logged)
+./cli.sh twinlayers # the twin's Sentinel-2, land cover, model and PangeAI grid layers (no calls)
 ./cli.sh report     # README results from the verified receipts (--check)
-./cli.sh validate   # the whole submission against the brief
+./cli.sh validate   # the whole submission against the brief (--online, --twin)
 ./cli.sh replay     # re-run every logged call: the same call_id must come back
 ./cli.sh receipts   # log/RECEIPTS.md, every ID in the order the work used them
 ./cli.sh film       # the one-minute film into film/
 ./cli.sh help
 ```
-`PORT=9000 ./cli.sh` changes the port; `OPEN=0` skips opening the browser. Before a command runs, `cli.sh` checks that the tools it needs are installed. The sections below cover what each command does.
 
-### Just look at it
-The built Potsdam data (`twin/web/data/potsdam/`) and the threers renderer (`twin/web/threers{,-gl}/`) are committed, so no build is needed. You only need `python3`:
-```sh
-twin/web/serve.sh --static 8124     # http://localhost:8124/
-```
-Open it in a browser with WebGPU (recent Chrome, Edge or Safari). Add `?gl=1` to force the WebGL2 fallback; browsers without `navigator.gpu` switch to it on their own. Potsdam is the default city, so `?city=` is not needed.
+These project scripts are run on their own. Each calls PangeAI through `scripts/pangeai.py`, which logs every receipt:
+- [scripts/25_resilience.py](scripts/25_resilience.py): substations, railway, power lines, defensible space and warning.
+- [scripts/26_sprinklers.py](scripts/26_sprinklers.py): the sprinkler line. `--twin` writes the twin's copy.
+- [scripts/27_fountains.py](scripts/27_fountains.py): the fountains. `--twin` writes the twin's copy.
 
-With a Rust toolchain installed, `twin/web/serve.sh 8124` (no `--static`) builds and runs the API server, which adds `/api/v1` and stores marks in a local SQLite file it creates. If that build fails, it serves static files instead.
+Three more steps make no calls:
+- `node scripts/fire_compare.mjs` runs the fire comparison.
+- `python3 -I scripts/twin_pumps.py` writes the pumping stations for the twin.
 
-### Terrain
-The ground is the LGB's DGM: a 1 m bare-earth model from airborne laser scanning (© GeoBasis-DE/LGB, dl-de/by-2-0). The WCS resamples it to a 10 m grid, 28–115 m above sea level. It replaced Copernicus GLO-30 (30 m), a surface model that also measures tree tops and roofs. Moving to the DGM lowered the buildings by 2.6 m on average.
-
-`dem` + `rebase` swap the terrain under the built city without a full rebuild: only each building's ground height in the packs changes. Gids, footprints, heights, layers and hazard numbers stay the same.
-
-### Map, Satellite, Hybrid
-The switch at the top right picks the ground under the buildings:
-- **Map:** the colour scheme's flat land, water and parks, with hillshade.
-- **Satellite:** aerial photos (DOP20c, © GeoBasis-DE/LGB, dl-de/by-2-0) draped on the terrain.
-  - Each 2.6 km terrain tile first gets a coarse image from the repo: about 10 m a pixel, 1.6 MB for the whole city. Tiles within 7 km of the camera then get a sharper one, about 2.5 m a pixel, 28 MB in all.
-  - The photos are shaded from the terrain, so hills and valleys read in them too.
-  - Near the camera, the browser splits a 2.6 km tile into smaller pieces (1.3 km, 640 m, 320 m). Each piece fetches its own image straight from the LGB's WMS, which sends CORS headers. The 320 m pieces have about 0.3 m a pixel: single trees and cars show.
-  - A piece is drawn at once with the best image already in, then swapped when its own arrives (about 2 s each, 6 at a time, nearest first). Only pieces in view fetch images.
-  - Nothing is fetched until a photo mode is on. The sharpest level needs network access.
-- **Hybrid:** the photos plus OpenStreetMap streets drawn on the ground: major roads in yellow, other streets in white, paths in beige.
-
-The choice is remembered in the browser; `?basemap=satellite` (or `map`, `hybrid`) sets it in the URL. The data comes from `pipeline potsdam basemap` (see `twin/crates/pipeline/FORMAT.md`, "Basemap"). The photos are unlit and do not fade into the haze at a distance.
-
-### PangeAI layers
-A second row under Map / Satellite / Hybrid drapes the bonus model's data and every PangeAI grid in the repo on the terrain, under the buildings. A legend under the picker gives each layer's source, scale or classes, and the receipts it came from. Everything outside the city boundary (`39e8dfc8fa4b7d2c`) is dimmed.
-
-| Layer | What | Receipts |
-|---|---|---|
-| **Sentinel-2 2025** | the image the bonus model reads: 10 m true colour, 2025-07-01 | `6c597a14529ecf56` |
-| **Sentinel-2 2021** | the same tile, 2021-09-03: land bare now but not built then is a building site | `b0e5af4ee0ff9711` |
-| **Land cover 10 m** | ESA WorldCover 2021, the class with the largest share of each 10 m cell | 12 `export_grid` boxes, `ece0443d8bdfb412` … `1608e6ea18d25b2f` |
-| **Model finds** | the model's finds on the 2025 scene, with the 1-in-500 river flood and wildfire zones | `6c597a14529ecf56`, `3006536abf963ada` |
-| **More layers…** | residents, built-up surface, building height; tree height, greenness, biomass carbon, surface water, elevation, slope; solar yield, sunshine, wind speed and power, cooling degree days, hot days; river flood 1-in-500/100/10, wildfire interface classes, landslide, liquefaction | `7c8cc0f11d6ada25`, `1d1ca4ffbeee2ad1`, `8226f15d36a4e2ca`, `3006536abf963ada` |
-
-Continuous layers are coloured from their 2nd to 98th percentile inside the boundary (flood depth from 0 to its 99th), over the 2025 scene in grey. Climate layers (cooling degree days, hot days) are ~28 km cells, so they barely change across the city. Earthquake shaking is 0 everywhere in Potsdam and is left out.
-
-`./cli.sh twinlayers` (`model/twin_layers.py`) cuts all of it to the terrain tiles: `twin/web/data/potsdam/model/layers.json` plus one image per tile and layer (10 m a pixel; the Sentinel-2, land cover and finds layers also at 5 m). No PangeAI calls. `?basemap=s2_2025` (or any layer id) picks one in the URL.
-
-**◎ Finds** opens the bonus model's panel and draws what the rlx model found on the map, over any basemap, each class in its colour: buildings `#e63946`, liveable land (paved, streets, yards) `#8338ec`, building sites `#ffbe0b`, parks and green near homes `#06d6a0`. A lighter shade means confidence under 0.9.
-- **Two models:** *Sentinel-2 · 10 m* (the 2025 and 2021 scenes) and *Aerial · 2 m* (the high-res version on the LGB's photos), switched in the panel.
-- **Scorecard:** finds per class (each chip switches its class on or off), how many data the model never saw confirms, finds per hazard zone, and the held-out precision and recall per class. All of it updates as the **confidence slider** moves, and the map redraws with it.
-- **Click a find**, where no building is, for its card: class, confidence, area, zones, what PangeAI's footprints, GHSL, greenness and tree height say there, the **H3 resolution-10 hexagons** it covers (the twin's and the design's hexes), and its receipts. Finds no independent data confirms are flagged. "See it" switches between what the model read and the aerial photo; the find stays outlined in cyan.
-- **Judge 10** flies to ten random finds in turn, the way the judges check them; **The report's 10** replays the sample in `model/report.json`.
-
-`model/twin_finds.py` (run by `./cli.sh twinlayers`) writes the shapes and cards: `twin/web/data/potsdam/model/finds.bin` and `twin/web/data/potsdam/model/finds.json`. `?finds` opens the panel from the URL.
-
-To add another Sentinel-2 scene:
-```sh
-./cli.sh sentinel --year 2023                          # least cloudy scene of summer 2023
-./cli.sh sentinel --start 2024-03-01 --end 2024-04-30  # any period up to 10 years
-./cli.sh sentinel --list                               # the scenes pulled so far
-```
-`model/sentinel.py` asks `find_scenes` through `scripts/pangeai.py`, so the call and its receipt are logged. A period already asked for is not asked again. It saves the scene clipped to the city as `data/raw/scenes/<key>_<date>.tif` (10 m, UTM, the receipt in its tags), lists it in `model/scenes.json` and rebuilds the layers, so the twin gets a "Sentinel-2 <year>" button.
-
-### Use the simulator
-The **Hazards** tab opens on the simulator:
-- **Scenarios:** river flood at 1-in-10, 1-in-100 and 1-in-500 years (the worst case), wildfire, and summer heat. Switch any of them on or off; **All on** / **All off** switch everything. With several on, a building takes the colour of the first one that reaches it (floods first, then heat, then wildfire).
-- **Count hazards per building:** colours each building by how many of the three hazards reach it.
-- **Impact:** what the scenarios that are on reach together: buildings, estimated residents, floor area, substations, the power plant, and km of power lines, railways and waterways. Under it are the judged resident counts from `check_city` (receipt `a1064478d4cc99c9`).
-- **Live damage** (`twin/web/damage.js`), under the readout while a simulation runs. Each building knows the H3 hex it stands on (the `hex` column of `hazards.bin`), and the flood fluid and the fire post their state per hex a few times a second:
-  - **River flood:** buildings under water now, split by depth (under 0.5 m, 0.5–1.5 m, deeper), the people in them and the peak, and the damage so far. Damage follows the deepest water each building has had, on JRC's European depth-damage curve for homes (Huizinga et al. 2017), times the building's footprint times €700/m² for structure and contents (our estimate). Only the flood's own land counts, as in the scored zone. With canals on, the same flood without canals is counted too, and the readout shows what the canals save.
-  - **Wildfire:** buildings in the fire now, buildings reached, people moved out, and the value in the fire's path (floor area × €2,000/m² to rebuild, our estimate). The fire map says where fire can reach, not what burns down, so this is the value at stake, not a loss.
-  - **In Redesign 2031,** the same water and fire are also counted on today's city, shown struck through, so the readout shows both cities under the same flood or fire as it spreads.
-- **Infrastructure:** substations, power lines, the power plant, railways, waterways and protected areas, drawn on the ground. Each has its own switch.
-- **Building card:** click a building for its estimated residents and every PangeAI value at its location, each with its receipt.
-
-- **Pontoon streets:** every street at least as wide as the slider says (3–20 m, carriageway width) is a floating pontoon. Three modes:
-  - **Street:** pontoons raised to street level and locked; cars drive on them.
-  - **Channel:** pontoons lowered into canals 0.5–5 m deep (slider); boats float in them.
-  - **Auto:** channels while a river flood, the wildfire or the hot day is on, streets otherwise.
-
-  Flood gates where the channels meet a river (Automatic, Closed, Open); after the flood the channels drain the residual water through them. The channels are cut into the terrain grid itself, so the ground you see has them and the flood fluid finds them there. `?canals=8` starts in channel mode for streets 8 m wide or wider. More in [Pontoon streets](#pontoon-streets) and [Canals](#canals).
-
-How the numbers are made (all in `twin/crates/pipeline/src/hazards.rs`):
-- A building is in a zone when at least half of its 50 m cell is. The 1-in-100 and 1-in-10 floods count where the 1-in-500 zone holds and their own depth is over 0.
-- **Residents** are estimated per building: each 50 m cell's 2025 population (GHSL) is shared among its buildings by floor area, weighted by use. People in a cell with no building go to the nearest buildings, up to 150 m away. The estimate lands within 3% of `check_city` for the worst-case flood (31,448 vs 32,484) and within 0.1% for wildfire (201,842 vs 201,632).
-- **Heat** is a proxy: sealed ground × (1 − cooling from trees, water and other vegetation) over 150 m, from ESA WorldCover. Heat is not a scored zone here (10 hot days a year, under the 30-day rule).
-- The pipeline writes `twin/web/data/potsdam/hazards.json` and `hazards.bin` (a per-building table), `infra_*.bin` (ground meshes) and generated layers in `twin/layers/potsdam/`. The browser computes each scenario's impact from these, so a redesigned city can be scored the same way.
-
-### Pontoon streets
-The vision: the wide streets are floating pontoons that rise and fall with the street level.
-- **Normal days:** the pontoons are raised to street level and locked in place. They are ordinary streets with cars.
-- **Floods:** the pontoons are lowered, and each street becomes a channel. The channels hold and carry the flood water out through the flood gates. Boats float on them, and people can swim in them.
-- **Wildfire:** the pontoons are lowered too. The channels fill with water, and water sprayers along them wet the land beside them.
-- **Hot days:** the open water is a surface for evaporation, which cools the streets around it.
-
-In the twin (Hazards tab, "Pontoon streets"):
-- **Modes:** Street, Channel, or Auto (lowered while a river flood, the wildfire or the hot day is on).
-- **Traffic** (`twin/web/traffic.js`, in the ground worker):
-  - Cars in street mode: one per 60 m of pontoon street, 30–50 km/h. Boats in channel mode: one per 140 m, 5–12 km/h.
-  - All of them drive on the right of the street centrelines from `streets.bin` and turn into another pontoon street at each junction (or turn round at a dead end). Boats float on the flood water where it stands higher than the channel.
-  - Vehicles are drawn only within about 1.3 camera distances of the view's centre, and not at all from more than 7 km away, where they would be under a pixel.
-- **Water sprayers:**
-  - When the wildfire is on in channel mode, a sprayer stands every 60 m along each channel, on alternating sides, and its jet sweeps the land beside the channel.
-  - The H3 hexes the channels run through stay wet: the fire cannot spread into them, and a wet hex that is burning goes out.
-  - With streets ≥ 8 m that is 1,216 sprayers and 641 wet hexes.
-  - In a Node run of the fire alone (flat ground; wet hexes approximated as those the streets cross), the sprayers cut the burnt hexes from 9,010 to 6,838 and the hexes with homes the fire reaches from 6,206 to 4,124.
-- **How to see it:**
-  1. Open the Hazards tab.
-  2. Pick a mode under "Pontoon streets".
-  3. Zoom in to a few hundred metres over a wide street. (`?canals=8#1333,-70,260,40,50` starts in channel mode there.)
-  4. Switch a river flood on to see the channels take the water, and the wildfire on for the sprayers.
-  5. Under "Flood gates", **Fly to the gates** (then **Next gate**) takes the camera to each gate in turn. Gates exist only in channel mode, where a channel meets a river or lake: green squares while open, red while shut.
-
-In street mode the pontoon streets are drawn as dark asphalt at street level; in channel mode as blue channels.
-- **Water in the channels:**
-  - In channel mode the channels are kept filled from the rivers, 1 m deep (at most 80 % of the channel depth) so the boats can float, and 90 % full in a wildfire. That water takes part in the flood simulation, so filled channels take that much less flood water.
-  - The water is drawn where it really is: in the carved channel at each hex's water level, smoothed along the channel and never above the street. On the land, each flooded hex is a flat surface at its water level, and the terrain hides it wherever the ground stands higher, so the shoreline follows the terrain instead of the hex outline.
-  - The channel bed is drawn grey (dry concrete) so you can see the channels fill.
-  - Boats float only where the water in the channel is at least 0.4 m deep. Channels on embankments drain downhill and stay dry.
-  - While no flood has run, locks hold each stretch of channel level: the pumped water runs along the channels but never out over the land. (Before, it ran downhill and piled up in the low streets: up to 1,400 ha of water on the land in a wildfire with no flood at all.) After a flood, what it leaves on the land stays as residual water.
-- **Close streets merge:** where two carved streets are a single terrain cell (10 m) apart, for example the two carriageways of a dual carriageway, the cell between them is carved too, and they become one channel. With streets ≥ 8 m that adds 200 cells.
-- **Not modelled yet:** the pontoons themselves (their structure and the lowering) and people swimming. The cooling from evaporation is modelled simply: see [A hot day](#a-hot-day).
-
-### Water barriers against the wildfire
-The **"Water barriers where the wildfire meets the city"** checkbox under the scenarios is off by default; `?firebarriers=1` turns it on at load.
-- It lays a sprinkler line on every hex edge where the fire could jump from burnable land (fuel ≥ 0.05, the least that burns) outside the scored wildfire zone into the zone with homes. That is 2,594 edges.
-- The fire cannot cross them. Switching them on or off lights the fire afresh.
-- They are sprinklers, not walls: a blue pipe along each edge with a sprinkler every 8 m that sprays all the time, throwing water both ways along the line, so the strip stays soaked. The pipes are always drawn; the jets near the camera (within about 1.5 camera distances, closer than 4 km).
-- Browser run (worst-case wildfire): without barriers the fire burns 9,715 hexes and reaches 6,837 hexes with homes. With them it burns 1,440 and reaches none.
-- The damage readout still counts 81 buildings in the fire's path: buildings that stand outside the scored zone.
-- Code: `setBarriers` in `twin/web/fire-sim.js`, `sendFireBarriers` in `twin/web/terrain-worker.js`.
-
-### A hot day
-Switching **Summer heat** on runs a hot day (`twin/web/heat-sim.js`, in the ground worker), from 06:00 to 22:00 in about a minute. In Auto mode the pontoons go down for it.
-- **The air outside the city** follows a day over 35 °C: 22 °C at 05:00, 36 °C at 15:00.
-- **The city:** each H3 hex is warmer than that air by up to 3 K in full sun, in proportion to the heat proxy of its buildings (footprint-weighted). Hexes without buildings are not warmer.
-- **The water:** open water (the rivers and lakes, and in channel mode the channels that hold water in the flood fluid) evaporates at the Penman (1948) open-water rate: a sun term and a wind-and-dry-air term, with a 14 °C dew point and 2.5 m/s of wind. That is up to about 0.9 mm an hour in the afternoon.
-- **The cooling:** the latent heat cools a hex by up to 2.5 K when all of it is water, at 500 W/m² (calibrated to the roughly 2.5 K that urban blue space is cooler than its surroundings; Völker et al. 2013). A channel covers its share of the hex and replaces the sealed street it was.
-- **Spread:** each hex follows its target with a half-hour lag and exchanges heat with its neighbours, more downwind (west-southwesterly).
-- **Comparison:** the same day runs with the streets as streets, so the panel can say how much cooler the channels make it.
-- **On the map:** near the camera the hexes are draped on the ground in 0.5 K classes, under the parks and every street layer and cut away over the channels, so the streets and channels stay in sight. **Temperature** shows the warmth over the air outside the city (blue cooler, red warmer; within ±0.25 K nothing is drawn). **Cooling by the channels** shows only the difference the channels make. The pontoon streets, the channels and the Hybrid streets are drawn over it. Vapour puffs rise off the channel water (up to about 30 m) and drift downwind; how many and how big follows the evaporation rate. They are a picture of the rate, not a simulation of the vapour.
-- **Readout:** the time, the air, the evaporation rate, the m³ (and mm) the channels gave to the air, how much cooler it is along the channels (mean and most), and how many people live where it is at least 0.5 K cooler.
-- **Browser run** (streets ≥ 8 m, the Hot day film): at 15:00 the air along the channels is 0.2 K cooler on average than with streets, up to 0.6 K; by 17:30 the channels have given about 6,500 m³ of water to the air (6 mm), and over the whole day about 7,000 m³ (7.7 mm). That is modest, and the model says so: a channel 8–20 m wide covers about a tenth of a 66 m hex.
-- **Not modelled:** buildings' shade, the night (heat stored in the city), and the humidity the water adds to the air.
-
-### Films
-Under **Play simulation** (which plays every scenario in turn), each hazard has its own film that starts from a clean city: **Flood defences**, **Wildfire defences** and **Hot day**. `?play=flood`, `?play=fire`, `?play=heat` (or `?play=tour`) starts one once the Hazards tab is open; add `&film` to hide the hover cards for a recording.
-- **Each film** opens with a title card, then flies the camera low and flat (about 150–260 m from what it looks at, 15° over the horizon) along the defences while they rise out of the ground (the flood barriers) or start spraying (the sprinklers). Then it runs the hazard and pulls back, still low, to watch. A caption at the bottom reads the simulation live.
-- **Flood defences:** the pontoons go down into channels; the camera starts at the flood gate nearest the old town (a wall across the channel), then glides along the bank barriers (2 m crest) as they rise. Then the 1-in-500 flood runs against them, with the flooded land compared with the same flood without the barriers.
-- **Wildfire defences:** the camera glides along the sprinkler lines at the forest edge nearest the old town as their sprinklers start, then along a channel with its sprayers running. Then the wildfire runs, with the hexes burning, burnt, and the homes' hexes reached.
-- **Browser runs:** flood, 1,358 ha flooded with the barriers vs 2,044 ha without (1,309 of 1,629 bank edges hold); wildfire, 1,415 hexes burnt and no homes' hexes reached.
-- **Hot day:** the camera follows a pontoon street with cars in the morning. At 10:00 the pontoons are lowered, the channels fill from the Havel and the camera follows a channel with boats and vapour. Then it pulls back to show what the channels change, and the afternoon.
-- Code: `twin/web/films.js` (the films), `flyTo` in `twin/web/app.js` (camera flights: about the ground's height, with easing for a glide), `setRise` in `twin/web/terrain-worker.js` (the barriers rising).
-
-### Canals
-Code: `twin/web/canals.js`, the canal part of `flood-sim.js`, and `twin/crates/pipeline/src/streets.rs` (`pipeline potsdam streets` writes `streets.bin`).
-- **Street widths** come from OpenStreetMap. Each street uses the first of these that exists: its tagged width (`width:carriageway`, else `width`), else its `lanes` × a lane width for its class (German design widths: 2.75 m on residential streets up to 3.75 m on motorways), else the usual lane count for its class. Of the 1,819 km of drivable streets, 108 km have a tagged width and 373 km a lane count; the rest use the class. The panel shows this split for the streets you pick. Tunnels and bridges are never carved.
-- **Carving:** each terrain cell (10 m) is lowered by the canal depth × the share of the cell the canal covers, using 16 sample points per cell. So the carved volume in the grid matches the canals' real volume (about 4% less than length × width × depth, because where streets meet the overlap is counted once). A canal narrower than 10 m shows as a shallower, 10 m wide trough. The canal bed follows the slope of the street. The drawn tiles are meshed again, and a blue ribbon marks each canal.
-- **Flood:** the fluid reads, for each H3 hex, the volume carved into that hex's cells and which hex edges a canal crosses. A hex fills its canals first: its water surface stays in the canal until the canals are full, and only water above that stands on the land. Water flows from hex to hex along a canal even while it is below ground. Over land it flows only once it stands above ground. JRC's flood brings each hex the same volume of water as before, so the canals lower the standing water by what they hold and carry it on downhill. Water in canals outside the flood's own zone stays there instead of draining away.
-- **Flood gates** sit wherever a hex with canals borders a river or lake hex (the canal's outlet, at least 4 m wide). Three modes, switchable while the flood runs:
-  - **Automatic** (default): flap gates. Water leaves the canals for the river whenever the canal stands higher, and the river never comes in.
-  - **Closed:** shut both ways.
-  - **Open:** open both ways, so a rising river runs into the canals.
-
-  A gate is a flood barrier on the bank: while shut it stops all water across its bank edge, along the canal and over the land, until the river rises over its crest and spills over. On the map each is a wall across the channel where it reaches the river, green while open and red while shut. **Fly to the gates** in the panel visits them in turn. The panel counts them and adds up the water that passed them each way.
-- **Flood barriers along every bank** (a checkbox, with a crest height of 0.5–4 m over the land behind):
-  - Every hex edge from the land to a river or lake gets a barrier, drawn as a wall along that edge: grey while it holds, orange where the river spills over. The gate mode applies to all of them.
-  - Behind the barriers the fluid no longer fills the land up to JRC's flood map. Only the water that spills over arrives, with its volume kept, so a barrier holds back what it holds back.
-  - The comparison fluid then runs the same physics without barriers. The panel and the damage readout ("barriers save …") compare against that.
-  - In the 1-in-500 flood (browser run), barriers with a 1.2 m crest leave 1,748 ha flooded against 1,917 ha without; the river spills over 682 of 1,629 bank edges. With a 3 m crest, 273 ha stay flooded and the river spills over 53 edges.
-  - Without the barriers the flood follows JRC as before (4,263 ha). The physics alone floods less, because the model's rivers rise 2 m for 400 simulated seconds, not for days.
-- **Residual water** (switched on with the canals; a checkbox): when the flood goes off, the rivers fall back to their beds within 60 s and carry off whatever reaches them. The water on the land runs back over the ground and, where there are canals, into them and through the gates. Water with no way down stays: soaking away takes days, longer than the simulation runs. The pipes get a little friction (0.02 /s) so the water does not slosh for ever, and the recession runs at 60 simulated seconds a second for up to 3,000 s. With the checkbox off, the receding flood fades out as before.
-- **Comparison:** while canals are on, a second fluid runs the same flood without them. The panel shows flooded land with and without canals, and how much water the canals hold. The building and resident counts come from JRC's static maps and do not change with the canals.
-- **What it does to Potsdam** (Node runs on the committed data):
-  - Streets ≥ 8 m (74 km), 2 m deep: carves 1.55 million m³, of which 1.2 million m³ lies inside the hex grid. The flooded land in the 1-in-500 flood (about 90 million m³ of water) barely changes. After it, 2,694 ha of residual water stays without canals, 2,679 ha with them (25 gates on Automatic, 0.39 million m³ drained to the rivers).
-  - Every street ≥ 3 m (1,743 km), 5 m deep: carves 41 million m³. The 1-in-10 flood covers 2,012 ha instead of 2,244 ha. Its residual water drops from 1,644 ha to 1,464 ha with 762 gates on Automatic (−11 %, 17.9 million m³ drained), 1,519 ha with them closed, 1,473 ha with them open (open lets 5.6 million m³ of river water into the canals during the flood).
-  - Most residual water lies in hollows below the rivers' normal level. Gates can't drain it by gravity; that would take pumps.
-
-### Rebuild the data
-Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, the LGB's DGM terrain and aerial imagery, OpenStreetMap streets). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
-```sh
-cd twin
-cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, basemap, streets, tiles, layers, verify, compress
-cargo run --release -p pipeline -- potsdam basemap  # aerial imagery + streets only (after ground)
-cargo run --release -p pipeline -- potsdam streets  # street centrelines + widths for the canals (streets.bin)
-cargo run --release -p pipeline -- potsdam dem      # the terrain alone (no duckdb needed) ...
-cargo run --release -p pipeline -- potsdam rebase   # ... then stand the built buildings on it
-cargo run --release -p pipeline -- potsdam layers   # hazard layers only (after new PangeAI exports)
-cargo run --release -p pipeline -- potsdam compress # rerun after any step that rewrites web/data/potsdam/
-```
-Downloads are cached in `twin/cache/`. The steps run in the order listed above, and each one can be run on its own.
-
-### Rebuild the renderer (optional)
-Only needed if you change threers itself. Clone [threers](https://github.com/eugenehp/threers), then run:
-```sh
-THREERS=/path/to/threers twin/web/sync-threers.sh
-```
-The committed renderer is the October build (`build-id` 1792107842). The latest threers (`c32b662`, 0.1.3) builds, but the twin draws only the sky with it, on WebGPU and WebGL2 alike. That build is kept in `twin/web/.threers-build/` (ignored by git). The pack parser's triangulator lives in `twin/web/vendor/Earcut.js`, because threers no longer ships `web/deps/Earcut.js`.
-
-### Tests
-```sh
-cd twin && cargo test -p api -p tilefmt
-node web/tools/shoot.cjs --city potsdam --port 8124   # screenshots, console errors, frame times
-```
-`shoot.cjs` needs the server running, a local Chrome, and `puppeteer-core`. By default it loads `puppeteer-core` from the threers checkout; set `PUPPETEER=/path/to/puppeteer-core` to use a different copy.
-
-Every PangeAI call behind the data is in `log/calls.jsonl`, with its receipt.
+`PORT=9000 ./cli.sh` changes the port, and `OPEN=0` skips opening the browser.
 
 ## Repo map
 | Path | What |
 |---|---|
-| `cli.sh` | Run, rebuild and test the twin (`./cli.sh help`) |
+| `cli.sh` | One entry point: run, rebuild, judge, report, validate (`./cli.sh help`) |
 | `data/boundary/` | City boundary and every saved ref |
-| `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate, building height; `10m/`: land cover at 10 m in 12 boxes |
-| `data/raw/scenes/` | Sentinel-2 scenes from `find_scenes`, clipped to the city (`./cli.sh sentinel`) |
+| `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate, building height. `10m/` holds land cover at 10 m in 12 boxes. |
+| `data/raw/scenes/` | Sentinel-2 scenes from `find_scenes`, clipped to the city |
 | `data/raw/features/` | PangeAI features: buildings, roads, substations, power lines, power plants, railways, waterways, protected areas |
 | `data/derived/` | Our own computed data (made by `scripts/`) |
-| `data/projects/` | The 2031 design, its judged totals and every project with its numbers and receipts |
-| `log/RECEIPTS.md` | Every PangeAI ID, step by step, with links to its reply and re-run |
-| `log/calls.jsonl` | Every tool call with its `call_id` |
+| `data/projects/` | The 2031 design, its judged totals, and every project with its numbers, receipts and assumptions |
+| `PROJECTS.md` | Every project number with its receipt or step |
+| `log/` | `calls.jsonl` (every call), `raw/` (replies), `verified/` (re-runs), `RECEIPTS.md`, `baseline.md` |
+| `pangeai_ids.txt` | Every PangeAI ID: call_ids, refs |
 | `scripts/` | PangeAI client, design, judge, projects, report and validation, numbered in run order |
-| `twin/` | The 3D digital twin (static site) |
-| `model/` | Bonus satellite model, the Sentinel-2 puller (`sentinel.py`) and the twin's layers (`twin_layers.py`) |
-| `film/` | One-minute film |
+| `twin/` | The 3D digital twin: Rust pipeline, static web app, Potsdam data ([twin/POTSDAM.md](twin/POTSDAM.md)) |
+| `model/` | Bonus imagery models, the Sentinel-2 puller and the twin's layers |
+| `docs/img/` | The README's pictures: screenshots of the twin and stills from the film |
+| `pangeai-video/`, `film/` | The film's sources and the one-minute film |

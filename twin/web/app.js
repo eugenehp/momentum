@@ -331,7 +331,7 @@ const hz = noYearsCity ? new Hazards({
   // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
   onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'hex.bin'), scenario }),
   // the fire spreads while the wildfire scenario is on, and clears when it goes off
-  onFire: (on, design, barriers) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), on, design, barriers }),
+  onFire: (on, design, barriers) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), sprinklers: dataUrl(dir + 'sprinklers.json'), on, design, barriers }),
   // streets into canals (canals.js): carved into the terrain, where the flood fluid finds them
   onCanals: c => groundWorker.postMessage({ op: 'canals', url: dataUrl(dir + 'streets.bin'), hexUrl: dataUrl(dir + 'hex.bin'), ...c }),
   onDrainage: c => groundWorker.postMessage({ op: 'drainage', ...c }),
@@ -618,7 +618,8 @@ function updateTerrain(now) {
 }
 function wantImagery(k, d) {
   const set = modelSets.get(basemap);
-  const levels = (set ? set.levels || modelLevels : basemapMeta.imagery?.levels) || [];
+  const tile = (set ? set.tiles : basemapMeta.imagery?.tiles)?.[k];
+  const levels = ((set ? set.levels || modelLevels : basemapMeta.imagery?.levels) || []).filter(l => !tile || tile[l]);   // the ring: coarse only
   const level = d < IMAGERY_HI_M ? levels[levels.length - 1] : levels[0];
   const had = imageryLevel.get(k);
   if (!level || had === level || had === levels[levels.length - 1] || imageryBusy >= 3) return;
@@ -1617,7 +1618,7 @@ function flyTo(v, seconds = 4) {
 }
 // what the redesign changes, drawn over the map: movers' arcs, infrastructure raised (overlay.js)
 if (hz) import('./overlay.js').then(m => m.startOverlay({ camera, canvas, terrain: () => terrain, hz, origin: M.origin, mx: layers.mx, mz: layers.mz, url: f => dataUrl(dir + f) }))
-  .then(r => { status.overlay = r && { flows: r.flows.length, quarters: r.quarters.length, subs: r.subs.length, rails: r.rails.length, pumps: r.pumps.length }; })
+  .then(r => { status.overlay = r && { flows: r.flows.length, quarters: r.quarters.length, subs: r.subs.length, rails: r.rails.length, pumps: r.pumps.length, sprinklers: r.sprinklers.length, fountains: r.fountains.length }; })
   .catch(e => report(`overlay: ${e}`));
 Object.assign(status, {
   flyTo, hz,

@@ -250,13 +250,15 @@ async function flood(d) {
   baseSim?.setScenario(d.scenario);
   if (!floodTimer) tick();
 }
-/** A fluid's own end: a flood settles after SETTLED; a receding one once dry, or (residual water) still. */
-const finished = s => s.pumpBusy ? false : s.scenario >= 0 ? s.t > SETTLED : s.residual ? s.settled : s.wet === 0;
+/** A fluid's own end: a flood settles after SETTLED; a receding one once dry and no hex is drawn any more
+ *  (a drawn hex stays until HIDE, under WET: stopping at wet 0 left its last mesh on screen), or (residual water) still. */
+const finished = s => s.pumpBusy ? false : s.scenario >= 0 ? s.t > SETTLED : s.residual ? s.settled : s.wet === 0 && !s.drawn;
 // In a wildfire with no flood on, the water on the land (what an earlier flood left) is not drawn:
 // the picture is the fire, the channels and the sprinklers
 let fireShown = false;
 function sendFloodMesh(sim) {
-  const m = fireShown && sim.scenario < 0 ? { idx: [] } : sim.mesh();
+  let m = sim.mesh();   // always: it keeps shown and drawn up to date
+  if (fireShown && sim.scenario < 0) m = { idx: [] };
   if (!m.idx.length) {   // nothing wet: one degenerate triangle replaces the last mesh
     m.pos = new Float32Array(9); m.nrm = new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]); m.idx = new Uint32Array([0, 1, 2]);
   }
@@ -487,7 +489,12 @@ function sendFire(m) {
   }
 }
 async function fire(d) {
-  fireSim ||= hexes(d.url).then(h => new FireSim(h, surveyed));
+  fireSim ||= hexes(d.url).then(async h => {
+    const sim = new FireSim(h, surveyed);
+    // the sprinklers' wet hexes along the forest edge (scripts/26_sprinklers.py), when the city has them
+    if (d.sprinklers) sim.setWet(await fetch(d.sprinklers).then(r => (r.ok ? r.json() : null)).then(j => j?.wet_h3).catch(() => null));
+    return sim;
+  });
   const sim = liveFire = await fireSim;
   if (fireShown !== !!d.on) { fireShown = !!d.on; if (liveFlood) sendFloodMesh(liveFlood); }
   applyWet();
@@ -592,7 +599,7 @@ async function fireTick() {
   sim.step();
   sendFire(sim.meshes());
   const done = sim.burning === 0;
-  postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, done });
+  postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, held: sim.design ? sim.held : 0, wet: sim.design ? sim.wetHexes : 0, done });
   postFire(sim, done);
   fireTimer = done || !sim.on ? 0 : setTimeout(fireTick, 100);
 }
@@ -711,7 +718,7 @@ async function applyWet() {
     wet = new Uint8Array(sim.h.n);
     for (let i = 0; i < wet.length; i++) if (canalHex.V[i] > 0) { wet[i] = 1; wetHexes++; }
   }
-  sim.setWet(wet);
+  sim.setSpray(wet);
 }
 function trafficStatus(shown, sprayers) {
   postMessage({ op: 'traffic', kind: traffic?.kind, vehicles: traffic?.n ?? 0, shown, sprayers, first: trafficFirst, sprayersAll: spray && traffic ? traffic.sprayers.length : 0, wetHexes });

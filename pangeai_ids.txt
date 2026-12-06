@@ -290,3 +290,13 @@ f1b11149ecda51b5	call	read_sites	2026-12-06	sprinklers: the forest-edge line hex
 1245c34a583af21b	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 14
 1e8b8b3dee6d8b40	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 21
 beb9a43f86a59781	call	read_sites	2026-12-06	sprinklers: the pumps at the nearest open water, flood depth, wildfire class and distance to water, sites spump-01.. from 28
+c8ef817caf7e2eca	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 0
+cd791197a8cba94f	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 7
+20101133198d8622	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 14
+33ad4edac685bced	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 21
+555d114de9e3404e	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 28
+95c6d1c05cd3f256	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-001.. from 35
+d77963e20ff1aff0	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 0
+ea403e1fa4b1acbd	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 7
+bc7c7b8be725441f	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 14
+6e61e94e793e6729	call	read_sites	2026-12-06	fountains against the heat: green, canopy, land cover, flood and hot days at each, sites fountain-041.. from 21

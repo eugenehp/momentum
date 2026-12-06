@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "352a43f3-32c9-48e2-bdd9-056c70be119c",
-  "currentRevision": "a9c84053-42d0-4529-b4ee-cd7e0bbefa00",
+  "currentRevision": "bc5d3ef6-22db-4de9-a7bf-0b3f984703da",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -21,12 +21,12 @@
       "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/dc/dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737"
     },
     "assets/clip.mp4": {
-      "hash": "258b6f1794a30e4de1bca86c45f20365aa53e988b7b45c08390afe747a5ee782",
-      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/25/258b6f1794a30e4de1bca86c45f20365aa53e988b7b45c08390afe747a5ee782"
+      "hash": "0faa59c4ef199d3a581384a8fb6af49b15f885200790a18a44c3e3d76aaa3ff3",
+      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/0f/0faa59c4ef199d3a581384a8fb6af49b15f885200790a18a44c3e3d76aaa3ff3"
     },
     "render.log": {
-      "hash": "13164f27e8d57cb40f008a8adae4915f8be537d7ba76a01aa6c6de7fc165a9d2",
-      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/13/13164f27e8d57cb40f008a8adae4915f8be537d7ba76a01aa6c6de7fc165a9d2"
+      "hash": "9d0255cb4cacfb17f3bd2f02140d27c005b63dcefddf9d1bc17163d69fc0577c",
+      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/9d/9d0255cb4cacfb17f3bd2f02140d27c005b63dcefddf9d1bc17163d69fc0577c"
     }
   },
   "revisions": {
@@ -105,6 +105,44 @@
           "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/13/13164f27e8d57cb40f008a8adae4915f8be537d7ba76a01aa6c6de7fc165a9d2"
         }
       }
+    },
+    "2a959b6a-aee5-4658-ba51-f82a823d0418": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796541166734,
+      "endedAt": 1796541166745,
+      "files": {
+        "assets/clip.mp4": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/25/258b6f1794a30e4de1bca86c45f20365aa53e988b7b45c08390afe747a5ee782",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/8b/8b32cba241fd14eb3dae50c40db867c6314167edd900da2720e49e7b376f9afb"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/13/13164f27e8d57cb40f008a8adae4915f8be537d7ba76a01aa6c6de7fc165a9d2",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/d1/d1177ba3cd4c94c26e34d20db0d84da5e95f088b4f4b32f2c692903c7c15e0f0"
+        }
+      }
+    },
+    "bc5d3ef6-22db-4de9-a7bf-0b3f984703da": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796542855485,
+      "endedAt": 1796542855495,
+      "files": {
+        "assets/clip.mp4": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/8b/8b32cba241fd14eb3dae50c40db867c6314167edd900da2720e49e7b376f9afb",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/0f/0faa59c4ef199d3a581384a8fb6af49b15f885200790a18a44c3e3d76aaa3ff3"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/d1/d1177ba3cd4c94c26e34d20db0d84da5e95f088b4f4b32f2c692903c7c15e0f0",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/9d/9d0255cb4cacfb17f3bd2f02140d27c005b63dcefddf9d1bc17163d69fc0577c"
+        }
+      }
     }
   },
   "checks": {
@@ -119,15 +157,15 @@
   },
   "renders": {
     "latest": {
-      "id": "1764313f-2ad4-401f-b148-2f820f68973e",
-      "completedAt": 1796540931052,
+      "id": "e845968d-e94e-44c9-86ec-50e778173711",
+      "completedAt": 1796542861349,
       "output": "/Users/Shared/simcity/pangeai-video/seg/flyin.mp4",
       "status": "completed",
-      "revision": "a9c84053-42d0-4529-b4ee-cd7e0bbefa00"
+      "revision": "bc5d3ef6-22db-4de9-a7bf-0b3f984703da"
     },
     "retainedRevisions": [
-      "a9c84053-42d0-4529-b4ee-cd7e0bbefa00",
-      "4584b87d-05db-4e50-8c62-e53a3f063d1b"
+      "bc5d3ef6-22db-4de9-a7bf-0b3f984703da",
+      "2a959b6a-aee5-4658-ba51-f82a823d0418"
     ]
   },
   "pendingArtifactCleanup": []

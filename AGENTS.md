@@ -18,7 +18,7 @@ Where it lives:
 - `twin/web/hazards.js`: the Street / Channel / Auto switch.
 - `twin/web/heat-sim.js`: the hot day: evaporation off the channels and the cooling it brings (a simple model; README "A hot day").
 - `twin/web/films.js`: one film per hazard, flying low over the defences.
-- README, section "Pontoon streets".
+- twin/POTSDAM.md, section "Pontoon streets" (the twin guide; README links to it).
 
 When something is not modelled (the pontoon structure, swimmers; for the heat: shade, the night, humidity), say so rather than implying it is.
 

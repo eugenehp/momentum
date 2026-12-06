@@ -11,21 +11,27 @@ with --twin, node + puppeteer-core + Chrome), so anyone can run it on a fresh cl
 
 What it holds the repo to, rule by rule (the brief's words in quotes):
   repo       "One GitHub repo ... with a README that points to each part"; "if it is not in the repo or
-             linked from it, the judges do not see it"
+             linked from it, the judges do not see it". Organizers (Discord): "Put the ref(s) in your README,
+             with the GeoJSON of the shapes committed in the repo too plus your team/org name so we can find
+             your calls"; a section for each judged category
   locks      "Everyone stays": the design houses today's residents exactly; "100,000 people at least,
              and at least two real hazards"; "Worst case only"
   receipts   "Keep every receipt (call_id)"; "We re-run five random numbers from your call log. One made-up
              number zeroes that category." Every logged receipt must have been re-run with the same
              call_id coming back (log/verified/<id>.json), or be marked superseded; every receipt cited
-             anywhere must be logged and verified.
+             anywhere must be logged and verified. pangeai_ids.txt (AGENTS.md) lists every logged call_id
+             once, one well-formed line each.
   numbers    the README's results are generated from verified receipts only (scripts/report.py); a hand
              edit fails the check
   hazard     "Fewer people and buildings in harm's way than today's city in each worst case, hazard by
              hazard. We re-run it with our tools": the design saved with save_shapes and read with
-             read_sites over all of it, both verified
+             read_sites over all of it, both verified. Organizers: "if your changes make any hazard exposure
+             greater elsewhere, that would impact your score": no other hazard PangeAI models may rise
   projects   "Each system (power, transport, shade, shelters) cites the numbers that place it"
-  twin       "A 3D city you can fly through and click ... every worst case switches on"
-  film       "A one-minute film ... a zipped MP4, or a YouTube link in the README"
+  twin       "A 3D city you can fly through and click ... every worst case switches on"; the projects the
+             README describes are drawn in it (organizers: "add things to the twin, not just the video")
+  film       "A one-minute film ... a zipped MP4, or a YouTube link in the README"; organizers: "PangeAI logo
+             and intro still needed"
   bonus      (optional, +10) a model on Sentinel-2 scenes from find_scenes, "10 of its finds" checked
   git        committed, with a GitHub remote
 """
@@ -106,6 +112,14 @@ def repo():
                           ("tool-call log", r"log/calls\.jsonl"), ("digital twin", r"twin/web|Run the twin"), ("film", r"film/|youtu")]:
         check("repo", f"README points to the {part}", re.search(pattern, text), pattern)
     check("repo", "city boundary file", (ROOT / "data/boundary/city.geojson").exists())
+    check("repo", "README names the team and the PangeAI organization", re.search(r"\*\*Team [^*]+\*\*", text) and re.search(r"PangeAI organization", text))
+    design = ROOT / "data/projects/design.json"
+    if design.exists():
+        d = json.loads(design.read_text())
+        check("repo", "README gives the plan's shapes ref for re-scoring", d.get("shapes_ref") and f"`{d['shapes_ref']}`" in text, d.get("shapes_ref"))
+        check("repo", "README links the plan's GeoJSON, committed in the repo", d.get("shapes") and d["shapes"] in text and (ROOT / d["shapes"]).is_file(), d.get("shapes"))
+    for section in ("Locks", "Hazard-proof", "Smart", "Sustainable", "Flair", "Bonus"):
+        check("repo", f"README has a {section} section", re.search(rf"^##+ .*{section}", text, re.M))
     check("repo", "tool-call log", LOG.exists())
     for coming in re.findall(r"_Coming\.?_|_coming_", text):
         check("repo", "no unfinished sections in the README", False, f"found {coming!r}")
@@ -127,6 +141,16 @@ def receipts():
     unverified = [e["call_id"] for e in entries if not e.get("superseded") and not verified(e["call_id"])]
     check("receipts", "every live receipt re-run and verified (same call_id back)", not unverified,
           f"{len(unverified)} not verified: {', '.join(unverified[:6])}{'…' if len(unverified) > 6 else ''}")
+    ids_txt = ROOT / "pangeai_ids.txt"
+    if check("receipts", "pangeai_ids.txt exists", ids_txt.exists()):
+        rows = [l.rstrip("\n").split("\t") for l in ids_txt.read_text().splitlines() if l.strip() and not l.startswith("#")]
+        bad = [r[0] for r in rows if len(r) != 5 or r[1] not in ("call", "analysis", "ref")]
+        check("receipts", "pangeai_ids.txt: every line is <id> <kind> <tool> <date> <note>", not bad, ", ".join(bad[:5]))
+        listed = [r[0] for r in rows]
+        dup = sorted({i for i in listed if listed.count(i) > 1})
+        check("receipts", "pangeai_ids.txt: every ID once", not dup, ", ".join(dup[:5]))
+        unlisted = [i for i in ids if i not in set(listed)]
+        check("receipts", "pangeai_ids.txt: every logged call_id is in it", not unlisted, ", ".join(unlisted[:5]))
     for e in entries:
         if e.get("superseded") and not isinstance(e["superseded"], str):
             check("receipts", f"{e['call_id']} says why it is superseded", False)
@@ -211,6 +235,17 @@ def hazard_proof():
                 s = summed.setdefault(hz, {"residents_in_zone": 0.0, "built_m2_in_zone": 0.0})
                 s["residents_in_zone"] += e.get("residents_in_zone") or 0
                 s["built_m2_in_zone"] += e.get("built_m2_in_zone") or 0
+    # no hazard PangeAI models may rise elsewhere: every other layer in the replies against check_city today
+    others = {}
+    for c in reads:
+        for site in (((verified(c) or {}).get("reply") or {}).get("payload") or {}).get("sites", []):
+            for hz, e in (site.get("exposure") or {}).items():
+                if hz not in ("flood_river", "wildfire") and (e or {}).get("modelled"):
+                    others[hz] = others.get(hz, 0.0) + (e.get("residents_in_zone") or 0)
+    worse = [f"{hz} {v:,.0f} vs {(today.get(hz) or {}).get('residents_in_zone') or 0:,.0f}" for hz, v in others.items()
+             if v > ((today.get(hz) or {}).get("residents_in_zone") or 0) + 0.5]
+    check("hazard", "no other hazard puts more residents in harm's way than today", others and not worse,
+          "; ".join(worse) or ", ".join(f"{hz} {v:,.0f}" for hz, v in sorted(others.items())))
     for hz, t in totals.items():
         s = summed.get(hz)
         check("hazard", f"{hz}: totals are the sum of the verified read_sites replies", s and abs(s["residents_in_zone"] - t["residents_in_zone"]) < 0.5,
@@ -222,7 +257,7 @@ def projects():
     if not check("projects", "data/projects/projects.json exists", p.exists()):
         return
     ps = json.loads(p.read_text())
-    for extra in ("resilience.json", "sprinklers.json"):     # scripts/25_resilience.py, scripts/26_sprinklers.py
+    for extra in ("resilience.json", "sprinklers.json", "fountains.json"):     # scripts/25_resilience.py, scripts/26_sprinklers.py
         if (ROOT / "data/projects" / extra).exists():
             ps += json.loads((ROOT / "data/projects" / extra).read_text())
     systems = {x.get("system") for x in ps}
@@ -247,6 +282,8 @@ def projects():
             if not c and not (ev.get("source") and ev.get("step")):
                 bad.append(f"{x.get('id')}: {ev.get('metric')} has neither a receipt nor a source and step")
     check("projects", "every number in a project has a verified receipt, or a source and step", not bad, "; ".join(bad[:5]))
+    nosites = [x.get("id") for x in ps if x.get("sites_file") and not (ROOT / x["sites_file"]).is_file()]
+    check("projects", "every project's sites file is in the repo", not nosites, ", ".join(nosites[:5]))
     check("projects", "PROJECTS.md exists", (ROOT / "PROJECTS.md").exists())
 
 
@@ -256,12 +293,19 @@ def numbers():
         return
     out = subprocess.run([sys.executable, "-I", str(rep), "--check"], capture_output=True, text=True, cwd=ROOT)
     check("numbers", "README results match what the verified receipts give", out.returncode == 0, (out.stdout + out.stderr).strip()[-300:])
+    out = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/receipts.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
+    check("numbers", "log/RECEIPTS.md lists every receipt as the log has it (./cli.sh receipts)", out.returncode == 0, (out.stdout + out.stderr).strip()[-300:])
 
 
 def twin(run):
     data = ROOT / "twin/web/data/potsdam"
     for f in ("index.json", "hazards.json", "hazards.bin", "hex.bin", "layers.json", "terrain.json"):
         check("twin", f"twin data {f}", (data / f).exists())
+    # the projects drawn in the twin's overlay (twin/web/overlay.js), from the scripts that place them
+    for f, script, key in (("pumps.json", "scripts/twin_pumps.py", "stations"), ("sprinklers.json", "scripts/26_sprinklers.py --twin", "systems"),
+                           ("fountains.json", "scripts/27_fountains.py --twin", "fountains")):
+        n = len(json.loads((data / f).read_text()).get(key, [])) if (data / f).exists() else 0
+        check("twin", f"the twin draws {f} ({script})", n, f"{n} {key}")
     if not run:
         check("twin", "opens and plays every worst case (run with --twin)", True, "skipped")
         return
@@ -275,6 +319,12 @@ def film():
     zips = list((ROOT / "film").glob("*.zip")) if (ROOT / "film").exists() else []
     if not check("film", "a zipped MP4 in film/ or a YouTube link in the README", zips or youtube):
         return
+    vj = ROOT / "pangeai-video/video.json"
+    if vj.exists():
+        beats = json.loads(vj.read_text()).get("beats", [])[:3]
+        intro = any(re.search(r"pangeai|pg-logo", (ROOT / "pangeai-video" / b[k]).read_text(errors="ignore"), re.I)
+                    for b in beats for k in ("html", "media") if b.get(k) and (ROOT / "pangeai-video" / b[k]).is_file())
+        check("film", "opens with the PangeAI logo and intro", intro, ", ".join(b.get("id", "") for b in beats))
     for z in zips:
         with zipfile.ZipFile(z) as zf:
             mp4 = [n for n in zf.namelist() if n.lower().endswith(".mp4")]

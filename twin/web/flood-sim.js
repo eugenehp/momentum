@@ -429,6 +429,7 @@ export class FloodSim {
     const { b, d, shown, cap } = this, { source: src, area } = this.h, n = this.h.n;
     const target = this.scenario >= 0 ? this.h.depth[this.scenario] : null;
     const lev = this.surf ||= new Float32Array(n), wd = this.wdepth ||= new Float32Array(n);
+    let drawn = 0;
     for (let i = 0; i < n; i++) {
       // while a flood is on, only its own hexes are drawn: water spilling onto other land in the
       // pipes drains again, and drawing it would blink; draining (no flood) draws all that is left
@@ -446,7 +447,9 @@ export class FloodSim {
         }
       }
       shown[i] = s;
+      if (s === 1) drawn++;
     }
+    this.drawn = drawn;   // land hexes still drawn: they stay until HIDE, below the WET the wet count uses
     const share = this.cornerShare();
     return hexMesh(this.h, i => shown[i] === 1, (i, m) => {
       if (m < 0) return lev[i];

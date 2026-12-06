@@ -149,8 +149,13 @@
     },
     {
       "id": "team",
-      "kind": "team",
-      "dur": 3.5
+      "kind": "custom",
+      "dur": 3.5,
+      "html": "custom/team.html",
+      "css": "custom/team.css",
+      "js": "custom/team.js",
+      "assets": "custom/team_assets",
+      "sketch": "team card: project, one-liner, Team Ambrosia, TUM / MIT / HPI logos"
     }
   ]
 }

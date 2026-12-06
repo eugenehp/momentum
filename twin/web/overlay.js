@@ -9,6 +9,11 @@
 //    resilience.geojson, scripts/25_resilience.py): red today, green and labelled with their plinth in
 //    the redesign, the railway raised on embankments as green lines, and (pumps.json, when present)
 //    the drainage pumping stations as blue squares labelled with their m³/s.
+//  - Sprinklers: while the wildfire is on in Redesign 2031, the wetting line along the forest edge
+//    (sprinklers.json, scripts/26_sprinklers.py) as cyan dots, one per 50 m cell, and each stretch's
+//    pump as a teal square labelled with its L/s.
+//  - Fountains: while the heat is on in Redesign 2031, the drinking and mist fountains (fountains.json,
+//    scripts/27_fountains.py) as sky-blue drops, labelled with the people within reach.
 //
 // Points are projected with the twin's own camera (position, look-at, 35° vertical field of view) and
 // stood on the terrain, so the overlay stays put while the map moves. It never takes a click.
@@ -33,6 +38,9 @@ const CSS = `#overlay { position: fixed; inset: 0; pointer-events: none; overflo
 #overlay .sub { stroke: #fff; stroke-width: 1.5; }
 #overlay .sub.risk { fill: #b4232a; } #overlay .sub.safe { fill: #2d8a5b; }
 #overlay .pump { fill: #1d6fd1; stroke: #fff; stroke-width: 2; }
+#overlay .spr { fill: #22d3ee; opacity: .85; }
+#overlay .spump { fill: #0e7490; stroke: #fff; stroke-width: 2; }
+#overlay .fount { fill: #0ea5e9; stroke: #fff; stroke-width: 2; }
 #overlay .rail { fill: none; stroke: #2d8a5b; stroke-width: 3; stroke-dasharray: 6 4; opacity: .9; }
 #overlay text { font: 700 11px system-ui, sans-serif; fill: #10261b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 #overlay .key { font: 600 12px system-ui, sans-serif; }
@@ -67,10 +75,12 @@ export async function startOverlay(o) {
   const { hz } = o;
   if (!hz || document.getElementById('overlay')) return;
   await hz.load();
-  const [hexBuf, res, pumpData] = await Promise.all([
+  const [hexBuf, res, pumpData, sprData, fountData] = await Promise.all([
     fetch(o.url('hex.bin')).then(r => r.arrayBuffer()),
     fetch(o.url('resilience.geojson')).then(r => (r.ok ? r.json() : null)).catch(() => null),   // scripts/25_resilience.py
     fetch(o.url('pumps.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),           // the pumping stations (scripts/23_projects.py)
+    fetch(o.url('sprinklers.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),      // the wildfire sprinklers (scripts/26_sprinklers.py)
+    fetch(o.url('fountains.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),       // the heat fountains (scripts/27_fountains.py)
   ]);
   const hex = parseHexGrid(hexBuf);
   const C = hz.cols;
@@ -131,13 +141,21 @@ export async function startOverlay(o) {
   // ---- drainage pumping stations at the flood's edge (redesign only)
   const pumps = (pumpData?.stations || []).map(p => { const [x, z] = xz([p.lon, p.lat]); return { x, z, q: p.q_m3s, kw: p.kw, id: p.id }; });
 
+  // ---- wildfire sprinklers along the forest edge (redesign only)
+  const sprSystems = sprData?.systems || [];
+  const sprDots = sprSystems.flatMap(s => s.line.map(xz));
+  const sprPumps = sprSystems.map(s => { const [x, z] = xz([s.lon, s.lat]); return { x, z, q: s.q_lps, kw: s.kw, heads: s.heads, people: s.people, id: s.id }; });
+
+  // ---- fountains against the heat (redesign only)
+  const founts = (fountData?.fountains || []).map(f => { const [x, z] = xz([f.lon, f.lat]); return { x, z, people: f.people, id: f.id }; });
+
   // ---- the layer
   flows.sort((a, b) => b.people - a.people).splice(MAX_FLOWS);
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const svg = el('svg', { id: 'overlay', 'aria-hidden': 'true' });
   // right above the map, under the page's panels (they come later in the page)
   if (o.canvas?.parentNode) o.canvas.after(svg); else document.body.prepend(svg);
-  const gMove = el('g', {}, svg), gInfra = el('g', {}, svg), gKey = el('g', {}, svg);
+  const gMove = el('g', {}, svg), gInfra = el('g', {}, svg), gSpr = el('g', {}, svg), gFount = el('g', {}, svg), gKey = el('g', {}, svg);
   const width = p => Math.max(1.5, Math.min(14, Math.sqrt(p) / 9));
   const arcs = flows.map(f => ({ f, base: el('path', { class: 'mv-base', 'stroke-width': width(f.people) }, gMove),
     dash: el('path', { class: 'mv', 'stroke-width': width(f.people) }, gMove) }));
@@ -154,6 +172,17 @@ export async function startOverlay(o) {
     el('title', {}, r).textContent = `Pumping station ${p.id}: ${p.q} m³/s, ${Math.round(p.kw).toLocaleString('en-US')} kW`;
     return { g, t };
   });
+  const sprDotEls = sprDots.map(() => el('circle', { class: 'spr', r: 2.2 }, gSpr));
+  const sprPumpEls = sprPumps.map(p => {
+    const g = el('g', {}, gSpr), r = el('rect', { class: 'spump', x: -5, y: -5, width: 10, height: 10, rx: 2 }, g), t = el('text', { dx: 8, dy: 4 }, g);
+    el('title', {}, r).textContent = `Sprinkler pump ${p.id}: ${p.heads} heads, ${p.q} L/s, ${p.kw} kW on its battery, ~${p.people.toLocaleString('en-US')} people near the forest`;
+    return { g, t };
+  });
+  const fountEls = founts.map(f => {
+    const g = el('g', {}, gFount), d = el('path', { class: 'fount', d: 'M0,-9 C4,-3 6,0 6,3 A6,6 0 0 1 -6,3 C-6,0 -4,-3 0,-9 Z' }, g), t = el('text', { dx: 9, dy: 4 }, g);
+    el('title', {}, d).textContent = `Fountain ${f.id}: drinking tap and mist ring, ~${f.people.toLocaleString('en-US')} people on hot ground within ${fountData.reach_m} m`;
+    return { g, t };
+  });
   const key = el('text', { class: 'key', x: 16, y: 0 }, gKey);
 
   let last = '';
@@ -161,13 +190,17 @@ export async function startOverlay(o) {
     requestAnimationFrame(frame);
     const cam = o.camera, W = innerWidth, H = innerHeight;
     const flood = hz.multi || ['flood10', 'flood100', 'flood500'].some(s => hz.active.has(s));
-    const showMove = hz.design && flows.length > 0 && !flood && !hz.active.has('wildfire');
+    const showMove = hz.design && flows.length > 0 && !flood && !hz.active.has('wildfire') && !hz.active.has('heat');
     const showInfra = flood && subs.length > 0;
-    const state = `${cam.p}|${cam.t}|${W}x${H}|${showMove}|${showInfra}|${hz.design}|${Math.floor(performance.now() / 2000)}`;
+    const showSpr = hz.design && hz.active.has('wildfire') && sprSystems.length > 0;
+    const showFount = hz.design && hz.active.has('heat') && founts.length > 0;
+    const state = `${cam.p}|${cam.t}|${W}x${H}|${showMove}|${showInfra}|${showSpr}|${showFount}|${hz.design}|${Math.floor(performance.now() / 2000)}`;
     if (state === last) return;
     last = state;
     gMove.style.display = showMove ? '' : 'none';
     gInfra.style.display = showInfra ? '' : 'none';
+    gSpr.style.display = showSpr ? '' : 'none';
+    gFount.style.display = showFount ? '' : 'none';
     const P = projector(cam, W, H);
     if (showMove) {
       for (const a of arcs) {
@@ -198,10 +231,32 @@ export async function startOverlay(o) {
         railEls[i].setAttribute('points', pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
       });
     }
+    if (showSpr) {
+      const near = Math.hypot(cam.p[0] - cam.t[0], cam.p[1] - cam.t[1], cam.p[2] - cam.t[2]) < LABEL_WITHIN;
+      sprDots.forEach(([x, z], i) => {
+        const p = P(x, ground(x, z) + 2, z);
+        sprDotEls[i].setAttribute('transform', p ? `translate(${p[0].toFixed(1)},${p[1].toFixed(1)})` : 'scale(0)');
+      });
+      sprPumps.forEach((p, i) => {
+        const e = sprPumpEls[i], pt = P(p.x, ground(p.x, p.z) + 4, p.z);
+        e.g.setAttribute('transform', pt ? `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})` : 'scale(0)');
+        e.t.textContent = near ? `${p.q} L/s` : '';
+      });
+    }
+    if (showFount) {
+      const near = Math.hypot(cam.p[0] - cam.t[0], cam.p[1] - cam.t[1], cam.p[2] - cam.t[2]) < LABEL_WITHIN;
+      founts.forEach((f, i) => {
+        const e = fountEls[i], pt = P(f.x, ground(f.x, f.z) + 4, f.z);
+        e.g.setAttribute('transform', pt ? `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})` : 'scale(0)');
+        e.t.textContent = near ? `${(f.people / 1000).toFixed(1)}k` : '';
+      });
+    }
     key.setAttribute('y', H - 16);
     key.textContent = showMove ? `Arcs: ${moved.toLocaleString('en-US')} people move from the flood plain and the forest edge to ${quarters.length} new quarters (illustrative)`
-      : showInfra ? (hz.design ? `Green: ${subs.length} substations raised above the worst-case water, railway on embankments${pumps.length ? `; blue: ${pumps.length} pumping stations` : ''}` : `Red: ${subs.length} substations the worst-case flood reaches`) : '';
+      : showInfra ? (hz.design ? `Green: ${subs.length} substations raised above the worst-case water, railway on embankments${pumps.length ? `; blue: ${pumps.length} pumping stations` : ''}` : `Red: ${subs.length} substations the worst-case flood reaches`)
+      : showFount && !showSpr ? `Blue drops: ${founts.length} drinking and mist fountains, each within ${fountData.reach_m} m of the people on hot ground`
+      : showSpr ? `Cyan: sprinkler line along the forest edge, ${sprSystems.reduce((a, s) => a + s.heads, 0).toLocaleString('en-US')} heads; teal: ${sprPumps.length} pumps on batteries` : '';
   }
   frame();
-  return { flows, quarters, subs, rails, pumps };
+  return { flows, quarters, subs, rails, pumps, sprinklers: sprPumps, fountains: founts };
 }
