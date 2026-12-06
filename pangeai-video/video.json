@@ -155,7 +155,7 @@
       "css": "custom/team.css",
       "js": "custom/team.js",
       "assets": "custom/team_assets",
-      "sketch": "team card: project, one-liner, Team Ambrosia, TUM / MIT / HPI logos"
+      "sketch": "team card: project, one-liner, Team Ambrosia, authors over TUM / MIT / HPI logos"
     }
   ]
 }

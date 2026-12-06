@@ -51,22 +51,28 @@ open("custom/name.js", "w").write(
 
 # ---- team card: demoreel's team card (eyebrow, project, one-liner, names) plus the team's institutions.
 # Logos from Wikimedia Commons (public domain files): TUM, MIT, Hasso Plattner Institute; drawn white on the dark ground.
+# The authors (../authors.toml, one name per line) sit just above the logos.
 _v = json.load(open("video.json"))
+AUTHORS = [l.strip() for l in open("../authors.toml") if l.strip() and not l.lstrip().startswith("#")]
 open("custom/team.html", "w").write(
     '<div class="glow" id="ga"></div><div class="glow" id="gb"></div>\n<div class="stack" style="gap:30px">'
     '<p class="eb" id="eb"><span>Built at ' + _v["event"] + '</span></p>'
     '<p class="ti" id="ti" style="font-size:140px">' + words("*" + _v["project"] + "*") + '</p>'
     '<p class="sub" id="sub">' + _v["one_liner"] + '</p>'
     '<p class="names" id="nm">' + "".join("<span>%s</span>" % t for t in _v["team"]) + '</p>'
+    '<div id="lg"><p id="au">' + "".join("<span>%s</span>" % a for a in AUTHORS) + '</p>'
     '<div id="lgs"><img src="assets/tum.svg" alt="TUM"><img src="assets/mit.svg" alt="MIT">'
-    '<img src="assets/hpi.svg" alt="Hasso Plattner Institute"></div></div>\n')
+    '<img src="assets/hpi.svg" alt="Hasso Plattner Institute"></div></div></div>\n')
 open("custom/team.css", "w").write(
-    "#lgs{display:flex;align-items:center;justify-content:center;gap:96px;margin-top:18px}"
+    "#lg{display:flex;flex-direction:column;align-items:center;gap:34px;margin-top:10px}"
+    "#au{text-align:center;font-size:36px;font-weight:400;line-height:1.3;color:rgba(255,255,255,.78)}"
+    "#au span{display:inline-block;margin:0 22px;opacity:0}"
+    "#lgs{display:flex;align-items:center;justify-content:center;gap:96px}"
     "#lgs img{height:84px;width:auto;filter:brightness(0) invert(1);opacity:0}\n")
 open("custom/team.js", "w").write(
     "tl.fromTo('#ga', { x: 0, y: 0 }, { x: -70, y: 50, duration: 3.5, ease: 'none' }, 0); "
     "tl.fromTo('#gb', { x: 0, y: 0 }, { x: 80, y: -40, duration: 3.5, ease: 'none' }, 0);\n"
-    "show('#eb', 0); rise('#ti .w', 0.12, 0.08); show('#sub', 0.7); rise('#nm span', 1.0, 0.14);\n"
+    "show('#eb', 0); rise('#ti .w', 0.12, 0.08); show('#sub', 0.7); rise('#nm span', 1.0, 0.14); rise('#au span', 1.15, 0.1);\n"
     "tl.fromTo('#lgs img', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: O, stagger: 0.12 }, 1.3);\n")
 
 
@@ -376,7 +382,7 @@ v["beats"] = [
          stat=dict(kicker="Every worst case on · 2031", value=203777, label="residents, every one still housed",
                    source="PangeAI check_city a1064478d4cc99c9 · plan " + "9580d5520d8e91c5"), out=True),
     {"id": "team", "kind": "custom", "dur": 3.5, "html": "custom/team.html", "css": "custom/team.css", "js": "custom/team.js",
-     "assets": "custom/team_assets", "sketch": "team card: project, one-liner, Team Ambrosia, TUM / MIT / HPI logos"},
+     "assets": "custom/team_assets", "sketch": "team card: project, one-liner, Team Ambrosia, authors over TUM / MIT / HPI logos"},
 ]
 json.dump(v, open("video.json", "w"), indent=2, ensure_ascii=False)
 print("beats", sum(b["dur"] for b in v["beats"]) + 2.5 + 3.5, "s with intro and outro (build_film.py)")

@@ -74,7 +74,7 @@ Rebuild the table's inputs without calls: `./cli.sh judge --from-log`.
 
 | River flood, 1-in-500 years | Wildfire |
 |---|---|
-| ![River flood: today the water stands between the old town's buildings, with the flooded homes in pink by depth; on the 2031 plan the flood plain is wetland and the homes have moved out](docs/img/flood.gif) | ![Wildfire: today the fire's reach colours the city's homes orange; on the 2031 plan the forest-edge homes are gone, the fire burns in the forest, and the sprinkler line, camera towers and firefighting water guard the homes that stay](docs/img/wildfire.gif) |
+| ![River flood: today the water stands between the old town's buildings, with the flooded homes in pink by depth; on the 2031 plan the flood plain is wetland and the homes have moved out](docs/img/flood.webp) | ![Wildfire: today the fire's reach colours the city's homes orange; on the 2031 plan the forest-edge homes are gone, the fire burns in the forest, and the sprinkler line, camera towers and firefighting water guard the homes that stay](docs/img/wildfire.webp) |
 | 32,484 residents in the zone today, **0** in the plan | 201,632 residents in the zone today, **57,398** in the plan |
 
 ![Redesign 2031: arcs carry 144,656 people from the flood plain and the forest edge to the 15 new quarters by the railway](docs/img/film_redesign.jpg)
