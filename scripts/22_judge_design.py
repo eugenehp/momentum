@@ -10,6 +10,8 @@
 
 Every call goes through scripts/pangeai.py, so its exact arguments, raw reply and receipt are logged.
 Receipts are deterministic, so running this again reproduces the same call_ids.
+`--from-log` skips the calls and rebuilds step 3 from the save_shapes and read_sites replies already
+in log/calls.jsonl (last saved ref), so no new receipts are made.
 """
 import json
 import sys
@@ -65,14 +67,45 @@ def main():
         saves.append(cid)
         print(f"save_shapes {cid} -> {ref} ({len(b)} features)")
 
-    reads, totals, sites, offset = [], {h: {"residents_in_zone": 0.0, "built_m2_in_zone": 0.0} for h in WORST}, [], 0
+    reads, replies, offset = [], [], 0
     while offset is not None:
         args = {"sites_ref": ref, "layers": LAYERS, "boundary_ref": BOUNDARY, **({"offset": offset} if offset else {})}
         reply = cl.call("read_sites", args)
         cid = pangeai.record("read_sites", args, reply, f"design v2 judged at the worst cases, from site {offset}")
         reads.append(cid)
+        replies.append(reply)
         pl = reply.get("payload") or {}
-        for s in pl.get("sites", []):
+        print(f"read_sites {cid}: {len(pl.get('sites', []))} sites, next {pl.get('next_offset')}")
+        offset = pl.get("next_offset")
+    write(ref, saves, reads, replies, feats)
+
+
+def from_log():
+    """Step 3 alone, from the replies logged by the last full run."""
+    rows = [json.loads(l) for l in (ROOT / "log/calls.jsonl").read_text().splitlines() if l.strip()]
+    saves = [r for r in rows if r["tool"] == "save_shapes" and "design v2" in (r.get("note") or "")]
+    if not saves:
+        sys.exit("no design v2 save_shapes in log/calls.jsonl: run without --from-log first")
+    last = json.loads((ROOT / saves[-1]["raw"]).read_text())["reply"]["payload"]
+    ref = last.get("shapes_ref") or last.get("ref")
+    chain = [saves[-1]]
+    for r in reversed(saves[:-1]):                  # walk append_to back to the first batch
+        if chain[-1]["args"].get("append_to") is None:
+            break
+        chain.append(r)
+    reads = [r for r in rows if r["tool"] == "read_sites" and r["args"].get("sites_ref") == ref]
+    replies = [json.loads((ROOT / r["raw"]).read_text())["reply"] for r in reads]
+    feats = json.loads(SHAPES.read_text())["features"]
+    write(ref, [r["call_id"] for r in reversed(chain)], [r["call_id"] for r in reads], replies, feats)
+
+
+def write(ref, saves, reads, replies, feats):
+    totals, sites, seen = {h: {"residents_in_zone": 0.0, "built_m2_in_zone": 0.0} for h in WORST}, [], set()
+    for reply in replies:
+        for s in (reply.get("payload") or {}).get("sites", []):
+            if s["id"] in seen:
+                continue
+            seen.add(s["id"])
             row = {"id": s["id"], "residents": s.get("residents"), "outside_boundary": s.get("outside_boundary")}
             for h in WORST:
                 e = (s.get("exposure") or {}).get(h) or {}
@@ -80,8 +113,6 @@ def main():
                 totals[h]["built_m2_in_zone"] += e.get("built_m2_in_zone") or 0
                 row[h] = e.get("residents_in_zone")
             sites.append(row)
-        print(f"read_sites {cid}: {len(pl.get('sites', []))} sites, next {pl.get('next_offset')}")
-        offset = pl.get("next_offset")
 
     cc = json.loads((ROOT / f"log/verified/{CHECK_CITY}.json").read_text())["reply"]["payload"]
     today = {h["layer"]: {"residents_in_zone": h["residents_in_zone"], "built_m2_in_zone": h["built_m2_in_zone"]}
@@ -106,4 +137,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from_log() if "--from-log" in sys.argv else main()

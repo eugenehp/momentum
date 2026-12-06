@@ -22,6 +22,7 @@ import hashlib
 import http.server as httpserver
 import json
 import os
+import re
 import secrets
 import sys
 import threading
@@ -208,9 +209,13 @@ class Client:
 
     def call(self, tool, args):
         """Call a tool until it has finished ("call again with the same arguments" while parts are pending)."""
-        for _ in range(60):
+        for _ in range(120):
             res = self._rpc("tools/call", {"name": tool, "arguments": args})
             text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+            if text.startswith("retry:"):   # "retry: call this tool again with the same arguments after N seconds.{...}"
+                m = re.search(r"after (\d+) seconds", text)
+                time.sleep(int(m.group(1)) if m else 10)
+                continue
             try:
                 reply = json.loads(text)
             except json.JSONDecodeError:
@@ -219,7 +224,7 @@ class Client:
                 time.sleep(max(2, reply.get("retry_after_s") or 5))
                 continue
             return reply
-        raise RuntimeError(f"{tool} still pending after 60 tries")
+        raise RuntimeError(f"{tool} still pending after 120 tries")
 
 
 # ------------------------------------------------------------------ log
@@ -236,7 +241,7 @@ def refs_in(reply):
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-    walk(reply.get("payload") or {})
+    walk({"payload": reply.get("payload") or {}, "files": [{"ref": f.get("ref")} for f in reply.get("files") or []]})
     return out
 
 

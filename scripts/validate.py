@@ -175,8 +175,17 @@ def hazard_proof():
         return
     d = json.loads(design.read_text())
     ref = d.get("shapes_ref")
-    saved = [e for e in load_log() if e.get("tool") == "save_shapes" and (e.get("result") or {}).get("shapes_ref") == ref]
-    check("hazard", "the design is saved as a PangeAI ref (save_shapes)", ref and saved, ref or "no shapes_ref")
+    # follow the append_to chain back from the final ref: every batch must be a logged save_shapes call
+    by_ref = {((e.get("result") or {}).get("ref") or (e.get("result") or {}).get("shapes_ref")): e
+              for e in load_log() if e.get("tool") == "save_shapes"}
+    saved, r = [], ref
+    while r in by_ref:
+        saved.append(by_ref[r])
+        r = (by_ref[r].get("args") or {}).get("append_to")
+    n = sum(len(e["args"].get("features", [])) for e in saved)
+    shapes_n = len(json.loads((ROOT / d.get("shapes", "")).read_text())["features"]) if (ROOT / d.get("shapes", "")).is_file() else -1
+    check("hazard", "the design is saved as a PangeAI ref (save_shapes)", ref and saved and r is None, f"{ref}: {len(saved)} calls")
+    check("hazard", "the ref holds every feature of the design", n == shapes_n, f"{n} of {shapes_n}")
     check("hazard", "its save_shapes receipts are verified", saved and all(verified(e["call_id"]) for e in saved))
     reads = d.get("read_sites_calls", [])
     check("hazard", "read_sites over the whole design is logged", reads)

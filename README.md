@@ -9,7 +9,18 @@
 Potsdam (boundary `b9bd66a0cd971fbe`, 188 km²): **203,777 residents** in 2025, all housed in the plan. Two hazards over threshold: **river flood** and **wildfire**. Receipt `a1064478d4cc99c9`, details in [log/baseline.md](log/baseline.md).
 
 ## Hazard-proof (30)
-_Before/after table per hazard: coming._
+**Plan for re-scoring:** shapes ref **`d449d018933a16af`**, saved with `save_shapes` in 4 appended batches (receipts `f3b6aa47fa836d9e`, `7a659b0a39fd87ef`, `8330ebd1881abc96`, `2d74797c77dc12e2`). The GeoJSON is [data/projects/design_v2.geojson](data/projects/design_v2.geojson). It covers the whole city: 165 parts that stay and 14 new quarters, 179 shapes in all. Each shape carries `residents` and `built_m2`, where `built_m2` is the building footprint, as in GHSL. The residents add up to 203,776, so everyone is housed. Emptied areas are left out.
+
+We judged the plan with `read_sites` at the worst-case layers: 23 pages, starting with receipt `3909162095bb1f12`. All receipts are in [data/projects/design.json](data/projects/design.json). "Today" comes from `check_city` (receipt `a1064478d4cc99c9`).
+
+| Hazard | Residents in zone today | In the plan | Footprint in zone today | In the plan |
+|---|---:|---:|---:|---:|
+| River flood, 1-in-500 | 32,484 | **10** (−99.97%) | 2,121,424 m² | **701 m²** |
+| Wildfire (WUI 2020 + 2017–24 burns) | 201,632 | **121,359** (−40%) | 11,499,881 m² | **5,697,562 m²** |
+
+`check_city` puts 0 residents in the quake, liquefaction, landslide and hot-days zones, and gives no number for coastal flood. The plan does not put anyone into those zones. The wildfire zone stays fixed in the re-run, so firebreaks would not change the wildfire number. People were therefore moved out of the forest edge rather than protected with firebreaks.
+
+`python3 scripts/22_judge_design.py --from-log` rebuilds `design.json` from the logged replies and makes no new calls.
 
 ## Smart (15)
 _Power, transit, shade, shelters: coming._
