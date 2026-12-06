@@ -38,6 +38,7 @@ export class Terrain {
     this.x0 = meta.x0; this.z0 = meta.z0;
     this.offset = meta.offset; this.scale = meta.scale; this.nodata = meta.nodata;
     this.loaded = new Uint8Array(meta.tiles.length);
+    this.cut = null;      // Float32Array(nx * nz): metres carved out of each cell (canals.js), or none
     this.onTile = null;   // (tile index) => void, as each tile lands in the grid
   }
   /** Fetch every tile, the indices in `first` before the rest; resolves when all are in. */
@@ -70,18 +71,22 @@ export class Terrain {
     const x0 = this.x0 + t.i0 * C, z0 = this.z0 + t.j0 * C;
     return [x0, z0, x0 + (t.nx - 1) * C, z0 + (t.nz - 1) * C];
   }
-  /** Height at grid cell (i, j), or NaN for no data. Bathymetry is clamped a little below 0. */
-  at(i, j) {
+  /**
+   * Height at grid cell (i, j), or NaN for no data. Bathymetry is clamped a little below 0.
+   * `cut` (metres per cell, canals.js) is carved out of the ground: the drawn terrain and every
+   * sample see it; `base` = true reads the ground as surveyed, without it.
+   */
+  at(i, j, base = false) {
     if (i < 0 || j < 0 || i >= this.nx || j >= this.nz) return NaN;
-    const v = this.grid[j * this.nx + i];
+    const k = j * this.nx + i, v = this.grid[k];
     if (v === this.nodata) return NaN;
-    return Math.max(-6, this.offset + v * this.scale);
+    return Math.max(-6, this.offset + v * this.scale) - (this.cut && !base ? this.cut[k] : 0);
   }
-  /** Bilinear height at world (x, z); NaN outside the data. */
-  sample(x, z) {
+  /** Bilinear height at world (x, z); NaN outside the data. `base`: without the carved canals. */
+  sample(x, z, base = false) {
     const fx = (x - this.x0) / this.cell, fz = (z - this.z0) / this.cell;
     const i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j;
-    const a = this.at(i, j), b = this.at(i + 1, j), c = this.at(i, j + 1), d = this.at(i + 1, j + 1);
+    const a = this.at(i, j, base), b = this.at(i + 1, j, base), c = this.at(i, j + 1, base), d = this.at(i + 1, j + 1, base);
     if ([a, b, c, d].some(Number.isNaN)) {
       const ok = [a, b, c, d].filter(h => !Number.isNaN(h));
       return ok.length ? ok.reduce((s, h) => s + h, 0) / ok.length : NaN;

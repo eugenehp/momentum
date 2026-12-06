@@ -51,3 +51,29 @@ export function hexMesh(hex, want, y) {
   for (let i = 1; i < N.length; i += 3) N[i] = 1;
   return { pos: P, nrm: N, idx: new Uint32Array(idx) };
 }
+
+/**
+ * `(x, z) => hex index`, or -1 off the grid: the hex whose centre is nearest (an H3 cell holds the
+ * points nearest its centre, up to H3's small distortion), within that hex's corner radius.
+ */
+export function hexLocator(hex) {
+  const { n, x, z, corners } = hex, B = 150;
+  let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+  for (let k = 0; k < n; k++) { x0 = Math.min(x0, x[k]); z0 = Math.min(z0, z[k]); x1 = Math.max(x1, x[k]); z1 = Math.max(z1, z[k]); }
+  const bx = Math.max(1, Math.ceil((x1 - x0) / B) + 1), bz = Math.max(1, Math.ceil((z1 - z0) / B) + 1);
+  const buckets = Array.from({ length: bx * bz }, () => []);
+  const r2 = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    buckets[Math.floor((z[k] - z0) / B) * bx + Math.floor((x[k] - x0) / B)].push(k);
+    for (let m = 0; m < 6; m++) r2[k] = Math.max(r2[k], (corners[k * 12 + 2 * m] - x[k]) ** 2 + (corners[k * 12 + 2 * m + 1] - z[k]) ** 2);
+  }
+  return (px, pz) => {
+    const ci = Math.floor((px - x0) / B), cj = Math.floor((pz - z0) / B);
+    let best = -1, bd = Infinity;
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      if (i < 0 || j < 0 || i >= bx || j >= bz) continue;
+      for (const k of buckets[j * bx + i]) { const d = (x[k] - px) ** 2 + (z[k] - pz) ** 2; if (d < bd) { bd = d; best = k; } }
+    }
+    return best >= 0 && bd <= r2[best] ? best : -1;
+  };
+}

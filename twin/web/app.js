@@ -240,12 +240,25 @@ groundWorker.onmessage = ({ data: d }) => {
   if (d.op === 'texture') { gfx.setTexture(...d.args); return; }
   if (d.op === 'imagery') { imageryArrived(d.id, d.ok); return; }
   if (d.op === 'tile') { if (terrain) terrain.loaded[d.k] = 1; terrainDue = 0; }
-  else if (d.op === 'mesh' && d.id.includes('/')) { const n = fine.get(d.id.slice(8)); if (n) { n.mesh = 'ready'; n.meshAt = performance.now(); n.meshTex = n.next; n.next = undefined; } terrainDue = 0; }
+  // a leaf meshed before the canals last changed the ground is meshed again (meshTex null)
+  else if (d.op === 'mesh' && d.id.includes('/')) { const n = fine.get(d.id.slice(8)); if (n) { n.mesh = 'ready'; n.meshAt = performance.now(); n.meshTex = n.gen === groundGen ? n.next : null; n.next = undefined; } terrainDue = 0; }
   else if (d.op === 'mesh') { const e = terrainTiles.get(d.k); if (e && e.step === d.step) { e.pending = false; e.empty = !!d.empty; } }
   else if (d.op === 'all' || d.op === 'polys') { groundWaits[d.op]?.(d); }
-  else if (d.op === 'flood') status.flood = d;
+  else if (d.op === 'flood') { status.flood = d; hz?.floodStatus(d); }
+  else if (d.op === 'canals') { groundChanged(d.tiles); status.canals = d.stats || { error: d.error }; hz?.canalsDone(d); }
+  else if (d.op === 'canalStats') hz?.canalPreview(d);
   else if (d.op === 'fire') status.fire = d;
 };
+// The canals (canals.js) carve the terrain in the ground worker: its tiles and leaves are meshed
+// again. groundGen counts the changes, so a leaf mesh asked for before one is not taken as current.
+let groundGen = 0;
+function groundChanged(tiles) {
+  groundGen++;
+  const set = new Set(tiles);
+  for (const k of set) { const e = terrainTiles.get(k); if (e) e.step = 0; }
+  for (const f of fine.values()) if (set.has(f.k)) f.meshTex = null;
+  terrainDue = 0;
+}
 const groundAsk = (op, msg) => new Promise(ok => { groundWaits[op === 'fetch' ? 'all' : op] = ok; groundWorker.postMessage({ op, ...msg }); });
 // what MapCamera writes (position, look-at); frame() sends it to the renderer when it changed
 const camera = {
@@ -306,6 +319,10 @@ const hz = noYearsCity ? new Hazards({
   onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'hex.bin'), scenario }),
   // the fire spreads while the wildfire scenario is on, and clears when it goes off
   onFire: (on, design) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), on, design }),
+  // streets into canals (canals.js): carved into the terrain, where the flood fluid finds them
+  onCanals: c => groundWorker.postMessage({ op: 'canals', url: dataUrl(dir + 'streets.bin'), hexUrl: dataUrl(dir + 'hex.bin'), ...c }),
+  onDrainage: c => groundWorker.postMessage({ op: 'drainage', ...c }),
+  onCanalPreview: minWidth => groundWorker.postMessage({ op: 'canalStats', url: dataUrl(dir + 'streets.bin'), minWidth }),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
 
@@ -331,7 +348,7 @@ const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 // infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
 // ground layers are lifted in steps (metres, plus metres per metre of camera distance) so no two
-// share a depth: lakes 0.2 < parks 0.3 < redesign ground 0.5 < infrastructure 0.7 < flood water 0.9 < burnt 1.0 < burning 1.3
+// share a depth: lakes 0.2 < parks 0.3 < redesign ground 0.5 < canals 0.6 < infrastructure 0.7 < flood water 0.9 < burnt 1.0 < gates 1.1 < burning 1.3
 for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.7, 0.0022]).color = k.color;
 // the redesign's vacated land given back (wetland, forest), shown in Redesign
 for (const k of DESIGN_GROUND) groundMaterial(`infra_${k.kind}`, 'park', 0.3, [0.5, 0.0015]).color = k.color;
@@ -342,6 +359,11 @@ const ROAD_CLASSES = [
   { cls: 'major', color: '#f5c542', lift: [0.4, 0.0012] },
 ];
 for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
+// streets turned into canals (canals.js): carved into the terrain, drawn over parks and the redesign's ground, under the infrastructure
+groundMaterial('canal', 'water', 0.2, [0.6, 0.0019]).color = '#2c7fb8';
+// flood gates where the canals meet a river (flood-sim.js): green while water can pass out, red while shut; over the flood water
+groundMaterial('gateOpen', 'land', 0, [1.1, 0.0031]).color = '#2a9d55';
+groundMaterial('gateShut', 'land', 0, [1.1, 0.0031]).color = '#d62828';
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
 groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0026]).color = '#3a78b5';   // above the redesign's wetland and the infrastructure, below the fire
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
@@ -478,6 +500,7 @@ function refine(c, now) {
       const texKey = l.anc === root ? `${k}@${rootVer.get(k) || 0}` : l.anc.id;
       if (f.meshTex !== texKey && f.next === undefined) {
         f.next = texKey;
+        f.gen = groundGen;
         groundWorker.postMessage({ op: 'mesh', k, step: Math.max(1, (l.node.nx - 1) >> 5), id: `terrain:${l.id}`, sat: true, node: l.node, texNode: l.anc, hidden: !f.shown });
       }
     }

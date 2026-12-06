@@ -249,3 +249,17 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .hz-design-note { margin: 0 0 12px; color: var(--ink); }
 .hz-stats .was, .hud-tiles em { color: var(--muted); font-style: normal; text-decoration: line-through; text-decoration-thickness: 1px; margin-left: 4px; }
 .hud-tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: #2d8a5b; color: #fff; font-size: 12px; vertical-align: 2px; }
+/* streets into canals (hazards.js canalPanelHtml) */
+.hz-canals .hz-play.on { background: #2c7fb8; }
+.hz-range { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-top: 10px; font-size: 12px; font-weight: 600; }
+.hz-range output { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
+.hz-range input { grid-column: 1 / -1; width: 100%; accent-color: #2c7fb8; }
+.hz-canals small { color: var(--muted); }
+.hz-sub { margin: 14px 0 0; font-size: 12px; font-weight: 700; }
+.hz-sub small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.hz-gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; margin-top: 6px; border-radius: 999px; background: var(--rule); }
+.hz-gates button { border: 0; border-radius: 999px; padding: 5px 6px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hz-gates button[aria-pressed="true"] { background: #2c7fb8; color: #fff; }
+.hz-check { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; }
+.hz-check input { accent-color: #2c7fb8; margin: 0 4px 0 0; vertical-align: -2px; }
+.hz-check small { display: block; font-weight: 400; color: var(--muted); margin-left: 20px; }

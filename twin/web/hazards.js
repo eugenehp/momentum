@@ -33,6 +33,8 @@ export const DESIGN_GROUND = [
   { kind: 'design_forest', color: '#5f9a63' },
 ];
 const DESIGN_YEAR = 2031;
+// the minimum street width slider (m): narrower than 3 m is a lane, not a street
+const CANAL_MIN_W = 3, CANAL_MAX_W = 20;
 
 export class Hazards {
   /**
@@ -48,6 +50,87 @@ export class Hazards {
     this.infraOn = new Set(['substations', 'power_plants', 'power_lines', 'railways']);
     this.loaded = null;
     this.design = false;   // Today, or the redesign (DESIGN_YEAR)
+    // streets into canals (canals.js): off, or the streets at least minWidth m wide, depth m deep;
+    // ?canals=<min width> switches them on at load
+    const q = Number(new URLSearchParams(location.search).get('canals'));
+    // gates where canals meet a river: 'auto' (flap: out only), 'closed', 'open'; residual: a receding
+    // flood leaves what cannot run off (switched on with the canals, so the drainage shows)
+    this.canals = { on: q > 0, minWidth: q > 0 ? Math.min(CANAL_MAX_W, Math.max(CANAL_MIN_W, q)) : 8, depth: 2, gates: 'auto', residual: q > 0 };
+    this.canalStats = null;   // what the last carve made (terrain-worker.js 'canals')
+    this.canalPre = null;     // the streets the slider picks, before they are carved
+    this.canalBusy = false;
+    this.floodLive = null;    // the flood fluid's last tick
+    if (this.canals.on) this.applyCanals();
+  }
+
+  // ---------- streets into canals ----------
+  applyCanals() {
+    this.canalBusy = true;
+    this.o.onCanals?.({ ...this.canals });
+  }
+  canalsDone(d) {
+    this.canalBusy = false;
+    this.canalStats = d.error ? { error: d.error } : d.stats;
+    this.floodLive = null;
+    this._rerender?.();
+  }
+  canalPreview(d) {
+    if (d.minWidth !== this.canals.minWidth) return;   // an older slider position
+    this.canalPre = d;
+    const el = document.getElementById('canal-pre');
+    if (el) el.innerHTML = this.canalPreHtml();
+  }
+  floodStatus(d) {
+    this.floodLive = d;
+    const el = document.getElementById('canal-live');
+    if (el) el.innerHTML = this.canalLiveHtml();
+  }
+  canalPreHtml() {
+    const p = this.canalPre;
+    if (!p) return 'Counting streets…';
+    if (p.error) return `Street data missing (${esc(p.error)}). Run <code>pipeline potsdam streets</code>.`;
+    const [tag, lanes, cls] = p.kmBySource;
+    return `<b>${fmt(p.ways)}</b> street sections, <b>${p.km.toFixed(1)} km</b>, are at least ${this.canals.minWidth} m wide
+      <small>(width tagged in OSM on ${tag.toFixed(1)} km, from the lane count on ${lanes.toFixed(1)} km, from the street class on ${cls.toFixed(1)} km)</small>`;
+  }
+  canalLiveHtml() {
+    const f = this.floodLive, c = this.canalStats;
+    const ha = m2 => `${fmt(m2 / 1e4)} ha`;
+    if (!f || (f.scenario < 0 && !f.residual)) return 'Switch a river flood on to watch the canals take the water, then off to watch them drain what is left.';
+    const receding = f.scenario < 0;
+    const what = receding ? 'Water left on the land' : 'Flooded land now';
+    if (f.canalCap == null) return `${what}: <b>${ha(f.land)}</b>${this.canals.on && c && !c.error ? ' <small>(the canals reach no hex of the grid)</small>' : ''}.${f.done ? '' : ' <small>Still flowing…</small>'}`;
+    const less = f.baseLand ? (1 - f.land / f.baseLand) * 100 : 0;
+    const gates = f.gates ? ` Flood gates: <b>${f.gatesOpen}</b> of ${f.gates} open; through them <b>${fmt(f.released)} m³</b> left the canals for the rivers${f.intake > 0.5 ? `, ${fmt(f.intake)} m³ came in from the rivers` : ''}.` : '';
+    return `${what}: <b>${ha(f.land)}</b> with canals, <b>${ha(f.baseLand ?? 0)}</b> without${f.baseLand ? ` (${less >= 0 ? '−' : '+'}${Math.abs(less).toFixed(1)}%)` : ''}.
+      The canals hold <b>${fmt(f.canalWater)} m³</b> of the ${fmt(f.canalCap)} m³ they can take inside the flood's hex grid (the city).${gates}${f.done ? (receding ? ' <small>Settled: what is left has no way down.</small>' : '') : ' <small>Still flowing…</small>'}`;
+  }
+  canalPanelHtml() {
+    const c = this.canals, st = this.canalStats;
+    const made = !c.on ? '' : this.canalBusy ? '<p class="note">Carving the canals into the terrain…</p>'
+      : st?.error ? `<p class="note">Could not carve the canals: ${esc(st.error)}</p>`
+      : st ? `<p class="note">Carved: <b>${st.km.toFixed(1)} km</b> of canals (${fmt(st.ways)} street sections), ${fmt(st.area / 1e4)} ha of channel holding <b>${fmt(st.volume)} m³</b>.</p>` : '';
+    return `<section class="hz-canals"><h3>Streets into canals</h3>
+      <p class="note">Streets at least this wide become canals across their whole carriageway, cut into the terrain. The flood water runs into them and along them; after the flood they drain what is left on the land through flood gates into the rivers.</p>
+      <button class="hz-play${c.on ? ' on' : ''}" data-act="canals" aria-pressed="${c.on}">${c.on ? 'Canals on: turn back into streets' : 'Turn streets into canals'}</button>
+      <label class="hz-range">Minimum street width <output id="canal-w">${c.minWidth} m</output>
+        <input type="range" id="canal-width" min="${CANAL_MIN_W}" max="${CANAL_MAX_W}" step="0.5" value="${c.minWidth}"></label>
+      <label class="hz-range">Canal depth <output id="canal-d">${c.depth} m</output>
+        <input type="range" id="canal-depth" min="0.5" max="5" step="0.5" value="${c.depth}"></label>
+      <p class="note" id="canal-pre">${this.canalPreHtml()}</p>
+      ${made}
+      <h4 class="hz-sub">Flood gates <small>${st?.gates != null && c.on ? `${fmt(st.gates)} where a canal meets a river or lake` : 'where a canal meets a river or lake'}</small></h4>
+      <div class="hz-gates" role="group" aria-label="Flood gates">
+        ${[['auto', 'Automatic', 'Flap gates: the canals drain into the river whenever they stand higher; the river never comes in'],
+          ['closed', 'Closed', 'Shut both ways: the canals keep what they hold'],
+          ['open', 'Open', 'Open both ways: a rising river runs into the canals']]
+          .map(([k, label, tip]) => `<button data-gates="${k}" aria-pressed="${c.gates === k}" title="${esc(tip)}">${label}</button>`).join('')}
+      </div>
+      <label class="hz-check"><input type="checkbox" id="canal-residual" ${c.residual ? 'checked' : ''}> Residual water: when the flood goes off, keep the water that cannot run off
+        <small>(over the ground or through the canals and gates to the rivers). Off: the receding flood fades out.</small></label>
+      <p class="note" id="canal-live">${this.canalLiveHtml()}</p>
+      <p class="note">The terrain grid has 10 m cells: a canal narrower than that is carved as a shallower 10 m trough of the same volume. The building and resident counts above come from JRC's flood maps and do not change with the canals; the flooded land comes from the simulation.</p>
+    </section>`;
   }
 
   load() {
@@ -219,12 +302,31 @@ export class Hazards {
         </dl>
         ${judged ? `<p class="note">Judged residents (check_city, 100 m, receipt ${esc(J.call)}): ${judged}.</p>` : ''}
       </section>` : ''}
+      ${this.canalPanelHtml()}
       <section class="hz-infra"><h3>Infrastructure</h3><div class="swatches">${INFRA.map(k => `
         <button class="swatch" data-k="${k.kind}" aria-pressed="${this.infraOn.has(k.kind)}">
           <i style="background:${k.color}"></i><span>${esc(k.name)}</span><span class="n">${k.unit === 'area' ? fmt(infraTotals[k.kind]) : infraVal(k, infraTotals[k.kind])}</span></button>`).join('')}</div></section>
       <section class="hz-none"><h3>Not a hazard here</h3><ul>${this.meta.notHere.map(x => `<li><b>${esc(x.hazard)}</b>: ${esc(x.why)}</li>`).join('')}</ul></section>`;
 
+    this._rerender = rerender;
     const apply = () => { this.recolor(); rerender(); };
+    if (!this.canalPre) this.o.onCanalPreview?.(this.canals.minWidth);
+    el.querySelector('[data-act=canals]').onclick = () => {
+      this.canals.on = !this.canals.on;
+      if (this.canals.on) this.canals.residual = true;   // the canals drain the residual water: show it
+      this.applyCanals(); rerender();
+    };
+    el.querySelectorAll('[data-gates]').forEach(b => b.onclick = () => { this.canals.gates = b.dataset.gates; this.o.onDrainage?.({ gates: b.dataset.gates }); rerender(); });
+    el.querySelector('#canal-residual').onchange = e => { this.canals.residual = e.target.checked; this.o.onDrainage?.({ residual: e.target.checked }); rerender(); };
+    const width = el.querySelector('#canal-width'), depth = el.querySelector('#canal-depth');
+    width.oninput = () => {
+      this.canals.minWidth = +width.value;
+      el.querySelector('#canal-w').textContent = `${width.value} m`;
+      this.o.onCanalPreview?.(this.canals.minWidth);
+    };
+    depth.oninput = () => { this.canals.depth = +depth.value; el.querySelector('#canal-d').textContent = `${depth.value} m`; };
+    // carved when the slider is let go (not on every step of a drag)
+    width.onchange = depth.onchange = () => { if (this.canals.on) { this.applyCanals(); rerender(); } };
     el.querySelectorAll('.hz-toggle').forEach(b => b.onclick = () => {
       const s = b.dataset.s;
       this.multi = false;

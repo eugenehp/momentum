@@ -255,6 +255,27 @@ part of the bbox, "© Geoportal Berlin"); streets from OpenStreetMap via Overpas
 JPEGs as the WMS sent them. The roads are SFL1 triangle meshes like `land.bin`: ribbons
 `halfWidth` wide (service roads 0.7×) along centrelines simplified to 1 m, mitred at bends.
 
+## Streets (`pipeline <city> streets`)
+
+For the canal tool (`web/canals.js`): street centrelines with a carriageway width, from the same
+OpenStreetMap extract as the Hybrid streets (`cache/<city>/osm_roads.json`). Only cities with a
+basemap. Drivable classes and pedestrian streets; tunnels, bridges, covered ways and areas are left
+out. Centrelines are simplified to 1 m.
+
+### streets.bin
+
+Little-endian, after the magic `STR1`, `u32 n` (ways) and `u32 np` (points):
+`u32 start[n+1]` (way w's points are `start[w] .. start[w+1]`), `f32 width[n]` (m),
+`f32 xz[np*2]` (city frame, m), `u8 class[n]` (index into `streets.rs` `CLASSES`: motorway,
+motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary,
+tertiary_link, unclassified, residential, living_street, service, pedestrian), `u8 source[n]`.
+
+`width` is the carriageway: `source` 0 = tagged (`width:carriageway`, else `width`, 1.5–80 m);
+1 = `lanes` × the class's lane width (motorway 3.75, trunk and primary 3.5, secondary and tertiary
+3.25, residential, unclassified and living street 2.75, service 3.0); 2 = the class's usual lanes
+(two; one for one-way and link roads and service roads, two for one-way motorways and trunks)
+× lane width, or 5 m for a pedestrian street.
+
 ## Serving (`pipeline <city> compress`)
 
 - **Compressed copies:** `compress` writes `<file>.br` (brotli 11) and `<file>.gz` (gzip 9) next to every `.bin` and `.json`. The API server (`api` crate) sends them as they are.

@@ -74,18 +74,29 @@ The **Hazards** tab opens on the simulator:
 - **Infrastructure:** substations, power lines, the power plant, railways, waterways and protected areas, drawn on the ground. Each has its own switch.
 - **Building card:** click a building for its estimated residents and every PangeAI value at its location, each with its receipt.
 
+- **Streets into canals:** turns every street at least as wide as the slider says (3–20 m, carriageway width) into a canal across its whole carriageway, 0.5–5 m deep (slider). The canals are cut into the terrain grid itself, so the ground you see has them and the flood fluid finds them there. `?canals=8` turns them on at load for streets 8 m wide or wider. More in [Canals](#canals).
+
 How the numbers are made (all in `twin/crates/pipeline/src/hazards.rs`):
 - A building is in a zone when at least half of its 50 m cell is. The 1-in-100 and 1-in-10 floods count where the 1-in-500 zone holds and their own depth is over 0.
 - **Residents** are estimated per building: each 50 m cell's 2025 population (GHSL) is shared among its buildings by floor area, weighted by use. People in a cell with no building go to the nearest buildings, up to 150 m away. The estimate lands within 3% of `check_city` for the worst-case flood (31,448 vs 32,484) and within 0.1% for wildfire (201,842 vs 201,632).
 - **Heat** is a proxy: sealed ground × (1 − cooling from trees, water and other vegetation) over 150 m, from ESA WorldCover. Heat is not a scored zone here (10 hot days a year, under the 30-day rule).
 - The pipeline writes `twin/web/data/potsdam/hazards.json` and `hazards.bin` (a per-building table), `infra_*.bin` (ground meshes) and generated layers in `twin/layers/potsdam/`. The browser computes each scenario's impact from these, so a redesigned city can be scored the same way.
 
+### Canals
+Code: `twin/web/canals.js`, the canal part of `flood-sim.js`, and `twin/crates/pipeline/src/streets.rs` (`pipeline potsdam streets` writes `streets.bin`).
+- **Street widths** come from OpenStreetMap. Each street uses the first of these that exists: its tagged width (`width:carriageway`, else `width`), else its `lanes` × a lane width for its class (German design widths: 2.75 m on residential streets up to 3.75 m on motorways), else the usual lane count for its class. Of the 1,819 km of drivable streets, 108 km have a tagged width and 373 km a lane count; the rest use the class. The panel shows this split for the streets you pick. Tunnels and bridges are never carved.
+- **Carving:** each terrain cell (10 m) is lowered by the canal depth × the share of the cell the canal covers, using 16 sample points per cell. So the carved volume in the grid matches the canals' real volume (about 4% less than length × width × depth, because where streets meet the overlap is counted once). A canal narrower than 10 m shows as a shallower, 10 m wide trough. The canal bed follows the slope of the street. The drawn tiles are meshed again, and a blue ribbon marks each canal.
+- **Flood:** the fluid reads, for each H3 hex, the volume carved into that hex's cells and which hex edges a canal crosses. A hex fills its canals first: its water surface stays in the canal until the canals are full, and only water above that stands on the land. Water flows from hex to hex along a canal even while it is below ground. Over land it flows only once it stands above ground. JRC's flood brings each hex the same volume of water as before, so the canals lower the standing water by what they hold and carry it on downhill. Water in canals outside the flood's own zone stays there instead of draining away. When the flood is switched off, the canals empty too.
+- **Comparison:** while canals are on, a second fluid runs the same flood without them. The panel shows flooded land with and without canals, and how much water the canals hold. The building and resident counts come from JRC's static maps and do not change with the canals.
+- **What it does to Potsdam** (Node run on the committed data, after the fluid settles): streets ≥ 8 m (74 km), 2 m deep, carve 1.55 million m³, of which 1.2 million m³ lies inside the hex grid. That barely changes the flooded land in the 1-in-500 flood, which brings about 90 million m³. Every street ≥ 3 m (1,743 km), 5 m deep, carves 41 million m³ and cuts the flooded land of the 1-in-10 flood from 2,242 ha to 2,029 ha (−10%).
+
 ### Rebuild the data
 Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, the LGB's DGM terrain and aerial imagery, OpenStreetMap streets). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
 ```sh
 cd twin
-cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, basemap, tiles, layers, verify, compress
+cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, basemap, streets, tiles, layers, verify, compress
 cargo run --release -p pipeline -- potsdam basemap  # aerial imagery + streets only (after ground)
+cargo run --release -p pipeline -- potsdam streets  # street centrelines + widths for the canals (streets.bin)
 cargo run --release -p pipeline -- potsdam dem      # the terrain alone (no duckdb needed) ...
 cargo run --release -p pipeline -- potsdam rebase   # ... then stand the built buildings on it
 cargo run --release -p pipeline -- potsdam layers   # hazard layers only (after new PangeAI exports)

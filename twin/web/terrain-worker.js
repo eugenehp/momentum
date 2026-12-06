@@ -17,18 +17,30 @@
 //                                                 own images, or `node` fetched from the WMS at px
 //   { op: 'polys', jobs: [{ name, url, minY, sub, mat, id }] } -> { op: 'polys', found, ms, specs? }
 //   { op: 'port', port }
+//   { op: 'canals', url, hexUrl, on, minWidth, depth } -> carves the streets at least minWidth m wide
+//                                                 into the terrain as canals depth m deep (canals.js), or
+//                                                 removes them; draws them ('poly:canals') and hands them to
+//                                                 the flood fluid, then { op: 'canals', tiles, stats }:
+//                                                 the tiles to mesh again
+//                                                 (gates?, residual?: as for 'drainage')
+//   { op: 'canalStats', url, minWidth }            -> { op: 'canalStats', minWidth, ways, km, kmBySource }
+//   { op: 'drainage', gates?, residual? }          gates 'auto' | 'closed' | 'open' where canals meet a river;
+//                                                 residual: a receding flood leaves what cannot run off
 
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
-import { setDataVersion, dataUrl } from './dataurl.js';
+import { setDataVersion, dataUrl, fetchBin } from './dataurl.js';
 import { FloodSim } from './flood-sim.js';
 import { FireSim } from './fire-sim.js';
-import { parseHexGrid } from './hex-grid.js';
+import { parseHexGrid, hexLocator } from './hex-grid.js';
+import { parseStreets, selectStreets, carve, hexCanals, canalRibbons } from './canals.js';
 
 // PangeAI's H3 hexes (hex.bin), shared by the water and the fire; read once the terrain is all in
 let hexGrid = null;
-const hexes = url => (hexGrid ||= allTiles.then(() => fetch(url)).then(r => r.arrayBuffer()).then(parseHexGrid));
+const hexes = url => (hexGrid ||= allTiles.then(() => fetchBin(url, gz)).then(parseHexGrid));
 
 let T = null, port = null, gz = false, imagery = null, dir = '';
+let initDone;
+const inited = new Promise(r => { initDone = r; });   // init sets gz: data fetched before it waits
 const PART_VERTS = 100000;
 
 const buffersOf = spec => (spec.parts || [spec]).flatMap(q => [q.pos, q.nrm, q.idx, q.uv]).filter(Boolean).map(a => a.buffer);
@@ -42,6 +54,7 @@ self.onmessage = async ({ data: d }) => {
   if (d.op === 'port') { port = d.port; return; }
   if (d.op === 'init') {
     setDataVersion(d.version); gz = d.gz; imagery = d.imagery || null; dir = d.dir;
+    initDone();
     if (d.meta) {
       T = new Terrain(d.meta, new Uint16Array(d.meta.nx * d.meta.nz).fill(d.meta.nodata));
       T.dir = d.dir; T.gz = gz;
@@ -51,6 +64,9 @@ self.onmessage = async ({ data: d }) => {
   }
   if (d.op === 'flood') { flood(d); return; }
   if (d.op === 'fire') { fire(d); return; }
+  if (d.op === 'canals') { canals(d); return; }
+  if (d.op === 'canalStats') { canalStats(d); return; }
+  if (d.op === 'drainage') { setDrainage(d); return; }
   if (d.op === 'fetch') { await T.fetchTiles(d.order); tilesIn(); postMessage({ op: 'all' }); return; }
   if (d.op === 'mesh') {
     const m = T.tileMesh(d.node || T.meta.tiles[d.k], d.step);
@@ -169,26 +185,64 @@ const FLOOD_ID = 'flood:water';
 const SIM_PER_TICK = 1.0;    // seconds of simulated time per tick (15 s a second): the water takes ~10-15 s to spread
 const SETTLED = 400;         // seconds of simulated time after which a flood has settled
 let floodSim = null, floodTimer = 0, tilesIn;
+// the fluids read the ground as surveyed: the carved canals reach the flood through setCanals
+const surveyed = (x, z) => T ? T.sample(x, z, true) : 0;
+// with canals, a second fluid runs the same flood without them (same gates, same residual water
+// rule), for the comparison in the panel
+let baseSim = null, canalHex = null, drainage = { gates: 'auto', residual: false }, gateKey = '';
 const allTiles = new Promise(r => { tilesIn = r; });   // the fluid reads the ground once: wait for all of it
+/** The fluid (made once, with the canals and drainage as they are), and the comparison fluid. */
+function fluid(url) {
+  return floodSim ||= hexes(url).then(h => {
+    const sim = new FloodSim(h, surveyed);
+    sim.configure({ canals: canalHex, ...drainage });
+    if (canalHex) { baseSim = new FloodSim(h, surveyed); baseSim.configure({ canals: null, ...drainage }); }
+    return sim;
+  });
+}
 async function flood(d) {
-  floodSim ||= hexes(d.url).then(h => new FloodSim(h, (x, z) => T ? T.sample(x, z) : 0));
-  const sim = await floodSim;
+  const sim = await fluid(d.url);
   sim.setScenario(d.scenario);
+  baseSim?.setScenario(d.scenario);
   if (!floodTimer) tick();
 }
+/** A fluid's own end: a flood settles after SETTLED; a receding one once dry, or (residual water) still. */
+const finished = s => s.scenario >= 0 ? s.t > SETTLED : s.residual ? s.settled : s.wet === 0;
 async function tick() {
   const sim = await floodSim;
   sim.step(SIM_PER_TICK);
+  baseSim?.step(SIM_PER_TICK);
   const m = sim.mesh();
   if (!m.idx.length) {   // nothing wet: one degenerate triangle replaces the last mesh
     m.pos = new Float32Array(9); m.nrm = new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]); m.idx = new Uint32Array([0, 1, 2]);
   }
   // one mesh, not pieces: the renderer swaps a whole mesh in one upload, so the water never flickers
   send(FLOOD_ID, { mat: 'floodWater', pos: m.pos, nrm: m.nrm, idx: m.idx }, { op: 'part', id: FLOOD_ID });
-  const done = sim.scenario < 0 ? sim.wet === 0 : sim.t > SETTLED;
-  postMessage({ op: 'flood', wet: sim.wet, t: sim.t, done });
+  sendGates(sim);
+  const done = finished(sim) && (!baseSim || finished(baseSim));
+  postMessage({
+    op: 'flood', wet: sim.wet, t: sim.t, done, scenario: sim.scenario, land: sim.land, residual: sim.residual,
+    ...(sim.hasCanals ? {
+      canalWater: sim.canalWater, canalCap: sim.canalCap, baseLand: baseSim?.land ?? null,
+      gates: sim.gates.length, gatesOpen: sim.gateOpen.reduce((a, v) => a + v, 0), gateMode: sim.gateMode,
+      released: sim.released, intake: sim.intake,
+    } : {}),
+  });
   floodTimer = done ? 0 : setTimeout(tick, 66);
 }
+/** The gates on the map, open and shut, sent again only when one changes. */
+function sendGates(sim) {
+  const key = sim.gates.length ? `${sim.gates.length}:${sim.gateOpen.join('')}` : '';
+  if (key === gateKey) return;
+  gateKey = key;
+  const g = sim.gateMeshes((x, z) => { const y = T?.sample(x, z); return Number.isFinite(y) ? y : 0; });
+  for (const [id, mat, mesh] of [['gates:open', 'gateOpen', g.open], ['gates:shut', 'gateShut', g.shut]]) {
+    const x = mesh.idx.length ? mesh : EMPTY();
+    send(id, { mat, pos: x.pos, nrm: x.nrm, idx: x.idx }, { op: 'part', id });
+  }
+}
+/** Restart the ticks if the fluid had stopped but has something to do again. */
+function wake(sim) { if (!floodTimer && !finished(sim)) tick(); }
 
 // ---------- wildfire spread (fire-sim.js): { op: 'fire', url, on } ----------
 let fireSim = null, fireTimer = 0;
@@ -200,7 +254,7 @@ function sendFire(m) {
   }
 }
 async function fire(d) {
-  fireSim ||= hexes(d.url).then(h => new FireSim(h, (x, z) => T ? T.sample(x, z) : 0));
+  fireSim ||= hexes(d.url).then(h => new FireSim(h, surveyed));
   const sim = await fireSim;
   const redesign = !!d.design !== !!sim.design;
   sim.setDesign(d.design);
@@ -215,4 +269,57 @@ async function fireTick() {
   const done = sim.burning === 0;
   postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, done });
   fireTimer = done || !sim.on ? 0 : setTimeout(fireTick, 100);
+}
+
+// ---------- streets into canals (canals.js) ----------
+let streetsP = null, canalSeq = 0;
+const streets = url => (streetsP ||= inited.then(() => fetchBin(url, gz)).then(parseStreets));
+async function canalStats(d) {
+  try {
+    const sel = selectStreets(await streets(d.url), d.minWidth);
+    postMessage({ op: 'canalStats', minWidth: d.minWidth, ways: sel.ways.length, km: sel.km, kmBySource: sel.kmBySource });
+  } catch (e) { postMessage({ op: 'canalStats', minWidth: d.minWidth, error: String(e) }); }
+}
+async function canals(d) {
+  const seq = ++canalSeq;
+  let S, hex;
+  try {
+    [S] = await Promise.all([streets(d.url), allTiles]);
+    hex = await hexes(d.hexUrl);
+  } catch (e) { postMessage({ op: 'canals', tiles: [], error: String(e) }); return; }
+  if (seq !== canalSeq) return;   // a newer request came in while this one waited
+  if (!T) { postMessage({ op: 'canals', tiles: [], error: 'no terrain' }); return; }
+  const sel = d.on ? selectStreets(S, d.minWidth) : { ways: [], km: 0, kmBySource: [0, 0, 0] };
+  const c = carve(T, S, sel.ways, d.depth);
+  canalHex = sel.ways.length ? { ...hexCanals(hex, hexLocator(hex), T, S, sel.ways), depth: d.depth } : null;
+  // the layer: the canals as drawn ground
+  const m = sel.ways.length ? canalRibbons(S, sel.ways, T) : EMPTY();
+  send('poly:canals', { mat: 'canal', parts: m.idx.length ? splitIndexed(m.pos, m.nrm, m.idx) : [EMPTY()] }, { op: 'part', id: 'poly:canals' });
+  // the flood finds them: both fluids start again, the one with canals and the one without
+  if (d.gates || d.residual !== undefined) drainage = { gates: d.gates || drainage.gates, residual: d.residual ?? drainage.residual };
+  const fresh = !floodSim;
+  const sim = await fluid(d.hexUrl);
+  if (!fresh) {
+    sim.configure({ canals: canalHex, ...drainage });
+    if (canalHex) { baseSim ||= new FloodSim(hex, surveyed); baseSim.configure({ canals: null, ...drainage }); baseSim.reset(); baseSim.setScenario(sim.scenario); }
+    else baseSim = null;
+  }
+  sendGates(sim);
+  wake(sim);
+  const V = canalHex ? canalHex.V.reduce((a, v) => a + v, 0) : 0;
+  postMessage({
+    op: 'canals', tiles: c.tiles,
+    stats: { on: !!d.on, minWidth: d.minWidth, depth: d.depth, ways: sel.ways.length, km: sel.km, kmBySource: sel.kmBySource,
+      volume: c.volume, area: c.area, volumeInHexes: V, gates: sim.gates.length },
+  });
+}
+// { op: 'drainage', gates?, residual? }: the gates and the residual water rule change on the running fluids
+async function setDrainage(d) {
+  drainage = { gates: d.gates || drainage.gates, residual: d.residual ?? drainage.residual };
+  if (!floodSim) return;
+  const sim = await floodSim;
+  sim.configure(drainage);
+  baseSim?.configure(drainage);
+  sendGates(sim);
+  wake(sim);
 }

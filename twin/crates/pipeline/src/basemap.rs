@@ -40,11 +40,16 @@ const OVERPASS: &str = "https://overpass-api.de/api/interpreter";
 const USER_AGENT: &str = "momentum-twin pipeline (TUM.ai hackathon)";
 
 /// Road classes: file, OSM highway values, ribbon half-width (m).
-const ROADS: &[(&str, &[&str], f64)] = &[
+pub const ROADS: &[(&str, &[&str], f64)] = &[
     ("major", &["motorway", "trunk", "primary", "secondary", "motorway_link", "trunk_link", "primary_link", "secondary_link"], 6.0),
     ("minor", &["tertiary", "tertiary_link", "unclassified", "residential", "living_street", "pedestrian", "service"], 3.2),
     ("paths", &["footway", "cycleway", "path", "track", "steps", "bridleway"], 1.1),
 ];
+
+/// Whether the city has a basemap (imagery and OSM streets).
+pub fn has_basemap(city: &str) -> bool {
+    BASEMAPS.iter().any(|b| b.city == city)
+}
 
 pub fn run(ctx: &Ctx) -> Result<()> {
     let Some(bm) = BASEMAPS.iter().find(|b| b.city == ctx.city.id) else {
@@ -124,8 +129,9 @@ fn imagery(ctx: &Ctx, bm: &Basemap, terrain: &Value, proj: &Proj) -> Result<Valu
     }))
 }
 
-/// OSM streets in the city bbox (Overpass, cached), as one ribbon mesh per class.
-fn roads(ctx: &Ctx, proj: &Proj) -> Result<Value> {
+/// OSM streets in the city bbox (Overpass, cached in cache/<city>/osm_roads.json, with tags and
+/// geometry). Shared with `streets` (the canal candidates).
+pub fn osm_roads(ctx: &Ctx) -> Result<Value> {
     let cache = ctx.cache.join("osm_roads.json");
     if !cache.exists() {
         let [w, s, e, n] = ctx.city.bbox;
@@ -139,7 +145,12 @@ fn roads(ctx: &Ctx, proj: &Proj) -> Result<Value> {
         std::fs::write(&tmp, &body)?;
         std::fs::rename(&tmp, &cache)?;
     }
-    let osm: Value = serde_json::from_str(&std::fs::read_to_string(&cache)?)?;
+    Ok(serde_json::from_str(&std::fs::read_to_string(&cache)?)?)
+}
+
+/// OSM streets in the city bbox, as one ribbon mesh per class.
+fn roads(ctx: &Ctx, proj: &Proj) -> Result<Value> {
+    let osm = osm_roads(ctx)?;
     let mut tris: Vec<Tris> = ROADS.iter().map(|_| Tris::default()).collect();
     let mut km = vec![0.0f64; ROADS.len()];
     for el in osm["elements"].as_array().into_iter().flatten() {
