@@ -253,9 +253,14 @@ groundWorker.onmessage = ({ data: d }) => {
   else if (d.op === 'flood') { status.flood = d; hz?.floodStatus(d); }
   else if (d.op === 'canals') { groundChanged(d.tiles); status.canals = d.stats || { error: d.error }; hz?.canalsDone(d); }
   else if (d.op === 'canalStats') hz?.canalPreview(d);
-  else if (d.op === 'fire') status.fire = d;
+  else if (d.op === 'fire') { status.fire = d; hz?.fireStatus(d); }
   else if (d.op === 'floodDepth') hz?.damage.floodState(d);   // live damage (damage.js)
   else if (d.op === 'fireState') hz?.damage.fireState(d);
+  else if (d.op === 'traffic') { status.traffic = d; hz?.trafficStatus(d); }
+  else if (d.op === 'fireBarriers') { status.fireBarriers = { on: d.on, edges: d.edges }; hz?.fireBarriersStatus(d); }
+  else if (d.op === 'gates') { status.gates = d.list.length; hz?.gatesList(d.list, d.walls); }
+  else if (d.op === 'trafficPts') hz?.trafficPoints(d);
+  else if (d.op === 'heat') { status.heat = d; hz?.heatStatus(d); }
 };
 // The canals (canals.js) carve the terrain in the ground worker: its tiles and leaves are meshed
 // again. groundGen counts the changes, so a leaf mesh asked for before one is not taken as current.
@@ -326,11 +331,19 @@ const hz = noYearsCity ? new Hazards({
   // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
   onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'hex.bin'), scenario }),
   // the fire spreads while the wildfire scenario is on, and clears when it goes off
-  onFire: (on, design) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), on, design }),
+  onFire: (on, design, barriers) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), on, design, barriers }),
   // streets into canals (canals.js): carved into the terrain, where the flood fluid finds them
   onCanals: c => groundWorker.postMessage({ op: 'canals', url: dataUrl(dir + 'streets.bin'), hexUrl: dataUrl(dir + 'hex.bin'), ...c }),
   onDrainage: c => groundWorker.postMessage({ op: 'drainage', ...c }),
   onCanalPreview: minWidth => groundWorker.postMessage({ op: 'canalStats', url: dataUrl(dir + 'streets.bin'), minWidth }),
+  // traffic on the pontoon streets (traffic.js): cars in street mode, boats (and sprayers) in channel mode
+  onTraffic: t => groundWorker.postMessage({ op: 'traffic', url: dataUrl(dir + 'streets.bin'), ...t }),
+  // a hot day (heat-sim.js): { on, urban?, people?, restart?, t?, rate?, show? }
+  onHeat: h => groundWorker.postMessage({ op: 'heat', url: dataUrl(dir + 'hex.bin'), ...h }),
+  // the barriers on the map held in the ground or rising (the films)
+  onRise: r => groundWorker.postMessage({ op: 'rise', ...r }),
+  // where the camera looks now (degrees, as flyTo takes them), for the films' turns
+  view: () => ({ x: mapCam.goal.x, z: mapCam.goal.z, distance: mapCam.goal.distance, azimuth: mapCam.goal.azimuth * 180 / Math.PI, elevation: mapCam.goal.elevation * 180 / Math.PI }),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
 
@@ -357,7 +370,7 @@ const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 // infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
 // ground layers are lifted in steps (metres, plus metres per metre of camera distance) so no two
-// share a depth: lakes 0.2 < parks 0.3 < redesign ground 0.5 < canals 0.6 < infrastructure 0.7 < flood water 0.9 < burnt 1.0 < gates 1.1 < burning 1.3
+// share a depth: lakes 0.2 < parks 0.3 < channel beds 0.32 < pontoon streets 0.34 < flood water 0.36 < redesign ground 0.5 < infrastructure 0.7 < burnt 1.0 < gates 1.1 < burning 1.3
 for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.7, 0.0022]).color = k.color;
 // the redesign's vacated land given back (wetland, forest), shown in Redesign
 for (const k of DESIGN_GROUND) groundMaterial(`infra_${k.kind}`, 'park', 0.3, [0.5, 0.0015]).color = k.color;
@@ -371,17 +384,48 @@ const ROAD_CLASSES = [
   { cls: 'major', color: '#f5c542', lift: [0.4, 0.0012] },
 ];
 for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
-// streets turned into canals (canals.js): carved into the terrain, drawn over parks and the redesign's ground, under the infrastructure
-groundMaterial('canal', 'water', 0.2, [0.6, 0.0019]).color = '#2c7fb8';
-// flood gates where the canals meet a river (flood-sim.js): green while water can pass out, red while shut; over the flood water
-groundMaterial('gateOpen', 'land', 0, [1.1, 0.0031]).color = '#2a9d55';
-groundMaterial('gateShut', 'land', 0, [1.1, 0.0031]).color = '#d62828';
+// The channels (canals.js) lie 1-5 m below the street, but the street layer (Hybrid) and the photo
+// are drawn at street level and would hide them: so what is in a channel is pulled toward the camera
+// hard (layer rank u[14], GROUND_VERTEX), in this order: its bed, its water, then the boats and the
+// flood barriers in it. It is drawn only over the carriageway, so nothing else is covered.
+const CHANNEL_RANK = { bed: 40, water: 45, things: 50 };
+const rank = (g, r) => { g.u[14] = r; return g; };
+// the channel bed (dry concrete): the water fills it (terrain-worker.js channel water), drawn over it
+rank(groundMaterial('canal', 'land', 0.3, [0.32, 0.00095]), CHANNEL_RANK.bed).color = '#9b968c';
+// the water in the channels, as the flood water
+rank(groundMaterial('channelWater', 'water', 0.25, [0.36, 0.0011]), CHANNEL_RANK.water).color = '#3a78b5';
+// flood barriers where the channels reach a river or lake (terrain-worker.js placeGates): a wall across
+// the channel, green while water can pass out, red while shut; lit by their normals
+rank(groundMaterial('gateOpen', 'land', 0.7, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#2a9d55';
+rank(groundMaterial('gateShut', 'land', 0.7, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#d62828';
+// flood barriers along the banks (terrain-worker.js bankMeshes): concrete while they hold, orange where the river spills over
+groundMaterial('barrier', 'land', 0.7, [0.36, 0.0011]).color = '#7d8590';
+groundMaterial('barrierOver', 'land', 0.7, [0.36, 0.0011]).color = '#f08c2e';
+// water barriers where the wildfire meets the city (terrain-worker.js sendFireBarriers): a sprinkler line,
+// its pipe on the ground (the jets are the 'spray' material)
+groundMaterial('sprinklerPipe', 'land', 0.7, [0.36, 0.0011]).color = '#2f6f9f';
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
-groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0008]).color = '#3a78b5';
-groundMats.at(-1).u[14] = 30;   // ...but pulled hard toward the camera: it wins over the terrain in ponds and hollows   // little vertical lift (the pull toward the camera keeps it apart): flooded buildings stay visible above the water 
+// drawn at its level, not draped: the terrain hides it where the ground is higher, so the lift is small
+// (just over parks, the channel beds and the pontoon streets; under the infrastructure and the fire)
+groundMaterial('floodWater', 'water', 0.25, [0.36, 0.0011]).color = '#3a78b5';
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
 groundMaterial('fireBurning', 'land', 0, [1.3, 0.0034]).color = '#ff5a1f';
 groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#8a776a';   // light enough that the city reads under the scar
+// traffic on the pontoon streets (traffic.js): cars over the streets, boats and sprayers over the flood water; lit by their normals
+// (each lifted as what it stands on: cars as the pontoon streets, boats and jets as the water)
+['#c0392b', '#f2f1ec', '#2f4a7a', '#6f757d'].forEach((c, k) => { groundMaterial(`car${k}`, 'land', 0.7, [0.34, 0.001]).color = c; });
+rank(groundMaterial('boatHull', 'land', 0.7, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#f6f5ef';
+rank(groundMaterial('boatCabin', 'land', 0.7, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#b5553c';
+rank(groundMaterial('spray', 'water', 0, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#bfe8ff';
+// the pontoon streets in street mode (raised to street level): asphalt over the Hybrid streets, under the canals' lift
+groundMaterial('pontoonStreet', 'land', 0, [0.34, 0.001]).color = '#55595f';
+// a hot day (heat-sim.js): the temperature over the air outside the city, draped on the ground in classes
+// of 0.5 K (blue cooler, red warmer; the class around 0 is not drawn). Lifted just over the lakes, under
+// the parks, every street layer and the pontoon streets; cut away over the channels (terrain-worker.js).
+['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#ffffff', '#fcae91', '#fb6a4a', '#ef3b2c', '#cb181d', '#a50f15', '#67000d']
+  .forEach((c, k) => { groundMaterial(`heat${k}`, 'land', 0, [0.22, 0.0007]).color = c; });
+// vapour rising off the channels (puffs: a picture of the evaporation rate)
+rank(groundMaterial('vapour', 'land', 0.8, [0.36, 0.0011]), CHANNEL_RANK.things).color = '#d4e6f3';   // lit by its normals, so the puffs stand out on a light map
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane
@@ -631,7 +675,7 @@ async function loadGroundPolys() {
     ...(basemapMeta?.roads ? ROAD_CLASSES.filter(r => basemapMeta.roads.some(x => x.class === r.cls))
       .map(r => ({ name: `roads_${r.cls}`, minY: -Infinity, sub: true, mat: `road_${r.cls}`, hidden: basemap !== 'hybrid' })) : []),
     ...(hz ? INFRA.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.infraOn.has(k.kind) })) : []),
-    ...(hz ? DESIGN_GROUND.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.design })) : []),
+    ...(hz ? DESIGN_GROUND.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !(hz.design && hz.floodplain) })) : []),   // behind the "Flutgebiet" flag (hazards.js)
   ].map(j => ({ ...j, url: dataUrl(`${dir}${j.name}.bin`), id: `poly:${j.name}` }));
   const { found } = await groundAsk('polys', { jobs });
   if (!found.land && !found.water && !found.parks) return;
@@ -1465,6 +1509,7 @@ gfx.onStats = ({ frames, times, uploadMs, drawMs, pending, firstDraws }) => {
   governScale(times);
 };
 let lastT = performance.now();
+let viewSent = 0, viewAt = [Infinity, Infinity, 0];
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = (now - lastT) / 1000; lastT = now;
@@ -1483,6 +1528,11 @@ function frame(now) {
   // one message a frame to the renderer, with only what changed
   const st = {};
   if (camera.dirty) { st.cam = { p: camera.p, t: camera.t }; camera.dirty = false; }
+  // the ground worker draws the traffic near the camera's target (a few times a second, once it moved)
+  if (hz && now - viewSent > 200 && (Math.hypot(camera.t[0] - viewAt[0], camera.t[2] - viewAt[1]) > dist * 0.05 || Math.abs(dist - viewAt[2]) > dist * 0.05)) {
+    viewSent = now; viewAt = [camera.t[0], camera.t[2], dist];
+    groundWorker.postMessage({ op: 'view', x: camera.t[0], z: camera.t[2], dist });
+  }
   if (SHADOWS) {
     // shadow box: the view out to a few camera distances; texel-sized normal bias
     const fit = Math.min(40000, Math.max(800, dist * 1.7));
@@ -1523,10 +1573,20 @@ pump();
 // in metres and degrees, like the URL hash. Turns take the short way round; a hop longer than the
 // view pulls back mid-flight so both ends stay in sight. A newer flight, or the user grabbing the
 // camera, ends this one where it is.
+// v.y: the camera turns about this height (the ground at the target) instead of y 0, for the low
+// flights of the films; v.ease: 'inout' (default), 'in', 'out' or 'linear' (legs of a glide); v.arc false:
+// no pull-back on a long hop.
 let flight = 0;
+const EASES = {
+  inout: t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  in: t => t * t,
+  out: t => 1 - (1 - t) * (1 - t),
+  linear: t => t,
+};
 function flyTo(v, seconds = 4) {
   const id = ++flight;
   const from = { ...mapCam.goal }, to = { ...from };
+  const gy0 = mapCam.groundY;
   for (const k of ['x', 'z', 'distance']) if (v[k] !== undefined) to[k] = v[k];
   if (v.elevation !== undefined) to.elevation = v.elevation * Math.PI / 180;
   if (v.azimuth !== undefined) {
@@ -1535,10 +1595,11 @@ function flyTo(v, seconds = 4) {
   }
   const hop = Math.hypot(to.x - from.x, to.z - from.z);
   const mid = Math.sqrt(from.distance * to.distance);
-  const arc = Math.log(Math.max(1, Math.min(4, 0.9 * hop / mid)));   // extra log-distance at the midpoint
+  const arc = v.arc === false ? 0 : Math.log(Math.max(1, Math.min(4, 0.9 * hop / mid)));   // extra log-distance at the midpoint
   // timed by animation-frame timestamps, so a film recorder that slows the page's frames slows the flight too
   let t0 = null;
-  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const ease = EASES[v.ease] || EASES.inout;
+  const gy1 = Number.isFinite(v.y) ? v.y : gy0;
   return new Promise(done => {
     const step = now => {
       if (id !== flight || mapCam.interacting) { flight = id === flight ? 0 : flight; return done(); }
@@ -1547,6 +1608,7 @@ function flyTo(v, seconds = 4) {
       for (const k of ['x', 'z', 'azimuth', 'elevation']) w[k] = from[k] + (to[k] - from[k]) * e;
       // log space, like zooming, plus the pull-back
       w.distance = from.distance * Math.pow(to.distance / from.distance, e) * Math.exp(arc * Math.sin(Math.PI * e));
+      mapCam.groundY = gy0 + (gy1 - gy0) * e;
       mapCam.setView(w, true);
       if (t < 1) requestAnimationFrame(step); else done();
     };

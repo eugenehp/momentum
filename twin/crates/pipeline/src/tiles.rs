@@ -375,7 +375,11 @@ fn clear_outputs(ctx: &Ctx) -> Result<()> {
         for e in rd {
             let p = e?.path();
             let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("");
-            let pack = p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with('r') && n.contains('_'));
+            // a pack is r<x>_<z>_<lod>.bin (integers): not roads_<class>.bin, which the basemap step writes
+            let pack = p.file_stem().and_then(|n| n.to_str()).and_then(|n| n.strip_prefix('r')).is_some_and(|n| {
+                let parts: Vec<&str> = n.split('_').collect();
+                parts.len() == 3 && parts.iter().all(|s| s.parse::<i64>().is_ok())
+            });
             if p.is_file() && ((ext == "bin" && pack) || (ext == "json" && dir.ends_with("attrs"))) {
                 std::fs::remove_file(p)?;
             }

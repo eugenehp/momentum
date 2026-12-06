@@ -17,6 +17,7 @@ const IGNITIONS = 6;         // fires started at once, in the deepest forest
 const WIND_FROM_DEG = 247.5; // west-southwest (compass, where the wind comes from)
 const WIND = 0.9;            // how much the wind favours spread downwind (0 = none)
 const LIFT_BURNING = 3.0, LIFT_BURNT = 0.8;   // m above the ground
+const BARRIER_FUEL = 0.05;   // fuel from which a hex can carry the fire into the homes (as in step(): less does not burn)
 
 function mulberry32(a) {
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -35,7 +36,32 @@ export class FireSim {
 
   /** In the redesign the new quarters are built up: no fuel there. */
   setDesign(on) { this.design = !!on; }
-  fuelAt(i) { return this.design && this.h.quarter[i] ? 0 : this.h.fuel[i]; }
+  /**
+   * Hexes kept wet by the sprayers along the channels (traffic.js; Uint8Array, 1 = wet), or null.
+   * A wet hex does not catch fire, and one already burning goes out on the next step.
+   */
+  setWet(mask) { this.wet = mask; }
+  /**
+   * Water barriers where the wildfire meets the city: every hex edge from wildland (fuel of at least
+   * BARRIER_FUEL, outside the scored zone) into a hex of the scored zone (homes). On, the fire cannot
+   * spread across them. The edges: barrierEdges() (i*6 + m, from the wildland hex i).
+   */
+  setBarriers(on) {
+    this.blocked = null;
+    if (!on) return;
+    this.blocked = new Uint8Array(this.h.n * 6);
+    for (const e of this.barrierEdges()) this.blocked[e] = 1;
+  }
+  barrierEdges() {
+    if (this._barrier) return this._barrier;
+    const { n, nb, fuel, zone } = this.h, out = [];
+    for (let i = 0; i < n; i++) {
+      if (zone[i] || fuel[i] < BARRIER_FUEL) continue;
+      for (let m = 0; m < 6; m++) { const j = nb[i * 6 + m]; if (j >= 0 && zone[j]) out.push(i * 6 + m); }
+    }
+    return this._barrier = out;
+  }
+  fuelAt(i) { return (this.design && this.h.quarter[i]) || this.wet?.[i] ? 0 : this.h.fuel[i]; }
 
   /** Start (fires lit afresh, same places every time) or stop (everything clears). */
   setOn(on, restart = false) {
@@ -67,13 +93,13 @@ export class FireSim {
       if (s === 0 || s === 255) continue;
       for (let m = 0; m < 6; m++) {
         const j = nb[i * 6 + m];
-        if (j < 0 || state[j] !== 0 || this.fuelAt(j) < 0.05) continue;
+        if (j < 0 || state[j] !== 0 || this.fuelAt(j) < 0.05 || this.blocked?.[i * 6 + m]) continue;
         const ex = x[j] - x[i], ez = z[j] - z[i], dist = Math.hypot(ex, ez);
         const along = (ex * this.wind[0] + ez * this.wind[1]) / dist;
         const slope = Math.min(3, Math.max(0.4, Math.exp(3.5 * (b[j] - b[i]) / dist)));
         if (rnd() < SPREAD * Math.pow(this.fuelAt(j), 1.2) * (1 + WIND * along) * slope) lit.push(j);
       }
-      state[i] = s >= BURN_TICKS ? 255 : s + 1;
+      state[i] = s >= BURN_TICKS || this.wet?.[i] ? 255 : s + 1;   // burnt out, or put out by the sprayers
       if (state[i] !== 255) burning++; else this.burnt++;
     }
     for (const j of lit) if (state[j] === 0) { state[j] = 1; burning++; if (zone[j]) this.homesReached++; }

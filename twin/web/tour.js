@@ -40,7 +40,7 @@ const STEPS = [
 
 const CARD_S = 2.6;   // seconds a title card stays up (it fades in and out within this)
 
-function card() {
+export function card() {
   let el = document.getElementById('stage-card');
   if (!el) {
     el = document.createElement('div');

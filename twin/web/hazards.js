@@ -5,6 +5,7 @@
 // redesigned city.
 
 import { playTour } from './tour.js';
+import { playFilm, FILMS } from './films.js';
 import { Damage } from './damage.js';
 
 const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -51,18 +52,149 @@ export class Hazards {
     this.infraOn = new Set(['substations', 'power_plants', 'power_lines', 'railways']);
     this.loaded = null;
     this.design = false;   // Today, or the redesign (DESIGN_YEAR)
+    // feature flag "Flutgebiet": the redesign's vacated land given back (wetland, light green; forest,
+    // dark green; DESIGN_GROUND) drawn on the map. Off by default; ?floodplain=1 or the panel's switch
+    this.floodplain = new URLSearchParams(location.search).get('floodplain') === '1';
+    // water barriers where the wildfire meets the city (fire-sim.js setBarriers): off by default; ?firebarriers=1
+    this.fireBarriers = new URLSearchParams(location.search).get('firebarriers') === '1';
+    this.fireBarrierEdges = 0;
     // streets into canals (canals.js): off, or the streets at least minWidth m wide, depth m deep;
     // ?canals=<min width> switches them on at load
     const q = Number(new URLSearchParams(location.search).get('canals'));
     // gates where canals meet a river: 'auto' (flap: out only), 'closed', 'open'; residual: a receding
     // flood leaves what cannot run off (switched on with the canals, so the drainage shows)
-    this.canals = { on: q > 0, minWidth: q > 0 ? Math.min(CANAL_MAX_W, Math.max(CANAL_MIN_W, q)) : 8, depth: 2, gates: 'auto', residual: q > 0 };
+    // The canals are pontoon streets (traffic.js): mode 'street' keeps the pontoons raised and locked
+    // at street level (cars), 'channel' lowers them into channels (boats), 'auto' lowers them while a
+    // river flood or the wildfire is on. `on`: whether they are lowered now (the canals are carved).
+    this.canals = { mode: q > 0 ? 'channel' : 'street', on: q > 0, minWidth: q > 0 ? Math.min(CANAL_MAX_W, Math.max(CANAL_MIN_W, q)) : 8, depth: 2, gates: 'auto', residual: q > 0, barriers: false, barrierH: 1.2 };
+    this.traffic = null;      // the traffic's last status (terrain-worker.js 'traffic')
+    this.gates = [];          // [x, z, open] per flood gate (terrain-worker.js 'gates')
+    this.gateAt = -1;         // the gate the camera last flew to
+    this.trafficKey = '';
     this.canalStats = null;   // what the last carve made (terrain-worker.js 'canals')
     this.canalPre = null;     // the streets the slider picks, before they are carved
     this.canalBusy = false;
     this.floodLive = null;    // the flood fluid's last tick
+    this.fireLive = null;     // the fire's last tick
+    this.heatLive = null;     // the hot day's last tick (heat-sim.js)
+    this.heatShow = 'temp';   // the map: 'temp' over the air outside the city, or 'cooling' by the channels
+    this.walls = [];          // [x, z, y] the middle of each bank barrier (films)
+    this.curtainPts = [];     // [x, z, y] the middle of each sprinkler line (films)
+    this.sprinklerHeads = 0;
+    this.streetPts = null;    // { kind, pts: [[x, z, y]] } along the pontoon streets (films)
+    this.sprayPts = [];       // [x, z, y] each sprayer (channel mode)
+    this.filmSpray = false;   // a film runs the sprayers before the fire comes
     this.damage = new Damage(this);   // live damage as the water and fire spread (damage.js)
     if (this.canals.on) this.applyCanals();
+    this.syncTraffic();
+  }
+
+  // ---------- pontoon streets: street mode (cars) or channel mode (boats) ----------
+  floodOn() { return this.multi || ['flood10', 'flood100', 'flood500'].some(s => this.active.has(s)); }
+  fireOn() { return this.multi || this.active.has('wildfire'); }
+  /** Whether the pontoons are lowered into channels: always, never, or (auto) in a flood or wildfire. */
+  heatOn() { return this.active.has('heat'); }
+  channelNow() { const m = this.canals.mode; return m === 'channel' || (m === 'auto' && (this.floodOn() || this.fireOn() || this.heatOn())); }
+  /** Lower or raise the pontoons to match the mode and the hazards on; the traffic follows. */
+  syncPontoons() {
+    const on = this.channelNow();
+    if (on !== this.canals.on) {
+      this.canals.on = on;
+      if (on) this.canals.residual = true;   // the channels drain the residual water: show it
+      this.applyCanals();
+    }
+    this.syncTraffic();
+  }
+  syncTraffic(force = false) {
+    const t = { kind: this.canals.on ? 'boat' : 'car', minWidth: this.canals.minWidth, spray: this.canals.on && (this.fireOn() || this.filmSpray) };
+    const key = `${t.kind}|${t.minWidth}|${t.spray}`;
+    if (key === this.trafficKey && !force) return;
+    this.trafficKey = key;
+    this.o.onTraffic?.(t);
+  }
+  gatesList(list, walls) {
+    this.gates = list;
+    this.walls = walls || [];
+    const el = document.getElementById('gate-fly');
+    if (el) el.outerHTML = this.gateFlyHtml();
+    this.bindGateFly();
+  }
+  gateFlyHtml() {
+    const n = this.gates.length;
+    if (!n) return `<p class="note" id="gate-fly">${this.canals.on ? 'Placing the gates where the channels meet a river…' : 'There are gates only in channel mode: switch the pontoon streets to Channel (or Auto with a river flood on).'}</p>`;
+    const open = this.gates.filter(g => g[2]).length;
+    return `<p class="note" id="gate-fly"><b>${n}</b> gates, <b style="color:#2a9d55">${open} open</b> (green barriers across the channels), <b style="color:#d62828">${n - open} shut</b> (red).
+      <button class="btn" data-act="gate-fly">${this.gateAt >= 0 ? `Next gate (${this.gateAt + 1} / ${n})` : 'Fly to the gates'}</button></p>`;
+  }
+  bindGateFly() {
+    const b = document.querySelector('[data-act=gate-fly]');
+    if (b) b.onclick = () => {
+      this.gateAt = (this.gateAt + 1) % this.gates.length;
+      const [x, z] = this.gates[this.gateAt];
+      this.o.flyTo?.({ x, z, distance: 450, elevation: 45 }, 2.5);
+      b.textContent = `Next gate (${this.gateAt + 1} / ${this.gates.length})`;
+    };
+  }
+  trafficPoints(d) {
+    this.streetPts = { kind: d.kind, pts: d.pts };
+    this.sprayPts = d.sprayers;
+  }
+  fireStatus(d) { this.fireLive = d; }
+  // ---------- a hot day (heat-sim.js) ----------
+  /** Per hex: the heat proxy of its buildings (footprint-weighted) and its residents, for the worker. */
+  heatInputs() {
+    const C = this.cols, hx = C.hex;
+    let n = 0;
+    for (let g = 0; g < this.n; g++) if (hx[g] + 1 > n) n = hx[g] + 1;
+    const urban = new Float32Array(n), people = new Float32Array(n), w = new Float32Array(n);
+    for (let g = 0; g < this.n; g++) {
+      const h = hx[g];
+      if (!(h >= 0) || !this.exists(g)) continue;
+      const a = Math.max(1, C.footprint_m2[g]);
+      urban[h] += a * C.heat[g]; w[h] += a;
+      people[h] += this.residentsOf(g);
+    }
+    for (let h = 0; h < n; h++) if (w[h] > 0) urban[h] /= w[h];
+    return { urban, people };
+  }
+  syncHeat() {
+    const on = this.heatOn(), key = `${on}|${this.design}`;
+    if (key === this.heatKey) return;
+    this.heatKey = key;
+    // switched on (or the city changed under it): the day starts again at 06:00
+    if (on) this.o.onHeat?.({ on, ...this.heatInputs(), restart: true, t: 6, rate: 0.35, until: 22, show: this.heatShow });
+    else { this.heatLive = null; this.o.onHeat?.({ on }); }
+  }
+  setHeatShow(show) { this.heatShow = show; this.o.onHeat?.({ on: this.heatOn(), show }); const el = document.getElementById('heat-live'); if (el) el.innerHTML = this.heatHtml(); }
+  heatStatus(d) {
+    this.heatLive = d;
+    const el = document.getElementById('heat-live');
+    if (el) el.innerHTML = this.heatHtml();
+  }
+  heatHtml() {
+    const d = this.heatLive;
+    if (!d) return 'Starting the day…';
+    const hh = `${String(Math.floor(d.t) % 24).padStart(2, '0')}:${String(Math.floor((d.t % 1) * 60)).padStart(2, '0')}`;
+    const chan = d.chanHexes
+      ? ` The channels hold water in <b>${fmt(d.chanHexes)}</b> hexes; they have given <b>${fmt(d.evaporated)} m³</b> to the air today (${d.mm.toFixed(1)} mm, refilled from the Havel). Along them the air is <b>${d.coolMean.toFixed(1)} K</b> cooler on average than with streets, up to ${d.cool.toFixed(1)} K; <b>${fmt(d.peopleCooler)}</b> people live where it is 0.5 K or more cooler.`
+      : ' The pontoon streets are raised (street mode): no channel water. Lower them (Channel, or Auto) to watch it evaporate.';
+    return `<b>${hh}</b> · ${d.air.toFixed(1)} °C outside the city · open water evaporates <b>${d.E.toFixed(2)} mm/h</b>.${chan}${d.done ? ' <small>The day is over: switch Heat off and on to run it again.</small>' : ''}`;
+  }
+  trafficStatus(d) {
+    this.traffic = d;
+    const el = document.getElementById('pontoon-live');
+    if (el) el.innerHTML = this.trafficHtml();
+  }
+  trafficHtml() {
+    const t = this.traffic;
+    if (!t) return 'Loading the traffic…';
+    if (t.error) return `Street data missing (${esc(t.error)}).`;
+    const what = t.kind === 'boat' ? 'boats float in the channels' : 'cars drive on the pontoon streets';
+    const near = t.shown ? `, <b>${fmt(t.shown)}</b> near the camera`
+      : t.kind === 'boat' ? ' <small>(only where there is water in the channels: switch a river flood or the wildfire on, and zoom in)</small>'
+      : ' <small>(zoom in to see them)</small>';
+    const spray = t.sprayersAll ? ` Wildfire: <b>${fmt(t.sprayersAll)}</b> water sprayers along the channels keep <b>${fmt(t.wetHexes)}</b> hexes wet; the fire cannot spread into them.` : '';
+    return `<b>${fmt(t.vehicles)}</b> ${what}${near}.${spray}`;
   }
 
   // ---------- streets into canals ----------
@@ -101,20 +233,30 @@ export class Hazards {
     if (!f || (f.scenario < 0 && !f.residual)) return 'Switch a river flood on to watch the canals take the water, then off to watch them drain what is left.';
     const receding = f.scenario < 0;
     const what = receding ? 'Water left on the land' : 'Flooded land now';
-    if (f.canalCap == null) return `${what}: <b>${ha(f.land)}</b>${this.canals.on && c && !c.error ? ' <small>(the canals reach no hex of the grid)</small>' : ''}.${f.done ? '' : ' <small>Still flowing…</small>'}`;
+    const walls = f.barriers ? ` Flood barriers: <b>${fmt(f.barriers - f.overtopped)}</b> of ${fmt(f.barriers)} bank edges hold at ${f.barrierH} m${f.overtopped ? `, the river spills over <b>${fmt(f.overtopped)}</b> (orange)` : ''}.` : '';
     const less = f.baseLand ? (1 - f.land / f.baseLand) * 100 : 0;
+    // the comparison fluid: without the canals, or (bank barriers on) without the barriers
+    const cmp = f.baseLand == null ? '' : ` with ${f.baseKind === 'barriers' ? 'the barriers' : 'canals'}, <b>${ha(f.baseLand)}</b> without${f.baseLand ? ` (${less >= 0 ? '−' : '+'}${Math.abs(less).toFixed(1)}%)` : ''}`;
+    if (f.canalCap == null) return `${what}: <b>${ha(f.land)}</b>${cmp}${this.canals.on && c && !c.error ? ' <small>(the canals reach no hex of the grid)</small>' : ''}.${walls}${f.done ? '' : ' <small>Still flowing…</small>'}`;
     const gates = f.gates ? ` Flood gates: <b>${f.gatesOpen}</b> of ${f.gates} open; through them <b>${fmt(f.released)} m³</b> left the canals for the rivers${f.intake > 0.5 ? `, ${fmt(f.intake)} m³ came in from the rivers` : ''}.` : '';
-    return `${what}: <b>${ha(f.land)}</b> with canals, <b>${ha(f.baseLand ?? 0)}</b> without${f.baseLand ? ` (${less >= 0 ? '−' : '+'}${Math.abs(less).toFixed(1)}%)` : ''}.
-      The canals hold <b>${fmt(f.canalWater)} m³</b> of the ${fmt(f.canalCap)} m³ they can take inside the flood's hex grid (the city).${gates}${f.done ? (receding ? ' <small>Settled: what is left has no way down.</small>' : '') : ' <small>Still flowing…</small>'}`;
+    return `${what}: <b>${ha(f.land)}</b>${cmp}.
+      The canals hold <b>${fmt(f.canalWater)} m³</b> of the ${fmt(f.canalCap)} m³ they can take inside the flood's hex grid (the city).${gates}${walls}${f.done ? (receding ? ' <small>Settled: what is left has no way down.</small>' : '') : ' <small>Still flowing…</small>'}`;
   }
   canalPanelHtml() {
     const c = this.canals, st = this.canalStats;
     const made = !c.on ? '' : this.canalBusy ? '<p class="note">Carving the canals into the terrain…</p>'
       : st?.error ? `<p class="note">Could not carve the canals: ${esc(st.error)}</p>`
-      : st ? `<p class="note">Carved: <b>${st.km.toFixed(1)} km</b> of canals (${fmt(st.ways)} street sections), ${fmt(st.area / 1e4)} ha of channel holding <b>${fmt(st.volume)} m³</b>.</p>` : '';
-    return `<section class="hz-canals"><h3>Streets into canals</h3>
-      <p class="note">Streets at least this wide become canals across their whole carriageway, cut into the terrain. The flood water runs into them and along them; after the flood they drain what is left on the land through flood gates into the rivers.</p>
-      <button class="hz-play${c.on ? ' on' : ''}" data-act="canals" aria-pressed="${c.on}">${c.on ? 'Canals on: turn back into streets' : 'Turn streets into canals'}</button>
+      : st ? `<p class="note">Carved: <b>${st.km.toFixed(1)} km</b> of canals (${fmt(st.ways)} street sections), ${fmt(st.area / 1e4)} ha of channel holding <b>${fmt(st.volume)} m³</b>${st.merged ? `; streets closer than a cell (10 m) merged into one channel (${fmt(st.merged)} cells between them carved too)` : ''}.
+        In channel mode the channels are kept filled from the rivers, ${Math.min(1, 0.8 * c.depth).toFixed(1)} m deep for the boats (${(0.9 * c.depth).toFixed(1)} m in a wildfire), so they take that much less flood water.</p>` : '';
+    return `<section class="hz-canals"><h3>Pontoon streets</h3>
+      <p class="note">Streets at least this wide are floating pontoons. In <b>street mode</b> they are raised to street level and locked in place, and cars drive on them. In <b>channel mode</b> they are lowered across the whole carriageway: the street becomes a channel where boats float and people can swim. Flood water runs into the channels and along them, and after the flood they drain what is left on the land through flood gates into the rivers. In a wildfire, water sprayers along the channels wet the land beside them. On hot days the open water cools the city by evaporating.</p>
+      <div class="hz-gates" role="group" aria-label="Pontoon mode">
+        ${[['auto', 'Auto', 'Lowered into channels while a river flood or the wildfire is on; streets otherwise'],
+          ['street', 'Street', 'Raised and locked at street level: cars'],
+          ['channel', 'Channel', 'Lowered into channels: boats (and sprayers in a wildfire)']]
+          .map(([k, label, tip]) => `<button data-pontoon="${k}" aria-pressed="${c.mode === k}" title="${esc(tip)}">${label}</button>`).join('')}
+      </div>
+      <p class="note">Now: <b>${c.on ? 'channel mode' : 'street mode'}</b>${c.mode === 'auto' ? ' <small>(auto)</small>' : ''}. <span id="pontoon-live">${this.trafficHtml()}</span></p>
       <label class="hz-range">Minimum street width <output id="canal-w">${c.minWidth} m</output>
         <input type="range" id="canal-width" min="${CANAL_MIN_W}" max="${CANAL_MAX_W}" step="0.5" value="${c.minWidth}"></label>
       <label class="hz-range">Canal depth <output id="canal-d">${c.depth} m</output>
@@ -128,6 +270,12 @@ export class Hazards {
           ['open', 'Open', 'Open both ways: a rising river runs into the canals']]
           .map(([k, label, tip]) => `<button data-gates="${k}" aria-pressed="${c.gates === k}" title="${esc(tip)}">${label}</button>`).join('')}
       </div>
+      ${this.gateFlyHtml()}
+      <label class="hz-check"><input type="checkbox" id="bank-barriers" ${c.barriers ? 'checked' : ''}> Flood barriers along every bank
+        <small>(walls on the land side of every river and lake edge; the gates' mode applies to them: Automatic lets water out, never in.
+        Behind them the water is not filled up to JRC's flood map: only what spills over arrives, so the comparison is with the same flow without barriers.)</small></label>
+      <label class="hz-range">Barrier crest <output id="barrier-h-out">${c.barrierH} m</output> over the land behind
+        <input type="range" id="barrier-h" min="0.5" max="4" step="0.25" value="${c.barrierH}"></label>
       <label class="hz-check"><input type="checkbox" id="canal-residual" ${c.residual ? 'checked' : ''}> Residual water: when the flood goes off, keep the water that cannot run off
         <small>(over the ground or through the canals and gates to the rivers). Off: the receding flood fades out.</small></label>
       <p class="note" id="canal-live">${this.canalLiveHtml()}</p>
@@ -188,6 +336,7 @@ export class Hazards {
         continue;
       }
       for (const s of on) {
+        if (s === 'heat' && this.tour?.film === 'heat') continue;   // the film shows the simulated day on the ground instead
         const c = this.classOf(s, g);
         if (c) { colors[g] = this.bit(s, c); shown++; break; }
       }
@@ -199,8 +348,10 @@ export class Hazards {
     // the fluid plays the flood that is on (the worst, if the count view is on)
     const f = this.multi ? 2 : ['flood10', 'flood100', 'flood500'].findIndex(s => this.active.has(s));
     if (f !== this.flood) { this.flood = f; this.o.onFlood?.(f); }
-    const fire = this.multi || this.active.has('wildfire'), fireKey = `${fire}|${this.design}`;
-    if (fireKey !== this.fireKey) { this.fireKey = fireKey; this.o.onFire?.(fire, this.design); }
+    const fire = this.multi || this.active.has('wildfire'), fireKey = `${fire}|${this.design}|${this.fireBarriers}`;
+    if (fireKey !== this.fireKey) { this.fireKey = fireKey; this.o.onFire?.(fire, this.design, this.fireBarriers); }
+    this.syncPontoons();
+    this.syncHeat();
   }
 
   /** The on-map readout: what is switched on and what it reaches, large enough for a film. */
@@ -208,7 +359,8 @@ export class Hazards {
     const el = document.getElementById('hud');
     if (!el) return;
     const ids = this.multi ? ['flood500', 'wildfire', 'heat'] : PRIORITY.filter(s => this.active.has(s));
-    if (!ids.length) { el.hidden = true; return; }
+    // a film reads its numbers in its own caption (films.js): the readout would sit over it
+    if (!ids.length || this.tour?.film) { el.hidden = true; el.innerHTML = ''; return; }
     const im = this.impact(ids);
     const title = this.tour ? this.tour.say : this.multi ? 'All three hazards at once'
       : ids.length > 2 ? `${ids.length} hazards at once`
@@ -289,9 +441,14 @@ export class Hazards {
         <button data-design="1" aria-pressed="${this.design}">Redesign ${DESIGN_YEAR}</button>
       </div>
       ${designNote}
+      ${this.design ? `<label class="hz-check"><input type="checkbox" id="floodplain" ${this.floodplain ? 'checked' : ''}> Flutgebiet: show the vacated land given back
+        <small>(flood plain to wetland, light green; forest plots to forest, dark green)</small></label>` : ''}
       <h2>Simulate the Earth</h2>
       <p class="note">Switch hazards on to see what they reach. One flood at a time; with several hazards on, a building shows the first that reaches it.</p>
-      <button class="hz-play${this.tour ? ' on' : ''}" data-act="play">${this.tour ? `■ Stop <small>${this.tour.i + 1} / ${this.tour.n}</small>` : '▶ Play simulation'}</button>
+      <button class="hz-play${this.tour && !this.tour.film ? ' on' : ''}" data-act="play">${this.tour && !this.tour.film ? `■ Stop <small>${this.tour.i + 1} / ${this.tour.n}</small>` : '▶ Play simulation'}</button>
+      <div class="hz-films" role="group" aria-label="Films"><span>Films, each on its own:</span>
+        ${Object.entries(FILMS).map(([k, f]) => `<button class="btn${this.tour?.film === k ? ' on' : ''}" data-film="${k}">${this.tour?.film === k ? '■ Stop' : `▶ ${esc(f.name)}`}</button>`).join('')}
+      </div>
       <div class="hz-all">
         <button class="btn" data-act="all">All on</button>
         <button class="btn" data-act="none">All off</button>
@@ -299,6 +456,16 @@ export class Hazards {
       </div>
       ${this.multi ? `<ul class="hz-legend">${swatches('multi')}</ul>` : ''}
       <div class="hz-list">${SCENARIOS.map(row).join('')}</div>
+      ${this.heatOn() ? `<section class="hz-heat"><h3>A hot day <small>simulated</small></h3>
+        <div class="hz-gates" role="group" aria-label="Heat map">
+          ${[['temp', 'Temperature', 'Over the air outside the city: blue cooler, red warmer'], ['cooling', 'Cooling by the channels', 'How much cooler the air is than with the streets as streets']]
+            .map(([k, label, tip]) => `<button data-heatshow="${k}" aria-pressed="${this.heatShow === k}" title="${esc(tip)}">${label}</button>`).join('')}
+        </div>
+        <p class="note" id="heat-live">${this.heatHtml()}</p>
+        <p class="note">The air outside the city follows a day over 35 °C (22 °C at 05:00, 36 °C at 15:00). Sealed ground with little shade (the heat proxy) is up to 3 K warmer in full sun. Open water (the rivers, and the channels in channel mode) evaporates at the Penman open-water rate and cools its hex by up to 2.5 K when all of it is water; the warmth and the cooling spread to the neighbours, more downwind. Buildings' shade and the night are not modelled. The map shows the hexes near the camera; the vapour puffs over the channels are a picture of the evaporation rate.</p>
+      </section>` : ''}
+      <label class="hz-check"><input type="checkbox" id="fire-barriers" ${this.fireBarriers ? 'checked' : ''}> Water barriers where the wildfire meets the city
+        <small id="fire-barriers-note">${this.fireBarriersNote()}</small></label>
       <p class="note">Water and fire are simulated: the flood flows from the rivers to JRC's extent; fires start in the forests and spread with fuel, slope and wind. Wind from the west-southwest (Potsdam's prevailing wind; the toolkit has its speed, not its direction).</p>
       ${im ? `<section class="hz-impact"><h3>Impact${ids.length > 1 ? ' of these together' : ''}</h3>
         <dl>
@@ -318,12 +485,13 @@ export class Hazards {
     this._rerender = rerender;
     const apply = () => { this.recolor(); rerender(); };
     if (!this.canalPre) this.o.onCanalPreview?.(this.canals.minWidth);
-    el.querySelector('[data-act=canals]').onclick = () => {
-      this.canals.on = !this.canals.on;
-      if (this.canals.on) this.canals.residual = true;   // the canals drain the residual water: show it
-      this.applyCanals(); rerender();
-    };
+    this.bindGateFly();
+    el.querySelectorAll('[data-pontoon]').forEach(b => b.onclick = () => { this.canals.mode = b.dataset.pontoon; this.syncPontoons(); rerender(); });
     el.querySelectorAll('[data-gates]').forEach(b => b.onclick = () => { this.canals.gates = b.dataset.gates; this.o.onDrainage?.({ gates: b.dataset.gates }); rerender(); });
+    el.querySelector('#bank-barriers').onchange = e => { this.canals.barriers = e.target.checked; this.o.onDrainage?.({ barriers: e.target.checked }); rerender(); };
+    const bh = el.querySelector('#barrier-h');
+    bh.oninput = () => { el.querySelector('#barrier-h-out').textContent = `${bh.value} m`; };
+    bh.onchange = () => { this.canals.barrierH = +bh.value; this.o.onDrainage?.({ barrierH: +bh.value }); };
     el.querySelector('#canal-residual').onchange = e => { this.canals.residual = e.target.checked; this.o.onDrainage?.({ residual: e.target.checked }); rerender(); };
     const width = el.querySelector('#canal-width'), depth = el.querySelector('#canal-depth');
     width.oninput = () => {
@@ -333,7 +501,7 @@ export class Hazards {
     };
     depth.oninput = () => { this.canals.depth = +depth.value; el.querySelector('#canal-d').textContent = `${depth.value} m`; };
     // carved when the slider is let go (not on every step of a drag)
-    width.onchange = depth.onchange = () => { if (this.canals.on) { this.applyCanals(); rerender(); } };
+    width.onchange = depth.onchange = () => { if (this.canals.on) { this.applyCanals(); rerender(); } this.syncTraffic(); };
     el.querySelectorAll('.hz-toggle').forEach(b => b.onclick = () => {
       const s = b.dataset.s;
       this.multi = false;
@@ -349,25 +517,58 @@ export class Hazards {
     el.querySelector('[data-act=none]').onclick = () => { this.multi = false; this.active.clear(); INFRA.forEach(k => this.setInfra(k.kind, false)); apply(); };
     el.querySelector('[data-act=multi]').onclick = () => { this.multi = !this.multi; apply(); };
     el.querySelectorAll('[data-design]').forEach(b => b.onclick = () => { this.setDesign(b.dataset.design === '1'); rerender(); });
-    el.querySelector('[data-act=play]').onclick = () => {
-      if (this.tour) { this.tour.ctl.abort(); this.tour = null; apply(); return; }
-      const ctl = new AbortController();
-      this.tour = { ctl, i: 0, n: 1, say: '' };
-      playTour({
-        hz: this, flyTo: this.o.flyTo, apply, signal: ctl.signal,
-        onStep: (i, n, say) => { if (this.tour?.ctl === ctl) Object.assign(this.tour, { i, n, say }); },
-      }).finally(() => { if (this.tour?.ctl === ctl) { this.tour = null; apply(); } });
-    };
+    el.querySelector('#fire-barriers').onchange = e => { this.fireBarriers = e.target.checked; this.recolor(); };
+    const fp = el.querySelector('#floodplain');
+    if (fp) fp.onchange = () => { this.floodplain = fp.checked; this.showFloodplain(); };
+    el.querySelector('[data-act=play]').onclick = () => this.play(this.tour && !this.tour.film ? null : 'tour');
+    el.querySelectorAll('[data-film]').forEach(b => b.onclick = () => this.play(this.tour?.film === b.dataset.film ? null : b.dataset.film));
+    el.querySelectorAll('[data-heatshow]').forEach(b => b.onclick = () => { this.setHeatShow(b.dataset.heatshow); rerender(); });
+    // ?play=tour|flood|fire|heat: start it once the data is in (recording a film)
+    const want = new URLSearchParams(location.search).get('play');
+    if (want && !this.autoPlayed) { this.autoPlayed = true; setTimeout(() => this.play(want), 1500); }
     el.querySelectorAll('.hz-infra .swatch').forEach(b => b.onclick = () => { this.setInfra(b.dataset.k, !this.infraOn.has(b.dataset.k)); rerender(); });
+  }
+  /**
+   * Play the tour ('tour'), a film (films.js: 'flood', 'fire', 'heat'), or (null) stop what plays.
+   * Starting one stops the one before.
+   */
+  play(name) {
+    if (this.tour) { this.tour.ctl.abort(); this.tour = null; }
+    const apply = () => { this.recolor(); this._rerender?.(); };
+    if (!name || (name !== 'tour' && !FILMS[name])) { apply(); return; }
+    const ctl = new AbortController();
+    this.tour = { ctl, i: 0, n: 1, say: '', film: name === 'tour' ? null : name };
+    const o = {
+      hz: this, flyTo: this.o.flyTo, apply, signal: ctl.signal,
+      onStep: (i, n, say) => { if (this.tour?.ctl === ctl) Object.assign(this.tour, { i, n, say }); },
+    };
+    (name === 'tour' ? playTour(o) : playFilm(name, o))
+      .catch(e => console.error(e))
+      .finally(() => { if (this.tour?.ctl === ctl) { this.tour = null; apply(); } });
+    apply();
   }
   /** Today or the redesign: the map's year glides past DESIGN_YEAR (vacated buildings sink, new ones rise). */
   setDesign(on) {
     if (on === this.design) return;
     this.design = on;
     this.o.setYear?.(on ? DESIGN_YEAR + 1 : null);
-    for (const k of DESIGN_GROUND) this.o.onInfra(k.kind, on);
+    this.showFloodplain();
     this.recolor();
   }
+  fireBarriersStatus(d) {
+    this.fireBarrierEdges = d.edges;
+    this.curtainPts = d.pts || [];
+    this.sprinklerHeads = d.heads || 0;
+    const el = document.getElementById('fire-barriers-note');
+    if (el) el.innerHTML = this.fireBarriersNote();
+  }
+  fireBarriersNote() {
+    return this.fireBarriers && this.fireBarrierEdges
+      ? `(${this.fireBarrierEdges.toLocaleString('en-US')} sprinkler lines, ${this.sprinklerHeads.toLocaleString('en-US')} sprinklers every 8 m spraying all the time, on every hex edge from burnable land into the homes' zone: the soaked strip stops the fire. Zoom in to see the jets.)`
+      : '(sprinkler lines, spraying all the time, on every hex edge from burnable land into the homes\' zone: the soaked strip stops the fire)';
+  }
+  /** The wetland and forest of the redesign on the map: in the redesign, with the flag on. */
+  showFloodplain() { for (const k of DESIGN_GROUND) this.o.onInfra(k.kind, this.design && this.floodplain); }
   setInfra(kind, on) {
     on ? this.infraOn.add(kind) : this.infraOn.delete(kind);
     this.o.onInfra(kind, on);
