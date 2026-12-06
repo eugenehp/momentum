@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "352a43f3-32c9-48e2-bdd9-056c70be119c",
-  "currentRevision": null,
+  "currentRevision": "e7eb29dd-e800-48b4-b7c6-68bad0a0b17b",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -13,8 +13,8 @@
       "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/d9/d97907706c47af6bc465bcffef0f671b4c02af51ed4366a4d2760f7da658371e"
     },
     "index.html": {
-      "hash": "6d36fba1f5abdc3a35c52ae35431449154b05fd2b97b86b0cb0b75bdf354f763",
-      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/6d/6d36fba1f5abdc3a35c52ae35431449154b05fd2b97b86b0cb0b75bdf354f763"
+      "hash": "8bd5ca1e0e5cb00ae5d5968296d03880812213cafc4c0dc1691ed79a99611dd8",
+      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/8b/8bd5ca1e0e5cb00ae5d5968296d03880812213cafc4c0dc1691ed79a99611dd8"
     },
     "package.json": {
       "hash": "dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737",
@@ -23,9 +23,52 @@
     "assets/clip.mp4": {
       "hash": "30727e91759ab700126177997ab152a4fb061c82909d1ab4a7655fc4d004d5f4",
       "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/30/30727e91759ab700126177997ab152a4fb061c82909d1ab4a7655fc4d004d5f4"
+    },
+    "render.log": {
+      "hash": "97a94837bbe89e7938aebd12bdb0f23761333e588661869f765dcb0cff19e4fe",
+      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/97/97a94837bbe89e7938aebd12bdb0f23761333e588661869f765dcb0cff19e4fe"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "37f2adca-5541-4ee0-8b8c-35fe1dd45346": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796537523345,
+      "endedAt": 1796537523356,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/6d/6d36fba1f5abdc3a35c52ae35431449154b05fd2b97b86b0cb0b75bdf354f763",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/f0/f08f0c32254ea36508a91aac485d3d897c9dc47672ff234adbfc8db8a6a01caa"
+        },
+        "render.log": {
+          "before": null,
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/60/60ecebaebc98c978449fa5ef744c790d73bd648b57561d01c70dd54c8dd9b770"
+        }
+      }
+    },
+    "e7eb29dd-e800-48b4-b7c6-68bad0a0b17b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796538329323,
+      "endedAt": 1796538329333,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/f0/f08f0c32254ea36508a91aac485d3d897c9dc47672ff234adbfc8db8a6a01caa",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/8b/8bd5ca1e0e5cb00ae5d5968296d03880812213cafc4c0dc1691ed79a99611dd8"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/60/60ecebaebc98c978449fa5ef744c790d73bd648b57561d01c70dd54c8dd9b770",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/97/97a94837bbe89e7938aebd12bdb0f23761333e588661869f765dcb0cff19e4fe"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -38,13 +81,16 @@
   },
   "renders": {
     "latest": {
-      "id": "35c294b5-3fe5-4ccf-a200-40c3052b699d",
-      "completedAt": 1796536211027,
+      "id": "77952f4e-7526-404e-900b-64dcd9b8b4c1",
+      "completedAt": 1796538336188,
       "output": "/Users/Shared/simcity/pangeai-video/seg/flyin.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "e7eb29dd-e800-48b4-b7c6-68bad0a0b17b"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "e7eb29dd-e800-48b4-b7c6-68bad0a0b17b",
+      "37f2adca-5541-4ee0-8b8c-35fe1dd45346"
+    ]
   },
   "pendingArtifactCleanup": []
 }

@@ -51,7 +51,10 @@ LANDCOVER = [
     ("built-up", "#fa0000"), ("bare", "#b4b4b4"), ("snow and ice", "#f0f0f0"), ("water", "#0064c8"),
     ("wetland", "#0096a0"), ("mangroves", "#00cf75"), ("moss and lichen", "#fae6a0"),
 ]
-FLOOD_TINT, FIRE_TINT, FIND_COLOUR = (40, 120, 255), (255, 120, 20), (255, 0, 200)
+FLOOD_TINT, FIRE_TINT = (40, 120, 255), (255, 120, 20)
+# each class of find in its colour: the same as the twin's finds layer (web/model-finds.js FIND_CLASSES)
+FIND_COLOURS = {"building": "#e63946", "liveable": "#8338ec", "building site": "#ffbe0b", "park": "#06d6a0", "built-up": "#c2008f"}
+FIND_NAMES = {"building": "buildings", "liveable": "liveable: paved, streets, yards", "building site": "building sites", "park": "parks and green", "built-up": "built-up"}
 
 # Every other PangeAI grid in the repo, in the twin's "More layers" list, over the 2025 scene in grey.
 # Sums (people, built surface, biomass) are per 50 m cell, as export_grid makes them.
@@ -218,7 +221,8 @@ def main():
     boundary = json.loads((ROOT / "data/boundary/city.geojson").read_text())
     geoms = [f["geometry"] for f in boundary.get("features", [boundary])]
     finds_path = ROOT / "model/finds.geojson"
-    finds = [f["geometry"] for f in json.loads(finds_path.read_text())["features"]] if finds_path.exists() else []
+    finds = [(f["geometry"], f["properties"]["class"]) for f in json.loads(finds_path.read_text())["features"]] if finds_path.exists() else []
+    find_classes = [c for c in FIND_COLOURS if any(k == c for _, k in finds)]
 
     s2 = {k: scene(k) for k in SCENES}
     lc, lc_t = landcover()
@@ -251,9 +255,9 @@ def main():
             for b, tint, a in ((1, FIRE_TINT, 0.25), (0, FLOOD_TINT, 0.5)):
                 z = warp(zn[b], zn_t, "EPSG:4326", (ph, pw), dst_t, Resampling.nearest)[..., None] >= 0.5
                 im = np.where(z, im * (1 - a) + np.array(tint) * a, im)
-            if finds:
-                f = rasterize(finds, (ph, pw), transform=dst_t, fill=0, default_value=1, all_touched=True).astype(bool)
-                im[f] = FIND_COLOUR
+            for c in find_classes:
+                f = rasterize([g for g, k in finds if k == c], (ph, pw), transform=dst_t, fill=0, default_value=1, all_touched=True).astype(bool)
+                im[f] = rgb(FIND_COLOURS[c])
             imgs["finds"] = im
             if level == LEVELS[0][0]:   # the grids are 50 m or coarser: one level is plenty
                 base = np.repeat(imgs[MODEL_SCENE].mean(-1, keepdims=True) * 0.55 + 70, 3, -1)
@@ -283,7 +287,7 @@ def main():
         {"id": "finds", "name": "Model finds", "receipts": [SCENES[MODEL_SCENE], HAZARDS_CALL],
          "about": f"{len(finds)} finds of the model (model/finds.geojson) in the worst-case river-flood and wildfire zones.",
          "attribution": "Copernicus Sentinel-2; JRC flood hazard v2.1; Global WUI 2020; via PangeAI",
-         "legend": [{"name": "model find", "color": "#ff00c8"}, {"name": "river flood 1-in-500 zone", "color": "#2878ff"},
+         "legend": [*({"name": FIND_NAMES[c], "color": FIND_COLOURS[c]} for c in find_classes), {"name": "river flood 1-in-500 zone", "color": "#2878ff"},
                     {"name": "wildfire zone", "color": "#ff7814"}]},
     ]}
     for lid, group, name, fname, band, how, pal, unit, about in data:
@@ -301,7 +305,15 @@ def main():
     (OUT / "layers.json").write_text(json.dumps(meta))
     size = sum(p.stat().st_size for p in OUT.rglob("*.jpg"))
     print(f"{len(tiles)} tiles x {len(sets)} sets, {size / 1e6:.1f} MB -> {OUT.relative_to(ROOT)}")
-    twin_finds.main()   # the finds as shapes for the model panel
+    twin_finds.main()       # the finds as shapes for the model panel: Sentinel-2 ...
+    twin_finds.main("_hr")  # ... and the high-res model on the aerial photos
+    # the server prefers precompressed copies (pipeline compress): drop any older than its file, or the
+    # browser gets the old data; ./cli.sh twinlayers then compresses again
+    for f in OUT.rglob("*"):
+        if f.suffix in (".br", ".gz"):
+            src = f.with_suffix("")
+            if src.exists() and f.stat().st_mtime < src.stat().st_mtime:
+                f.unlink()
 
 
 if __name__ == "__main__":

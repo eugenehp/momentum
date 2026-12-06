@@ -1,20 +1,30 @@
 // The bonus model's finds on the map and in a panel (data: model/twin_finds.py -> model/finds.{bin,json}).
 //
-// On the map: every find the model reports in a hazard zone, filled on the ground in its confidence
-// band, over any basemap; the picked one outlined in yellow so the image inside shows. A confidence
-// slider redraws them live. In the panel: the model's scorecard (held-out precision and recall, how
+// On the map: every find the model reports in a hazard zone, filled on the ground in its class's
+// colour (lighter when the model is less sure), over any basemap; the picked one outlined in cyan so
+// the image inside shows. A confidence slider and the class chips redraw them live. In the panel: the model's scorecard (held-out precision and recall, how
 // many finds independent data confirms, at the slider's threshold), a card per find with what it
 // claims and its receipts, buttons to see it as the model did (Sentinel-2) or as it is (aerial
 // photo), and "Judge 10": ten random finds in turn, the way the judges check them.
 import { dataUrl, fetchBin } from './dataurl.js';
 
-export const FIND_BUCKETS = [
-  { id: 'b95', min: 0.95, color: '#c2008f', name: '≥ 0.95' },
-  { id: 'b90', min: 0.90, color: '#ff2bc6', name: '0.90–0.95' },
-  { id: 'b85', min: 0.85, color: '#ff7ad9', name: '0.85–0.90' },
-  { id: 'b80', min: 0, color: '#ffbdea', name: 'under 0.85' },
+// what the model finds (model/train_rlx.py FIND_CLASSES), each in its own colour
+export const FIND_CLASSES = [
+  { cls: 'building', color: '#e63946', name: 'Buildings' },
+  { cls: 'liveable', color: '#8338ec', name: 'Liveable: paved, streets, yards' },
+  { cls: 'building site', color: '#ffbe0b', name: 'Building sites' },
+  { cls: 'park', color: '#06d6a0', name: 'Parks and green' },
+  { cls: 'built-up', color: '#c2008f', name: 'Built-up' },   // the first model's one class
 ];
-export const FIND_SELECTED = '#ffd400';
+const SURE = 0.9;   // under it, a find is drawn in a lighter shade of its colour
+const lighter = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.45 + 255 * 0.55).toString(16).padStart(2, '0')).join('');
+/** One ground mesh per class and shade (app.js makes a material for each). */
+export const FIND_BUCKETS = FIND_CLASSES.flatMap((c, i) => [
+  { id: `c${i}hi`, cls: c.cls, sure: true, color: c.color },
+  { id: `c${i}lo`, cls: c.cls, sure: false, color: lighter(c.color) },
+]);
+export const FIND_SELECTED = '#00e5ff';
+const classOf = cls => FIND_CLASSES.find(c => c.cls === cls) || FIND_CLASSES[FIND_CLASSES.length - 1];
 const ZONE_NAMES = { flood_river: 'river flood 1-in-500', wildfire: 'wildfire' };
 
 /** Parse model/finds.bin: two sections (fill, outline), each { vs, is, xz, idx } (see twin_finds.py). */
@@ -59,24 +69,47 @@ export class ModelFinds {
    */
   constructor(o) {
     Object.assign(this, o);
-    this.on = false; this.min = 0.8; this.sel = -1; this.tour = null;
+    this.on = false; this.min = 0.8; this.sel = -1; this.tour = null; this.off = new Set();   // classes switched off
     this.ready = false; this.drawn = null; this.busy = Promise.resolve();
   }
 
   async load() {
-    const [j, buf] = await Promise.all([
-      fetch(dataUrl(this.dir + 'model/finds.json')).then(r => r.ok ? r.json() : null),
-      fetchBin(dataUrl(this.dir + 'model/finds.bin')).catch(() => null),
-    ]);
-    if (!j || !buf) return false;
-    this.meta = j.meta; this.finds = j.finds; this.geo = parseFinds(buf);
-    this.byId = new Map(this.finds.map((f, k) => [f.id, k]));
-    this.min = Math.min(...this.finds.map(f => f.conf));
-    this.floor = Math.floor(this.min * 100) / 100;
+    if (!await this.loadVariant('')) return false;
+    // the high-res model (aerial photos, 2 m), if it was built
+    this.variants = [{ id: '', name: 'Sentinel-2 · 10 m' }];
+    if (await fetch(dataUrl(this.dir + 'model/finds_hr.json'), { method: 'HEAD' }).then(r => r.ok).catch(() => false))
+      this.variants.push({ id: '_hr', name: 'Aerial · 2 m' });
     this.toggle.hidden = false;
     this.toggle.onclick = () => this.show(!this.on);
     return true;
   }
+
+  /** One model's finds: '' (Sentinel-2) or '_hr' (aerial photos). */
+  async loadVariant(v) {
+    const [j, buf] = await Promise.all([
+      fetch(dataUrl(this.dir + `model/finds${v}.json`)).then(r => r.ok ? r.json() : null),
+      fetchBin(dataUrl(this.dir + `model/finds${v}.bin`)).catch(() => null),
+    ]);
+    if (!j || !buf) return false;
+    this.variant = v;
+    this.meta = j.meta; this.finds = j.finds; this.geo = parseFinds(buf);
+    this.byId = new Map(this.finds.map((f, k) => [f.id, k]));
+    this.classes = FIND_CLASSES.filter(c => this.finds.some(f => f.cls === c.cls));
+    this.min = Math.min(...this.finds.map(f => f.conf));
+    this.floor = Math.floor(this.min * 100) / 100;
+    return true;
+  }
+
+  async switchVariant(v) {
+    if (v === this.variant) return;
+    this.stopTour(); this.pick(-1);
+    if (!await this.loadVariant(v)) return;
+    this.drawn = null;
+    this.render(); this.redraw();
+  }
+
+  /** The basemap that shows what this model read. */
+  modelView() { return this.variant === '_hr' ? 'satellite' : 's2_2025'; }
 
   /** Once the ground polygons are in (the worker answers one 'polys' request at a time). */
   start() { this.ready = true; if (this.on) this.redraw(); }
@@ -95,20 +128,19 @@ export class ModelFinds {
   fills() { for (const b of FIND_BUCKETS) this.gfx.setVisible(`poly:find_${b.id}`, this.on && this.sel < 0); }
 
   /** The finds at or over the threshold. */
-  shown() { return this.finds.map((f, k) => k).filter(k => this.finds[k].conf >= this.min); }
+  shown() { return this.finds.map((f, k) => k).filter(k => this.finds[k].conf >= this.min && !this.off.has(this.finds[k].cls)); }
 
   /** Redraw the fills for the threshold, one mesh per confidence band (queued: one request at a time). */
   redraw() {
     if (!this.ready || !this.on) return;
-    const key = this.min.toFixed(3);
+    const key = this.min.toFixed(3) + [...this.off].sort().join('|');
     if (this.drawn === key) return;
     this.drawn = key;
     const ks = this.shown();
     this.busy = this.busy.then(async () => {
       if (this.drawn !== key) return;   // the slider moved on
-      const jobs = FIND_BUCKETS.map((b, i) => {
-        const hi = i ? FIND_BUCKETS[i - 1].min : Infinity;
-        const mine = ks.filter(k => this.finds[k].conf >= b.min && this.finds[k].conf < hi);
+      const jobs = FIND_BUCKETS.map(b => {
+        const mine = ks.filter(k => classOf(this.finds[k].cls).cls === b.cls && (this.finds[k].conf >= SURE) === b.sure);
         return { name: `find_${b.id}`, url: sfl1(this.geo.fill, mine), minY: -Infinity, sub: true, mat: `find_${b.id}`, hidden: !this.on || this.sel >= 0, id: `poly:find_${b.id}`, gz: false };
       });
       await this.groundAsk('polys', { jobs });
@@ -134,7 +166,7 @@ export class ModelFinds {
   go(k, seconds = 2.5) {
     const f = this.finds[k];
     this.pick(k);
-    return this.flyTo({ x: f.x, z: f.z, distance: Math.max(1100, f.r * 12), elevation: 62 }, seconds);
+    return this.flyTo({ x: f.x, z: f.z, distance: Math.max(this.variant === '_hr' ? 500 : 1100, f.r * 12), elevation: 62 }, seconds);
   }
 
   /** A click on the map: the shown find under it, if any (true: handled). */
@@ -180,16 +212,17 @@ export class ModelFinds {
 
   // ---------- the panel ----------
   stats(ks) {
-    const z = { flood_river: 0, wildfire: 0 };
-    let ov = 0, either = 0, ha = 0;
+    const z = { flood_river: 0, wildfire: 0 }, by = {};
+    let ov = 0, ok = 0, ha = 0;
     for (const k of ks) {
       const f = this.finds[k];
       for (const n of f.zones) z[n] = (z[n] || 0) + 1;
+      by[f.cls] = (by[f.cls] || 0) + 1;
       if (f.ov > 0) ov++;
-      if (f.ov > 0 || f.ghsl > 0) either++;
+      if (f.ok) ok++;
       ha += f.area;
     }
-    return { n: ks.length, z, ov, either, ha };
+    return { n: ks.length, z, by, ov, ok, ha };
   }
 
   render() {
@@ -200,31 +233,35 @@ export class ModelFinds {
     const f = this.sel >= 0 ? this.finds[this.sel] : null, t = this.tour;
     const view = id => `<button data-v="${id}" aria-pressed="${this.basemap() === id}"${this.hasBasemap(id) || id === 'satellite' ? '' : ' disabled'}>`;
     const overview = `
-      <header><b>Bonus model</b><span>built-up land in the hazard zones, from Sentinel-2 alone</span><button class="mf-close" aria-label="Close">×</button></header>
+      <header><b>Bonus model</b><span>${esc(m.model || '')}: what stands in the hazard zones, from ${this.variant === '_hr' ? 'aerial photos' : 'Sentinel-2'} alone</span><button class="mf-close" aria-label="Close">×</button></header>
+      ${this.variants.length > 1 ? `<div class="mf-variants" role="group" aria-label="Which model">${this.variants.map(v => `<button data-variant="${v.id}" aria-pressed="${v.id === this.variant}">${esc(v.name)}</button>`).join('')}</div>` : ''}
       <div class="mf-stats">
         <div><b>${s.n.toLocaleString('en')}</b><small>finds at ≥ ${this.min.toFixed(2)}</small></div>
-        <div><b>${pct(s.ov, s.n)}</b><small>hold an Overture building</small></div>
-        <div><b>${pct(s.either, s.n)}</b><small>building or GHSL built-up</small></div>
+        <div><b>${pct(s.ok, s.n)}</b><small>confirmed by data the model never saw</small></div>
+        <div><b>${s.ha.toFixed(0)}</b><small>hectares</small></div>
       </div>
-      <div class="mf-zones">${Object.entries(s.z).map(([n, c]) => `<span class="mf-chip mf-${n}">${esc(ZONE_NAMES[n] || n)} <b>${c}</b></span>`).join('')}<span class="mf-chip">${s.ha.toFixed(0)} ha</span></div>
+      <div class="mf-classes">${this.classes.map(c => `<button data-c="${esc(c.cls)}" aria-pressed="${!this.off.has(c.cls)}" title="Show or hide ${esc(c.name.toLowerCase())}"><i style="background:${c.color}"></i>${esc(c.name)} <b>${(this.stats(this.finds.map((f, k) => k).filter(k => this.finds[k].cls === c.cls && this.finds[k].conf >= this.min)).n).toLocaleString('en')}</b></button>`).join('')}</div>
+      <div class="mf-zones">${Object.entries(s.z).map(([n, c]) => `<span class="mf-chip mf-${n}">${esc(ZONE_NAMES[n] || n)} <b>${c}</b></span>`).join('')}</div>
       <label class="mf-slider">Confidence ≥ <output>${this.min.toFixed(2)}</output>
         <input type="range" min="${this.floor}" max="0.99" step="0.01" value="${this.min.toFixed(2)}"></label>
-      <ul class="mf-legend">${FIND_BUCKETS.map(b => `<li><i style="background:${b.color}"></i>${esc(b.name)}</li>`).join('')}<li><i style="background:${FIND_SELECTED}"></i>picked</li></ul>
+      <ul class="mf-legend"><li>full colour: confidence ≥ ${SURE}; lighter: under</li><li><i style="background:${FIND_SELECTED}"></i>picked</li></ul>
       <details class="mf-held"><summary>Held-out test: <b>${pct(held.accuracy || 0, 1)}</b> of ${(held.pixels || 0).toLocaleString('en')} pixels right</summary>
         <table>${Object.entries(pc).map(([n, c]) => `<tr><th>${esc(n)}</th><td>precision ${bar(c.precision)} ${pct(c.precision, 1)}</td><td>recall ${bar(c.recall)} ${pct(c.recall, 1)}</td></tr>`).join('')}</table>
         <small>On 1 km blocks the model never saw. Teacher: ${esc(m.labels || '')}.</small></details>
       <div class="mf-actions"><button data-a="tour">▶ Judge 10</button>${m.judge_sample?.length ? '<button data-a="report">The report’s 10</button>' : ''}</div>`;
     const card = f ? `<section class="mf-card">
         <button class="mf-unpick" data-a="unpick" aria-label="Back to all finds">‹ All finds</button>
-        <div class="mf-card-head"><b>${esc(f.id)}</b><span>${esc(f.cls)}</span>${t ? `<span class="mf-tour">${t.fromReport ? 'report sample' : 'judge'} ${t.i + 1} / ${t.ks.length}</span>` : ''}</div>
+        <div class="mf-card-head"><i class="mf-dot" style="background:${classOf(f.cls).color}"></i><b>${esc(f.id)}</b><span>${esc(classOf(f.cls).name)}</span>${t ? `<span class="mf-tour">${t.fromReport ? 'report sample' : 'judge'} ${t.i + 1} / ${t.ks.length}</span>` : ''}</div>
         <div class="mf-conf">confidence ${bar(f.conf)} <b>${f.conf.toFixed(2)}</b></div>
         <dl><dt>Area</dt><dd>${f.area.toFixed(2)} ha</dd>
           <dt>In the zone of</dt><dd>${f.zones.map(n => `<span class="mf-chip mf-${n}">${esc(ZONE_NAMES[n] || n)}</span>`).join(' ')}</dd>
-          <dt>Overture buildings</dt><dd>${f.ov} ${f.ov > 0 ? '<span class="mf-ok">✓ confirmed</span>' : ''}</dd>
-          <dt>GHSL built-up</dt><dd>${Math.round(f.ghsl)} m² per ha ${f.ov === 0 && f.ghsl > 0 ? '<span class="mf-ok">✓ confirmed</span>' : ''}</dd></dl>
-        ${f.ov === 0 && f.ghsl === 0 ? '<p class="mf-no">✗ No independent data confirms this find: check it against the aerial photo.</p>' : ''}
-        <div class="mf-view">See it: ${view('s2_2025')}as the model did</button>${view('satellite')}as it is (aerial)</button>${view('finds')}with the zones</button></div>
-        <small>Sentinel-2 ${esc(m.scene?.date || '')}, receipt <code>${esc(m.receipts.scene)}</code>; zones, receipt <code>${esc(m.receipts.hazards)}</code></small>
+          <dt>Building footprints</dt><dd>${f.ov}</dd>
+          <dt>GHSL built-up</dt><dd>${Math.round(f.ghsl)} m² per ha</dd>
+          ${f.ndvi != null ? `<dt>Greenness (NDVI)</dt><dd>${f.ndvi.toFixed(2)}${f.tree != null ? ` · trees ${f.tree.toFixed(0)} m` : ''}</dd>` : ''}
+          <dt>H3 hexagons</dt><dd class="mf-hex">${(f.hex || []).slice(0, 6).map(h => `<code title="H3 resolution 10">${esc(h)}</code>`).join(' ')}${(f.hex || []).length > 6 ? ` <span>+${f.hex.length - 6}</span>` : ''}</dd></dl>
+        ${f.ok ? '<p class="mf-ok">✓ Confirmed by data the model never saw</p>' : '<p class="mf-no">✗ No independent data confirms this find: check it against the aerial photo.</p>'}
+        <div class="mf-view">See it: ${view(this.modelView())}as the model did</button>${this.variant === '_hr' ? '' : `${view('satellite')}as it is (aerial)</button>`}${view('finds')}with the zones</button></div>
+        <small>${this.variant === '_hr' ? 'Aerial photos DOP20c (© GeoBasis-DE/LGB)' : `Sentinel-2 ${esc(m.scene?.date || '')}, receipt <code>${esc(m.receipts.scene)}</code>`}; zones, receipt <code>${esc(m.receipts.hazards)}</code></small>
         ${t ? '<div class="mf-nav"><button data-a="prev">‹ Previous</button><button data-a="next">Next ›</button></div>' : ''}
       </section>` : '';
     // a picked find's card comes first, so it is in view; the scorecard follows
@@ -233,6 +270,13 @@ export class ModelFinds {
     const range = this.el.querySelector('input[type=range]'), out = this.el.querySelector('.mf-slider output');
     range.oninput = () => { out.textContent = (+range.value).toFixed(2); };
     range.onchange = () => { this.min = +range.value; if (this.sel >= 0 && this.finds[this.sel].conf < this.min) this.pick(-1); this.render(); this.redraw(); };
+    this.el.querySelectorAll('[data-variant]').forEach(b => b.onclick = () => this.switchVariant(b.dataset.variant));
+    this.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const c = b.dataset.c;
+      if (this.off.has(c)) this.off.delete(c); else this.off.add(c);
+      if (this.sel >= 0 && this.off.has(this.finds[this.sel].cls)) this.pick(-1);
+      this.render(); this.redraw();
+    });
     this.el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { this.setBasemap(b.dataset.v); this.render(); });
     this.el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a;

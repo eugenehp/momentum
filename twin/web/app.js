@@ -1553,6 +1553,10 @@ function flyTo(v, seconds = 4) {
     requestAnimationFrame(step);
   });
 }
+// what the redesign changes, drawn over the map: movers' arcs, infrastructure raised (overlay.js)
+if (hz) import('./overlay.js').then(m => m.startOverlay({ camera, canvas, terrain: () => terrain, hz, origin: M.origin, mx: layers.mx, mz: layers.mz, url: f => dataUrl(dir + f) }))
+  .then(r => { status.overlay = r && { flows: r.flows.length, quarters: r.quarters.length, subs: r.subs.length, rails: r.rails.length, pumps: r.pumps.length }; })
+  .catch(e => report(`overlay: ${e}`));
 Object.assign(status, {
   flyTo, hz,
   M, mapCam, homeView, gfx, renderer: gfx.core?.renderer, scene: gfx.core?.scene, setScheme, setU, U, setMode, setYear, glideTo, startPlay, stopPlay, select, pickAt, building, chunks, layers,

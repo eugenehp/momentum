@@ -1,0 +1,2238 @@
+{
+ "tool": "read_sites",
+ "args": {
+  "sites": [
+   {
+    "type": "Feature",
+    "id": "powe-000",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9585396,
+       52.4804196
+      ],
+      [
+       12.9575777,
+       52.4835556
+      ],
+      [
+       12.9568059,
+       52.4858944
+      ],
+      [
+       12.9559916,
+       52.4883613
+      ],
+      [
+       12.9551963,
+       52.490776
+      ],
+      [
+       12.954393,
+       52.4932397
+      ],
+      [
+       12.9536071,
+       52.4956224
+      ],
+      [
+       12.9528687,
+       52.4978558
+      ],
+      [
+       12.9520164,
+       52.5004587
+      ],
+      [
+       12.9511954,
+       52.5029587
+      ],
+      [
+       12.9518746,
+       52.5052713
+      ],
+      [
+       12.9525515,
+       52.5075881
+      ],
+      [
+       12.9532234,
+       52.5099059
+      ],
+      [
+       12.9538769,
+       52.5121287
+      ],
+      [
+       12.9545809,
+       52.5145388
+      ],
+      [
+       12.9551753,
+       52.5165702
+      ],
+      [
+       12.9557758,
+       52.5186236
+      ],
+      [
+       12.9566086,
+       52.5213119
+      ],
+      [
+       12.9572149,
+       52.5233047
+      ],
+      [
+       12.957973,
+       52.5257702
+      ],
+      [
+       12.9587071,
+       52.5281521
+      ],
+      [
+       12.9594647,
+       52.5306257
+      ],
+      [
+       12.9601716,
+       52.5329209
+      ],
+      [
+       12.9609331,
+       52.535391
+      ],
+      [
+       12.9616935,
+       52.5378622
+      ],
+      [
+       12.9622666,
+       52.5397252
+      ],
+      [
+       12.9632045,
+       52.5427486
+      ],
+      [
+       12.96037,
+       52.5448684
+      ],
+      [
+       12.9572222,
+       52.5466049
+      ],
+      [
+       12.954547,
+       52.5480816
+      ],
+      [
+       12.9505308,
+       52.550296
+      ],
+      [
+       12.9477099,
+       52.5518533
+      ],
+      [
+       12.9446751,
+       52.5531088
+      ],
+      [
+       12.9416073,
+       52.5543784
+      ],
+      [
+       12.9389381,
+       52.5554794
+      ],
+      [
+       12.9390065,
+       52.5562827
+      ],
+      [
+       12.9391269,
+       52.5578098
+      ],
+      [
+       12.9393317,
+       52.5603297
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Wu-Gel 1;Wu-Ket 2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-001",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9585396,
+       52.4804196
+      ],
+      [
+       12.9557125,
+       52.4797202
+      ],
+      [
+       12.9516347,
+       52.4803179
+      ],
+      [
+       12.9477088,
+       52.4808881
+      ],
+      [
+       12.943405,
+       52.4815096
+      ],
+      [
+       12.9392691,
+       52.4821144
+      ],
+      [
+       12.9357089,
+       52.4826305
+      ],
+      [
+       12.9316891,
+       52.4832113
+      ],
+      [
+       12.927405,
+       52.483838
+      ],
+      [
+       12.923108,
+       52.484458
+      ],
+      [
+       12.919597,
+       52.484967
+      ],
+      [
+       12.9156595,
+       52.4855359
+      ],
+      [
+       12.9118653,
+       52.4860829
+      ],
+      [
+       12.9077806,
+       52.4866733
+      ],
+      [
+       12.903834,
+       52.4872475
+      ],
+      [
+       12.8998763,
+       52.4878131
+      ],
+      [
+       12.8959041,
+       52.4883944
+      ],
+      [
+       12.8920326,
+       52.4889004
+      ],
+      [
+       12.888359,
+       52.4893498
+      ],
+      [
+       12.8843851,
+       52.489862
+      ],
+      [
+       12.8801193,
+       52.4904108
+      ],
+      [
+       12.8760681,
+       52.4908863
+      ],
+      [
+       12.8726177,
+       52.4915866
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Wu-Ket2;Ket-Gel4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-004",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9736763,
+       52.4187182
+      ],
+      [
+       12.9707003,
+       52.4191068
+      ],
+      [
+       12.9673925,
+       52.4206322
+      ],
+      [
+       12.9676391,
+       52.4227288
+      ],
+      [
+       12.9678803,
+       52.4248285
+      ],
+      [
+       12.9681941,
+       52.4275208
+      ],
+      [
+       12.9685075,
+       52.430196
+      ],
+      [
+       12.9688162,
+       52.4328804
+      ],
+      [
+       12.9691247,
+       52.4355445
+      ],
+      [
+       12.9694345,
+       52.4381972
+      ],
+      [
+       12.9697467,
+       52.4408776
+      ],
+      [
+       12.9700639,
+       52.4436103
+      ],
+      [
+       12.9703721,
+       52.4462704
+      ],
+      [
+       12.970671,
+       52.4488564
+      ],
+      [
+       12.9709918,
+       52.4515806
+      ],
+      [
+       12.9712228,
+       52.4535613
+      ],
+      [
+       12.9742286,
+       52.4546118
+      ],
+      [
+       12.9779887,
+       52.4559324
+      ],
+      [
+       12.9765371,
+       52.4585341
+      ],
+      [
+       12.9751135,
+       52.4610868
+      ],
+      [
+       12.9736888,
+       52.4636363
+      ],
+      [
+       12.9722593,
+       52.4661891
+      ],
+      [
+       12.9702475,
+       52.4685716
+      ],
+      [
+       12.9682745,
+       52.4708948
+      ],
+      [
+       12.9688867,
+       52.4747112
+      ],
+      [
+       12.9689221,
+       52.4774952
+      ],
+      [
+       12.9689694,
+       52.4804597
+      ],
+      [
+       12.969013,
+       52.4835146
+      ],
+      [
+       12.9690551,
+       52.4866146
+      ],
+      [
+       12.9690866,
+       52.488752
+      ],
+      [
+       12.9691265,
+       52.4918253
+      ],
+      [
+       12.9691744,
+       52.4948322
+      ],
+      [
+       12.9692142,
+       52.4978909
+      ],
+      [
+       12.9692562,
+       52.5009021
+      ],
+      [
+       12.9655092,
+       52.5026572
+      ],
+      [
+       12.961704,
+       52.5044397
+      ],
+      [
+       12.9575012,
+       52.5064099
+      ],
+      [
+       12.9532375,
+       52.5084042
+      ],
+      [
+       12.9541271,
+       52.5114438
+      ],
+      [
+       12.9550177,
+       52.514488
+      ],
+      [
+       12.955612,
+       52.5165215
+      ],
+      [
+       12.9562532,
+       52.5186995
+      ],
+      [
+       12.9570131,
+       52.5211765
+      ],
+      [
+       12.9576245,
+       52.5231652
+      ],
+      [
+       12.9585814,
+       52.526292
+      ],
+      [
+       12.9594388,
+       52.5290715
+      ],
+      [
+       12.9602678,
+       52.5317663
+      ],
+      [
+       12.9637436,
+       52.5340591
+      ],
+      [
+       12.9672459,
+       52.5363741
+      ],
+      [
+       12.9707509,
+       52.5386787
+      ],
+      [
+       12.9733549,
+       52.5403906
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Priort - Genshagener Heide"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-006",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9595398,
+       52.4778303
+      ],
+      [
+       12.9595939,
+       52.4776947
+      ],
+      [
+       12.9607985,
+       52.4745461
+      ],
+      [
+       12.9616967,
+       52.4722306
+      ],
+      [
+       12.9626233,
+       52.4699054
+      ],
+      [
+       12.9635776,
+       52.467511
+      ],
+      [
+       12.9667354,
+       52.4663963
+      ],
+      [
+       12.9692049,
+       52.4655216
+      ],
+      [
+       12.9718944,
+       52.4640212
+      ],
+      [
+       12.9730547,
+       52.4618381
+      ],
+      [
+       12.9746206,
+       52.4588348
+      ],
+      [
+       12.9762007,
+       52.4558316
+      ],
+      [
+       12.9739849,
+       52.4550561
+      ],
+      [
+       12.970827,
+       52.4539412
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Wu-Gel 1+2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-012",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0664242,
+       52.3919314
+      ],
+      [
+       13.0674259,
+       52.3919038
+      ],
+      [
+       13.0691184,
+       52.3918172
+      ],
+      [
+       13.0725621,
+       52.3916663
+      ],
+      [
+       13.0734622,
+       52.3916056
+      ],
+      [
+       13.0748809,
+       52.3914809
+      ],
+      [
+       13.0750141,
+       52.3919743
+      ],
+      [
+       13.0751453,
+       52.3919635
+      ],
+      [
+       13.0751535,
+       52.3919956
+      ],
+      [
+       13.075218,
+       52.3919898
+      ],
+      [
+       13.0752015,
+       52.3919381
+      ],
+      [
+       13.0750442,
+       52.3919514
+      ],
+      [
+       13.0749107,
+       52.3914779
+      ],
+      [
+       13.0768174,
+       52.3913004
+      ],
+      [
+       13.0800947,
+       52.3909522
+      ],
+      [
+       13.0825229,
+       52.3907725
+      ],
+      [
+       13.0833812,
+       52.3907234
+      ],
+      [
+       13.0840999,
+       52.3907208
+      ],
+      [
+       13.0848027,
+       52.3907169
+      ],
+      [
+       13.0886437,
+       52.3910311
+      ],
+      [
+       13.0906875,
+       52.391293
+      ],
+      [
+       13.0935897,
+       52.3915451
+      ],
+      [
+       13.09698,
+       52.3917088
+      ],
+      [
+       13.0983694,
+       52.3918332
+      ],
+      [
+       13.1043775,
+       52.3923537
+      ],
+      [
+       13.1128694,
+       52.3930903
+      ],
+      [
+       13.1192004,
+       52.3936826
+      ],
+      [
+       13.1203657,
+       52.3937953
+      ],
+      [
+       13.122418,
+       52.3939774
+      ],
+      [
+       13.1239093,
+       52.3941345
+      ],
+      [
+       13.126581,
+       52.3944598
+      ],
+      [
+       13.1270966,
+       52.3945374
+      ],
+      [
+       13.1289463,
+       52.3947336
+      ],
+      [
+       13.1302401,
+       52.3948429
+      ],
+      [
+       13.1298388,
+       52.3949559
+      ],
+      [
+       13.1298281,
+       52.394984
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-016",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1116761,
+       52.3810395
+      ],
+      [
+       13.1117621,
+       52.3810241
+      ],
+      [
+       13.1118466,
+       52.381009
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Drewitz"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-017",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1118466,
+       52.381009
+      ],
+      [
+       13.1118102,
+       52.3809284
+      ],
+      [
+       13.1117155,
+       52.3809315
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Dwz2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-018",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1117155,
+       52.3809315
+      ],
+      [
+       13.1116345,
+       52.3809644
+      ],
+      [
+       13.1116761,
+       52.3810395
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Dwz-PZ4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-019",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1082313,
+       52.3771735
+      ],
+      [
+       13.1093226,
+       52.3782417
+      ],
+      [
+       13.1107626,
+       52.3798888
+      ],
+      [
+       13.1117155,
+       52.3809315
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Dwz2;Dwz-PZ4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-020",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1119312,
+       52.3811959
+      ],
+      [
+       13.1118738,
+       52.3810691
+      ],
+      [
+       13.1118466,
+       52.381009
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-021",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1116761,
+       52.3810395
+      ],
+      [
+       13.1117027,
+       52.3810875
+      ],
+      [
+       13.1117804,
+       52.3812278
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-022",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1082313,
+       52.3771735
+      ],
+      [
+       13.1061391,
+       52.3787287
+      ],
+      [
+       13.1021461,
+       52.3808418
+      ],
+      [
+       13.0981898,
+       52.3829511
+      ],
+      [
+       13.0942469,
+       52.3850387
+      ],
+      [
+       13.0892923,
+       52.3873795
+      ],
+      [
+       13.0856812,
+       52.3890364
+      ],
+      [
+       13.0799608,
+       52.3904198
+      ],
+      [
+       13.0766011,
+       52.3916436
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Dwz-PZ4;PoS-Nuthe6"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-023",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0754178,
+       52.3913622
+      ],
+      [
+       13.0753962,
+       52.3913306
+      ],
+      [
+       13.0748528,
+       52.3913795
+      ],
+      [
+       13.0748061,
+       52.3913699
+      ],
+      [
+       13.0749601,
+       52.3920473
+      ],
+      [
+       13.0751119,
+       52.3920328
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-024",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0765357,
+       52.3916871
+      ],
+      [
+       13.0766011,
+       52.3916436
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Dwz-PZ4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-025",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0766011,
+       52.3916436
+      ],
+      [
+       13.0765254,
+       52.3915989
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Nuthe6"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-026",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0762663,
+       52.3916986
+      ],
+      [
+       13.0765357,
+       52.3916871
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Dwz-PZ4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-027",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0747245,
+       52.391419
+      ],
+      [
+       13.0747418,
+       52.3913813
+      ],
+      [
+       13.0747793,
+       52.3913715
+      ],
+      [
+       13.0748512,
+       52.3916813
+      ],
+      [
+       13.0748844,
+       52.3918246
+      ],
+      [
+       13.0749403,
+       52.3920655
+      ],
+      [
+       13.0751253,
+       52.3920508
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-028",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0762663,
+       52.3916986
+      ],
+      [
+       13.0761937,
+       52.391704
+      ],
+      [
+       13.0761322,
+       52.3917085
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Nuthe"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-029",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0765254,
+       52.3915989
+      ],
+      [
+       13.0761156,
+       52.391625
+      ],
+      [
+       13.0761322,
+       52.3917085
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Nuthe6"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-030",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0796982,
+       52.3911283
+      ],
+      [
+       13.0795639,
+       52.3912043
+      ],
+      [
+       13.0761111,
+       52.3915202
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-031",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0795241,
+       52.3904766
+      ],
+      [
+       13.0795465,
+       52.3905603
+      ],
+      [
+       13.0796982,
+       52.3911283
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-032",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0765783,
+       52.3896521
+      ],
+      [
+       13.0795241,
+       52.3904766
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-033",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0635815,
+       52.3992883
+      ],
+      [
+       13.0636572,
+       52.3992219
+      ],
+      [
+       13.0639286,
+       52.3993371
+      ],
+      [
+       13.0641805,
+       52.3991162
+      ],
+      [
+       13.0653946,
+       52.3996317
+      ],
+      [
+       13.0662472,
+       52.3989733
+      ],
+      [
+       13.0660978,
+       52.3984639
+      ],
+      [
+       13.0668419,
+       52.3965356
+      ],
+      [
+       13.0668014,
+       52.3960179
+      ],
+      [
+       13.0690616,
+       52.3936027
+      ],
+      [
+       13.0697868,
+       52.3934515
+      ],
+      [
+       13.0713809,
+       52.3933438
+      ],
+      [
+       13.073038,
+       52.3933073
+      ],
+      [
+       13.0742697,
+       52.3926125
+      ],
+      [
+       13.0752605,
+       52.3924226
+      ],
+      [
+       13.0762588,
+       52.3920845
+      ],
+      [
+       13.0761937,
+       52.391704
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-034",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0612709,
+       52.383602
+      ],
+      [
+       13.0680116,
+       52.3836962
+      ],
+      [
+       13.0703529,
+       52.387145
+      ],
+      [
+       13.0735918,
+       52.3891003
+      ],
+      [
+       13.0765783,
+       52.3896521
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-037",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0571491,
+       52.3833345
+      ],
+      [
+       13.0532649,
+       52.3834744
+      ],
+      [
+       13.0497014,
+       52.3831332
+      ],
+      [
+       13.0453437,
+       52.3828199
+      ],
+      [
+       13.0440894,
+       52.3830624
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-039",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1329437,
+       52.3416697
+      ],
+      [
+       13.1312679,
+       52.3439252
+      ],
+      [
+       13.129455,
+       52.346368
+      ],
+      [
+       13.1278679,
+       52.3485085
+      ],
+      [
+       13.1262281,
+       52.3507161
+      ],
+      [
+       13.1247957,
+       52.3526408
+      ],
+      [
+       13.1230326,
+       52.3550143
+      ],
+      [
+       13.1212102,
+       52.3574724
+      ],
+      [
+       13.119284,
+       52.3600618
+      ],
+      [
+       13.1174735,
+       52.3624938
+      ],
+      [
+       13.1157122,
+       52.3648621
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Grb-PoS 2;PoS-Gel 4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-040",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1130977,
+       52.3652442
+      ],
+      [
+       13.1131806,
+       52.3652691
+      ],
+      [
+       13.1133108,
+       52.3653083
+      ],
+      [
+       13.1133983,
+       52.3653346
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Nuthe6"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-041",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1138694,
+       52.3647281
+      ],
+      [
+       13.113802,
+       52.3647078
+      ],
+      [
+       13.1136677,
+       52.3646674
+      ],
+      [
+       13.1135836,
+       52.3646421
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Gel 4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-042",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1135268,
+       52.3647124
+      ],
+      [
+       13.1137408,
+       52.3647768
+      ],
+      [
+       13.1138146,
+       52.364799
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Grb-PoS 2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-043",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1134483,
+       52.3648097
+      ],
+      [
+       13.1135292,
+       52.3648385
+      ],
+      [
+       13.1136471,
+       52.3648758
+      ],
+      [
+       13.1137307,
+       52.3649137
+      ],
+      [
+       13.1132984,
+       52.3647825
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-044",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1134522,
+       52.3652613
+      ],
+      [
+       13.1133766,
+       52.3652386
+      ],
+      [
+       13.1132388,
+       52.3651971
+      ],
+      [
+       13.1131558,
+       52.3651722
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Dwz2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-045",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1130393,
+       52.3649221
+      ],
+      [
+       13.1131644,
+       52.3649597
+      ],
+      [
+       13.1132954,
+       52.3649991
+      ],
+      [
+       13.1133788,
+       52.3650242
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-046",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1131327,
+       52.3648211
+      ],
+      [
+       13.1132444,
+       52.3648548
+      ],
+      [
+       13.1133792,
+       52.3648953
+      ],
+      [
+       13.1134628,
+       52.3649205
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-047",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1136229,
+       52.3645933
+      ],
+      [
+       13.1135836,
+       52.3646421
+      ],
+      [
+       13.1135268,
+       52.3647124
+      ],
+      [
+       13.1134483,
+       52.3648097
+      ],
+      [
+       13.1133792,
+       52.3648953
+      ],
+      [
+       13.1132954,
+       52.3649991
+      ],
+      [
+       13.1131558,
+       52.3651722
+      ],
+      [
+       13.1130977,
+       52.3652442
+      ],
+      [
+       13.1130378,
+       52.3653184
+      ],
+      [
+       13.1129607,
+       52.3654139
+      ],
+      [
+       13.1129344,
+       52.3654465
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-048",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1130153,
+       52.3654732
+      ],
+      [
+       13.1130432,
+       52.3654388
+      ],
+      [
+       13.1131205,
+       52.3653433
+      ],
+      [
+       13.1131806,
+       52.3652691
+      ],
+      [
+       13.1132388,
+       52.3651971
+      ],
+      [
+       13.1133788,
+       52.3650242
+      ],
+      [
+       13.1134628,
+       52.3649205
+      ],
+      [
+       13.1135292,
+       52.3648385
+      ],
+      [
+       13.1136091,
+       52.3647397
+      ],
+      [
+       13.1136677,
+       52.3646674
+      ],
+      [
+       13.1137047,
+       52.3646216
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-049",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1127351,
+       52.365346
+      ],
+      [
+       13.1128381,
+       52.3653771
+      ],
+      [
+       13.1129607,
+       52.3654139
+      ],
+      [
+       13.1130432,
+       52.3654388
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-050",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1157122,
+       52.3648621
+      ],
+      [
+       13.1138694,
+       52.3647281
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Gel 4"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-051",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1138146,
+       52.364799
+      ],
+      [
+       13.1157122,
+       52.3648621
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Grb-PoS 2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-052",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1150311,
+       52.3657596
+      ],
+      [
+       13.1134522,
+       52.3652613
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Dwz2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-053",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1133983,
+       52.3653346
+      ],
+      [
+       13.1150311,
+       52.3657596
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Nuthe6"
+    }
+   }
+  ],
+  "layers": [
+   "flood_river"
+  ],
+  "boundary_ref": "b9bd66a0cd971fbe",
+  "offset": 36
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "731edca955508180",
+  "data_version": "2026-12-02b",
+  "summary": "read 4 sites at 1 layers",
+  "payload": {
+   "next_offset": null,
+   "sites": [
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-050",
+     "outside_boundary": false,
+     "properties": {
+      "name": "PoS-Gel 4"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.218999862670898,
+       "mean": 2.0484285056591034,
+       "min": 0.22300000488758087,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-051",
+     "outside_boundary": false,
+     "properties": {
+      "name": "Grb-PoS 2"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.218999862670898,
+       "mean": 1.7629999443888664,
+       "min": 0.22300000488758087,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-052",
+     "outside_boundary": false,
+     "properties": {
+      "name": "PoS-Dwz2"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.2220001220703125,
+       "mean": 0.46535715247903553,
+       "min": 0.11999999731779099,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-053",
+     "outside_boundary": false,
+     "properties": {
+      "name": "PoS-Nuthe6"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.2220001220703125,
+       "mean": 1.3296428924160344,
+       "min": 0.11999999731779099,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    }
+   ],
+   "total_units": {},
+   "units": {
+    "flood_river": "m"
+   }
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+    "layer": "sea_level_2100",
+    "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+   },
+   {
+    "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+    "layer": "storm_tide_rp1000",
+    "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+   },
+   {
+    "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+    "layer": "quake_pga",
+    "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+    "layer": "liquefaction",
+    "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+   },
+   {
+    "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+    "layer": "landslide",
+    "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+   },
+   {
+    "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+    "layer": "hot_days",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "water_occurrence",
+    "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

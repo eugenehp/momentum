@@ -1,0 +1,26 @@
+{
+ "freeboard_m": {
+  "value": 0.5,
+  "why": "m above the worst-case water a raised plinth or embankment keeps (the usual freeboard of German flood defences, DIN 19712: 0.5 m and up)"
+ },
+ "defensible_m": {
+  "value": 30,
+  "why": "m of cleared, non-flammable ground kept round a substation or plant in the wildfire zone (the common defensible-space radius for structures at the wildland edge)"
+ },
+ "drive_kmh": {
+  "value": 15,
+  "why": "km/h through evacuation traffic by bus and car along the routes out (assumption: crawling, not free-flowing)"
+ },
+ "walk_m_s": {
+  "value": 1.0,
+  "why": "m/s walking pace on the routes out, slow enough for older people and children"
+ },
+ "flood_lead_h": {
+  "value": 48,
+  "why": "hours of warning before the worst flood peaks in Potsdam: the Havel is a slow lowland river regulated by weirs, so a peak is forecast days ahead (assumption)"
+ },
+ "fire_lead_h": {
+  "value": 1,
+  "why": "hours from a fire being seen to it reaching homes at the forest edge; Brandenburg's forests are watched by automatic camera towers (assumption)"
+ }
+}

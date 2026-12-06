@@ -1,7 +1,7 @@
 //! The redesign, in the twin's own terms (Potsdam only; other cities pass through untouched).
 //! Runs after `years`, before `tiles`:
 //!
-//! - buildings on land the design vacates (the worst-case flood zone; homes among forest) are
+//! - buildings on land the design vacates (the worst-case flood zone; wildfire-zone homes) are
 //!   marked demolished in DESIGN_YEAR, so the map sinks them when its year passes it;
 //! - the new quarters are added as perimeter blocks built in DESIGN_YEAR, so they rise then.
 //!
@@ -137,7 +137,7 @@ pub fn run(ctx: &Ctx) -> Result<()> {
     let n = w.finish()?;
     std::fs::rename(&tmp, ctx.buildings())?;
     println!(
-        "design: {} buildings come down in {DESIGN_YEAR} (flood zone {}, among forest {}), {kept} stay, {added} new blocks; {n} in all",
+        "design: {} buildings come down in {DESIGN_YEAR} (flood zone {}, wildfire zone {}), {kept} stay, {added} new blocks; {n} in all",
         gone[0] + gone[1],
         gone[0],
         gone[1]

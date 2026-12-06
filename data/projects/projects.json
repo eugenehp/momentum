@@ -66,8 +66,8 @@
   "also": [
    "sustainable"
   ],
-  "name": "Solar roofs on the 14 new quarters",
-  "why": "Every roof of the new quarters carries panels; the quarters sit on farmland where the solar atlas gives 3.00 kWh/kWp a day.",
+  "name": "Solar roofs on the 15 new quarters",
+  "why": "Every roof of the new quarters carries panels; the quarters sit on farmland where the solar atlas gives 2.99 kWh/kWp a day.",
   "sites": [
    "quarter-01",
    "quarter-02",
@@ -82,47 +82,48 @@
    "quarter-11",
    "quarter-12",
    "quarter-13",
-   "quarter-14"
+   "quarter-14",
+   "quarter-15"
   ],
   "evidence": [
    {
     "metric": "solar yield at quarter-01",
-    "value": 2.9544664490201304,
+    "value": 3.0086168153690824,
     "unit": "kWh/kWp/day",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.0.values.solar_pvout.mean"
    },
    {
     "metric": "solar yield at quarter-02",
-    "value": 3.0081108073138942,
+    "value": 2.9541373284402597,
     "unit": "kWh/kWp/day",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.1.values.solar_pvout.mean"
    },
    {
     "metric": "solar yield at quarter-03",
-    "value": 2.9971076118932864,
+    "value": 2.996251396625592,
     "unit": "kWh/kWp/day",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.2.values.solar_pvout.mean"
    },
    {
     "metric": "solar yield at quarter-04",
-    "value": 3.0073229362912164,
+    "value": 3.007344122398283,
     "unit": "kWh/kWp/day",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.3.values.solar_pvout.mean"
    },
    {
     "metric": "solar yield at quarter-05",
-    "value": 2.9940615767551786,
+    "value": 2.9941132311698815,
     "unit": "kWh/kWp/day",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.4.values.solar_pvout.mean"
    },
    {
     "metric": "roof area of the quarters",
-    "value": 638694.3,
+    "value": 1158787.7,
     "unit": "m\u00b2",
     "source": [
      "data/projects/design_v2.geojson"
@@ -131,7 +132,7 @@
    },
    {
     "metric": "panels",
-    "value": 76.643,
+    "value": 139.055,
     "unit": "MWp",
     "source": [
      "data/projects/design_v2.geojson"
@@ -140,12 +141,12 @@
    },
    {
     "metric": "power a year",
-    "value": 83.882,
+    "value": 151.995,
     "unit": "GWh",
     "source": [
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9"
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef"
     ],
     "step": "scripts/23_projects.py: MWp \u00d7 mean solar_pvout of the quarters \u00d7 365"
    }
@@ -163,7 +164,7 @@
   "evidence": [
    {
     "metric": "built surface of the staying city",
-    "value": 914516.73,
+    "value": 381553.082,
     "unit": "m\u00b2",
     "source": [
      "7c8cc0f11d6ada25"
@@ -172,7 +173,7 @@
    },
    {
     "metric": "panels",
-    "value": 32.923,
+    "value": 13.736,
     "unit": "MWp",
     "source": [
      "7c8cc0f11d6ada25"
@@ -181,7 +182,7 @@
    },
    {
     "metric": "power a year",
-    "value": 35.49,
+    "value": 14.809,
     "unit": "GWh",
     "source": [
      "7c8cc0f11d6ada25",
@@ -204,177 +205,133 @@
    "agripv-02",
    "agripv-03",
    "agripv-04",
-   "agripv-05",
-   "agripv-06",
-   "agripv-07"
+   "agripv-05"
   ],
   "evidence": [
    {
     "metric": "solar yield at agripv-01",
     "value": 3.008871155837835,
     "unit": "kWh/kWp/day",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.0.values.solar_pvout.mean"
    },
    {
     "metric": "river flood residents in zone at agripv-01",
     "value": 0,
     "unit": "",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.0.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance to a substation from agripv-01",
     "value": 0.5981467528836284,
     "unit": "km",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.0.values.distance_to:substations.km"
    },
    {
     "metric": "solar yield at agripv-02",
-    "value": 3.0079998970031743,
+    "value": 3.0045760022687475,
     "unit": "kWh/kWp/day",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.1.values.solar_pvout.mean"
    },
    {
     "metric": "river flood residents in zone at agripv-02",
     "value": 0,
     "unit": "",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.1.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance to a substation from agripv-02",
-    "value": 0.25419434837351657,
+    "value": 1.1690777191228472,
     "unit": "km",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.1.values.distance_to:substations.km"
    },
    {
     "metric": "solar yield at agripv-03",
-    "value": 3.0046891176862185,
+    "value": 2.982035661964168,
     "unit": "kWh/kWp/day",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.2.values.solar_pvout.mean"
    },
    {
     "metric": "river flood residents in zone at agripv-03",
     "value": 0,
     "unit": "",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.2.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance to a substation from agripv-03",
-    "value": 0.8508612965785665,
+    "value": 0.7159823543916064,
     "unit": "km",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.2.values.distance_to:substations.km"
    },
    {
     "metric": "solar yield at agripv-04",
-    "value": 3.0045760022687475,
+    "value": 2.946930540809929,
     "unit": "kWh/kWp/day",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.3.values.solar_pvout.mean"
    },
    {
     "metric": "river flood residents in zone at agripv-04",
     "value": 0,
     "unit": "",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.3.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance to a substation from agripv-04",
-    "value": 1.1690777191228472,
+    "value": 0.5399956504881702,
     "unit": "km",
-    "call_id": "1ed59a5c07436cf3",
+    "call_id": "6414fa4f415830cc",
     "path": "payload.sites.3.values.distance_to:substations.km"
    },
    {
     "metric": "solar yield at agripv-05",
-    "value": 2.982035661964168,
+    "value": 2.943293831611862,
     "unit": "kWh/kWp/day",
-    "call_id": "77e4b84967276e9c",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.0.values.solar_pvout.mean"
    },
    {
     "metric": "river flood residents in zone at agripv-05",
     "value": 0,
     "unit": "",
-    "call_id": "77e4b84967276e9c",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.0.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance to a substation from agripv-05",
-    "value": 0.7159823543916064,
+    "value": 1.2257700420298119,
     "unit": "km",
-    "call_id": "77e4b84967276e9c",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.0.values.distance_to:substations.km"
    },
    {
-    "metric": "solar yield at agripv-06",
-    "value": 2.946930540809929,
-    "unit": "kWh/kWp/day",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.1.values.solar_pvout.mean"
-   },
-   {
-    "metric": "river flood residents in zone at agripv-06",
-    "value": 0,
-    "unit": "",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.1.exposure.flood_river.residents_in_zone"
-   },
-   {
-    "metric": "distance to a substation from agripv-06",
-    "value": 0.5399956504881702,
-    "unit": "km",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.1.values.distance_to:substations.km"
-   },
-   {
-    "metric": "solar yield at agripv-07",
-    "value": 2.943293831611862,
-    "unit": "kWh/kWp/day",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.2.values.solar_pvout.mean"
-   },
-   {
-    "metric": "river flood residents in zone at agripv-07",
-    "value": 0,
-    "unit": "",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.2.exposure.flood_river.residents_in_zone"
-   },
-   {
-    "metric": "distance to a substation from agripv-07",
-    "value": 1.2257700420298119,
-    "unit": "km",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.2.values.distance_to:substations.km"
-   },
-   {
     "metric": "panels",
-    "value": 26.217,
+    "value": 18.728,
     "unit": "MWp",
     "source": [
-     "1ed59a5c07436cf3",
-     "77e4b84967276e9c",
-     "b10a0172c749fbf0"
+     "6414fa4f415830cc",
+     "847fc79718b9e714",
+     "7f8edea961f900af"
     ],
     "step": "scripts/23_projects.py: hex area (ha) \u00d7 agri_mwp_per_ha"
    },
    {
     "metric": "power a year",
-    "value": 28.568,
+    "value": 20.351,
     "unit": "GWh",
     "source": [
-     "1ed59a5c07436cf3",
-     "77e4b84967276e9c",
-     "b10a0172c749fbf0"
+     "6414fa4f415830cc",
+     "847fc79718b9e714",
+     "7f8edea961f900af"
     ],
     "step": "scripts/23_projects.py: MWp \u00d7 1000 \u00d7 solar_pvout \u00d7 365 / 1e6 per park"
    }
@@ -397,87 +354,87 @@
   "evidence": [
    {
     "metric": "wind power at wind-01",
-    "value": 374.4644470214844,
+    "value": 377.44830322265625,
     "unit": "W/m\u00b2",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.3.values.wind_power_100m.value"
-   },
-   {
-    "metric": "wind speed at wind-01",
-    "value": 7.3122100830078125,
-    "unit": "m/s",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.3.values.wind_speed_100m.value"
-   },
-   {
-    "metric": "distance to protected areas from wind-01",
-    "value": 1.955079047753328,
-    "unit": "km",
-    "call_id": "77e4b84967276e9c",
-    "path": "payload.sites.3.values.distance_to:protected_areas.km"
-   },
-   {
-    "metric": "wind power at wind-02",
-    "value": 374.4644470214844,
-    "unit": "W/m\u00b2",
-    "call_id": "b10a0172c749fbf0",
-    "path": "payload.sites.0.values.wind_power_100m.value"
-   },
-   {
-    "metric": "wind speed at wind-02",
-    "value": 7.3122100830078125,
-    "unit": "m/s",
-    "call_id": "b10a0172c749fbf0",
-    "path": "payload.sites.0.values.wind_speed_100m.value"
-   },
-   {
-    "metric": "distance to protected areas from wind-02",
-    "value": 2.03773812401898,
-    "unit": "km",
-    "call_id": "b10a0172c749fbf0",
-    "path": "payload.sites.0.values.distance_to:protected_areas.km"
-   },
-   {
-    "metric": "wind power at wind-03",
-    "value": 338.7919006347656,
-    "unit": "W/m\u00b2",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.1.values.wind_power_100m.value"
    },
    {
-    "metric": "wind speed at wind-03",
-    "value": 7.120448112487793,
+    "metric": "wind speed at wind-01",
+    "value": 7.331239223480225,
     "unit": "m/s",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.1.values.wind_speed_100m.value"
    },
    {
-    "metric": "distance to protected areas from wind-03",
-    "value": 0.0023840408280815556,
+    "metric": "distance to protected areas from wind-01",
+    "value": 3.4592254741974036,
     "unit": "km",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.1.values.distance_to:protected_areas.km"
    },
    {
-    "metric": "wind power at wind-04",
-    "value": 312.7643127441406,
+    "metric": "wind power at wind-02",
+    "value": 346.3534240722656,
     "unit": "W/m\u00b2",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.2.values.wind_power_100m.value"
    },
    {
-    "metric": "wind speed at wind-04",
-    "value": 6.819231033325195,
+    "metric": "wind speed at wind-02",
+    "value": 7.0860514640808105,
     "unit": "m/s",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.2.values.wind_speed_100m.value"
    },
    {
-    "metric": "distance to protected areas from wind-04",
-    "value": 0.7875227111407238,
+    "metric": "distance to protected areas from wind-02",
+    "value": 1.5396867889604529,
     "unit": "km",
-    "call_id": "b10a0172c749fbf0",
+    "call_id": "847fc79718b9e714",
     "path": "payload.sites.2.values.distance_to:protected_areas.km"
+   },
+   {
+    "metric": "wind power at wind-03",
+    "value": 345.6771240234375,
+    "unit": "W/m\u00b2",
+    "call_id": "847fc79718b9e714",
+    "path": "payload.sites.3.values.wind_power_100m.value"
+   },
+   {
+    "metric": "wind speed at wind-03",
+    "value": 7.161227703094482,
+    "unit": "m/s",
+    "call_id": "847fc79718b9e714",
+    "path": "payload.sites.3.values.wind_speed_100m.value"
+   },
+   {
+    "metric": "distance to protected areas from wind-03",
+    "value": 0.3708184857172852,
+    "unit": "km",
+    "call_id": "847fc79718b9e714",
+    "path": "payload.sites.3.values.distance_to:protected_areas.km"
+   },
+   {
+    "metric": "wind power at wind-04",
+    "value": 344.8386535644531,
+    "unit": "W/m\u00b2",
+    "call_id": "7f8edea961f900af",
+    "path": "payload.sites.0.values.wind_power_100m.value"
+   },
+   {
+    "metric": "wind speed at wind-04",
+    "value": 7.12014627456665,
+    "unit": "m/s",
+    "call_id": "7f8edea961f900af",
+    "path": "payload.sites.0.values.wind_speed_100m.value"
+   },
+   {
+    "metric": "distance to protected areas from wind-04",
+    "value": 1.6716826505337403,
+    "unit": "km",
+    "call_id": "7f8edea961f900af",
+    "path": "payload.sites.0.values.distance_to:protected_areas.km"
    },
    {
     "metric": "turbines",
@@ -490,12 +447,12 @@
    },
    {
     "metric": "power a year",
-    "value": 61.666,
+    "value": 62.275,
     "unit": "GWh",
     "source": [
-     "1ed59a5c07436cf3",
-     "77e4b84967276e9c",
-     "b10a0172c749fbf0"
+     "6414fa4f415830cc",
+     "847fc79718b9e714",
+     "7f8edea961f900af"
     ],
     "step": "scripts/23_projects.py: \u03a3 wind_power_100m \u00d7 rotor_m2 \u00d7 turbine_net \u00d7 8760 h / 1e9"
    }
@@ -511,15 +468,15 @@
   "evidence": [
    {
     "metric": "local supply a year",
-    "value": 209.607,
+    "value": 249.43,
     "unit": "GWh",
     "source": [
-     "1ed59a5c07436cf3",
-     "77e4b84967276e9c",
-     "b10a0172c749fbf0",
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9"
+     "6414fa4f415830cc",
+     "847fc79718b9e714",
+     "7f8edea961f900af",
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef"
     ],
     "step": "scripts/23_projects.py: roofs + agrivoltaics + wind"
    },
@@ -535,22 +492,22 @@
    },
    {
     "metric": "share of demand made in the city",
-    "value": 0.607,
+    "value": 0.723,
     "unit": "",
     "source": [
-     "1ed59a5c07436cf3",
-     "77e4b84967276e9c",
-     "b10a0172c749fbf0",
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9",
+     "6414fa4f415830cc",
+     "847fc79718b9e714",
+     "7f8edea961f900af",
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef",
      "ceb76eb93d0a927a"
     ],
     "step": "scripts/23_projects.py: supply / demand"
    },
    {
     "metric": "solar capacity against the cooling peak",
-    "value": 1.249,
+    "value": 1.578,
     "unit": "\u00d7",
     "source": [
      "7c8cc0f11d6ada25",
@@ -575,7 +532,7 @@
   "system": "transport",
   "also": [],
   "name": "A rail halt at every new quarter",
-  "why": "The quarters were placed on farmland next to the railways; each gets a halt on the nearest line, so the 79,837 people who move there live a short walk from a train.",
+  "why": "The quarters were placed on farmland next to the railways; each gets a halt on the nearest line, so the 144,849 people who move there live a short walk from a train.",
   "sites": [
    "halt-01",
    "halt-02",
@@ -590,306 +547,328 @@
    "halt-11",
    "halt-12",
    "halt-13",
-   "halt-14"
+   "halt-14",
+   "halt-15"
   ],
   "evidence": [
    {
     "metric": "distance from halt-01 to the railway",
-    "value": 4.787688537401488e-06,
+    "value": 2.8952070321029034e-06,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.0.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-01",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.0.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-02 to the railway",
-    "value": 2.3901814264848118e-05,
+    "value": 4.787688537401488e-06,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.1.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-02",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.1.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-03 to the railway",
     "value": 5.2153288801941245e-05,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.2.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-03",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.2.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-04 to the railway",
     "value": 2.609117771473663e-05,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.3.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-04",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.3.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-05 to the railway",
     "value": 2.9372475595048477e-05,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.4.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-05",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.4.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-06 to the railway",
     "value": 2.690321569068619e-05,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.5.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-06",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.5.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-07 to the railway",
-    "value": 2.333554242909925e-05,
+    "value": 2.739884913519993e-05,
     "unit": "km",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.6.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-07",
     "value": 0,
     "unit": "",
-    "call_id": "8cbfe1bf69cca6bf",
+    "call_id": "af9ea474c4c77a81",
     "path": "payload.sites.6.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-08 to the railway",
-    "value": 2.739884913519993e-05,
+    "value": 2.333554242909925e-05,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.0.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-08",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.0.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-09 to the railway",
-    "value": 2.789912137692956e-05,
+    "value": 2.61985620475201e-05,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.1.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-09",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.1.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-10 to the railway",
     "value": 2.6491156739367742e-05,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.2.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-10",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.2.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-11 to the railway",
     "value": 3.303120684166836e-05,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.3.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-11",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.3.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-12 to the railway",
-    "value": 3.303120684166836e-05,
+    "value": 6.565021273092241e-06,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.4.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-12",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.4.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-13 to the railway",
-    "value": 4.909275507820865e-07,
+    "value": 2.872333632406435e-05,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.5.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-13",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.5.exposure.flood_river.residents_in_zone"
    },
    {
     "metric": "distance from halt-14 to the railway",
-    "value": 2.700727225980739e-05,
+    "value": 0,
     "unit": "km",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.6.values.distance_to:railways.km"
    },
    {
     "metric": "river flood residents in zone at halt-14",
     "value": 0,
     "unit": "",
-    "call_id": "fc9d92eb44fd5d99",
+    "call_id": "e594586aa675023a",
     "path": "payload.sites.6.exposure.flood_river.residents_in_zone"
    },
    {
-    "metric": "rail distance from quarter-01",
-    "value": 4.3892767191646795,
+    "metric": "distance from halt-15 to the railway",
+    "value": 4.909275507820865e-07,
     "unit": "km",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "e594586aa675023a",
+    "path": "payload.sites.7.values.distance_to:railways.km"
+   },
+   {
+    "metric": "river flood residents in zone at halt-15",
+    "value": 0,
+    "unit": "",
+    "call_id": "e594586aa675023a",
+    "path": "payload.sites.7.exposure.flood_river.residents_in_zone"
+   },
+   {
+    "metric": "rail distance from quarter-01",
+    "value": 1.5352801507729006,
+    "unit": "km",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.0.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-02",
-    "value": 1.535280150628557,
+    "value": 4.349288639497898,
     "unit": "km",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.1.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-03",
-    "value": 0.8554574342704478,
+    "value": 0.8554574342660335,
     "unit": "km",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.2.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-04",
-    "value": 0.060781782534071384,
+    "value": 0.09007648417594202,
     "unit": "km",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.3.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-05",
-    "value": 0.5535501568536226,
+    "value": 0.5535501568503163,
     "unit": "km",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.4.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-06",
     "value": 0,
     "unit": "km",
-    "call_id": "c1090e3412edf671",
+    "call_id": "c3007f2b3c1985a3",
     "path": "payload.sites.0.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-07",
-    "value": 1.2030916954019037,
+    "value": 0,
     "unit": "km",
-    "call_id": "c1090e3412edf671",
+    "call_id": "c3007f2b3c1985a3",
     "path": "payload.sites.1.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-08",
-    "value": 0,
+    "value": 1.0801744721330329,
     "unit": "km",
-    "call_id": "c1090e3412edf671",
+    "call_id": "c3007f2b3c1985a3",
     "path": "payload.sites.2.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-09",
-    "value": 0.539827669193884,
+    "value": 0.48044644487617233,
     "unit": "km",
-    "call_id": "c1090e3412edf671",
+    "call_id": "c3007f2b3c1985a3",
     "path": "payload.sites.3.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-10",
-    "value": 1.196603365808749,
+    "value": 1.1966033658179112,
     "unit": "km",
-    "call_id": "c1090e3412edf671",
+    "call_id": "c3007f2b3c1985a3",
     "path": "payload.sites.4.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-11",
-    "value": 0.19235369266787056,
+    "value": 2.7484431709374637,
     "unit": "km",
-    "call_id": "540d8c6462db54d9",
+    "call_id": "0c7ce5b0110ba4ef",
     "path": "payload.sites.0.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-12",
-    "value": 2.7476825206812823,
+    "value": 0.1596477950272391,
     "unit": "km",
-    "call_id": "540d8c6462db54d9",
+    "call_id": "0c7ce5b0110ba4ef",
     "path": "payload.sites.1.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-13",
-    "value": 0.3108050881595963,
+    "value": 3.9624119480237203,
     "unit": "km",
-    "call_id": "540d8c6462db54d9",
+    "call_id": "0c7ce5b0110ba4ef",
     "path": "payload.sites.2.values.distance_to:railways.km"
    },
    {
     "metric": "rail distance from quarter-14",
-    "value": 2.2390240129744723,
+    "value": 3.3189113859443107,
     "unit": "km",
-    "call_id": "540d8c6462db54d9",
+    "call_id": "0c7ce5b0110ba4ef",
     "path": "payload.sites.3.values.distance_to:railways.km"
    },
    {
+    "metric": "rail distance from quarter-15",
+    "value": 0.3108050881625639,
+    "unit": "km",
+    "call_id": "0c7ce5b0110ba4ef",
+    "path": "payload.sites.4.values.distance_to:railways.km"
+   },
+   {
     "metric": "residents with a halt in their quarter",
-    "value": 79836.8,
+    "value": 144848.6,
     "unit": "people",
     "source": [
      "data/projects/design_v2.geojson"
@@ -923,14 +902,14 @@
     "metric": "greenness at shade-01",
     "value": 0.43871945084975267,
     "unit": "NDVI",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.0.values.greenness.mean"
    },
    {
     "metric": "tree height at shade-01",
     "value": 13.030603602071372,
     "unit": "m",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.0.values.tree_height.mean"
    },
    {
@@ -943,21 +922,21 @@
      "water": 0.0007414272474513438
     },
     "unit": "",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.0.values.land_cover.shares"
    },
    {
     "metric": "greenness at shade-02",
     "value": 0.3978096078048581,
     "unit": "NDVI",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.1.values.greenness.mean"
    },
    {
     "metric": "tree height at shade-02",
     "value": 13.06731664888595,
     "unit": "m",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.1.values.tree_height.mean"
    },
    {
@@ -969,78 +948,25 @@
      "tree cover": 0.22594103467457816
     },
     "unit": "",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.1.values.land_cover.shares"
    },
    {
     "metric": "greenness at shade-03",
-    "value": 0.4684075053789531,
+    "value": 0.35770142922057657,
     "unit": "NDVI",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.2.values.greenness.mean"
    },
    {
     "metric": "tree height at shade-03",
-    "value": 13.562568145486923,
+    "value": 12.131720128744377,
     "unit": "m",
-    "call_id": "882c01ce9a3f0373",
+    "call_id": "9a909856f5e0324d",
     "path": "payload.sites.2.values.tree_height.mean"
    },
    {
     "metric": "land cover at shade-03",
-    "value": {
-     "built-up": 0.5466345262377156,
-     "cropland": 9.271277582050807e-05,
-     "grassland": 0.01195994808084554,
-     "tree cover": 0.3549972186167254,
-     "water": 0.08631559428889302
-    },
-    "unit": "",
-    "call_id": "882c01ce9a3f0373",
-    "path": "payload.sites.2.values.land_cover.shares"
-   },
-   {
-    "metric": "greenness at shade-04",
-    "value": 0.3815662488637615,
-    "unit": "NDVI",
-    "call_id": "882c01ce9a3f0373",
-    "path": "payload.sites.3.values.greenness.mean"
-   },
-   {
-    "metric": "tree height at shade-04",
-    "value": 13.311658239407398,
-    "unit": "m",
-    "call_id": "882c01ce9a3f0373",
-    "path": "payload.sites.3.values.tree_height.mean"
-   },
-   {
-    "metric": "land cover at shade-04",
-    "value": {
-     "bare": 0.0008339510748702742,
-     "built-up": 0.6704040029651593,
-     "grassland": 0.023721275018532245,
-     "tree cover": 0.3050407709414381
-    },
-    "unit": "",
-    "call_id": "882c01ce9a3f0373",
-    "path": "payload.sites.3.values.land_cover.shares"
-   },
-   {
-    "metric": "greenness at shade-05",
-    "value": 0.35770142922057657,
-    "unit": "NDVI",
-    "call_id": "d791e9fec3e1e3cf",
-    "path": "payload.sites.0.values.greenness.mean"
-   },
-   {
-    "metric": "tree height at shade-05",
-    "value": 12.131720128744377,
-    "unit": "m",
-    "call_id": "d791e9fec3e1e3cf",
-    "path": "payload.sites.0.values.tree_height.mean"
-   },
-   {
-    "metric": "land cover at shade-05",
     "value": {
      "bare": 0.009548530638731807,
      "built-up": 0.6975062575322147,
@@ -1051,25 +977,25 @@
      "wetland": 0.0026884212477982757
     },
     "unit": "",
-    "call_id": "d791e9fec3e1e3cf",
-    "path": "payload.sites.0.values.land_cover.shares"
+    "call_id": "9a909856f5e0324d",
+    "path": "payload.sites.2.values.land_cover.shares"
    },
    {
-    "metric": "greenness at shade-06",
+    "metric": "greenness at shade-04",
     "value": 0.50315975869014,
     "unit": "NDVI",
-    "call_id": "d791e9fec3e1e3cf",
-    "path": "payload.sites.1.values.greenness.mean"
+    "call_id": "9a909856f5e0324d",
+    "path": "payload.sites.3.values.greenness.mean"
    },
    {
-    "metric": "tree height at shade-06",
+    "metric": "tree height at shade-04",
     "value": 11.181854062623248,
     "unit": "m",
-    "call_id": "d791e9fec3e1e3cf",
-    "path": "payload.sites.1.values.tree_height.mean"
+    "call_id": "9a909856f5e0324d",
+    "path": "payload.sites.3.values.tree_height.mean"
    },
    {
-    "metric": "land cover at shade-06",
+    "metric": "land cover at shade-04",
     "value": {
      "built-up": 0.44410456062291437,
      "cropland": 0.0003707823507601038,
@@ -1077,7 +1003,58 @@
      "tree cover": 0.2563032999629218
     },
     "unit": "",
-    "call_id": "d791e9fec3e1e3cf",
+    "call_id": "9a909856f5e0324d",
+    "path": "payload.sites.3.values.land_cover.shares"
+   },
+   {
+    "metric": "greenness at shade-05",
+    "value": 0.5311357516030799,
+    "unit": "NDVI",
+    "call_id": "afced62863442baf",
+    "path": "payload.sites.0.values.greenness.mean"
+   },
+   {
+    "metric": "tree height at shade-05",
+    "value": 15.2340940199442,
+    "unit": "m",
+    "call_id": "afced62863442baf",
+    "path": "payload.sites.0.values.tree_height.mean"
+   },
+   {
+    "metric": "land cover at shade-05",
+    "value": {
+     "built-up": 0.4447431856109772,
+     "grassland": 0.10281846838494345,
+     "tree cover": 0.41804190617467085,
+     "water": 0.034396439829408494
+    },
+    "unit": "",
+    "call_id": "afced62863442baf",
+    "path": "payload.sites.0.values.land_cover.shares"
+   },
+   {
+    "metric": "greenness at shade-06",
+    "value": 0.5438544756037016,
+    "unit": "NDVI",
+    "call_id": "afced62863442baf",
+    "path": "payload.sites.1.values.greenness.mean"
+   },
+   {
+    "metric": "tree height at shade-06",
+    "value": 16.31256801251159,
+    "unit": "m",
+    "call_id": "afced62863442baf",
+    "path": "payload.sites.1.values.tree_height.mean"
+   },
+   {
+    "metric": "land cover at shade-06",
+    "value": {
+     "built-up": 0.4981002687424706,
+     "grassland": 0.03224909646927995,
+     "tree cover": 0.4696506347882495
+    },
+    "unit": "",
+    "call_id": "afced62863442baf",
     "path": "payload.sites.1.values.land_cover.shares"
    },
    {
@@ -1096,18 +1073,18 @@
    },
    {
     "metric": "street trees to plant",
-    "value": 3770,
+    "value": 4099,
     "unit": "trees",
     "source": [
-     "882c01ce9a3f0373",
-     "d791e9fec3e1e3cf",
-     "38cee1906216ec9c"
+     "9a909856f5e0324d",
+     "afced62863442baf",
+     "6a3c9617fb2cf2fb"
     ],
     "step": "scripts/23_projects.py: \u03a3 max(0, canopy_target - tree cover share) \u00d7 area / tree_crown_m2"
    },
    {
     "metric": "residents in the shaded hexes",
-    "value": 55828.242,
+    "value": 44184.062,
     "unit": "people",
     "source": [
      "7c8cc0f11d6ada25"
@@ -1120,7 +1097,7 @@
   "id": "shelters",
   "system": "shelters",
   "also": [],
-  "name": "15 shelters on safe ground, with routes out",
+  "name": "5 shelters on safe ground, with routes out",
   "why": "One per res-7 district with 1,000 or more people still in a hazard zone in 2031 (mostly homes that stay near forest): the largest existing building outside both zones on flat ground, nearest those people. Each route follows the roads and never crosses the 1-in-500 flood.",
   "sites": [
    "shelter-01",
@@ -1128,456 +1105,156 @@
    "shelter-03",
    "shelter-04",
    "shelter-05",
-   "shelter-06",
-   "shelter-07",
-   "shelter-08",
-   "shelter-09",
-   "shelter-10",
-   "shelter-11",
-   "shelter-12",
-   "shelter-13",
-   "shelter-14",
-   "shelter-15",
    "route-01",
    "route-02",
    "route-03",
    "route-04",
-   "route-05",
-   "route-06",
-   "route-07",
-   "route-08",
-   "route-09",
-   "route-10",
-   "route-11",
-   "route-12",
-   "route-13",
-   "route-14",
-   "route-15"
+   "route-05"
   ],
   "evidence": [
    {
     "metric": "river flood depth at shelter-01",
     "value": 0,
     "unit": "m",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.0.values.flood_river.value"
    },
    {
     "metric": "wildfire zone share at shelter-01",
     "value": 0,
     "unit": "",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.0.exposure.wildfire.zone_share"
    },
    {
     "metric": "slope at shelter-01",
-    "value": 1.838257908821106,
+    "value": 3.2790486812591553,
     "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.0.values.slope.value"
    },
    {
     "metric": "river flood depth at shelter-02",
     "value": 0,
     "unit": "m",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.1.values.flood_river.value"
    },
    {
     "metric": "wildfire zone share at shelter-02",
     "value": 0,
     "unit": "",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.1.exposure.wildfire.zone_share"
    },
    {
     "metric": "slope at shelter-02",
-    "value": 1.838257908821106,
+    "value": 1.8371154069900513,
     "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.1.values.slope.value"
    },
    {
     "metric": "river flood depth at shelter-03",
     "value": 0,
     "unit": "m",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.2.values.flood_river.value"
    },
    {
     "metric": "wildfire zone share at shelter-03",
     "value": 0,
     "unit": "",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.2.exposure.wildfire.zone_share"
    },
    {
     "metric": "slope at shelter-03",
-    "value": 3.2790486812591553,
+    "value": 3.6731464862823486,
     "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.2.values.slope.value"
    },
    {
     "metric": "river flood depth at shelter-04",
     "value": 0,
     "unit": "m",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.3.values.flood_river.value"
    },
    {
     "metric": "wildfire zone share at shelter-04",
     "value": 0,
     "unit": "",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.3.exposure.wildfire.zone_share"
    },
    {
     "metric": "slope at shelter-04",
-    "value": 1.8371154069900513,
+    "value": 3.2790486812591553,
     "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.3.values.slope.value"
    },
    {
     "metric": "river flood depth at shelter-05",
     "value": 0,
     "unit": "m",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.4.values.flood_river.value"
    },
    {
     "metric": "wildfire zone share at shelter-05",
     "value": 0,
     "unit": "",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.4.exposure.wildfire.zone_share"
    },
    {
     "metric": "slope at shelter-05",
-    "value": 0.9615731835365295,
+    "value": 3.6731464862823486,
     "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
+    "call_id": "b3b057eeaf7f1c81",
     "path": "payload.sites.4.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-06",
-    "value": 0,
-    "unit": "m",
-    "call_id": "28ac98918c5e1adb",
-    "path": "payload.sites.5.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-06",
-    "value": 0,
-    "unit": "",
-    "call_id": "28ac98918c5e1adb",
-    "path": "payload.sites.5.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-06",
-    "value": 3.6731464862823486,
-    "unit": "\u00b0",
-    "call_id": "28ac98918c5e1adb",
-    "path": "payload.sites.5.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-07",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.0.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-07",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.0.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-07",
-    "value": 3.2790486812591553,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.0.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-08",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.1.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-08",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.1.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-08",
-    "value": 3.124715566635132,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.1.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-09",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.2.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-09",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.2.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-09",
-    "value": 3.6731464862823486,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.2.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-10",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.3.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-10",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.3.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-10",
-    "value": 3.6731464862823486,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.3.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-11",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.4.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-11",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.4.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-11",
-    "value": 3.124715566635132,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.4.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-12",
-    "value": 0,
-    "unit": "m",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.5.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-12",
-    "value": 0,
-    "unit": "",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.5.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-12",
-    "value": 6.230953693389893,
-    "unit": "\u00b0",
-    "call_id": "3cc48ba4786d86c9",
-    "path": "payload.sites.5.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-13",
-    "value": 0,
-    "unit": "m",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.0.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-13",
-    "value": 0,
-    "unit": "",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.0.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-13",
-    "value": 3.6731464862823486,
-    "unit": "\u00b0",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.0.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-14",
-    "value": 0,
-    "unit": "m",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.1.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-14",
-    "value": 0,
-    "unit": "",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.1.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-14",
-    "value": 3.124715566635132,
-    "unit": "\u00b0",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.1.values.slope.value"
-   },
-   {
-    "metric": "river flood depth at shelter-15",
-    "value": 0,
-    "unit": "m",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.2.values.flood_river.value"
-   },
-   {
-    "metric": "wildfire zone share at shelter-15",
-    "value": 0,
-    "unit": "",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.2.exposure.wildfire.zone_share"
-   },
-   {
-    "metric": "slope at shelter-15",
-    "value": 3.124715566635132,
-    "unit": "\u00b0",
-    "call_id": "1f023ce8d4e1a572",
-    "path": "payload.sites.2.values.slope.value"
    },
    {
     "metric": "deepest river flood along route-01",
     "value": 0,
     "unit": "m",
-    "call_id": "7e666d59e02f88f8",
+    "call_id": "1a359c0a28261651",
     "path": "payload.sites.0.values.flood_river.max"
    },
    {
     "metric": "deepest river flood along route-02",
     "value": 0,
     "unit": "m",
-    "call_id": "7e666d59e02f88f8",
+    "call_id": "1a359c0a28261651",
     "path": "payload.sites.1.values.flood_river.max"
    },
    {
     "metric": "deepest river flood along route-03",
     "value": 0,
     "unit": "m",
-    "call_id": "7e666d59e02f88f8",
+    "call_id": "1a359c0a28261651",
     "path": "payload.sites.2.values.flood_river.max"
    },
    {
     "metric": "deepest river flood along route-04",
     "value": 0,
     "unit": "m",
-    "call_id": "7e666d59e02f88f8",
+    "call_id": "1a359c0a28261651",
     "path": "payload.sites.3.values.flood_river.max"
    },
    {
     "metric": "deepest river flood along route-05",
     "value": 0,
     "unit": "m",
-    "call_id": "7e666d59e02f88f8",
+    "call_id": "1a359c0a28261651",
     "path": "payload.sites.4.values.flood_river.max"
    },
    {
-    "metric": "deepest river flood along route-06",
-    "value": 0,
-    "unit": "m",
-    "call_id": "7e666d59e02f88f8",
-    "path": "payload.sites.5.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-07",
-    "value": 0,
-    "unit": "m",
-    "call_id": "7e666d59e02f88f8",
-    "path": "payload.sites.6.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-08",
-    "value": 0,
-    "unit": "m",
-    "call_id": "7e666d59e02f88f8",
-    "path": "payload.sites.7.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-09",
-    "value": 0,
-    "unit": "m",
-    "call_id": "d33a89345fd014af",
-    "path": "payload.sites.0.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-10",
-    "value": 0,
-    "unit": "m",
-    "call_id": "d33a89345fd014af",
-    "path": "payload.sites.1.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-11",
-    "value": 0,
-    "unit": "m",
-    "call_id": "d33a89345fd014af",
-    "path": "payload.sites.2.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-12",
-    "value": 0,
-    "unit": "m",
-    "call_id": "d33a89345fd014af",
-    "path": "payload.sites.3.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-13",
-    "value": 0,
-    "unit": "m",
-    "call_id": "5ae6a1b0cc4de583",
-    "path": "payload.sites.0.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-14",
-    "value": 0,
-    "unit": "m",
-    "call_id": "5ae6a1b0cc4de583",
-    "path": "payload.sites.1.values.flood_river.max"
-   },
-   {
-    "metric": "deepest river flood along route-15",
-    "value": 0,
-    "unit": "m",
-    "call_id": "5ae6a1b0cc4de583",
-    "path": "payload.sites.2.values.flood_river.max"
-   },
-   {
     "metric": "people still in a hazard zone in 2031",
-    "value": 116629.7265625,
+    "value": 54861.0703125,
     "unit": "people",
     "source": [
      "3006536abf963ada",
@@ -1588,7 +1265,7 @@
    },
    {
     "metric": "shelter places",
-    "value": 23325.9453125,
+    "value": 10972.2138671875,
     "unit": "people",
     "source": [
      "3006536abf963ada",
@@ -1599,7 +1276,7 @@
    },
    {
     "metric": "shelter floor",
-    "value": 81640.8125,
+    "value": 38402.75,
     "unit": "m\u00b2",
     "source": [
      "3006536abf963ada",
@@ -1623,7 +1300,8 @@
    "green-wetland-02",
    "green-wetland-03",
    "green-forest-01",
-   "green-forest-02"
+   "green-forest-02",
+   "green-forest-03"
   ],
   "evidence": [
    {
@@ -1642,35 +1320,35 @@
    },
    {
     "metric": "highest biomass in quarter-01",
-    "value": 25.214399337768555,
+    "value": 13.95930004119873,
     "unit": "t C/ha",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.0.values.biomass.max"
    },
    {
     "metric": "highest biomass in quarter-02",
-    "value": 13.95930004119873,
+    "value": 25.214399337768555,
     "unit": "t C/ha",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.1.values.biomass.max"
    },
    {
     "metric": "highest biomass in quarter-03",
     "value": 69.01739501953125,
     "unit": "t C/ha",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.2.values.biomass.max"
    },
    {
     "metric": "highest biomass in quarter-04",
     "value": 16.042200088500977,
     "unit": "t C/ha",
-    "call_id": "2d8ba05422b44b40",
+    "call_id": "023fd45efee0ae3f",
     "path": "payload.sites.3.values.biomass.max"
    },
    {
     "metric": "biomass carbon on the quarters' land today",
-    "value": 312.757,
+    "value": 442.347,
     "unit": "t C",
     "source": [
      "7c8cc0f11d6ada25",
@@ -1725,82 +1403,439 @@
    },
    {
     "metric": "green land the quarters seal",
-    "value": 63.224,
+    "value": 114.63,
     "unit": "ha",
     "source": [
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9"
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef"
     ],
     "step": "scripts/23_projects.py: green share of the quarters \u00d7 built_m2 / area"
    },
    {
     "metric": "built-up land given back to green",
-    "value": 963.485,
+    "value": 1585.783,
     "unit": "ha",
     "source": [
      "a4dabfa53c2e77d0",
      "d0e3d34944c7671f",
      "f259dad1712433eb",
-     "45073d10479867f3",
-     "e28f28275ab767c0"
+     "ad7d7347e3c8df86",
+     "a48aaf4a998204b4",
+     "433af18a603cca09"
     ],
     "step": "scripts/23_projects.py: \u03a3 area \u00d7 (built-up + bare) land cover share"
    },
    {
     "metric": "green land in 2031",
-    "value": 15922.648,
+    "value": 16493.539,
     "unit": "ha",
     "source": [
      "a1064478d4cc99c9",
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9",
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef",
      "a4dabfa53c2e77d0",
      "d0e3d34944c7671f",
      "f259dad1712433eb",
-     "45073d10479867f3",
-     "e28f28275ab767c0"
+     "ad7d7347e3c8df86",
+     "a48aaf4a998204b4",
+     "433af18a603cca09"
     ],
     "step": "scripts/23_projects.py: today \u2212 sealed + given back"
    },
    {
     "metric": "green land change",
-    "value": 900.261,
+    "value": 1471.152,
     "unit": "ha",
     "source": [
      "a1064478d4cc99c9",
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9",
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef",
      "a4dabfa53c2e77d0",
      "d0e3d34944c7671f",
      "f259dad1712433eb",
-     "45073d10479867f3",
-     "e28f28275ab767c0"
+     "ad7d7347e3c8df86",
+     "a48aaf4a998204b4",
+     "433af18a603cca09"
     ],
     "step": "scripts/23_projects.py: 2031 \u2212 today"
    },
    {
     "metric": "biomass carbon sealed by the quarters",
-    "value": 60.72,
+    "value": 119.492,
     "unit": "t C",
     "source": [
      "7c8cc0f11d6ada25",
-     "2d8ba05422b44b40",
-     "c1090e3412edf671",
-     "540d8c6462db54d9"
+     "023fd45efee0ae3f",
+     "c3007f2b3c1985a3",
+     "0c7ce5b0110ba4ef"
     ],
     "step": "scripts/23_projects.py: quarters' biomass carbon \u00d7 built share"
    },
    {
     "metric": "biomass carbon in 2031, before regrowth",
-    "value": 573971.515,
+    "value": 573912.743,
     "unit": "t C",
     "source": [
      "a1064478d4cc99c9"
     ],
     "step": "scripts/23_projects.py: today \u2212 sealed"
+   }
+  ]
+ },
+ {
+  "id": "resilience-pumps",
+  "system": "resilience",
+  "also": [
+   "power",
+   "shelters"
+  ],
+  "name": "10 drainage pumping stations at the flood's edge",
+  "why": "Where the 1-in-500 flood borders what stays in 2031 (homes, the new quarters, substations), each station stands on dry ground next to it and lifts the water the flood leaves behind, in hollows and behind the canals' flood gates, back into the river: its catchment's share of the 1-in-100 flood in 48 hours. Pumps cannot hold a river back at its peak, so they do not change who is in the zone; they shorten how long streets, cellars and substations stand in water.",
+  "sites": [
+   "pump-01",
+   "pump-02",
+   "pump-03",
+   "pump-04",
+   "pump-05",
+   "pump-06",
+   "pump-07",
+   "pump-08",
+   "pump-09",
+   "pump-10"
+  ],
+  "evidence": [
+   {
+    "metric": "river flood depth at pump-01 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-01 to a waterway (its outfall)",
+    "value": 0.9114953504391106,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-01 to a substation (its power)",
+    "value": 0.9799279099549706,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.0.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-02 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-02 to a waterway (its outfall)",
+    "value": 1.5625813055673066,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-02 to a substation (its power)",
+    "value": 1.6075615668654402,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.1.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-03 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-03 to a waterway (its outfall)",
+    "value": 1.5423664092781126,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-03 to a substation (its power)",
+    "value": 0.6920657112998768,
+    "unit": "km",
+    "call_id": "091268c256260e0c",
+    "path": "payload.sites.2.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-04 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-04 to a waterway (its outfall)",
+    "value": 0.9934541836838039,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-04 to a substation (its power)",
+    "value": 0.7538042181816057,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.0.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-05 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-05 to a waterway (its outfall)",
+    "value": 0.757529363409305,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-05 to a substation (its power)",
+    "value": 1.187558985277562,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.1.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-06 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-06 to a waterway (its outfall)",
+    "value": 4.11053843352585,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-06 to a substation (its power)",
+    "value": 1.2303329348645438,
+    "unit": "km",
+    "call_id": "992cd2c940cac432",
+    "path": "payload.sites.2.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-07 (the station stays dry)",
+    "value": 2.484999895095825,
+    "unit": "m",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-07 to a waterway (its outfall)",
+    "value": 0.02634730203794307,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-07 to a substation (its power)",
+    "value": 0.21146490254947334,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.0.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-08 (the station stays dry)",
+    "value": 0,
+    "unit": "m",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-08 to a waterway (its outfall)",
+    "value": 0.8006361659738978,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.1.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-08 to a substation (its power)",
+    "value": 0.5793275652238408,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.1.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-09 (the station stays dry)",
+    "value": 5.017000198364258,
+    "unit": "m",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-09 to a waterway (its outfall)",
+    "value": 0.7603234215035539,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.2.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-09 to a substation (its power)",
+    "value": 0.288199658366139,
+    "unit": "km",
+    "call_id": "dc0169e5d36f6a05",
+    "path": "payload.sites.2.values.distance_to:substations.km"
+   },
+   {
+    "metric": "river flood depth at pump-10 (the station stays dry)",
+    "value": 4.185999870300293,
+    "unit": "m",
+    "call_id": "d8d35c4920075b66",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "distance from pump-10 to a waterway (its outfall)",
+    "value": 0.5938618208044614,
+    "unit": "km",
+    "call_id": "d8d35c4920075b66",
+    "path": "payload.sites.0.values.distance_to:waterways.km"
+   },
+   {
+    "metric": "distance from pump-10 to a substation (its power)",
+    "value": 0.3279744604010115,
+    "unit": "km",
+    "call_id": "d8d35c4920075b66",
+    "path": "payload.sites.0.values.distance_to:substations.km"
+   },
+   {
+    "metric": "water to clear in pump-01's catchment, 1-in-100 flood",
+    "value": 1061816.718,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-02's catchment, 1-in-100 flood",
+    "value": 49319.888,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-03's catchment, 1-in-100 flood",
+    "value": 717543.705,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-04's catchment, 1-in-100 flood",
+    "value": 464523.203,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-05's catchment, 1-in-100 flood",
+    "value": 908343.485,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-06's catchment, 1-in-100 flood",
+    "value": 683963.994,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-07's catchment, 1-in-100 flood",
+    "value": 1361992.086,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-08's catchment, 1-in-100 flood",
+    "value": 1038143.341,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-09's catchment, 1-in-100 flood",
+    "value": 1006091.267,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "water to clear in pump-10's catchment, 1-in-100 flood",
+    "value": 1507954.44,
+    "unit": "m\u00b3",
+    "source": [
+     "3006536abf963ada"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 flood_river_rp100 depth \u00d7 cell area over the catchment's flood cells"
+   },
+   {
+    "metric": "pumping capacity",
+    "value": 50.924,
+    "unit": "m\u00b3/s",
+    "source": [
+     "3006536abf963ada",
+     "data/projects/assumptions.json"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 catchment volume / (pump_drain_h \u00d7 3600)"
+   },
+   {
+    "metric": "pump power",
+    "value": 3.52,
+    "unit": "MW",
+    "source": [
+     "3006536abf963ada",
+     "data/projects/assumptions.json"
+    ],
+    "step": "scripts/23_projects.py: \u03a3 \u03c1 g Q (worst depth + 1 m) / pump_eff"
+   },
+   {
+    "metric": "pump power against the city's solar capacity",
+    "value": 0.021,
+    "unit": "",
+    "source": [
+     "3006536abf963ada",
+     "8226f15d36a4e2ca"
+    ],
+    "step": "scripts/23_projects.py: pump MW / solar MWp (power-balance)"
    }
   ]
  }

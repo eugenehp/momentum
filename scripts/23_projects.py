@@ -63,6 +63,10 @@ ASSUME = {
     "tree_crown_m2": (50, "m² of crown per street tree once grown"),
     "shelter_share": (0.2, "share of people in a hazard zone a public shelter must hold (the rest go to family or friends)"),
     "m2_per_sheltered": (3.5, "m² per sheltered person (Sphere standard)"),
+    "pump_drain_h": (48, "hours a pumping station takes to clear the 1-in-100 flood's water left in its catchment"),
+    "pump_eff": (0.7, "wire-to-water efficiency of a large drainage pump"),
+    "pump_reach_m": (800, "m round a station its catchment reaches (the flood hexes it drains)"),
+    "pump_spacing_m": (1500, "m between stations at least"),
 }
 A = {k: v[0] for k, v in ASSUME.items()}
 
@@ -143,6 +147,7 @@ def cells_of(res):
 
 hex8 = cells_of(8)
 hex9 = cells_of(9)
+hex10 = cells_of(10)
 hex7 = cells_of(7)
 
 
@@ -317,7 +322,7 @@ def main():
                 own("peak cooling load", peak_cool_mw, "MW electric", [CHECK_CITY],
                     "residents × floor_m2 × cool_w_per_m2 / cop / 1e6"),
             ])
-    project("power-roofs-quarters", "power", "Solar roofs on the 14 new quarters",
+    project("power-roofs-quarters", "power", f"Solar roofs on the {len(quarters)} new quarters",
             "Every roof of the new quarters carries panels; the quarters sit on farmland where the solar atlas gives "
             f"{q_pv:.2f} kWh/kWp a day.",
             [ev(f"solar yield at {f['properties']['id']}", qi, f["properties"]["id"], "values.solar_pvout.mean", "kWh/kWp/day")
@@ -629,6 +634,79 @@ def main():
              own("biomass carbon sealed by the quarters", carbon_lost, "t C", [GRIDS["context"]] + [r[0] for r in qr], "quarters' biomass carbon × built share"),
              own("biomass carbon in 2031, before regrowth", cc["biomass_carbon_t"] - carbon_lost, "t C", [CHECK_CITY], "today − sealed")],
             sites=gsites, also=["sustainable"])
+
+    # ============================================================== PUMPS
+    print("pumps")
+    # Drainage pumping stations on dry ground at the edge of the 1-in-500 flood, where it borders what
+    # stays in 2031 (homes, substations, railway). They cannot hold a river back at its peak; they lift
+    # the water the flood leaves behind (in hollows, behind the canals' flood gates) back into the river.
+    d100 = n(hz["flood_river_rp100"]) * fz
+    d500 = n(hz["flood_river"]) * fz
+    subs = json.loads((ROOT / "data/raw/features/substations.geojson").read_text())["features"]
+    sub_pts = np.array([f["geometry"]["coordinates"] if f["geometry"]["type"] == "Point" else
+                        np.mean(np.array(f["geometry"]["coordinates"][0]), axis=0) for f in subs
+                        if f["geometry"]["type"] in ("Point", "Polygon")])
+    h_flood = {c: any(fz[j, i] for j, i in cl) for c, cl in hex10.items()}
+    assets = []
+    for c, cl in hex10.items():
+        if h_flood[c] or any(wz[j, i] for j, i in cl) or not any(h_flood.get(x) for x in h3.grid_disk(c, 1) if x != c):
+            continue          # a station hex: dry, out of the wildfire zone, next to the flood
+        la, lo = h3.cell_to_latlng(c)
+        near = (np.abs(LON - lo) * M_LON < 500) & (np.abs(LAT - la) * M_LAT < 500)
+        people = float(pop31[near].sum())
+        quarter_near = float((cells[near] == 3).sum())
+        nsub = int(((np.abs(sub_pts[:, 0] - lo) * M_LON < 500) & (np.abs(sub_pts[:, 1] - la) * M_LAT < 500)).sum()) if len(sub_pts) else 0
+        score = people + 200 * quarter_near + 500 * nsub
+        if score > 0:
+            assets.append((score, c, people, nsub))
+    assets.sort(key=lambda t: (-t[0], t[1]))
+    stations = []
+    for score, c, people, nsub in assets:
+        la, lo = h3.cell_to_latlng(c)
+        if all(math.hypot((lo - s0[1]) * M_LON, (la - s0[0]) * M_LAT) > A["pump_spacing_m"] for s0, *_ in stations):
+            stations.append(((la, lo), c, people, nsub))
+        if len(stations) == 12:
+            break
+    k_ring = int(A["pump_reach_m"] / 115) + 1        # res-10 hexes are ~115 m apart, centre to centre
+    pump_sites, pump_rows, taken = [], [], set()
+    for (la, lo), c, people, nsub in stations:
+        catch = [x for x in h3.grid_disk(c, k_ring) if h_flood.get(x) and x not in taken]
+        taken.update(catch)
+        cl = [jc for x in catch for jc in hex10[x]]
+        v100 = float(sum(d100[j, i] * ha[j, i] * 1e4 for j, i in cl))
+        head = float(max((d500[j, i] for j, i in cl), default=0)) + 1.0
+        q = v100 / (A["pump_drain_h"] * 3600)
+        kw = 1000 * 9.81 * q * head / A["pump_eff"] / 1000
+        if v100 < 10_000:     # nothing much to drain short of the 1-in-500: no station
+            continue
+        pid = f"pump-{len(pump_sites) + 1:02d}"
+        pump_sites.append(point(pid, lo, la, {"kind": "pumping station", "h3": c, "q_m3s": round(q, 2), "kw": round(kw),
+                                              "catchment": catch, "people_500m": round(people), "substations_500m": nsub}))
+        pump_rows.append((pid, v100, q, head, kw))
+    pr = read(pump_sites, ["flood_river", "flood_river_rp100", "flood_river_rp10", "elevation", "slope", "wildfire",
+                           "distance_to:waterways", "distance_to:substations", "distance_to:power_lines", "population"],
+              "drainage pumping stations at the flood's edge")
+    pi = site_index(pr)
+    tot_q, tot_kw = sum(r[2] for r in pump_rows), sum(r[4] for r in pump_rows)
+    project("resilience-pumps", "resilience", f"{len(pump_sites)} drainage pumping stations at the flood's edge",
+            "Where the 1-in-500 flood borders what stays in 2031 (homes, the new quarters, substations), each station "
+            "stands on dry ground next to it and lifts the water the flood leaves behind, in hollows and behind the "
+            "canals' flood gates, back into the river: its catchment's share of the 1-in-100 flood in 48 hours. Pumps "
+            "cannot hold a river back at its peak, so they do not change who is in the zone; they shorten how long "
+            "streets, cellars and substations stand in water.",
+            [x for s in pump_sites for x in (
+                ev(f"river flood depth at {s['id']} (the station stays dry)", pi, s["id"], "values.flood_river.value", "m"),
+                ev(f"distance from {s['id']} to a waterway (its outfall)", pi, s["id"], "values.distance_to:waterways.km", "km"),
+                ev(f"distance from {s['id']} to a substation (its power)", pi, s["id"], "values.distance_to:substations.km", "km"))] +
+            [own(f"water to clear in {pid}'s catchment, 1-in-100 flood", v, "m³", [GRIDS["hazards"]],
+                 "Σ flood_river_rp100 depth × cell area over the catchment's flood cells") for pid, v, *_ in pump_rows] +
+            [own("pumping capacity", tot_q, "m³/s", [GRIDS["hazards"], "data/projects/assumptions.json"], "Σ catchment volume / (pump_drain_h × 3600)"),
+             own("pump power", tot_kw / 1000, "MW", [GRIDS["hazards"], "data/projects/assumptions.json"],
+                 "Σ ρ g Q (worst depth + 1 m) / pump_eff"),
+             own("pump power against the city's solar capacity", tot_kw / 1000 / pv_mw, "", [GRIDS["hazards"], GRIDS["energy"]],
+                 "pump MW / solar MWp (power-balance)")],
+            sites=pump_sites, also=["power", "shelters"])
+    geo["pumps"] = geo.pop("resilience", [])     # its own file: resilience.geojson is scripts/25_resilience.py's
 
     # ------------------------------------------------------------------ write
     out = ROOT / "data/projects"

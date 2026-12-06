@@ -1,6 +1,11 @@
 """Redesign v2, on PangeAI's H3 hexes: everyone in a hex the worst-case river flood touches moves,
-then homes among forest (wildfire intermix), most surrounded first, as far as there is room; they
-move into new quarters made of whole hexes of open farmland that no hazard reaches, near rail.
+then homes in the wildfire zone, most exposed first (among forest, among grassland, next to forest,
+next to grassland), as far as there is room; they move into new quarters made of whole hexes of
+open farmland that no hazard reaches, near rail.
+
+Pass 2 (the wildfire pass): 350 people/ha instead of 250 (perimeter blocks of about Barcelona's
+Eixample), quarters allowed a little nearer tree cover (never in or touching either zone), and every
+wildfire-zone hex a candidate to move, not only the forest intermix.
 
 Same rules as v1 (scripts/20_design.py), decided per H3 hex instead of per 50 m cell. Reads only
 PangeAI exports (data/raw, receipts in log/calls.jsonl). Writes:
@@ -30,10 +35,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from grid import Grid  # noqa: E402
 
 RES = 10               # H3 resolution: the twin's hexes (twin/crates/pipeline/src/hazards.rs HEX_RES)
-DENSITY = 250          # people per hectare of open land built on: dense city blocks
+DENSITY = 350          # people per hectare of open land built on: dense perimeter blocks (Eixample is ~350)
 FOOTPRINT_M2 = 8.0     # building footprint per resident: ~40 m² of floor, 5 storeys
 FLOORS = 5             # storeys of the new quarters (FOOTPRINT_M2 x FLOORS = 40 m² of floor a resident)
 MIN_QUARTER_HA = 5     # smaller clusters are dropped (a quarter, not scattered plots)
+RING_WILD, RING_TREES = 0.3, 0.25   # most wildland / tree cover allowed in the ring of hexes round a quarter hex
+# wildfire movers go most exposed first: weight of each WUI class's share of a hex
+EXPOSURE = {"wildfire:WUI intermix, forest/shrubland/wetland": 3.0, "wildfire:WUI intermix, grassland": 2.0,
+            "wildfire:WUI interface, forest/shrubland/wetland": 1.5, "wildfire:WUI interface, grassland": 1.0}
 TILE_DEG = (0.0147, 0.0090)   # ~1 km tiles for the staying city's shapes
 HA_DEG2 = 10_000 / (111_320 * np.cos(np.radians(52.4)) * 111_320)
 
@@ -47,6 +56,7 @@ inside = np.isfinite(cx["population"])
 pop = n(cx["population"])
 fz, wz = n(hz["flood_river:in_zone"]), n(hz["wildfire:in_zone"])
 mixf = n(hz["wildfire:WUI intermix, forest/shrubland/wetland"])
+exposure = sum(w * n(hz[b]) for b, w in EXPOSURE.items())
 water = n(lc["land_cover:water"])
 open_ = n(lc["land_cover:cropland"]) + n(lc["land_cover:grassland"])
 trees = n(lc["land_cover:tree cover"])
@@ -69,7 +79,7 @@ def agg(a, how="mean"):
     return {c: (a[ks].mean() if how == "mean" else a[ks].sum() if how == "sum" else a[ks].max()) for c, ks in hexes.items()}
 h_pop, h_ha = agg(pop, "sum"), agg(ha, "sum")
 h_fz, h_wz = agg((fz > 0).astype(float), "max"), agg((wz > 0).astype(float), "max")
-h_mixf, h_open, h_farm = agg(mixf), agg(open_), agg(farmland)
+h_mixf, h_open, h_farm, h_exp = agg(mixf), agg(open_), agg(farmland), agg(exposure)
 h_wild, h_trees, h_water = agg(wildland), agg(trees), agg(water)
 h_inside = agg((~inside).astype(float), "max")      # 1 if any cell is outside the export
 boundary = shape(json.load(open(ROOT / "data/boundary/city.geojson"))["features"][0]["geometry"])
@@ -84,7 +94,7 @@ def disk_max(d, c, k):
 
 # ---- 2. who moves: every hex the flood touches; then homes among forest, as far as there is room
 flood_hex = {c for c in hexes if h_fz[c] > 0}
-forest_all = sorted((c for c in hexes if h_mixf[c] >= 0.5 and c not in flood_hex and h_pop[c] > 0), key=lambda c: -h_mixf[c])
+forest_all = sorted((c for c in hexes if h_wz[c] > 0 and c not in flood_hex and h_pop[c] > 0), key=lambda c: (-h_exp[c], c))
 
 # ---- 3. where they go: whole hexes of open farmland with no hazard anywhere in them, little
 # wildland or tree cover in the ring round them, wholly inside the export and the boundary, not protected
@@ -94,7 +104,7 @@ for c in hexes:
         continue
     if h_open[c] < 0.6 or h_farm[c] < 0.6 or h_water[c] >= 0.1:
         continue
-    if disk_mean(h_wild, c, 1) > 0.2 or disk_mean(h_trees, c, 1) > 0.15:
+    if disk_mean(h_wild, c, 1) > RING_WILD or disk_mean(h_trees, c, 1) > RING_TREES:
         continue
     p = hex_poly(c)
     if not boundary.contains(p) or (not protected.is_empty and protected.intersects(p)):
@@ -215,6 +225,8 @@ def zone_estimate(f):
     m = shapely.contains(f["geometry"], pts).reshape(H, W)
     w = pop * m
     base = w if w.sum() > 0 else ha * m
+    if base.sum() == 0:      # a sliver with no cell centre in it
+        return 0.0, 0.0
     return float(f["residents"] * (base * (fz > 0)).sum() / base.sum()), float(f["residents"] * (base * wz).sum() / base.sum())
 est = np.array([zone_estimate(f) for f in feats])
 
@@ -232,13 +244,15 @@ green = [{"type": "Feature", "id": f"green-{kind}", "properties": {"kind": kind,
           "geometry": mapping(unary_union([hex_poly(c) for c in hs]))}
          for kind, hs in (("wetland", flood_hex & lived), ("forest", forest_hex & lived))]
 summary = {
-    "design": "v2 on H3 hexes (resolution %d): flood-touched hexes and homes among forest move to new quarters of whole farmland hexes near rail" % RES,
+    "design": "v2 on H3 hexes (resolution %d), wildfire pass: flood-touched hexes, then wildfire-zone homes most exposed first, move to new quarters of whole farmland hexes near rail" % RES,
     "h3_resolution": RES,
     "residents_total": round(sum(f["residents"] for f in feats)),
     "moved": round(moved),
     "moved_from_flood": round(flood_people),
     "moved_from_forest": round(fsum(h_pop[c] for c in forest_hex)),
-    "staying_among_forest": round(fsum(h_pop[c] for c in forest_all if c not in forest_hex)),
+    "moved_from_wildfire": round(fsum(h_pop[c] for c in forest_hex)),
+    "staying_in_wildfire_hexes": round(fsum(h_pop[c] for c in forest_all if c not in forest_hex)),
+    "staying_among_forest": round(fsum(h_pop[c] for c in forest_all if c not in forest_hex and h_mixf[c] >= 0.5)),
     "quarters": len(clusters),
     "quarter_hexes": sum(len(cl) for cl in clusters),
     "quarters_ha": round(fsum(h_ha[c] for cl in clusters for c in cl), 1),

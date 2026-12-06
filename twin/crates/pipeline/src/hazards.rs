@@ -498,6 +498,15 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
             .map(|mut v| {
                 v["checks"] = std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design_v2_checks.json")).ok()
                     .and_then(|t| serde_json::from_str::<Value>(&t).ok()).unwrap_or(json!([]));
+                // PangeAI's verdict on the whole design (scripts/22_judge_design.py): save_shapes + read_sites
+                if let Some(j) = std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design.json")).ok()
+                    .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+                {
+                    v["judged"] = json!({
+                        "shapes_ref": j["shapes_ref"], "totals": j["judged_totals"], "today": j["today"],
+                        "calls": j["read_sites_calls"].as_array().map(|a| a.len()).unwrap_or(0),
+                    });
+                }
                 v
             }),
         "notHere": [

@@ -16,7 +16,7 @@ a cell is in the zone when its in_zone share is at least 0.5), then read back wi
 scripts/pangeai.py, so each depth is a receipt. Writes data/projects/resilience.json (the schema of
 projects.json: {id, system, also, name, why, sites, evidence}; evidence is {metric, value, unit, call_id,
 path} with path into log/verified/<call_id>.json's reply, or {metric, value, unit, source, step}) and
-data/projects/resilience.geojson (the twin's overlay draws it).
+data/projects/resilience.geojson (and a copy in twin/web/data/potsdam/, which the twin's overlay draws).
 
     /tmp/simcity-venv/bin/python -I scripts/25_resilience.py     (needs numpy, shapely; calls PangeAI)
     then: python3 scripts/pangeai.py replay --only <the call_ids it prints>
@@ -46,6 +46,7 @@ BATCH = 40
 ASSUME = {
     "freeboard_m": (0.5, "m above the worst-case water a raised plinth or embankment keeps (the usual freeboard of German flood defences, DIN 19712: 0.5 m and up)"),
     "defensible_m": (30, "m of cleared, non-flammable ground kept round a substation or plant in the wildfire zone (the common defensible-space radius for structures at the wildland edge)"),
+    "drive_kmh": (15, "km/h through evacuation traffic by bus and car along the routes out (assumption: crawling, not free-flowing)"),
     "walk_m_s": (1.0, "m/s walking pace on the routes out, slow enough for older people and children"),
     "flood_lead_h": (48, "hours of warning before the worst flood peaks in Potsdam: the Havel is a slow lowland river regulated by weirs, so a peak is forecast days ahead (assumption)"),
     "fire_lead_h": (1, "hours from a fire being seen to it reaching homes at the forest edge; Brandenburg's forests are watched by automatic camera towers (assumption)"),
@@ -88,11 +89,42 @@ def features(kind):
     return json.loads((ROOT / f"data/raw/features/{kind}.geojson").read_text())["features"]
 
 
+MAX_V = 1900   # read_sites takes at most 2,000 vertices a call
+
+
+def nverts(g):
+    c = g["coordinates"]
+    return 1 if g["type"] == "Point" else len(c)
+
+
+def batches(sites):
+    cur, nv = [], 0
+    for s in sites:
+        v = nverts(s["geometry"])
+        if cur and (len(cur) == BATCH or nv + v > MAX_V):
+            yield cur
+            cur, nv = [], 0
+        cur.append(s)
+        nv += v
+    if cur:
+        yield cur
+
+
+def fit(geom):
+    """A line longer than one call can take, simplified (a few metres) until it fits."""
+    if nverts(geom) <= MAX_V:
+        return geom
+    g, tol = shape(geom), 0.00001
+    while len(g.simplify(tol).coords) > MAX_V:
+        tol *= 2
+    return {"type": "LineString", "coordinates": [list(p) for p in g.simplify(tol).coords]}
+
+
 def read(cl, sites, layers, note):
     """read_sites over sites in batches; returns [(call_id, index in that reply, site reply)] per site."""
-    out = []
-    for b in range(0, len(sites), BATCH):
-        part, offset = sites[b:b + BATCH], 0
+    out, b = [], 0
+    for part in batches(sites):
+        offset = 0
         while offset is not None:
             args = {"sites": part, "layers": layers, "boundary_ref": BOUNDARY, **({"offset": offset} if offset else {})}
             reply = cl.call("read_sites", args)
@@ -101,6 +133,7 @@ def read(cl, sites, layers, note):
             out += [(cid, k, s) for k, s in enumerate(pl.get("sites", []))]
             print(f"  read_sites {cid}: {len(pl.get('sites', []))} sites")
             offset = pl.get("next_offset")
+        b += len(part)
     return out
 
 
@@ -159,7 +192,7 @@ def main():
     for kind, pid, what in (("railways", "resilience-rail", "railway"), ("power_lines", "resilience-lines", "power line")):
         fs = [(k, f) for k, f in enumerate(features(kind)) if f["geometry"]["type"] == "LineString" and line_in_flood(f["geometry"])]
         print(f"{kind}: {len(fs)} sections cross the flood zone")
-        sites = [{"type": "Feature", "id": f"{kind[:4]}-{k:03d}", "geometry": f["geometry"], "properties": {"name": f["properties"].get("name") or ""}} for k, f in fs]
+        sites = [{"type": "Feature", "id": f"{kind[:4]}-{k:03d}", "geometry": fit(f["geometry"]), "properties": {"name": f["properties"].get("name") or ""}} for k, f in fs]
         got = read(cl, sites, ["flood_river"], f"resilience: {what} sections in the worst-case flood, deepest water along each")
         evidence, total_km, heights = [], 0.0, []
         for cid, k, s in got:
@@ -167,17 +200,19 @@ def main():
             if d <= 0:
                 continue
             f = next(x for x in sites if x["id"] == s["id"])
-            L = km(f["geometry"])
+            share = ((s.get("exposure") or {}).get("flood_river") or {}).get("zone_share") or 0
+            L = km(f["geometry"]) * share          # only the stretch in the zone is raised
             total_km += L
             heights.append(up(d))
             evidence.append(ev(f"deepest flood along {s['id']}", d, "m", cid, k, "values.flood_river.max"))
+            evidence.append(ev(f"share of {s['id']} in the flood zone", share, "", cid, k, "exposure.flood_river.zone_share"))
             geo.append({"type": "Feature", "id": s["id"], "geometry": f["geometry"],
                         "properties": {"kind": f"{what} raised", "project": pid, "depth_m": round(d, 2), "raise_m": up(d), "km": round(L, 2),
                                        "name": f["properties"]["name"]}})
         sources = sorted({c for c, _, _ in got})
         evidence += [
             own(f"{what} sections with water along them", len(heights), "sections", sources, "lines whose flood_river max > 0"),
-            own(f"length of those sections", total_km, "km", [FEATURES[kind]], "sum of their lengths"),
+            own("length in the flood zone", total_km, "km", [FEATURES[kind]] + sources, "Σ section length × its flood_river zone_share"),
             own("highest raise", max(heights, default=0), "m", sources, "ceil((max depth + freeboard_m) to 0.1 m)"),
         ]
         if kind == "railways":
@@ -223,6 +258,7 @@ def main():
     shelters = {f["id"]: f for f in sh if f["properties"].get("kind") == "shelter"}
     routes = [f for f in sh if f["properties"].get("kind") == "route out"]
     mins = {r["properties"]["shelter"]: km(r["geometry"]) * 1000 / A["walk_m_s"] / 60 for r in routes}
+    drive = {k: km(r["geometry"]) / A["drive_kmh"] * 60 for k, r in ((r["properties"]["shelter"], r) for r in routes)}
     served = sum(f["properties"].get("serves", 0) for f in shelters.values())
     P = json.loads((ROOT / "data/projects/projects.json").read_text())
     sp = next(p for p in P if p["system"] == "shelters")
@@ -232,6 +268,8 @@ def main():
         own("warning before the worst flood peaks", A["flood_lead_h"], "h", ["data/projects/resilience.json assumptions"], "flood_lead_h"),
         own("warning before a forest fire reaches homes", A["fire_lead_h"], "h", ["data/projects/resilience.json assumptions"], "fire_lead_h"),
         own("shelters", len(shelters), "shelters", ["data/projects/shelters.geojson"], "count of shelter points"),
+        own("longest drive to a shelter", max(drive.values(), default=0), "min", ["data/projects/shelters.geojson"], "route length / drive_kmh"),
+        own("mean drive to a shelter", float(np.mean(list(drive.values()))) if drive else 0.0, "min", ["data/projects/shelters.geojson"], "mean of route length / drive_kmh"),
         own("longest walk to a shelter", max(mins.values(), default=0), "min", ["data/projects/shelters.geojson"], "route length / walk_m_s"),
         own("mean walk to a shelter", float(np.mean(list(mins.values()))) if mins else 0.0, "min", ["data/projects/shelters.geojson"], "mean of route length / walk_m_s"),
         own("people the shelters' districts hold", served, "people", ["data/projects/shelters.geojson"], "sum of each shelter's serves"),
@@ -240,20 +278,23 @@ def main():
         evidence += [
             own("people still in a hazard zone in 2031", at_risk, "people", ["data/projects/projects.json"], "the shelters project's own figure"),
             own("shelter places", places, "people", ["data/projects/projects.json"], "the shelters project's own figure"),
-            own("share of them a shelter place is kept for", places / at_risk, "", ["data/projects/projects.json"], "places / people still at risk"),
+            own("share of them a shelter place is kept for", round(100 * places / at_risk, 1), "%", ["data/projects/projects.json"], "places / people still at risk"),
         ]
     projects.append({"id": "resilience-warning", "system": "resilience", "also": ["shelters"],
                      "name": "Warning and evacuation: who leaves when, and where to",
                      "why": f"A river flood on the Havel is forecast days ahead: at a {A['flood_lead_h']} h warning the last homes near the flood and the "
                             "raised substations are checked, and anyone in a hex the water may reach leaves by rail from the halts at the new quarters. "
-                            f"A forest fire gives about {A['fire_lead_h']} h: the districts at the forest edge walk to their shelter along the routes out "
-                            f"(at most {max(mins.values(), default=0):.0f} min at {A['walk_m_s']} m/s). A fire reaches a few districts at a time, not the whole zone, "
+                            f"A forest fire gives about {A['fire_lead_h']} h: the districts at the forest edge go to their shelter along the routes out by bus and car "
+                            f"(at most {max(drive.values(), default=0):.0f} min at {A['drive_kmh']} km/h, inside the warning); on foot it would take up to "
+                            f"{max(mins.values(), default=0):.0f} min, so walking is only for the nearest streets. A fire reaches a few districts at a time, not the whole zone, "
                             "so the shelters keep places for a share of the people at risk; the others go to family, friends or hotels outside the zone.",
-                     "sites": sorted(shelters), "evidence": evidence})
+                     "sites": sorted(shelters), "sites_file": "data/projects/shelters.geojson", "evidence": evidence})
 
     out = ROOT / "data/projects"
     (out / "resilience.json").write_text(json.dumps(projects, indent=1, default=float))
     (out / "resilience.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": geo}))
+    # the twin draws it too (twin/web/overlay.js): a copy where the static site serves it
+    (ROOT / "twin/web/data/potsdam/resilience.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": geo}))
     (out / "resilience_assumptions.json").write_text(json.dumps({k: {"value": v, "why": w} for k, (v, w) in ASSUME.items()}, indent=1))
     calls = sorted({e["call_id"] for p in projects for e in p["evidence"] if e.get("call_id")})
     print("resilience.json:", ", ".join(f"{p['id']} ({len(p['evidence'])})" for p in projects))

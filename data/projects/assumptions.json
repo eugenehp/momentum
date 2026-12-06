@@ -70,5 +70,21 @@
  "m2_per_sheltered": {
   "value": 3.5,
   "why": "m\u00b2 per sheltered person (Sphere standard)"
+ },
+ "pump_drain_h": {
+  "value": 48,
+  "why": "hours a pumping station takes to clear the 1-in-100 flood's water left in its catchment"
+ },
+ "pump_eff": {
+  "value": 0.7,
+  "why": "wire-to-water efficiency of a large drainage pump"
+ },
+ "pump_reach_m": {
+  "value": 800,
+  "why": "m round a station its catchment reaches (the flood hexes it drains)"
+ },
+ "pump_spacing_m": {
+  "value": 1500,
+  "why": "m between stations at least"
  }
 }

@@ -17,7 +17,8 @@
 //
 // Today or the redesign: buildings that do not stand in the city shown are left out, and residents
 // are the city's (hazards.js exists / residentsOf). In the redesign the same water and fire are also
-// counted on today's city, struck through beside the redesign's numbers.
+// counted on today's city, struck through beside the redesign's numbers. Under each row, a small chart
+// of the people affected over the run (today's city dashed behind, in the redesign).
 
 const WET = 0.03;                     // m of standing water: wet
 const BANDS = [0.5, 1.5];             // m: shallow < 0.5 <= knee-deep < 1.5 <= deep
@@ -47,7 +48,11 @@ const CSS = `.hud-live { margin-top: 10px; padding-top: 8px; border-top: 1px sol
 .hud-live-row + .hud-live-row { margin-top: 4px; }
 .hud-live-tag { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
 .hud-live-tag.flood { background: #3a78b5; }
-.hud-live-tag.fire { background: #c2410c; }`;
+.hud-live-tag.fire { background: #c2410c; }
+.hud-live-chart { display: block; width: 100%; height: 46px; margin-top: 4px; }
+.hud-live-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.hud-live-axis i { display: inline-block; width: 12px; height: 2px; margin: 0 4px 3px 8px; vertical-align: middle; }
+.hud-live-axis i.was { border-top: 2px dashed #8a8f98; height: 0; }`;
 
 export class Damage {
   /** @param hz the Hazards instance (its columns, design switch and HUD) */
@@ -93,9 +98,10 @@ export class Damage {
     const cities = this.cities();
     if (!cities.length || (d.scenario < 0 && !this.flood)) return;
     const run = `${d.scenario}|${this.hz.design}`;
-    if (!this.flood || (d.scenario >= 0 && this.flood.run !== run)) this.flood = { run, t: new Map() };   // a new flood, or a new city: count afresh
+    if (!this.flood || (d.scenario >= 0 && this.flood.run !== run)) this.flood = { run, t: new Map(), series: [] };   // a new flood, or a new city: count afresh
     const [now, today] = cities.map(S => this.floodTally(S, d));
     this.flood = { ...this.flood, ...now, was: today || null, done: d.done, receding: d.scenario < 0 };
+    this.flood.series.push([now.people, today ? today.people : null]);
     this.show();
   }
   /** One city under the flood's water now; damage from the deepest water each building has had. */
@@ -137,8 +143,22 @@ export class Damage {
       }
       return { burning, reached, people, value };
     });
-    this.fire = { ...now, was: today || null, done: d.done };
+    const series = this.fire?.series || [];
+    series.push([now.people, today ? today.people : null]);
+    this.fire = { ...now, was: today || null, done: d.done, series };
     this.show();
+  }
+
+  /** People affected over the run as a small chart; in the redesign today's city dashed behind. */
+  chart(series, color, label) {
+    if (!series || series.length < 2) return '';
+    const W = 300, H = 46, n = series.length;
+    const top = Math.max(1, ...series.map(([a, b]) => Math.max(a, b ?? 0)));
+    const line = k => series.map((v, i) => v[k] == null ? null : `${(i / (n - 1) * W).toFixed(1)},${(H - 2 - v[k] / top * (H - 6)).toFixed(1)}`).filter(Boolean).join(' ');
+    const was = series.some(v => v[1] != null) ? `<polyline points="${line(1)}" fill="none" stroke="#8a8f98" stroke-width="1.5" stroke-dasharray="4 3"/>` : '';
+    return `<svg class="hud-live-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}">
+      ${was}<polyline points="${line(0)}" fill="none" stroke="${color}" stroke-width="2.2"/></svg>
+      <div class="hud-live-axis"><span>${label}, peak ${fmt(top)}</span>${was ? '<span><i class="now" style="background:' + color + '"></i>2031 <i class="was"></i>today</span>' : ''}</div>`;
   }
 
   /** The live block under the HUD's tiles (an element hazards.js renders with id hud-live). */
@@ -151,12 +171,12 @@ export class Damage {
       out.push(`<div class="hud-live-row"><span class="hud-live-tag flood">${F.done ? 'Flood settled' : F.receding ? 'Water receding' : 'Flood live'}</span>
         <b>${fmt(F.wet)}</b> buildings under water <small>(${fmt(F.shallow)} &lt; 0.5 m · ${fmt(F.knee)} to 1.5 m · ${fmt(F.deep)} deeper)</small>
         · <b>${fmt(F.people)}</b> people <small>peak ${fmt(F.peak)}${F.was ? ` <s>${fmt(F.was.peak)}</s>` : ''}</small>
-        · damage so far <b>${eur(F.cost)}</b> <small>${fmt(F.damaged)} buildings${F.was ? ` · today's city <s>${eur(F.was.cost)}</s>` : ''}</small>${saved}</div>`);
+        · damage so far <b>${eur(F.cost)}</b> <small>${fmt(F.damaged)} buildings${F.was ? ` · today's city <s>${eur(F.was.cost)}</s>` : ''}</small>${saved}</div>${this.chart(F.series, '#3a78b5', 'people under water')}`);
     }
     if (W && (multi || on.has('wildfire'))) {
       out.push(`<div class="hud-live-row"><span class="hud-live-tag fire">${W.done ? 'Fire out' : 'Fire live'}</span>
         <b>${fmt(W.burning)}</b> buildings in the fire now · <b>${fmt(W.reached)}</b> reached · <b>${fmt(W.people)}</b> people moved out${W.was ? ` <small><s>${fmt(W.was.people)}</s></small>` : ''}
-        · <b>${eur(W.value)}</b> in its path${W.was ? ` <small>today's city <s>${eur(W.was.value)}</s></small>` : ''}</div>`);
+        · <b>${eur(W.value)}</b> in its path${W.was ? ` <small>today's city <s>${eur(W.was.value)}</s></small>` : ''}</div>${this.chart(W.series, '#c2410c', 'people reached by fire')}`);
     }
     return out.join('');
   }

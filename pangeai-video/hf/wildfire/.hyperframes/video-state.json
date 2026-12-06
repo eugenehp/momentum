@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "c059f570-9c76-4200-9666-7b340679ac88",
-  "currentRevision": null,
+  "currentRevision": "0f3cd193-aae6-4dae-b946-15e47aba2cdf",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -13,8 +13,8 @@
       "content": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/d9/d97907706c47af6bc465bcffef0f671b4c02af51ed4366a4d2760f7da658371e"
     },
     "index.html": {
-      "hash": "1a6205638fd0a29e3ca21320ecbcd4b0629a9e7aa527adaac8d3baeda453cd47",
-      "content": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/1a/1a6205638fd0a29e3ca21320ecbcd4b0629a9e7aa527adaac8d3baeda453cd47"
+      "hash": "6317c0721529e5ed92393f80d06a58fb5fcdad11106d82d5d49eea577940deee",
+      "content": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/63/6317c0721529e5ed92393f80d06a58fb5fcdad11106d82d5d49eea577940deee"
     },
     "package.json": {
       "hash": "dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737",
@@ -23,9 +23,71 @@
     "assets/clip.mp4": {
       "hash": "27afa41345ca814a3cd9cfcbf4a66079ca681a111610d92b598c5522a15ba249",
       "content": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/27/27afa41345ca814a3cd9cfcbf4a66079ca681a111610d92b598c5522a15ba249"
+    },
+    "render.log": {
+      "hash": "2bc57fcbf32837fb7ad3ea628ec719fadd0cf7f67213d90d1b99c6d896c759e2",
+      "content": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/2b/2bc57fcbf32837fb7ad3ea628ec719fadd0cf7f67213d90d1b99c6d896c759e2"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "691def99-0e4f-4871-ba0b-3f14b4872dc0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796537539993,
+      "endedAt": 1796537540004,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/1a/1a6205638fd0a29e3ca21320ecbcd4b0629a9e7aa527adaac8d3baeda453cd47",
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/78/7801437639671b3b05257e3192644c55580b56d299e9203184bd763d32b49688"
+        },
+        "render.log": {
+          "before": null,
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/14/14cd74822ecde68908d4b465b5dddeceb850a6dbd2fbf8caab0d16256cfe36d9"
+        }
+      }
+    },
+    "346c7cd6-cf72-45e5-b09f-063192b791f2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796537629452,
+      "endedAt": 1796537629464,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/78/7801437639671b3b05257e3192644c55580b56d299e9203184bd763d32b49688",
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/3a/3a5d1da888a7c76ed2bf7082662e292eab21e587c44ac2d26d0b97b43cd20372"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/14/14cd74822ecde68908d4b465b5dddeceb850a6dbd2fbf8caab0d16256cfe36d9",
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/22/22149fab1b4056358902b60c0267037d8847b47e199dadfa47ccf7e842dec603"
+        }
+      }
+    },
+    "0f3cd193-aae6-4dae-b946-15e47aba2cdf": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796538347336,
+      "endedAt": 1796538347347,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/3a/3a5d1da888a7c76ed2bf7082662e292eab21e587c44ac2d26d0b97b43cd20372",
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/63/6317c0721529e5ed92393f80d06a58fb5fcdad11106d82d5d49eea577940deee"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/22/22149fab1b4056358902b60c0267037d8847b47e199dadfa47ccf7e842dec603",
+          "after": "/Users/macmini/.cache/hyperframes/history/c059f570-9c76-4200-9666-7b340679ac88/blobs/2b/2bc57fcbf32837fb7ad3ea628ec719fadd0cf7f67213d90d1b99c6d896c759e2"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -38,13 +100,16 @@
   },
   "renders": {
     "latest": {
-      "id": "9f4c8bbc-689a-40dc-8351-2a3e901e755d",
-      "completedAt": 1796536249529,
+      "id": "0d0eb3ea-1af2-4a10-ae8b-9c93aeea8d2a",
+      "completedAt": 1796538354808,
       "output": "/Users/Shared/simcity/pangeai-video/seg/wildfire.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "0f3cd193-aae6-4dae-b946-15e47aba2cdf"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "0f3cd193-aae6-4dae-b946-15e47aba2cdf",
+      "346c7cd6-cf72-45e5-b09f-063192b791f2"
+    ]
   },
   "pendingArtifactCleanup": []
 }

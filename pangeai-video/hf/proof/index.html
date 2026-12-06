@@ -29,9 +29,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0B0B}
 .names{width:1600px;text-align:center;font-size:48px;font-weight:500;line-height:1.5}
 .names span{display:inline-block;margin:0 26px;opacity:0}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="3.75" data-width="1920" data-height="1080">
-  <video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="3.75" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
-  <div id="film" class="clip full" data-start="0" data-duration="3.75" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.45" data-width="1920" data-height="1080">
+  <video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="3.45" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+  <div id="film" class="clip full" data-start="0" data-duration="3.45" data-track-index="1" data-track-kind="graphics" style="z-index:5">
 <div class="full" style="background:linear-gradient(180deg,rgba(8,12,12,0) 48%,rgba(8,12,12,.55) 72%,rgba(8,12,12,.92))"></div><p class="cap" id="cap" style="top:930px;text-shadow:0 2px 24px rgba(0,0,0,.5)"><span style="opacity:1" class="w">Every </span><span style="opacity:1" class="w">building </span><span style="opacity:1" class="w">opens </span><span style="opacity:1" class="w">to </span><span style="opacity:1" class="w">its </span><span style="opacity:1" class="w g">PangeAI </span><span style="opacity:1" class="w g">data</span><span style="opacity:1" class="w">.</span></p>
   </div>
 </div>
@@ -43,7 +43,7 @@ function rise(sel, at, each) { tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 
 function show(sel, at) { tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: O }, at); }
 show('#cap', 0.15);
 
-tl.to({}, { duration: 0.01 }, 3.74);
+tl.to({}, { duration: 0.01 }, 3.44);
 window.__timelines["main"] = tl;
 </script>
 </body></html>

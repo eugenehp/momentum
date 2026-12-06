@@ -1,0 +1,524 @@
+{
+ "generated_by": "scripts/report.py from verified receipts",
+ "shapes_ref": "9580d5520d8e91c5",
+ "receipts_log": "https://github.com/fidoriel/momentum/blob/main/log/RECEIPTS.md",
+ "rows": [
+  {
+   "cat": "Hazard-proof",
+   "what": "People in the worst-case river flood",
+   "today": 32484.252177045288,
+   "plan": 0.0,
+   "unit": "people",
+   "better": "lower",
+   "receipts": [
+    "a1064478d4cc99c9",
+    "091900bc4544ae8f",
+    "1ebd7452ffe51ca2"
+   ]
+  },
+  {
+   "cat": "Hazard-proof",
+   "what": "Building footprint in the river flood",
+   "today": 2121423.9705707906,
+   "plan": 1.9,
+   "unit": "m\u00b2",
+   "better": "lower",
+   "receipts": [
+    "a1064478d4cc99c9",
+    "091900bc4544ae8f",
+    "1ebd7452ffe51ca2"
+   ]
+  },
+  {
+   "cat": "Hazard-proof",
+   "what": "People in the wildfire zone",
+   "today": 201631.95065428104,
+   "plan": 57398.0,
+   "unit": "people",
+   "better": "lower",
+   "receipts": [
+    "a1064478d4cc99c9",
+    "091900bc4544ae8f",
+    "1ebd7452ffe51ca2"
+   ]
+  },
+  {
+   "cat": "Hazard-proof",
+   "what": "Building footprint in the wildfire zone",
+   "today": 11499881.311349994,
+   "plan": 2282142.1,
+   "unit": "m\u00b2",
+   "better": "lower",
+   "receipts": [
+    "a1064478d4cc99c9",
+    "091900bc4544ae8f",
+    "1ebd7452ffe51ca2"
+   ]
+  },
+  {
+   "cat": "Smart",
+   "what": "Power made in the city",
+   "today": null,
+   "plan": 72.3,
+   "unit": "%",
+   "better": "higher",
+   "receipts": [
+    "6414fa4f415830cc",
+    "847fc79718b9e714",
+    "7f8edea961f900af",
+    "023fd45efee0ae3f",
+    "c3007f2b3c1985a3",
+    "0c7ce5b0110ba4ef",
+    "ceb76eb93d0a927a"
+   ]
+  },
+  {
+   "cat": "Smart",
+   "what": "People with a rail halt in their quarter",
+   "today": null,
+   "plan": 144848.6,
+   "unit": "people",
+   "better": "higher",
+   "receipts": []
+  },
+  {
+   "cat": "Smart",
+   "what": "Street trees planted where the heat lands",
+   "today": null,
+   "plan": 4099,
+   "unit": "trees",
+   "better": "higher",
+   "receipts": [
+    "9a909856f5e0324d",
+    "afced62863442baf",
+    "6a3c9617fb2cf2fb"
+   ]
+  },
+  {
+   "cat": "Smart",
+   "what": "Shelter places on safe ground",
+   "today": null,
+   "plan": 10972.2138671875,
+   "unit": "places",
+   "better": "higher",
+   "receipts": [
+    "3006536abf963ada",
+    "7c8cc0f11d6ada25"
+   ]
+  },
+  {
+   "cat": "Smart",
+   "what": "Substations raised above the flood",
+   "today": null,
+   "plan": 95,
+   "unit": "substations",
+   "better": "higher",
+   "receipts": [
+    "1f7cc6737fc0ca86",
+    "2890ce30391af03d",
+    "38f09f131fa6399c",
+    "55e389b262f321f9",
+    "66c6c4f7507b148e",
+    "aad463c96bbe3519",
+    "bb3a02ae26b5c8f0",
+    "bc712b555c68398b",
+    "db9a943cfae03eee",
+    "f0d0fe9bf265cb8c",
+    "f3d9aa2068ce9077",
+    "f8a9ae1a2db189e9",
+    "f93b4afc48a205ba"
+   ]
+  },
+  {
+   "cat": "Smart",
+   "what": "Railway raised above the flood",
+   "today": null,
+   "plan": 71.863,
+   "unit": "km",
+   "better": "higher",
+   "receipts": [
+    "885546ad4f9a7c0a",
+    "021d42f64f0ada3d",
+    "0c8df314e52c544e",
+    "200078276311e5ee",
+    "430b5f607bdaec6f",
+    "46f239e5b81e277b",
+    "5da222b47938f57b",
+    "634d82c19c393d93",
+    "7eb474ab36b66513",
+    "80def63ffc677822",
+    "87c42219ccd1f4a4",
+    "aa85b4fc8dcaaeb9",
+    "cbc14f73a2e577bd",
+    "d0f12e989f434e87",
+    "d6224b838eb76047",
+    "e19d953ae6872671",
+    "ede96bf9edacf89c",
+    "f06ae937a1dce45d"
+   ]
+  },
+  {
+   "cat": "Sustainable",
+   "what": "Green land",
+   "today": 15022.38681861871,
+   "plan": 16493.539,
+   "unit": "ha",
+   "better": "higher",
+   "receipts": [
+    "a1064478d4cc99c9",
+    "023fd45efee0ae3f",
+    "c3007f2b3c1985a3",
+    "0c7ce5b0110ba4ef",
+    "a4dabfa53c2e77d0",
+    "d0e3d34944c7671f",
+    "f259dad1712433eb",
+    "ad7d7347e3c8df86",
+    "a48aaf4a998204b4",
+    "433af18a603cca09"
+   ]
+  },
+  {
+   "cat": "Sustainable",
+   "what": "Above-ground biomass carbon",
+   "today": 574032.2349912482,
+   "plan": 573912.743,
+   "unit": "t C",
+   "better": "higher",
+   "receipts": [
+    "a1064478d4cc99c9"
+   ]
+  },
+  {
+   "cat": "Bonus",
+   "what": "Model finds held by independent data",
+   "today": null,
+   "plan": 99.7,
+   "unit": "%",
+   "better": "higher",
+   "receipts": [
+    "6c597a14529ecf56"
+   ],
+   "note": "1,484 finds from Sentinel-2 alone"
+  }
+ ],
+ "receipts": {
+  "a1064478d4cc99c9": {
+   "tool": "check_city",
+   "what": "203,777 residents (meets the 100,000 lock); 2 of 6 hazards reach the threshold; 1 cannot be judged",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/a1064478d4cc99c9.json",
+   "verified": true
+  },
+  "091900bc4544ae8f": {
+   "tool": "save_shapes",
+   "what": "design v2 batch 1: quarter-01..stay-15-05",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/091900bc4544ae8f.json",
+   "verified": true
+  },
+  "1ebd7452ffe51ca2": {
+   "tool": "read_sites",
+   "what": "design v2 judged at the worst cases, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/1ebd7452ffe51ca2.json",
+   "verified": true
+  },
+  "6414fa4f415830cc": {
+   "tool": "read_sites",
+   "what": "power sites: agrivoltaic parks and wind turbines, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/6414fa4f415830cc.json",
+   "verified": true
+  },
+  "847fc79718b9e714": {
+   "tool": "read_sites",
+   "what": "power sites: agrivoltaic parks and wind turbines, from site 4",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/847fc79718b9e714.json",
+   "verified": true
+  },
+  "7f8edea961f900af": {
+   "tool": "read_sites",
+   "what": "power sites: agrivoltaic parks and wind turbines, from site 8",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/7f8edea961f900af.json",
+   "verified": true
+  },
+  "023fd45efee0ae3f": {
+   "tool": "read_sites",
+   "what": "new quarters: roofs, land and rail, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/023fd45efee0ae3f.json",
+   "verified": true
+  },
+  "c3007f2b3c1985a3": {
+   "tool": "read_sites",
+   "what": "new quarters: roofs, land and rail, from site 5",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/c3007f2b3c1985a3.json",
+   "verified": true
+  },
+  "0c7ce5b0110ba4ef": {
+   "tool": "read_sites",
+   "what": "new quarters: roofs, land and rail, from site 10",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/0c7ce5b0110ba4ef.json",
+   "verified": true
+  },
+  "ceb76eb93d0a927a": {
+   "tool": "read_sites",
+   "what": "read 1 sites at 3 layers",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/ceb76eb93d0a927a.json",
+   "verified": true
+  },
+  "9a909856f5e0324d": {
+   "tool": "read_sites",
+   "what": "heat hexes: most people under the least green, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/9a909856f5e0324d.json",
+   "verified": true
+  },
+  "afced62863442baf": {
+   "tool": "read_sites",
+   "what": "heat hexes: most people under the least green, from site 4",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/afced62863442baf.json",
+   "verified": true
+  },
+  "6a3c9617fb2cf2fb": {
+   "tool": "read_sites",
+   "what": "heat hexes: most people under the least green, from site 8",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/6a3c9617fb2cf2fb.json",
+   "verified": true
+  },
+  "3006536abf963ada": {
+   "tool": "export_grid",
+   "what": "cell_m 20 refused (too_many_cells: 1567x962x14 bands); 50 m is what fits",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/3006536abf963ada.json",
+   "verified": true
+  },
+  "7c8cc0f11d6ada25": {
+   "tool": "export_grid",
+   "what": "8 bands, 628 x 386 cells of 50 m over 188 km2",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/7c8cc0f11d6ada25.json",
+   "verified": true
+  },
+  "1f7cc6737fc0ca86": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 70..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/1f7cc6737fc0ca86.json",
+   "verified": true
+  },
+  "2890ce30391af03d": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 81..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/2890ce30391af03d.json",
+   "verified": true
+  },
+  "38f09f131fa6399c": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 61..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/38f09f131fa6399c.json",
+   "verified": true
+  },
+  "55e389b262f321f9": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 38..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/55e389b262f321f9.json",
+   "verified": true
+  },
+  "66c6c4f7507b148e": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 11..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/66c6c4f7507b148e.json",
+   "verified": true
+  },
+  "aad463c96bbe3519": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 51..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/aad463c96bbe3519.json",
+   "verified": true
+  },
+  "bb3a02ae26b5c8f0": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 1..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/bb3a02ae26b5c8f0.json",
+   "verified": true
+  },
+  "bc712b555c68398b": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 100..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/bc712b555c68398b.json",
+   "verified": true
+  },
+  "db9a943cfae03eee": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 80..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/db9a943cfae03eee.json",
+   "verified": true
+  },
+  "f0d0fe9bf265cb8c": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 41..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f0d0fe9bf265cb8c.json",
+   "verified": true
+  },
+  "f3d9aa2068ce9077": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 20..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f3d9aa2068ce9077.json",
+   "verified": true
+  },
+  "f8a9ae1a2db189e9": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 90..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f8a9ae1a2db189e9.json",
+   "verified": true
+  },
+  "f93b4afc48a205ba": {
+   "tool": "read_sites",
+   "what": "resilience: substations in the worst-case flood, depth at each, sites 29..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f93b4afc48a205ba.json",
+   "verified": true
+  },
+  "885546ad4f9a7c0a": {
+   "tool": "export_features",
+   "what": "332 railways in 188 km2",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/885546ad4f9a7c0a.json",
+   "verified": true
+  },
+  "021d42f64f0ada3d": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 77..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/021d42f64f0ada3d.json",
+   "verified": true
+  },
+  "0c8df314e52c544e": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 53..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/0c8df314e52c544e.json",
+   "verified": true
+  },
+  "200078276311e5ee": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 25..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/200078276311e5ee.json",
+   "verified": true
+  },
+  "430b5f607bdaec6f": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 159..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/430b5f607bdaec6f.json",
+   "verified": true
+  },
+  "46f239e5b81e277b": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 145..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/46f239e5b81e277b.json",
+   "verified": true
+  },
+  "5da222b47938f57b": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 1..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/5da222b47938f57b.json",
+   "verified": true
+  },
+  "634d82c19c393d93": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 81..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/634d82c19c393d93.json",
+   "verified": true
+  },
+  "7eb474ab36b66513": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 133..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/7eb474ab36b66513.json",
+   "verified": true
+  },
+  "80def63ffc677822": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 117..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/80def63ffc677822.json",
+   "verified": true
+  },
+  "87c42219ccd1f4a4": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 37..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/87c42219ccd1f4a4.json",
+   "verified": true
+  },
+  "aa85b4fc8dcaaeb9": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 65..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/aa85b4fc8dcaaeb9.json",
+   "verified": true
+  },
+  "cbc14f73a2e577bd": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 105..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/cbc14f73a2e577bd.json",
+   "verified": true
+  },
+  "d0f12e989f434e87": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 157..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/d0f12e989f434e87.json",
+   "verified": true
+  },
+  "d6224b838eb76047": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 121..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/d6224b838eb76047.json",
+   "verified": true
+  },
+  "e19d953ae6872671": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 41..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/e19d953ae6872671.json",
+   "verified": true
+  },
+  "ede96bf9edacf89c": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 93..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/ede96bf9edacf89c.json",
+   "verified": true
+  },
+  "f06ae937a1dce45d": {
+   "tool": "read_sites",
+   "what": "resilience: railway sections in the worst-case flood, deepest water along each, sites 13..",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f06ae937a1dce45d.json",
+   "verified": true
+  },
+  "a4dabfa53c2e77d0": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-wetland-01..green-wetland-01, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/a4dabfa53c2e77d0.json",
+   "verified": true
+  },
+  "d0e3d34944c7671f": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-wetland-02..green-wetland-02, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/d0e3d34944c7671f.json",
+   "verified": true
+  },
+  "f259dad1712433eb": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-wetland-03..green-wetland-03, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/f259dad1712433eb.json",
+   "verified": true
+  },
+  "ad7d7347e3c8df86": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-forest-01..green-forest-01, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/ad7d7347e3c8df86.json",
+   "verified": true
+  },
+  "a48aaf4a998204b4": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-forest-02..green-forest-02, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/a48aaf4a998204b4.json",
+   "verified": true
+  },
+  "433af18a603cca09": {
+   "tool": "read_sites",
+   "what": "land given back to wetland and forest, green-forest-03..green-forest-03, from site 0",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/433af18a603cca09.json",
+   "verified": true
+  },
+  "6c597a14529ecf56": {
+   "tool": "find_scenes",
+   "what": "bonus model: least cloudy Sentinel-2 scene over Potsdam, summer 2025",
+   "raw": "https://github.com/fidoriel/momentum/blob/main/log/raw/6c597a14529ecf56.json",
+   "verified": true
+  }
+ }
+}

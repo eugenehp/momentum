@@ -276,10 +276,14 @@ export class Hazards {
     }));
 
     const D = this.meta.design;
-    const designNote = this.design && D ? `<p class="note hz-design-note"><b>${fmt(D.moved)}</b> people move out of every H3 hex the worst-case flood touches and from homes among forest
+    const DJ = D?.judged, jt = (hz, k = 'residents_in_zone') => fmt(Math.round(DJ.totals[hz][k]));
+    const designNote = this.design && D ? `<p class="note hz-design-note"><b>${fmt(D.moved)}</b> people move: everyone in an H3 hex the worst-case flood touches
+        (${fmt(D.moved_from_flood)}), then ${fmt(D.moved_from_wildfire ?? D.moved_from_forest)} from wildfire-zone homes, most exposed first,
         into <b>${D.quarters}</b> new quarters of ${fmt(D.quarter_hexes ?? 0)} whole farmland hexes near rail (${fmt(D.quarters_ha)} ha, ${D.density_per_ha} people/ha), one hexagonal block a hex.
         ${fmt(D.vacated_ha.flood_plain_to_wetland)} ha of flood plain becomes wetland, ${fmt(D.vacated_ha.forest_plots_to_forest)} ha of forest plots return to forest.
-        ${D.checks?.length ? `Checked with PangeAI read_sites on all ${D.quarters} new quarters: 0 residents in the wildfire zone, 0.02 in the flood zone (a sliver of flood pixels in one quarter; receipts ${D.checks.map(esc).join(', ')}).` : 'Not yet checked with PangeAI read_sites: estimated from the exports.'}</p>` : '';
+        ${DJ ? `PangeAI's own count over the whole design (ref ${esc(DJ.shapes_ref)}, ${DJ.calls} read_sites calls): <b>${jt('flood_river')}</b> residents in the 1-in-500 flood zone
+        (today ${fmt(Math.round(DJ.today.flood_river.residents_in_zone))}), <b>${jt('wildfire')}</b> in the wildfire zone (today ${fmt(Math.round(DJ.today.wildfire.residents_in_zone))}).`
+        : 'Not yet checked with PangeAI read_sites: estimated from the exports.'}</p>` : '';
     el.innerHTML = `<div class="hz-design" role="group" aria-label="City">
         <button data-design="0" aria-pressed="${!this.design}">Today</button>
         <button data-design="1" aria-pressed="${this.design}">Redesign ${DESIGN_YEAR}</button>

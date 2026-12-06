@@ -1,0 +1,4437 @@
+[
+ {
+  "id": "resilience-substations",
+  "system": "resilience",
+  "also": [
+   "power"
+  ],
+  "name": "95 substations raised above the worst-case flood",
+  "why": "The design moves people out of the flood, not the grid. Each substation the 1-in-500 flood reaches is raised on a plinth taller than PangeAI's worst-case depth at its spot plus 0.5 m freeboard, so the power stays on for the people around it.",
+  "sites": [
+   "sub-036",
+   "sub-045",
+   "sub-059",
+   "sub-071",
+   "sub-072",
+   "sub-073",
+   "sub-078",
+   "sub-081",
+   "sub-082",
+   "sub-085",
+   "sub-086",
+   "sub-090",
+   "sub-096",
+   "sub-097",
+   "sub-098",
+   "sub-100",
+   "sub-112",
+   "sub-113",
+   "sub-114",
+   "sub-115",
+   "sub-116",
+   "sub-117",
+   "sub-118",
+   "sub-120",
+   "sub-121",
+   "sub-122",
+   "sub-123",
+   "sub-124",
+   "sub-125",
+   "sub-127",
+   "sub-129",
+   "sub-130",
+   "sub-131",
+   "sub-132",
+   "sub-134",
+   "sub-137",
+   "sub-138",
+   "sub-139",
+   "sub-142",
+   "sub-143",
+   "sub-144",
+   "sub-149",
+   "sub-160",
+   "sub-220",
+   "sub-224",
+   "sub-225",
+   "sub-226",
+   "sub-233",
+   "sub-236",
+   "sub-246",
+   "sub-247",
+   "sub-330",
+   "sub-334",
+   "sub-335",
+   "sub-336",
+   "sub-373",
+   "sub-382",
+   "sub-383",
+   "sub-384",
+   "sub-385",
+   "sub-386",
+   "sub-387",
+   "sub-389",
+   "sub-390",
+   "sub-391",
+   "sub-392",
+   "sub-393",
+   "sub-394",
+   "sub-395",
+   "sub-398",
+   "sub-401",
+   "sub-410",
+   "sub-411",
+   "sub-413",
+   "sub-414",
+   "sub-415",
+   "sub-416",
+   "sub-417",
+   "sub-420",
+   "sub-421",
+   "sub-422",
+   "sub-423",
+   "sub-424",
+   "sub-425",
+   "sub-426",
+   "sub-427",
+   "sub-429",
+   "sub-430",
+   "sub-431",
+   "sub-433",
+   "sub-445",
+   "sub-457",
+   "sub-458",
+   "sub-460",
+   "sub-493"
+  ],
+  "evidence": [
+   {
+    "metric": "worst-case flood depth at sub-036",
+    "value": 0.3580000102519989,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-045",
+    "value": 0.2770000100135803,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-059",
+    "value": 1.3700000047683716,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-071",
+    "value": 1.6859999895095825,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-072",
+    "value": 0.5860000252723694,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-073",
+    "value": 1.4859999418258667,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-078",
+    "value": 1.1859999895095825,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-081",
+    "value": 0.6850000023841858,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-082",
+    "value": 0.48399999737739563,
+    "unit": "m",
+    "call_id": "bb3a02ae26b5c8f0",
+    "path": "payload.sites.9.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-085",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-086",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-090",
+    "value": 1.0169999599456787,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-096",
+    "value": 0.48500001430511475,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-097",
+    "value": 0.48500001430511475,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-098",
+    "value": 0.2849999964237213,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-100",
+    "value": 0.9850000143051147,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-112",
+    "value": 1.4079999923706055,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-113",
+    "value": 2.0829999446868896,
+    "unit": "m",
+    "call_id": "66c6c4f7507b148e",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-114",
+    "value": 1.8519999980926514,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-115",
+    "value": 2.986999988555908,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-116",
+    "value": 0.9269999861717224,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-117",
+    "value": 0.40400001406669617,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-118",
+    "value": 1.2239999771118164,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-120",
+    "value": 1.2059999704360962,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-121",
+    "value": 4.328000068664551,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-122",
+    "value": 1.3669999837875366,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-123",
+    "value": 1.784000039100647,
+    "unit": "m",
+    "call_id": "f3d9aa2068ce9077",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-124",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-125",
+    "value": 0.6759999990463257,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-127",
+    "value": 0.7760000228881836,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-129",
+    "value": 0.3880000114440918,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-130",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-131",
+    "value": 1.8760000467300415,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-132",
+    "value": 1.5509999990463257,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-134",
+    "value": 1.7170000076293945,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-137",
+    "value": 0.515999972820282,
+    "unit": "m",
+    "call_id": "f93b4afc48a205ba",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-138",
+    "value": 1.9359999895095825,
+    "unit": "m",
+    "call_id": "55e389b262f321f9",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-139",
+    "value": 1.1670000553131104,
+    "unit": "m",
+    "call_id": "55e389b262f321f9",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-142",
+    "value": 0.8709999918937683,
+    "unit": "m",
+    "call_id": "55e389b262f321f9",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-143",
+    "value": 0.10199999809265137,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-144",
+    "value": 2.9700000286102295,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-149",
+    "value": 0.972000002861023,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-160",
+    "value": 0.5699999928474426,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-220",
+    "value": 1.8849999904632568,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-224",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-225",
+    "value": 4.184999942779541,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-226",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "f0d0fe9bf265cb8c",
+    "path": "payload.sites.9.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-233",
+    "value": 0.4860000014305115,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-236",
+    "value": 1,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-246",
+    "value": 1.4859999418258667,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-247",
+    "value": 0.4860000014305115,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-330",
+    "value": 1.6169999837875366,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-334",
+    "value": 3.115999937057495,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-335",
+    "value": 3.2209999561309814,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-336",
+    "value": 0.7210000157356262,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-373",
+    "value": 0.46399998664855957,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-382",
+    "value": 2.503000020980835,
+    "unit": "m",
+    "call_id": "aad463c96bbe3519",
+    "path": "payload.sites.9.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-383",
+    "value": 1.0110000371932983,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-384",
+    "value": 0.8180000185966492,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-385",
+    "value": 0.8180000185966492,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-386",
+    "value": 1.9210000038146973,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-387",
+    "value": 1.6180000305175781,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-389",
+    "value": 0.20100000500679016,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-390",
+    "value": 2.99399995803833,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-391",
+    "value": 2.99399995803833,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-392",
+    "value": 2.99399995803833,
+    "unit": "m",
+    "call_id": "38f09f131fa6399c",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-393",
+    "value": 2.8910000324249268,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-394",
+    "value": 1.1890000104904175,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-395",
+    "value": 0.49000000953674316,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-398",
+    "value": 3.2990000247955322,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-401",
+    "value": 0.5889999866485596,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-410",
+    "value": 1.7890000343322754,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-411",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "1f7cc6737fc0ca86",
+    "path": "payload.sites.9.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-413",
+    "value": 1.378000020980835,
+    "unit": "m",
+    "call_id": "db9a943cfae03eee",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-414",
+    "value": 1.38100004196167,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-415",
+    "value": 0.9800000190734863,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-416",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-417",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-420",
+    "value": 0.43299999833106995,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-421",
+    "value": 0.2199999988079071,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-422",
+    "value": 0.7760000228881836,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-423",
+    "value": 0.1770000010728836,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-424",
+    "value": 1.878999948501587,
+    "unit": "m",
+    "call_id": "2890ce30391af03d",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-425",
+    "value": 4.281000137329102,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-426",
+    "value": 0.289000004529953,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-427",
+    "value": 0.2840000092983246,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.2.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-429",
+    "value": 0.1850000023841858,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.3.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-430",
+    "value": 0.2840000092983246,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.4.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-431",
+    "value": 0.11699999868869781,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.5.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-433",
+    "value": 0.7170000076293945,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.6.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-445",
+    "value": 0.7720000147819519,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.7.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-457",
+    "value": 0.2720000147819519,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.8.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-458",
+    "value": 0.2720000147819519,
+    "unit": "m",
+    "call_id": "f8a9ae1a2db189e9",
+    "path": "payload.sites.9.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-460",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "bc712b555c68398b",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "worst-case flood depth at sub-493",
+    "value": 0.2150000035762787,
+    "unit": "m",
+    "call_id": "bc712b555c68398b",
+    "path": "payload.sites.1.values.flood_river.value"
+   },
+   {
+    "metric": "substations in the worst-case flood zone",
+    "value": 101,
+    "unit": "substations",
+    "source": [
+     "655b43f5b4f678ce",
+     "3006536abf963ada"
+    ],
+    "step": "scripts/25_resilience.py: points whose 50 m cell is at least half in flood_river:in_zone"
+   },
+   {
+    "metric": "of them with water at their spot in read_sites",
+    "value": 95,
+    "unit": "substations",
+    "source": [
+     "1f7cc6737fc0ca86",
+     "2890ce30391af03d",
+     "38f09f131fa6399c",
+     "55e389b262f321f9",
+     "66c6c4f7507b148e",
+     "aad463c96bbe3519",
+     "bb3a02ae26b5c8f0",
+     "bc712b555c68398b",
+     "db9a943cfae03eee",
+     "f0d0fe9bf265cb8c",
+     "f3d9aa2068ce9077",
+     "f8a9ae1a2db189e9",
+     "f93b4afc48a205ba"
+    ],
+    "step": "scripts/25_resilience.py: count of sites with flood_river value > 0"
+   },
+   {
+    "metric": "deepest water at a substation",
+    "value": 5.0,
+    "unit": "m",
+    "source": [
+     "1f7cc6737fc0ca86",
+     "2890ce30391af03d",
+     "38f09f131fa6399c",
+     "55e389b262f321f9",
+     "66c6c4f7507b148e",
+     "aad463c96bbe3519",
+     "bb3a02ae26b5c8f0",
+     "bc712b555c68398b",
+     "db9a943cfae03eee",
+     "f0d0fe9bf265cb8c",
+     "f3d9aa2068ce9077",
+     "f8a9ae1a2db189e9",
+     "f93b4afc48a205ba"
+    ],
+    "step": "scripts/25_resilience.py: max flood_river value (to 10 cm, before freeboard)"
+   },
+   {
+    "metric": "highest plinth",
+    "value": 5.5,
+    "unit": "m",
+    "source": [
+     "1f7cc6737fc0ca86",
+     "2890ce30391af03d",
+     "38f09f131fa6399c",
+     "55e389b262f321f9",
+     "66c6c4f7507b148e",
+     "aad463c96bbe3519",
+     "bb3a02ae26b5c8f0",
+     "bc712b555c68398b",
+     "db9a943cfae03eee",
+     "f0d0fe9bf265cb8c",
+     "f3d9aa2068ce9077",
+     "f8a9ae1a2db189e9",
+     "f93b4afc48a205ba"
+    ],
+    "step": "scripts/25_resilience.py: ceil((depth + freeboard_m) to 0.1 m)"
+   },
+   {
+    "metric": "mean plinth",
+    "value": 1.9,
+    "unit": "m",
+    "source": [
+     "1f7cc6737fc0ca86",
+     "2890ce30391af03d",
+     "38f09f131fa6399c",
+     "55e389b262f321f9",
+     "66c6c4f7507b148e",
+     "aad463c96bbe3519",
+     "bb3a02ae26b5c8f0",
+     "bc712b555c68398b",
+     "db9a943cfae03eee",
+     "f0d0fe9bf265cb8c",
+     "f3d9aa2068ce9077",
+     "f8a9ae1a2db189e9",
+     "f93b4afc48a205ba"
+    ],
+    "step": "scripts/25_resilience.py: mean of the plinths"
+   }
+  ]
+ },
+ {
+  "id": "resilience-rail",
+  "system": "resilience",
+  "also": [
+   "transport"
+  ],
+  "name": "71.9 km of railway on embankments above the flood",
+  "why": "Track the worst-case flood reaches is lifted on embankments (or its existing ones raised) to the deepest water along each section plus 0.5 m, so the halts at the new quarters stay reachable in the flood.",
+  "sites": [
+   "rail-000",
+   "rail-003",
+   "rail-004",
+   "rail-023",
+   "rail-024",
+   "rail-050",
+   "rail-051",
+   "rail-052",
+   "rail-053",
+   "rail-054",
+   "rail-060",
+   "rail-061",
+   "rail-062",
+   "rail-064",
+   "rail-068",
+   "rail-075",
+   "rail-076",
+   "rail-077",
+   "rail-078",
+   "rail-079",
+   "rail-080",
+   "rail-081",
+   "rail-082",
+   "rail-083",
+   "rail-084",
+   "rail-085",
+   "rail-086",
+   "rail-087",
+   "rail-089",
+   "rail-090",
+   "rail-091",
+   "rail-092",
+   "rail-094",
+   "rail-095",
+   "rail-100",
+   "rail-102",
+   "rail-107",
+   "rail-108",
+   "rail-109",
+   "rail-110",
+   "rail-111",
+   "rail-112",
+   "rail-113",
+   "rail-114",
+   "rail-133",
+   "rail-134",
+   "rail-135",
+   "rail-136",
+   "rail-138",
+   "rail-143",
+   "rail-144",
+   "rail-161",
+   "rail-163",
+   "rail-166",
+   "rail-167",
+   "rail-168",
+   "rail-169",
+   "rail-170",
+   "rail-171",
+   "rail-172",
+   "rail-173",
+   "rail-174",
+   "rail-175",
+   "rail-176",
+   "rail-177",
+   "rail-178",
+   "rail-179",
+   "rail-180",
+   "rail-181",
+   "rail-182",
+   "rail-183",
+   "rail-184",
+   "rail-185",
+   "rail-186",
+   "rail-187",
+   "rail-188",
+   "rail-189",
+   "rail-190",
+   "rail-191",
+   "rail-192",
+   "rail-193",
+   "rail-194",
+   "rail-195",
+   "rail-196",
+   "rail-197",
+   "rail-198",
+   "rail-199",
+   "rail-200",
+   "rail-201",
+   "rail-202",
+   "rail-203",
+   "rail-204",
+   "rail-205",
+   "rail-206",
+   "rail-207",
+   "rail-208",
+   "rail-209",
+   "rail-210",
+   "rail-211",
+   "rail-212",
+   "rail-213",
+   "rail-214",
+   "rail-215",
+   "rail-216",
+   "rail-217",
+   "rail-218",
+   "rail-219",
+   "rail-220",
+   "rail-221",
+   "rail-222",
+   "rail-223",
+   "rail-224",
+   "rail-225",
+   "rail-226",
+   "rail-228",
+   "rail-229",
+   "rail-230",
+   "rail-231",
+   "rail-232",
+   "rail-233",
+   "rail-235",
+   "rail-236",
+   "rail-237",
+   "rail-238",
+   "rail-239",
+   "rail-240",
+   "rail-241",
+   "rail-242",
+   "rail-243",
+   "rail-244",
+   "rail-245",
+   "rail-246",
+   "rail-247",
+   "rail-248",
+   "rail-249",
+   "rail-250",
+   "rail-256",
+   "rail-257",
+   "rail-260",
+   "rail-261",
+   "rail-268",
+   "rail-269",
+   "rail-270",
+   "rail-271",
+   "rail-272",
+   "rail-273",
+   "rail-274",
+   "rail-275",
+   "rail-276",
+   "rail-277",
+   "rail-278",
+   "rail-279",
+   "rail-281",
+   "rail-282",
+   "rail-283",
+   "rail-284",
+   "rail-285",
+   "rail-305",
+   "rail-306",
+   "rail-307"
+  ],
+  "evidence": [
+   {
+    "metric": "deepest flood along rail-000",
+    "value": 4.98199987411499,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-000 in the flood zone",
+    "value": 0.35733819507748404,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-003",
+    "value": 1.3170000314712524,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-003 in the flood zone",
+    "value": 0.028985507246376812,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-004",
+    "value": 1.3170000314712524,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-004 in the flood zone",
+    "value": 0.023287671232876714,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-023",
+    "value": 1.7719999551773071,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-023 in the flood zone",
+    "value": 0.17647058823529413,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-024",
+    "value": 1.7719999551773071,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-024 in the flood zone",
+    "value": 0.17197452229299362,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-050",
+    "value": 2.186000108718872,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-050 in the flood zone",
+    "value": 0.1,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-051",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-051 in the flood zone",
+    "value": 0.4371859296482412,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-052",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-052 in the flood zone",
+    "value": 0.49,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-053",
+    "value": 1.4859999418258667,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-053 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-054",
+    "value": 1.8860000371932983,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-054 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-060",
+    "value": 1.406999945640564,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-060 in the flood zone",
+    "value": 0.11695906432748537,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-061",
+    "value": 1.8860000371932983,
+    "unit": "m",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-061 in the flood zone",
+    "value": 0.23820754716981132,
+    "unit": "",
+    "call_id": "5da222b47938f57b",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-062",
+    "value": 1.406000018119812,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-062 in the flood zone",
+    "value": 0.75,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-064",
+    "value": 1.5839999914169312,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-064 in the flood zone",
+    "value": 0.15217391304347827,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-068",
+    "value": 2.816999912261963,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-068 in the flood zone",
+    "value": 0.7256637168141593,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-075",
+    "value": 1.4759999513626099,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-075 in the flood zone",
+    "value": 0.014705882352941176,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-076",
+    "value": 1.4759999513626099,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-076 in the flood zone",
+    "value": 0.014705882352941176,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-077",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-077 in the flood zone",
+    "value": 0.7037037037037037,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-078",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-078 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-079",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-079 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-080",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-080 in the flood zone",
+    "value": 0.9019607843137255,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-081",
+    "value": 1.940999984741211,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-081 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-082",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-082 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-083",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-083 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "f06ae937a1dce45d",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-084",
+    "value": 1.6510000228881836,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-084 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-085",
+    "value": 2.4030001163482666,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-085 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-086",
+    "value": 1.6510000228881836,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-086 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-087",
+    "value": 2.4030001163482666,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-087 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-089",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-089 in the flood zone",
+    "value": 0.1346153846153846,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-090",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-090 in the flood zone",
+    "value": 0.9047619047619048,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-091",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-091 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-092",
+    "value": 4.184999942779541,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-092 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-094",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-094 in the flood zone",
+    "value": 0.7692307692307693,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-095",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-095 in the flood zone",
+    "value": 0.7142857142857143,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-100",
+    "value": 0.2849999964237213,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-100 in the flood zone",
+    "value": 0.11764705882352941,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-102",
+    "value": 1.284999966621399,
+    "unit": "m",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-102 in the flood zone",
+    "value": 0.19148936170212766,
+    "unit": "",
+    "call_id": "200078276311e5ee",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-107",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-107 in the flood zone",
+    "value": 0.6521739130434783,
+    "unit": "",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-108",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-108 in the flood zone",
+    "value": 0.6634615384615384,
+    "unit": "",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-109",
+    "value": 2.6760001182556152,
+    "unit": "m",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-109 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-110",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-110 in the flood zone",
+    "value": 0.6146788990825688,
+    "unit": "",
+    "call_id": "87c42219ccd1f4a4",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-111",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-111 in the flood zone",
+    "value": 0.6146788990825688,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-112",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-112 in the flood zone",
+    "value": 0.71,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-113",
+    "value": 2.7760000228881836,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-113 in the flood zone",
+    "value": 0.594059405940594,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-114",
+    "value": 4.985000133514404,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-114 in the flood zone",
+    "value": 0.55,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-133",
+    "value": 0.11500000208616257,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-133 in the flood zone",
+    "value": 0.011764705882352941,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-134",
+    "value": 0.11500000208616257,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-134 in the flood zone",
+    "value": 0.021739130434782608,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-135",
+    "value": 5.46999979019165,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-135 in the flood zone",
+    "value": 0.7582417582417582,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-136",
+    "value": 4.071000099182129,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-136 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-138",
+    "value": 5.46999979019165,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-138 in the flood zone",
+    "value": 0.3047619047619048,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-143",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-143 in the flood zone",
+    "value": 0.1384083044982699,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-144",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-144 in the flood zone",
+    "value": 0.15460526315789475,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-161",
+    "value": 3.927999973297119,
+    "unit": "m",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-161 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e19d953ae6872671",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-163",
+    "value": 1.0499999523162842,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-163 in the flood zone",
+    "value": 0.23195876288659795,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-166",
+    "value": 1.6759999990463257,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-166 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-167",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-167 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-168",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-168 in the flood zone",
+    "value": 0.9186046511627907,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-169",
+    "value": 2.878999948501587,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-169 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-170",
+    "value": 2.878999948501587,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-170 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-171",
+    "value": 1.7760000228881836,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-171 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-172",
+    "value": 2.875999927520752,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-172 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-173",
+    "value": 1.7760000228881836,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-173 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-174",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-174 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-175",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-175 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "0c8df314e52c544e",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-176",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-176 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-177",
+    "value": 1.7760000228881836,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-177 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-178",
+    "value": 1.7760000228881836,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-178 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-179",
+    "value": 1.7760000228881836,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-179 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-180",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-180 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-181",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-181 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-182",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-182 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-183",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-183 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-184",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-184 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-185",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-185 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-186",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-186 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-187",
+    "value": 1.0800000429153442,
+    "unit": "m",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-187 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "aa85b4fc8dcaaeb9",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-188",
+    "value": 0.6790000200271606,
+    "unit": "m",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-188 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-189",
+    "value": 0.8799999952316284,
+    "unit": "m",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-189 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-190",
+    "value": 0.8799999952316284,
+    "unit": "m",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-190 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-191",
+    "value": 0.8799999952316284,
+    "unit": "m",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-191 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "021d42f64f0ada3d",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-192",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-192 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-193",
+    "value": 0.6790000200271606,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-193 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-194",
+    "value": 0.9779999852180481,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-194 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-195",
+    "value": 0.6790000200271606,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-195 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-196",
+    "value": 2.878999948501587,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-196 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-197",
+    "value": 2.888000011444092,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-197 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-198",
+    "value": 2.878999948501587,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-198 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-199",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-199 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-200",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-200 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-201",
+    "value": 2.880000114440918,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-201 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-202",
+    "value": 1.0800000429153442,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-202 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-203",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-203 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "634d82c19c393d93",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-204",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-204 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-205",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-205 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-206",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-206 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-207",
+    "value": 1.6779999732971191,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-207 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-208",
+    "value": 2.878999948501587,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-208 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-209",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-209 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-210",
+    "value": 1.2799999713897705,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-210 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-211",
+    "value": 0.17800000309944153,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-211 in the flood zone",
+    "value": 0.8,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-212",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-212 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-213",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-213 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-214",
+    "value": 0.6769999861717224,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-214 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-215",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-215 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "ede96bf9edacf89c",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-216",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-216 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-217",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-217 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-218",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-218 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-219",
+    "value": 1.5750000476837158,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-219 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-220",
+    "value": 1.5750000476837158,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-220 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-221",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-221 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-222",
+    "value": 0.5540000200271606,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-222 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-223",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-223 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-224",
+    "value": 0.574999988079071,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-224 in the flood zone",
+    "value": 0.2631578947368421,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-225",
+    "value": 0.574999988079071,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-225 in the flood zone",
+    "value": 0.29545454545454547,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-226",
+    "value": 1.5770000219345093,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-226 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-228",
+    "value": 1.3250000476837158,
+    "unit": "m",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-228 in the flood zone",
+    "value": 0.7333333333333333,
+    "unit": "",
+    "call_id": "cbc14f73a2e577bd",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-229",
+    "value": 0.17800000309944153,
+    "unit": "m",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-229 in the flood zone",
+    "value": 0.14285714285714285,
+    "unit": "",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-230",
+    "value": 0.8259999752044678,
+    "unit": "m",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-230 in the flood zone",
+    "value": 0.5454545454545454,
+    "unit": "",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-231",
+    "value": 0.17800000309944153,
+    "unit": "m",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-231 in the flood zone",
+    "value": 0.25,
+    "unit": "",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-232",
+    "value": 0.8259999752044678,
+    "unit": "m",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-232 in the flood zone",
+    "value": 0.6666666666666666,
+    "unit": "",
+    "call_id": "80def63ffc677822",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-233",
+    "value": 1.2239999771118164,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-233 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-235",
+    "value": 4.2789998054504395,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-235 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-236",
+    "value": 1.5360000133514404,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-236 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-237",
+    "value": 3.921999931335449,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-237 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-238",
+    "value": 4.26800012588501,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-238 in the flood zone",
+    "value": 0.9279279279279279,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-239",
+    "value": 0.7730000019073486,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-239 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-240",
+    "value": 1.0729999542236328,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-240 in the flood zone",
+    "value": 0.7717391304347826,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-241",
+    "value": 1.0720000267028809,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-241 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-242",
+    "value": 1.3730000257492065,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-242 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-243",
+    "value": 4.2789998054504395,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-243 in the flood zone",
+    "value": 0.31645569620253167,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-244",
+    "value": 1.3730000257492065,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-244 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-245",
+    "value": 0.9729999899864197,
+    "unit": "m",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-245 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d6224b838eb76047",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-246",
+    "value": 4.26800012588501,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-246 in the flood zone",
+    "value": 0.26071428571428573,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-247",
+    "value": 4.26800012588501,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-247 in the flood zone",
+    "value": 0.2643020594965675,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-248",
+    "value": 0.3720000088214874,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-248 in the flood zone",
+    "value": 0.3974358974358974,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-249",
+    "value": 0.671999990940094,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-249 in the flood zone",
+    "value": 0.4383561643835616,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-250",
+    "value": 1.3730000257492065,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-250 in the flood zone",
+    "value": 0.422680412371134,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-256",
+    "value": 4.986999988555908,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-256 in the flood zone",
+    "value": 0.18878101402373246,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-257",
+    "value": 4.986999988555908,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-257 in the flood zone",
+    "value": 0.1900647948164147,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-260",
+    "value": 4.185999870300293,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-260 in the flood zone",
+    "value": 0.033783783783783786,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-261",
+    "value": 4.185999870300293,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-261 in the flood zone",
+    "value": 0.10614525139664804,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-268",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-268 in the flood zone",
+    "value": 0.6666666666666666,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-269",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-269 in the flood zone",
+    "value": 0.23148148148148148,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-270",
+    "value": 0.3619999885559082,
+    "unit": "m",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-270 in the flood zone",
+    "value": 0.14893617021276595,
+    "unit": "",
+    "call_id": "7eb474ab36b66513",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-271",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-271 in the flood zone",
+    "value": 0.34444444444444444,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-272",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-272 in the flood zone",
+    "value": 0.31,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-273",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-273 in the flood zone",
+    "value": 0.4375,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-274",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-274 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-275",
+    "value": 1.062000036239624,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-275 in the flood zone",
+    "value": 0.9090909090909091,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-276",
+    "value": 2.6619999408721924,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-276 in the flood zone",
+    "value": 0.8461538461538461,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-277",
+    "value": 3.690000057220459,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-277 in the flood zone",
+    "value": 0.7657657657657657,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-278",
+    "value": 2.7679998874664307,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-278 in the flood zone",
+    "value": 0.2222222222222222,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-279",
+    "value": 3.368000030517578,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-279 in the flood zone",
+    "value": 0.7544910179640718,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-281",
+    "value": 3.368000030517578,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-281 in the flood zone",
+    "value": 0.6923076923076923,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-282",
+    "value": 3.368000030517578,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-282 in the flood zone",
+    "value": 0.8270676691729323,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-283",
+    "value": 1.309000015258789,
+    "unit": "m",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-283 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "46f239e5b81e277b",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-284",
+    "value": 2.009999990463257,
+    "unit": "m",
+    "call_id": "d0f12e989f434e87",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-284 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "d0f12e989f434e87",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-285",
+    "value": 3.690000057220459,
+    "unit": "m",
+    "call_id": "d0f12e989f434e87",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-285 in the flood zone",
+    "value": 0.2737430167597765,
+    "unit": "",
+    "call_id": "d0f12e989f434e87",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-305",
+    "value": 2.7679998874664307,
+    "unit": "m",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-305 in the flood zone",
+    "value": 0.6511627906976745,
+    "unit": "",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-306",
+    "value": 3.6570000648498535,
+    "unit": "m",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-306 in the flood zone",
+    "value": 0.3333333333333333,
+    "unit": "",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along rail-307",
+    "value": 3.6570000648498535,
+    "unit": "m",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of rail-307 in the flood zone",
+    "value": 0.3363886342804766,
+    "unit": "",
+    "call_id": "430b5f607bdaec6f",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "railway sections with water along them",
+    "value": 160,
+    "unit": "sections",
+    "source": [
+     "021d42f64f0ada3d",
+     "0c8df314e52c544e",
+     "200078276311e5ee",
+     "430b5f607bdaec6f",
+     "46f239e5b81e277b",
+     "5da222b47938f57b",
+     "634d82c19c393d93",
+     "7eb474ab36b66513",
+     "80def63ffc677822",
+     "87c42219ccd1f4a4",
+     "aa85b4fc8dcaaeb9",
+     "cbc14f73a2e577bd",
+     "d0f12e989f434e87",
+     "d6224b838eb76047",
+     "e19d953ae6872671",
+     "ede96bf9edacf89c",
+     "f06ae937a1dce45d"
+    ],
+    "step": "scripts/25_resilience.py: lines whose flood_river max > 0"
+   },
+   {
+    "metric": "length in the flood zone",
+    "value": 71.863,
+    "unit": "km",
+    "source": [
+     "885546ad4f9a7c0a",
+     "021d42f64f0ada3d",
+     "0c8df314e52c544e",
+     "200078276311e5ee",
+     "430b5f607bdaec6f",
+     "46f239e5b81e277b",
+     "5da222b47938f57b",
+     "634d82c19c393d93",
+     "7eb474ab36b66513",
+     "80def63ffc677822",
+     "87c42219ccd1f4a4",
+     "aa85b4fc8dcaaeb9",
+     "cbc14f73a2e577bd",
+     "d0f12e989f434e87",
+     "d6224b838eb76047",
+     "e19d953ae6872671",
+     "ede96bf9edacf89c",
+     "f06ae937a1dce45d"
+    ],
+    "step": "scripts/25_resilience.py: \u03a3 section length \u00d7 its flood_river zone_share"
+   },
+   {
+    "metric": "highest raise",
+    "value": 6.0,
+    "unit": "m",
+    "source": [
+     "021d42f64f0ada3d",
+     "0c8df314e52c544e",
+     "200078276311e5ee",
+     "430b5f607bdaec6f",
+     "46f239e5b81e277b",
+     "5da222b47938f57b",
+     "634d82c19c393d93",
+     "7eb474ab36b66513",
+     "80def63ffc677822",
+     "87c42219ccd1f4a4",
+     "aa85b4fc8dcaaeb9",
+     "cbc14f73a2e577bd",
+     "d0f12e989f434e87",
+     "d6224b838eb76047",
+     "e19d953ae6872671",
+     "ede96bf9edacf89c",
+     "f06ae937a1dce45d"
+    ],
+    "step": "scripts/25_resilience.py: ceil((max depth + freeboard_m) to 0.1 m)"
+   }
+  ]
+ },
+ {
+  "id": "resilience-lines",
+  "system": "resilience",
+  "also": [
+   "power"
+  ],
+  "name": "Pylon footings on 57 power-line sections above the flood",
+  "why": "Overhead lines hang far above any flood; their pylons stand in it. Each footing in the worst-case flood is raised to the deepest water along its section plus 0.5 m.",
+  "sites": [
+   "powe-000",
+   "powe-001",
+   "powe-004",
+   "powe-006",
+   "powe-012",
+   "powe-016",
+   "powe-017",
+   "powe-018",
+   "powe-019",
+   "powe-020",
+   "powe-021",
+   "powe-022",
+   "powe-023",
+   "powe-024",
+   "powe-025",
+   "powe-026",
+   "powe-027",
+   "powe-028",
+   "powe-029",
+   "powe-030",
+   "powe-031",
+   "powe-032",
+   "powe-033",
+   "powe-034",
+   "powe-037",
+   "powe-039",
+   "powe-040",
+   "powe-041",
+   "powe-042",
+   "powe-043",
+   "powe-044",
+   "powe-045",
+   "powe-046",
+   "powe-047",
+   "powe-048",
+   "powe-049",
+   "powe-050",
+   "powe-051",
+   "powe-052",
+   "powe-053",
+   "powe-054",
+   "powe-055",
+   "powe-057",
+   "powe-058",
+   "powe-059",
+   "powe-060",
+   "powe-061",
+   "powe-062",
+   "powe-063",
+   "powe-064",
+   "powe-065",
+   "powe-066",
+   "powe-067",
+   "powe-068",
+   "powe-069",
+   "powe-079",
+   "powe-082"
+  ],
+  "evidence": [
+   {
+    "metric": "deepest flood along powe-000",
+    "value": 2.3980000019073486,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-000 in the flood zone",
+    "value": 0.12346938775510204,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-001",
+    "value": 2.98799991607666,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-001 in the flood zone",
+    "value": 0.4833887043189369,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-004",
+    "value": 3.6559998989105225,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-004 in the flood zone",
+    "value": 0.2228081740276862,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-006",
+    "value": 1.555999994277954,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-006 in the flood zone",
+    "value": 0.09202453987730061,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-012",
+    "value": 4.3470001220703125,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-012 in the flood zone",
+    "value": 0.2554585152838428,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-016",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-016 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-017",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-017 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-018",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-018 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-019",
+    "value": 2.888000011444092,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-019 in the flood zone",
+    "value": 0.98,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-020",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-020 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-021",
+    "value": 0.3889999985694885,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-021 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-022",
+    "value": 4.465000152587891,
+    "unit": "m",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-022 in the flood zone",
+    "value": 0.9487179487179487,
+    "unit": "",
+    "call_id": "79197d5147664e37",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-023",
+    "value": 1.6510000228881836,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-023 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-024",
+    "value": 4.304999828338623,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-024 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-025",
+    "value": 4.304999828338623,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-025 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-026",
+    "value": 4.304999828338623,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-026 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-027",
+    "value": 2.119999885559082,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-027 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-028",
+    "value": 1.2059999704360962,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-028 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-029",
+    "value": 4.304999828338623,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-029 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-030",
+    "value": 4.311999797821045,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-030 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-031",
+    "value": 1.940999984741211,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-031 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-032",
+    "value": 1.468000054359436,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-032 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-033",
+    "value": 5.538000106811523,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-033 in the flood zone",
+    "value": 0.7,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-034",
+    "value": 0.11900000274181366,
+    "unit": "m",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-034 in the flood zone",
+    "value": 0.014184397163120567,
+    "unit": "",
+    "call_id": "1282b8fea18bc0d0",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-037",
+    "value": 0.7850000262260437,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-037 in the flood zone",
+    "value": 0.12087912087912088,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-039",
+    "value": 4.2179999351501465,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-039 in the flood zone",
+    "value": 0.887719298245614,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-040",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-040 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-041",
+    "value": 0.22300000488758087,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-041 in the flood zone",
+    "value": 0.5,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-042",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-042 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-043",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-043 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-044",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-044 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-045",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-045 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-046",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-046 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-047",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-047 in the flood zone",
+    "value": 0.8333333333333334,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-048",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-048 in the flood zone",
+    "value": 0.9166666666666666,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-049",
+    "value": 0.24799999594688416,
+    "unit": "m",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-049 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e2cd0edae0c32852",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-050",
+    "value": 4.218999862670898,
+    "unit": "m",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-050 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-051",
+    "value": 4.218999862670898,
+    "unit": "m",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-051 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-052",
+    "value": 4.2220001220703125,
+    "unit": "m",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-052 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-053",
+    "value": 4.2220001220703125,
+    "unit": "m",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-053 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "731edca955508180",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-054",
+    "value": 0.2290000021457672,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-054 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-055",
+    "value": 3.927999973297119,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-055 in the flood zone",
+    "value": 0.9929078014184397,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-057",
+    "value": 2.2860000133514404,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-057 in the flood zone",
+    "value": 0.17408906882591094,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-058",
+    "value": 4.185999870300293,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-058 in the flood zone",
+    "value": 0.912621359223301,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-059",
+    "value": 4.185999870300293,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-059 in the flood zone",
+    "value": 0.9326923076923077,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-060",
+    "value": 4.986999988555908,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.5.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-060 in the flood zone",
+    "value": 0.5555555555555556,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.5.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-061",
+    "value": 2.0859999656677246,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.6.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-061 in the flood zone",
+    "value": 0.6129032258064516,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.6.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-062",
+    "value": 2.0859999656677246,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.7.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-062 in the flood zone",
+    "value": 0.7096774193548387,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.7.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-063",
+    "value": 1.6859999895095825,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.8.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-063 in the flood zone",
+    "value": 0.4,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.8.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-064",
+    "value": 4.986000061035156,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.9.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-064 in the flood zone",
+    "value": 0.4810126582278481,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.9.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-065",
+    "value": 4.986000061035156,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.10.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-065 in the flood zone",
+    "value": 0.4788732394366197,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.10.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-066",
+    "value": 2.0859999656677246,
+    "unit": "m",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.11.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-066 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "65f4278e473e1c61",
+    "path": "payload.sites.11.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-067",
+    "value": 2.0859999656677246,
+    "unit": "m",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.0.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-067 in the flood zone",
+    "value": 1,
+    "unit": "",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.0.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-068",
+    "value": 3.186000108718872,
+    "unit": "m",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.1.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-068 in the flood zone",
+    "value": 0.24324324324324326,
+    "unit": "",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.1.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-069",
+    "value": 2.2019999027252197,
+    "unit": "m",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.2.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-069 in the flood zone",
+    "value": 0.6402349486049926,
+    "unit": "",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.2.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-079",
+    "value": 3.6559998989105225,
+    "unit": "m",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.3.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-079 in the flood zone",
+    "value": 0.8932584269662921,
+    "unit": "",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.3.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "deepest flood along powe-082",
+    "value": 0.6620000004768372,
+    "unit": "m",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.4.values.flood_river.max"
+   },
+   {
+    "metric": "share of powe-082 in the flood zone",
+    "value": 0.14583333333333334,
+    "unit": "",
+    "call_id": "e400420c1dc94ad6",
+    "path": "payload.sites.4.exposure.flood_river.zone_share"
+   },
+   {
+    "metric": "power line sections with water along them",
+    "value": 57,
+    "unit": "sections",
+    "source": [
+     "1282b8fea18bc0d0",
+     "65f4278e473e1c61",
+     "731edca955508180",
+     "79197d5147664e37",
+     "e2cd0edae0c32852",
+     "e400420c1dc94ad6"
+    ],
+    "step": "scripts/25_resilience.py: lines whose flood_river max > 0"
+   },
+   {
+    "metric": "length in the flood zone",
+    "value": 31.82,
+    "unit": "km",
+    "source": [
+     "107352c4b77c0dd6",
+     "1282b8fea18bc0d0",
+     "65f4278e473e1c61",
+     "731edca955508180",
+     "79197d5147664e37",
+     "e2cd0edae0c32852",
+     "e400420c1dc94ad6"
+    ],
+    "step": "scripts/25_resilience.py: \u03a3 section length \u00d7 its flood_river zone_share"
+   },
+   {
+    "metric": "highest raise",
+    "value": 6.1,
+    "unit": "m",
+    "source": [
+     "1282b8fea18bc0d0",
+     "65f4278e473e1c61",
+     "731edca955508180",
+     "79197d5147664e37",
+     "e2cd0edae0c32852",
+     "e400420c1dc94ad6"
+    ],
+    "step": "scripts/25_resilience.py: ceil((max depth + freeboard_m) to 0.1 m)"
+   }
+  ]
+ },
+ {
+  "id": "resilience-firebreaks",
+  "system": "resilience",
+  "also": [
+   "power"
+  ],
+  "name": "Defensible space round the power plant and the substations at the forest edge",
+  "why": "The wildfire zone stays as it is in the judges' re-run, so the grid is made to survive a fire instead: 30 m of cleared, non-flammable ground (gravel, mown grass, no stored fuel) round each substation and the HKW Potsdam-S\u00fcd plant in the zone. That is far less clearing than a firebreak through the forest, which would cost green land and biodiversity.",
+  "sites": [
+   "plant-0"
+  ],
+  "evidence": [
+   {
+    "metric": "wildfire class at plant-0 (HKW Potsdam-S\u00fcd)",
+    "value": {
+     "WUI interface, forest/shrubland/wetland": 1
+    },
+    "unit": "",
+    "call_id": "6a54aa7358a03e54",
+    "path": "payload.sites.0.values.wildfire.shares"
+   },
+   {
+    "metric": "worst-case flood depth at plant-0",
+    "value": 0,
+    "unit": "m",
+    "call_id": "6a54aa7358a03e54",
+    "path": "payload.sites.0.values.flood_river.value"
+   },
+   {
+    "metric": "substations in the wildfire zone",
+    "value": 497,
+    "unit": "substations",
+    "source": [
+     "655b43f5b4f678ce",
+     "3006536abf963ada"
+    ],
+    "step": "scripts/25_resilience.py: points whose 50 m cell is at least half in wildfire:in_zone"
+   },
+   {
+    "metric": "ground kept clear round them and the plant",
+    "value": 140.806,
+    "unit": "ha",
+    "source": [
+     "655b43f5b4f678ce",
+     "4931421354de0439"
+    ],
+    "step": "scripts/25_resilience.py: count \u00d7 \u03c0 \u00d7 defensible_m\u00b2: an upper bound, rings overlap and much of it is already paved"
+   }
+  ]
+ },
+ {
+  "id": "resilience-warning",
+  "system": "resilience",
+  "also": [
+   "shelters"
+  ],
+  "name": "Warning and evacuation: who leaves when, and where to",
+  "why": "A river flood on the Havel is forecast days ahead: at a 48 h warning the last homes near the flood and the raised substations are checked, and anyone in a hex the water may reach leaves by rail from the halts at the new quarters. A forest fire gives about 1 h: the districts at the forest edge go to their shelter along the routes out by bus and car (at most 35 min at 15 km/h, inside the warning); on foot it would take up to 146 min, so walking is only for the nearest streets. A fire reaches a few districts at a time, not the whole zone, so the shelters keep places for a share of the people at risk; the others go to family, friends or hotels outside the zone.",
+  "sites": [
+   "shelter-01",
+   "shelter-02",
+   "shelter-03",
+   "shelter-04",
+   "shelter-05"
+  ],
+  "sites_file": "data/projects/shelters.geojson",
+  "evidence": [
+   {
+    "metric": "warning before the worst flood peaks",
+    "value": 48,
+    "unit": "h",
+    "source": [
+     "data/projects/resilience.json assumptions"
+    ],
+    "step": "scripts/25_resilience.py: flood_lead_h"
+   },
+   {
+    "metric": "warning before a forest fire reaches homes",
+    "value": 1,
+    "unit": "h",
+    "source": [
+     "data/projects/resilience.json assumptions"
+    ],
+    "step": "scripts/25_resilience.py: fire_lead_h"
+   },
+   {
+    "metric": "shelters",
+    "value": 5,
+    "unit": "shelters",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: count of shelter points"
+   },
+   {
+    "metric": "longest drive to a shelter",
+    "value": 35.064,
+    "unit": "min",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: route length / drive_kmh"
+   },
+   {
+    "metric": "mean drive to a shelter",
+    "value": 20.479,
+    "unit": "min",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: mean of route length / drive_kmh"
+   },
+   {
+    "metric": "longest walk to a shelter",
+    "value": 146.1,
+    "unit": "min",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: route length / walk_m_s"
+   },
+   {
+    "metric": "mean walk to a shelter",
+    "value": 85.327,
+    "unit": "min",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: mean of route length / walk_m_s"
+   },
+   {
+    "metric": "people the shelters' districts hold",
+    "value": 54860,
+    "unit": "people",
+    "source": [
+     "data/projects/shelters.geojson"
+    ],
+    "step": "scripts/25_resilience.py: sum of each shelter's serves"
+   },
+   {
+    "metric": "people still in a hazard zone in 2031",
+    "value": 54861.07,
+    "unit": "people",
+    "source": [
+     "data/projects/projects.json"
+    ],
+    "step": "scripts/25_resilience.py: the shelters project's own figure"
+   },
+   {
+    "metric": "shelter places",
+    "value": 10972.214,
+    "unit": "people",
+    "source": [
+     "data/projects/projects.json"
+    ],
+    "step": "scripts/25_resilience.py: the shelters project's own figure"
+   },
+   {
+    "metric": "share of them a shelter place is kept for",
+    "value": 20.0,
+    "unit": "%",
+    "source": [
+     "data/projects/projects.json"
+    ],
+    "step": "scripts/25_resilience.py: places / people still at risk"
+   }
+  ]
+ }
+]

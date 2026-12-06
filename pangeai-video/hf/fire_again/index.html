@@ -28,11 +28,15 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0B0B}
 .np .n{font-size:46px;font-weight:600;letter-spacing:-.01em}.np .r{font-size:30px;font-weight:400;margin-top:6px}
 .names{width:1600px;text-align:center;font-size:48px;font-weight:500;line-height:1.5}
 .names span{display:inline-block;margin:0 26px;opacity:0}
+#lg{position:absolute;left:64px;top:60px;padding:22px 28px 18px;border-radius:18px;background:rgba(10,11,11,.74);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 20px 60px rgba(0,0,0,.35);opacity:0}.lgh{font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}.lgh+.lgi{margin-top:0}.lgg+.lgg{margin-top:16px}.lgi{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:450;line-height:1.6;color:#fff}.lgn{margin-top:14px;font-size:20px;line-height:1.4;color:#fff;max-width:420px}.lgi i{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#shade{background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(8,12,12,.92),rgba(8,12,12,.55) 45%,rgba(8,12,12,0) 75%)}#st{position:absolute;left:72px;bottom:62px;width:1300px;text-shadow:0 2px 30px rgba(0,0,0,.55)}.sk{font-size:26px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 2px;opacity:0}.sv{display:flex;align-items:baseline;gap:30px;line-height:1;margin:0;opacity:0}.sn{font-size:168px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;padding:.08em 0 .12em}.sb{font-size:84px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:6px}.sa{font-size:84px;font-weight:400}.sl{font-size:44px;font-weight:500;letter-spacing:-.01em;margin:6px 0 0;opacity:0}.ss{font-size:21px;letter-spacing:.04em;margin:16px 0 0;font-family:ui-monospace,Menlo,monospace;opacity:0}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="4.95" data-width="1920" data-height="1080">
-  <video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="4.95" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
-  <div id="film" class="clip full" data-start="0" data-duration="4.95" data-track-index="1" data-track-kind="graphics" style="z-index:5">
-<div class="full" style="background:linear-gradient(180deg,rgba(8,12,12,0) 48%,rgba(8,12,12,.55) 72%,rgba(8,12,12,.92))"></div><p class="cap" id="cap" style="top:930px;text-shadow:0 2px 24px rgba(0,0,0,.5)"><span style="opacity:1" class="w">Same </span><span style="opacity:1" class="w">fire: </span><span style="opacity:1" class="w g">80,464</span><span style="opacity:1" class="w"> fewer </span><span style="opacity:1" class="w">in </span><span style="opacity:1" class="w">the </span><span style="opacity:1" class="w">zone.</span></p>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+<video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="4.5" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+
+  <div id="film" class="clip full" data-start="0" data-duration="4.5" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+<div class="full" id="shade"></div><div id="st"><p class="sk"><span class="g">Same wildfire · today → 2031</span></p><p class="sv"><span class="sb">201,632</span><span class="sa">→</span><span class="sn g" id="sn">201,632</span></p><p class="sl">people in the wildfire zone · 144,234 fewer</p><p class="ss">PangeAI read_sites · receipts from 1ebd7452ffe51ca2</p></div><div id="lg"><div class="lgg"><p class="lgh"><span class="g">Homes still in the zone</span></p><p class="lgi"><i style="background:#9b1c1c"></i>Homes among forest</p><p class="lgi"><i style="background:#e0532b"></i>Homes next to forest</p><p class="lgi"><i style="background:#c9822b"></i>Homes among grassland</p><p class="lgi"><i style="background:#f2b134"></i>Homes next to grassland</p></div><div class="lgg"><p class="lgh"><span class="g">Redesign 2031</span></p><p class="lgi"><i style="background:#8cc9b0"></i>Flood plain → wetland</p><p class="lgi"><i style="background:#5f9a63"></i>Forest plots → forest</p></div><div class="lgg"><p class="lgh"><span class="g">Simulated</span></p><p class="lgi"><i style="background:#ff5a1f"></i>Ground on fire</p><p class="lgi"><i style="background:#8a776a"></i>Ground burnt out</p></div></div>
+
   </div>
 </div>
 <script>
@@ -41,9 +45,13 @@ var tl = gsap.timeline({ paused: true });
 var O = 'expo.out', IO = 'expo.inOut';
 function rise(sel, at, each) { tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.7, ease: O, stagger: each || 0.07 }, at); }
 function show(sel, at) { tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: O }, at); }
-show('#cap', 0.15);
+show('#st .sk', 0.1); show('#st .sv', 0.2);
+var sf = function(v){ return Math.round(v).toLocaleString('en-US') + ""; }, so = { v: 201632 };
+tl.to(so, { v: 57398, duration: 1.4, ease: 'power3.out', onUpdate: function () { document.getElementById('sn').textContent = sf(so.v); } }, 0.35);
+show('#st .sl', 0.7); show('#st .ss', 1.0);
+show('#lg', 0.3); tl.fromTo('#lg .lgi', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.45, ease: O, stagger: 0.06 }, 0.45);
 
-tl.to({}, { duration: 0.01 }, 4.94);
+tl.to({}, { duration: 0.01 }, 4.49);
 window.__timelines["main"] = tl;
 </script>
 </body></html>

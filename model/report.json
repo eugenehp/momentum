@@ -1,102 +1,171 @@
 {
+ "model": "rlx U-Net (118,807 weights), 2500 steps on metal",
  "scene": {
   "call_id": "6c597a14529ecf56",
   "date": "2025-07-01",
-  "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/U/QD/2025/7/S2C_32UQD_20250701_0_L2A/TCI.tif"
+  "also": {
+   "s2_2021": "b0e5af4ee0ff9711"
+  }
  },
- "labels": "ESA WorldCover 2021 shares in PangeAI land_cover (receipt 38180474ecad2fd5), cells >= 90% one class",
- "train_pixels": 160000,
+ "labels": "PangeAI building footprints (receipt 0bbec20fe355bb6d) and ESA WorldCover 2021 at 10 m in PangeAI land_cover (12 export_grid boxes, ece0443d8bdfb412 ... 1608e6ea18d25b2f)",
+ "classes": [
+  "water",
+  "building",
+  "liveable",
+  "building site",
+  "trees",
+  "grass and parks",
+  "cropland"
+ ],
+ "train_pixels": 2966439,
  "held_out": {
-  "pixels": 200000,
-  "accuracy": 0.94,
+  "pixels": 744354,
+  "accuracy": 0.847,
   "per_class": {
    "water": {
-    "recall": 0.961,
-    "precision": 0.953,
-    "test_pixels": 20446
+    "precision": 0.943,
+    "recall": 0.975,
+    "test_pixels": 67707
+   },
+   "building": {
+    "precision": 0.471,
+    "recall": 0.38,
+    "test_pixels": 20458
+   },
+   "liveable": {
+    "precision": 0.575,
+    "recall": 0.727,
+    "test_pixels": 47067
+   },
+   "building site": {
+    "precision": 0.258,
+    "recall": 0.503,
+    "test_pixels": 1162
    },
    "trees": {
-    "recall": 0.942,
-    "precision": 0.964,
-    "test_pixels": 100152
+    "precision": 0.948,
+    "recall": 0.887,
+    "test_pixels": 366564
    },
-   "low vegetation": {
-    "recall": 0.93,
-    "precision": 0.947,
-    "test_pixels": 69767
+   "grass and parks": {
+    "precision": 0.754,
+    "recall": 0.823,
+    "test_pixels": 147029
    },
-   "built-up": {
-    "recall": 0.957,
-    "precision": 0.708,
-    "test_pixels": 9635
+   "cropland": {
+    "precision": 0.815,
+    "recall": 0.803,
+    "test_pixels": 94367
    }
   }
  },
- "finds": 1127,
- "finds_by_zone": {
-  "flood_river": 202,
-  "wildfire": 1126
+ "finds": 1484,
+ "finds_by_class": {
+  "building": 68,
+  "liveable": 71,
+  "building site": 6,
+  "park": 1339
  },
- "finds_with_overture_building": 1084,
- "finds_with_ghsl_built": 1123,
- "finds_confirmed_by_either": 1123,
- "precision_vs_independent_data": 0.996,
+ "finds_by_zone": {
+  "flood_river": 298,
+  "wildfire": 1476
+ },
+ "finds_with_overture_building": 904,
+ "finds_with_ghsl_built": 1461,
+ "finds_confirmed_by_either": 1479,
+ "precision_vs_independent_data": 0.997,
  "random_10": [
   {
-   "id": "find-0442",
-   "overture_buildings": 29,
-   "ghsl_built_m2_per_ha": 532.0
+   "id": "find-0183",
+   "class": "park",
+   "overture_buildings": 0,
+   "ghsl_built_m2_per_ha": 322.7,
+   "confirmed": true
   },
   {
-   "id": "find-0285",
-   "overture_buildings": 31,
-   "ghsl_built_m2_per_ha": 430.0
+   "id": "find-0756",
+   "class": "park",
+   "overture_buildings": 0,
+   "ghsl_built_m2_per_ha": 209.9,
+   "confirmed": true
   },
   {
-   "id": "find-0591",
-   "overture_buildings": 25,
-   "ghsl_built_m2_per_ha": 619.0
+   "id": "find-1289",
+   "class": "liveable",
+   "overture_buildings": 3,
+   "ghsl_built_m2_per_ha": 965.4,
+   "confirmed": true
   },
   {
-   "id": "find-0559",
-   "overture_buildings": 13,
-   "ghsl_built_m2_per_ha": 544.0
+   "id": "find-1187",
+   "class": "park",
+   "overture_buildings": 11,
+   "ghsl_built_m2_per_ha": 617.2,
+   "confirmed": true
+  },
+  {
+   "id": "find-0728",
+   "class": "park",
+   "overture_buildings": 2,
+   "ghsl_built_m2_per_ha": 379.8,
+   "confirmed": true
+  },
+  {
+   "id": "find-0629",
+   "class": "park",
+   "overture_buildings": 0,
+   "ghsl_built_m2_per_ha": 20.7,
+   "confirmed": true
+  },
+  {
+   "id": "find-0124",
+   "class": "park",
+   "overture_buildings": 1,
+   "ghsl_built_m2_per_ha": 628.5,
+   "confirmed": true
+  },
+  {
+   "id": "find-0845",
+   "class": "park",
+   "overture_buildings": 4,
+   "ghsl_built_m2_per_ha": 794.0,
+   "confirmed": true
   },
   {
    "id": "find-0339",
-   "overture_buildings": 8,
-   "ghsl_built_m2_per_ha": 537.0
+   "class": "park",
+   "overture_buildings": 0,
+   "ghsl_built_m2_per_ha": 193.7,
+   "confirmed": true
   },
   {
-   "id": "find-0503",
-   "overture_buildings": 57,
-   "ghsl_built_m2_per_ha": 703.0
-  },
-  {
-   "id": "find-0104",
-   "overture_buildings": 12,
-   "ghsl_built_m2_per_ha": 391.0
-  },
-  {
-   "id": "find-0642",
-   "overture_buildings": 11,
-   "ghsl_built_m2_per_ha": 579.0
-  },
-  {
-   "id": "find-1027",
-   "overture_buildings": 15,
-   "ghsl_built_m2_per_ha": 618.0
-  },
-  {
-   "id": "find-0437",
-   "overture_buildings": 166,
-   "ghsl_built_m2_per_ha": 591.0
+   "id": "find-1128",
+   "class": "park",
+   "overture_buildings": 0,
+   "ghsl_built_m2_per_ha": 986.0,
+   "confirmed": true
   }
  ],
  "rules": {
   "p_sure": 0.8,
   "min_ha": 0.25,
+  "min_ha_building": 0.1,
   "tile_m": 200,
-  "sub": 5
+  "near_homes_m": 150,
+  "h3_res": 10,
+  "roof_share": 0.35
+ },
+ "loss": {
+  "first_100": 0.3244,
+  "last_100": 0.1052
+ },
+ "receipts": {
+  "scenes": [
+   "6c597a14529ecf56",
+   "b0e5af4ee0ff9711"
+  ],
+  "buildings": "0bbec20fe355bb6d",
+  "context": "7c8cc0f11d6ada25",
+  "hazards": "3006536abf963ada"
  }
 }

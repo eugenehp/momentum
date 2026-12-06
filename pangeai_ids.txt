@@ -177,3 +177,83 @@ db9a943cfae03eee	call	read_sites	2026-12-06	resilience: substations in the worst
 f8a9ae1a2db189e9	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 90..
 bc712b555c68398b	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 100..
 5da222b47938f57b	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 1..
+f06ae937a1dce45d	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 13..
+200078276311e5ee	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 25..
+87c42219ccd1f4a4	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 37..
+e19d953ae6872671	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 41..
+0c8df314e52c544e	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 53..
+aa85b4fc8dcaaeb9	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 65..
+021d42f64f0ada3d	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 77..
+634d82c19c393d93	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 81..
+ede96bf9edacf89c	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 93..
+cbc14f73a2e577bd	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 105..
+80def63ffc677822	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 117..
+d6224b838eb76047	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 121..
+7eb474ab36b66513	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 133..
+46f239e5b81e277b	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 145..
+d0f12e989f434e87	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 157..
+430b5f607bdaec6f	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 159..
+79197d5147664e37	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 1..
+1282b8fea18bc0d0	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 13..
+e2cd0edae0c32852	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 25..
+731edca955508180	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 37..
+65f4278e473e1c61	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 41..
+e400420c1dc94ad6	call	read_sites	2026-12-06	resilience: power line sections in the worst-case flood, deepest water along each, sites 53..
+6a54aa7358a03e54	call	read_sites	2026-12-06	resilience: the power plant, its wildfire class and flood depth, sites 1..
+4a60f9f91fcf5181	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 0
+4c26c2b04b3950ea	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 4
+39059bd979a85165	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 8
+3ba580ce896d9102	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 0
+f8a16b708fcbb7d1	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 5
+3607e88280d144a6	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 10
+f6e1a27d1d00ad46	call	read_sites	2026-12-06	rail halts at the new quarters, from site 0
+be29b210f0c8428b	call	read_sites	2026-12-06	rail halts at the new quarters, from site 7
+7dabc7d73388a29e	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-01..green-forest-01, from site 0
+5a0e625d3aa1e85e	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-02..green-forest-02, from site 0
+091900bc4544ae8f	call	save_shapes	2026-12-06	design v2 batch 1: quarter-01..stay-15-05
+fed27f3f71292763	ref	save_shapes	2026-12-06	ref from save_shapes call 091900bc4544ae8f
+bac1de4b53173880	call	save_shapes	2026-12-06	design v2 batch 2: stay-16-05..stay-14-11
+555c2dd79bda3ba8	ref	save_shapes	2026-12-06	ref from save_shapes call bac1de4b53173880
+4af3a4ab440db485	call	save_shapes	2026-12-06	design v2 batch 3: stay-15-11..stay-05-18
+9580d5520d8e91c5	ref	save_shapes	2026-12-06	ref from save_shapes call 4af3a4ab440db485
+1ebd7452ffe51ca2	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 0
+1bd3e46c9fd90793	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 9
+c4275207eafc55ed	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 18
+5cc2cd4f4c4063a4	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 26
+bfab36d8ec5886ba	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 34
+5ea3567b8f562b1e	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 43
+f02ccd01b75c2912	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 51
+12cdf4a47a03dd6a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 59
+51df1eeafea475c3	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 67
+f4eac6c4e0a741e4	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 75
+99821c7115433bdf	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 83
+a04a1fd5d27302f4	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 91
+342dd86d10b4679a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 99
+54e0d75b8abd7430	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 107
+0790dc7f0a8c26b2	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 115
+c4452018b73e17a6	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 123
+e13a227dc70698dd	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 131
+6414fa4f415830cc	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 0
+847fc79718b9e714	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 4
+7f8edea961f900af	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 8
+023fd45efee0ae3f	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 0
+c3007f2b3c1985a3	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 5
+0c7ce5b0110ba4ef	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 10
+af9ea474c4c77a81	call	read_sites	2026-12-06	rail halts at the new quarters, from site 0
+e594586aa675023a	call	read_sites	2026-12-06	rail halts at the new quarters, from site 7
+9a909856f5e0324d	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 0
+afced62863442baf	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 4
+6a3c9617fb2cf2fb	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 8
+b3b057eeaf7f1c81	call	read_sites	2026-12-06	shelters on safe ground, from site 0
+1a359c0a28261651	call	read_sites	2026-12-06	routes out to the shelters, from site 0
+ad7d7347e3c8df86	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-01..green-forest-01, from site 0
+a48aaf4a998204b4	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-02..green-forest-02, from site 0
+433af18a603cca09	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-03..green-forest-03, from site 0
+800c90c16486e428	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 0
+6e63a53d568fd7c6	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 3
+a88afc7fb97e8bd6	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 6
+b43d44a487162ccb	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 9
+091268c256260e0c	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 0
+992cd2c940cac432	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 3
+dc0169e5d36f6a05	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 6
+d8d35c4920075b66	call	read_sites	2026-12-06	drainage pumping stations at the flood's edge, from site 9

@@ -1,0 +1,1925 @@
+{
+ "tool": "read_sites",
+ "args": {
+  "sites": [
+   {
+    "type": "Feature",
+    "id": "powe-054",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1128087,
+       52.3652495
+      ],
+      [
+       13.1129011,
+       52.3652773
+      ],
+      [
+       13.1130378,
+       52.3653184
+      ],
+      [
+       13.1131205,
+       52.3653433
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Potsdam S\u00fcd"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-055",
+    "geometry": {
+     "coordinates": [
+      [
+       13.1150311,
+       52.3657596
+      ],
+      [
+       13.1140521,
+       52.3670979
+      ],
+      [
+       13.1123139,
+       52.3694413
+      ],
+      [
+       13.1105282,
+       52.3718227
+      ],
+      [
+       13.1091616,
+       52.3736856
+      ],
+      [
+       13.1073825,
+       52.3760475
+      ],
+      [
+       13.1082313,
+       52.3771735
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "PoS-Dwz2;PoS-Nuthe6"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-057",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9793993,
+       52.3643764
+      ],
+      [
+       12.9791972,
+       52.3631921
+      ],
+      [
+       12.9798918,
+       52.3631958
+      ],
+      [
+       12.9804869,
+       52.3632003
+      ],
+      [
+       12.9806766,
+       52.3632015
+      ],
+      [
+       12.9808057,
+       52.3632041
+      ],
+      [
+       12.9809503,
+       52.3632014
+      ],
+      [
+       12.9811062,
+       52.3632042
+      ],
+      [
+       12.9812524,
+       52.363204
+      ],
+      [
+       12.9813808,
+       52.3632048
+      ],
+      [
+       12.9815578,
+       52.363206
+      ],
+      [
+       12.9817472,
+       52.3632075
+      ],
+      [
+       12.9818464,
+       52.3632073
+      ],
+      [
+       12.9821051,
+       52.3632098
+      ],
+      [
+       12.9822391,
+       52.3632091
+      ],
+      [
+       12.9823913,
+       52.3632098
+      ],
+      [
+       12.9824152,
+       52.3632101
+      ],
+      [
+       12.9825816,
+       52.3632122
+      ],
+      [
+       12.9835209,
+       52.3632183
+      ],
+      [
+       12.9838853,
+       52.3632461
+      ],
+      [
+       12.984233,
+       52.3633411
+      ],
+      [
+       12.9862675,
+       52.3651379
+      ],
+      [
+       12.9884669,
+       52.3666643
+      ],
+      [
+       12.9934665,
+       52.3682431
+      ],
+      [
+       13.0057832,
+       52.3746363
+      ],
+      [
+       13.0151817,
+       52.3794895
+      ],
+      [
+       13.0318865,
+       52.3903467
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-058",
+    "geometry": {
+     "coordinates": [
+      [
+       13.029139,
+       52.3633869
+      ],
+      [
+       13.0280263,
+       52.3639654
+      ],
+      [
+       13.0271826,
+       52.3643975
+      ],
+      [
+       13.0263524,
+       52.3648205
+      ],
+      [
+       13.0257084,
+       52.3651475
+      ],
+      [
+       13.0246351,
+       52.3656944
+      ],
+      [
+       13.0236585,
+       52.3661965
+      ],
+      [
+       13.0229411,
+       52.3665638
+      ],
+      [
+       13.0220913,
+       52.3669969
+      ],
+      [
+       13.0212967,
+       52.3673996
+      ],
+      [
+       13.0204214,
+       52.3678468
+      ],
+      [
+       13.0197273,
+       52.3682027
+      ],
+      [
+       13.0183868,
+       52.368887
+      ],
+      [
+       13.0175592,
+       52.3691133
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Priort - Genshagener Heide 1"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-059",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0175592,
+       52.3691133
+      ],
+      [
+       13.0185171,
+       52.3689916
+      ],
+      [
+       13.0198632,
+       52.3683036
+      ],
+      [
+       13.0205583,
+       52.3679517
+      ],
+      [
+       13.0214159,
+       52.3675141
+      ],
+      [
+       13.0222332,
+       52.3670971
+      ],
+      [
+       13.0230794,
+       52.366669
+      ],
+      [
+       13.0237962,
+       52.3663014
+      ],
+      [
+       13.0247749,
+       52.3658027
+      ],
+      [
+       13.0258571,
+       52.3652539
+      ],
+      [
+       13.026836,
+       52.3647573
+      ],
+      [
+       13.0281738,
+       52.3640717
+      ],
+      [
+       13.029139,
+       52.3633869
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Priort - Genshagener Heide 2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-060",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0175592,
+       52.3691133
+      ],
+      [
+       13.0172612,
+       52.3692788
+      ],
+      [
+       13.0157304,
+       52.3700541
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Priort - Genshagener Heide"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-061",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0440894,
+       52.3830624
+      ],
+      [
+       13.0398322,
+       52.3836388
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-062",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0441124,
+       52.383114
+      ],
+      [
+       13.0398931,
+       52.383676
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-063",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0387644,
+       52.3850482
+      ],
+      [
+       13.0389633,
+       52.3847822
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-064",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0327447,
+       52.3904896
+      ],
+      [
+       13.0389633,
+       52.3847086
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-065",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0387644,
+       52.3850482
+      ],
+      [
+       13.0330149,
+       52.3902586
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-066",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0389633,
+       52.3847086
+      ],
+      [
+       13.0398322,
+       52.3836388
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-067",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0389633,
+       52.3847822
+      ],
+      [
+       13.0398931,
+       52.383676
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-068",
+    "geometry": {
+     "coordinates": [
+      [
+       13.0157304,
+       52.3700541
+      ],
+      [
+       13.0139479,
+       52.371005
+      ],
+      [
+       13.0116034,
+       52.3722342
+      ],
+      [
+       13.0091113,
+       52.3735035
+      ],
+      [
+       13.0053902,
+       52.3753291
+      ],
+      [
+       13.002525,
+       52.3768255
+      ],
+      [
+       12.9995304,
+       52.3783856
+      ],
+      [
+       12.9966438,
+       52.379866
+      ],
+      [
+       12.9938029,
+       52.3813136
+      ],
+      [
+       12.9894146,
+       52.3835427
+      ],
+      [
+       12.9859018,
+       52.3853316
+      ],
+      [
+       12.9823748,
+       52.3871391
+      ],
+      [
+       12.979852,
+       52.3882682
+      ],
+      [
+       12.9784819,
+       52.3891122
+      ],
+      [
+       12.975866,
+       52.3903053
+      ],
+      [
+       12.9741977,
+       52.3910562
+      ],
+      [
+       12.9719175,
+       52.3938797
+      ],
+      [
+       12.970028,
+       52.3962126
+      ],
+      [
+       12.9678775,
+       52.3988796
+      ],
+      [
+       12.9685746,
+       52.4008484
+      ],
+      [
+       12.9684243,
+       52.4030326
+      ],
+      [
+       12.9691908,
+       52.4032416
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Priort - Genshagener Heide"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-069",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9796116,
+       52.365079
+      ],
+      [
+       12.9792212,
+       52.365272
+      ],
+      [
+       12.9770618,
+       52.3671953
+      ],
+      [
+       12.9745947,
+       52.3693824
+      ],
+      [
+       12.9722479,
+       52.3715012
+      ],
+      [
+       12.9699728,
+       52.3735141
+      ],
+      [
+       12.9675336,
+       52.3756992
+      ],
+      [
+       12.9651567,
+       52.3778085
+      ],
+      [
+       12.9628099,
+       52.3799107
+      ],
+      [
+       12.9639839,
+       52.3820543
+      ],
+      [
+       12.9652396,
+       52.3843611
+      ],
+      [
+       12.9664781,
+       52.3866184
+      ],
+      [
+       12.9676995,
+       52.3888536
+      ],
+      [
+       12.9688904,
+       52.3909936
+      ],
+      [
+       12.9684069,
+       52.3929895
+      ],
+      [
+       12.9677887,
+       52.3955684
+      ],
+      [
+       12.967166,
+       52.3982372
+      ],
+      [
+       12.9664371,
+       52.4013092
+      ],
+      [
+       12.9656883,
+       52.4044065
+      ],
+      [
+       12.9652472,
+       52.4063005
+      ],
+      [
+       12.9655772,
+       52.4089678
+      ],
+      [
+       12.9656255,
+       52.4093956
+      ],
+      [
+       12.9658821,
+       52.4116662
+      ],
+      [
+       12.9662065,
+       52.4142562
+      ],
+      [
+       12.9665051,
+       52.416893
+      ],
+      [
+       12.9668112,
+       52.4195701
+      ],
+      [
+       12.9671293,
+       52.4221432
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Wu-Gel 1+2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-079",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9671293,
+       52.4221432
+      ],
+      [
+       12.9674449,
+       52.4248394
+      ],
+      [
+       12.9677541,
+       52.4275261
+      ],
+      [
+       12.9680704,
+       52.4302128
+      ],
+      [
+       12.9683815,
+       52.4328997
+      ],
+      [
+       12.9686889,
+       52.4355632
+      ],
+      [
+       12.9689959,
+       52.4382063
+      ],
+      [
+       12.9692696,
+       52.4405384
+      ],
+      [
+       12.9696377,
+       52.4437129
+      ],
+      [
+       12.9699368,
+       52.4462875
+      ],
+      [
+       12.9702548,
+       52.4489741
+      ],
+      [
+       12.9704812,
+       52.4509464
+      ],
+      [
+       12.9706913,
+       52.4527454
+      ],
+      [
+       12.970827,
+       52.4539412
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": "Wu-Gel 1+2"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "powe-082",
+    "geometry": {
+     "coordinates": [
+      [
+       12.9671293,
+       52.4221432
+      ],
+      [
+       12.9679205,
+       52.422102
+      ],
+      [
+       12.9697126,
+       52.4218531
+      ],
+      [
+       12.9724102,
+       52.4216367
+      ],
+      [
+       12.9736367,
+       52.4210648
+      ]
+     ],
+     "type": "LineString"
+    },
+    "properties": {
+     "name": ""
+    }
+   }
+  ],
+  "layers": [
+   "flood_river"
+  ],
+  "boundary_ref": "b9bd66a0cd971fbe"
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "65f4278e473e1c61",
+  "data_version": "2026-12-02b",
+  "summary": "read 12 of 17 sites at 1 layers: call again with offset=12 for the rest",
+  "payload": {
+   "next_offset": 12,
+   "sites": [
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-054",
+     "outside_boundary": false,
+     "properties": {
+      "name": "Potsdam S\u00fcd"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 0.2290000021457672,
+       "mean": 0.2290000021457672,
+       "min": 0.2290000021457672,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.9929078014184397
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-055",
+     "outside_boundary": false,
+     "properties": {
+      "name": "PoS-Dwz2;PoS-Nuthe6"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 3.927999973297119,
+       "mean": 0.9588439711336548,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.17408906882591094
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.8562753036437247
+      }
+     },
+     "id": "powe-057",
+     "outside_boundary": true,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 2.2860000133514404,
+       "mean": 0.15987044497419464,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.912621359223301
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.17475728155339806
+      }
+     },
+     "id": "powe-058",
+     "outside_boundary": false,
+     "properties": {
+      "name": "Priort - Genshagener Heide 1"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.185999870300293,
+       "mean": 3.1535339471205925,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.9326923076923077
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.17307692307692307
+      }
+     },
+     "id": "powe-059",
+     "outside_boundary": false,
+     "properties": {
+      "name": "Priort - Genshagener Heide 2"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.185999870300293,
+       "mean": 3.0141538244027357,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.5555555555555556
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.16666666666666666
+      }
+     },
+     "id": "powe-060",
+     "outside_boundary": false,
+     "properties": {
+      "name": "Priort - Genshagener Heide"
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.986999988555908,
+       "mean": 4.4861110713746815,
+       "min": 3.186000108718872,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.6129032258064516
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-061",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 2.0859999656677246,
+       "mean": 1.2527096579151769,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.7096774193548387
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-062",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 2.0859999656677246,
+       "mean": 1.309419337780245,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.4
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-063",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 1.6859999895095825,
+       "mean": 0.674399995803833,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.4810126582278481
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.6075949367088608
+      }
+     },
+     "id": "powe-064",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.986000061035156,
+       "mean": 2.8038481368294246,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.4788732394366197
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0.5633802816901409
+      }
+     },
+     "id": "powe-065",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 4.986000061035156,
+       "mean": 3.008084545672779,
+       "min": 0,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    },
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "powe-066",
+     "outside_boundary": false,
+     "properties": {
+      "name": ""
+     },
+     "residents": null,
+     "values": {
+      "flood_river": {
+       "km": null,
+       "max": 2.0859999656677246,
+       "mean": 1.7926666498184205,
+       "min": 1.6859999895095825,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    }
+   ],
+   "total_units": {},
+   "units": {
+    "flood_river": "m"
+   }
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+    "layer": "sea_level_2100",
+    "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+   },
+   {
+    "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+    "layer": "storm_tide_rp1000",
+    "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+   },
+   {
+    "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+    "layer": "quake_pga",
+    "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+    "layer": "liquefaction",
+    "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+   },
+   {
+    "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+    "layer": "landslide",
+    "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+   },
+   {
+    "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+    "layer": "hot_days",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "water_occurrence",
+    "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

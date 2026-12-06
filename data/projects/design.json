@@ -1,51 +1,44 @@
 {
  "design": "v2, 2031: on PangeAI's H3 hexes (resolution 10)",
  "shapes": "data/projects/design_v2.geojson",
- "shapes_ref": "b49d3f761dceffdb",
+ "shapes_ref": "9580d5520d8e91c5",
  "save_shapes_calls": [
-  "ceeac1acecdbec73",
-  "1b7dbcfb5c4b778d",
-  "aef5954734e12995",
-  "beabed846ba5dfd2"
+  "091900bc4544ae8f",
+  "bac1de4b53173880",
+  "4af3a4ab440db485"
  ],
  "worst_case_layers": [
   "flood_river",
   "wildfire"
  ],
  "read_sites_calls": [
-  "a1684b8d7c7f52b9",
-  "f1fb630e8f2fa038",
-  "1c8ebadc04d85635",
-  "92510778fbf7f152",
-  "08e31f90a6271872",
-  "d77ab98a2b935e2b",
-  "366f85990a22ba36",
-  "5726ccc11162cc94",
-  "ef0286d9cefee60a",
-  "d39c747978723b5c",
-  "b5f5187881cc84a3",
-  "56275f5abe5b6fcc",
-  "7ae6ec8e7a6a0cb8",
-  "3e92a5e5d5b58352",
-  "7ae46ecd78d018ee",
-  "a4a6d91153db837f",
-  "254a99f3c8c00705",
-  "baa8d7764eb3a893",
-  "5684320c3247659e",
-  "28c7d2d2a0c7b475",
-  "afcebb397525c353",
-  "883ff954e3446884",
-  "3b5276402195876e"
+  "1ebd7452ffe51ca2",
+  "1bd3e46c9fd90793",
+  "c4275207eafc55ed",
+  "5cc2cd4f4c4063a4",
+  "bfab36d8ec5886ba",
+  "5ea3567b8f562b1e",
+  "f02ccd01b75c2912",
+  "12cdf4a47a03dd6a",
+  "51df1eeafea475c3",
+  "f4eac6c4e0a741e4",
+  "99821c7115433bdf",
+  "a04a1fd5d27302f4",
+  "342dd86d10b4679a",
+  "54e0d75b8abd7430",
+  "0790dc7f0a8c26b2",
+  "c4452018b73e17a6",
+  "e13a227dc70698dd"
  ],
- "residents_placed": 203776.3,
+ "residents_placed": 203776.7,
  "judged_totals": {
   "flood_river": {
    "residents_in_zone": 0.0,
    "built_m2_in_zone": 1.9
   },
   "wildfire": {
-   "residents_in_zone": 121167.7,
-   "built_m2_in_zone": 5686752.4
+   "residents_in_zone": 57398.0,
+   "built_m2_in_zone": 2282142.1
   }
  },
  "today": {
@@ -62,98 +55,105 @@
  "sites": [
   {
    "id": "quarter-01",
-   "residents": 13777.3,
+   "residents": 23930.7,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-02",
-   "residents": 12009.8,
+   "residents": 23958.2,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-03",
-   "residents": 10232.4,
+   "residents": 17599.3,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-04",
-   "residents": 9901.1,
+   "residents": 15412.9,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-05",
-   "residents": 8434.5,
+   "residents": 13696.6,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-06",
-   "residents": 7683.2,
+   "residents": 12282.7,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-07",
-   "residents": 3577.7,
+   "residents": 6633.2,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-08",
-   "residents": 3260.8,
+   "residents": 6873.9,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-09",
-   "residents": 2277.9,
+   "residents": 4964.7,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-10",
-   "residents": 2188,
+   "residents": 4890,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-11",
-   "residents": 1953.9,
+   "residents": 3815.8,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-12",
-   "residents": 2093.7,
+   "residents": 3012.1,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-13",
-   "residents": 1201.4,
+   "residents": 3302.5,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "quarter-14",
-   "residents": 1245.2,
+   "residents": 2448,
+   "outside_boundary": false,
+   "flood_river": 0,
+   "wildfire": 0
+  },
+  {
+   "id": "quarter-15",
+   "residents": 2028,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
@@ -167,10 +167,10 @@
   },
   {
    "id": "stay-11-00",
-   "residents": 0.9,
+   "residents": 0.1,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 1.0977046765018026
+   "wildfire": 0.1992579107591496
   },
   {
    "id": "stay-08-01",
@@ -188,59 +188,45 @@
   },
   {
    "id": "stay-10-01",
-   "residents": 18.1,
+   "residents": 17.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 0.26317320148167966
+   "wildfire": 0
   },
   {
    "id": "stay-13-01",
-   "residents": 104,
+   "residents": 0.6,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 15.764579668719849
+   "wildfire": 0
   },
   {
    "id": "stay-14-01",
-   "residents": 348.4,
+   "residents": 45.6,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 338.52977444711877
+   "wildfire": 0.015562133981280545
   },
   {
    "id": "stay-15-01",
-   "residents": 773.7,
+   "residents": 33,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 764.3907040426934
-  },
-  {
-   "id": "stay-16-01",
-   "residents": 713.5,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 715.405197104121
+   "wildfire": 39.669868188003214
   },
   {
    "id": "stay-17-01",
-   "residents": 17.9,
-   "outside_boundary": true,
+   "residents": 0.1,
+   "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2.950203687095285
+   "wildfire": 0.12174327179880388
   },
   {
    "id": "stay-06-02",
-   "residents": 16.1,
-   "outside_boundary": true,
+   "residents": 3.8,
+   "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 3.9732225337822085
-  },
-  {
-   "id": "stay-07-02",
-   "residents": 5.7,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 1.4306807257227334
+   "wildfire": 0.46211201305895855
   },
   {
    "id": "stay-08-02",
@@ -271,60 +257,32 @@
    "wildfire": 0
   },
   {
-   "id": "stay-13-02",
-   "residents": 2808.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2858.0540181894307
-  },
-  {
    "id": "stay-14-02",
-   "residents": 3544.3,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 3545.4291724617665
-  },
-  {
-   "id": "stay-15-02",
-   "residents": 319.1,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 302.68278143883646
-  },
-  {
-   "id": "stay-16-02",
-   "residents": 2307.2,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2427.525497929893
-  },
-  {
-   "id": "stay-17-02",
-   "residents": 2665,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 2574.3615988957145
-  },
-  {
-   "id": "stay-05-03",
    "residents": 2,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 3.2227927984585363
+   "wildfire": 2.2583316745951874
+  },
+  {
+   "id": "stay-05-03",
+   "residents": 2.8,
+   "outside_boundary": true,
+   "flood_river": 0,
+   "wildfire": 0
   },
   {
    "id": "stay-06-03",
-   "residents": 19.9,
+   "residents": 15.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2.077920670635469
+   "wildfire": 0.06675433516508086
   },
   {
    "id": "stay-08-03",
-   "residents": 27,
+   "residents": 0.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 22.761114889340853
+   "wildfire": 0.3447291845138757
   },
   {
    "id": "stay-10-03",
@@ -338,35 +296,14 @@
    "residents": 0.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 0.02653513935168227
-  },
-  {
-   "id": "stay-13-03",
-   "residents": 2396.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2365.2181807358784
-  },
-  {
-   "id": "stay-14-03",
-   "residents": 1550.8,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 1320.2153984247998
-  },
-  {
-   "id": "stay-16-03",
-   "residents": 2736.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2825.2681770443346
+   "wildfire": 0.02642973993955109
   },
   {
    "id": "stay-17-03",
-   "residents": 3268.4,
-   "outside_boundary": true,
+   "residents": 0.9,
+   "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 3131.2296533859426
+   "wildfire": 0.0653706188166845
   },
   {
    "id": "stay-07-04",
@@ -376,158 +313,109 @@
    "wildfire": 0
   },
   {
-   "id": "stay-08-04",
-   "residents": 448.5,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 430.42800998411303
-  },
-  {
    "id": "stay-09-04",
-   "residents": 578.1,
+   "residents": 0.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 608.199818651646
+   "wildfire": 0
   },
   {
    "id": "stay-10-04",
-   "residents": 22.8,
+   "residents": 0.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 21.161963682450114
-  },
-  {
-   "id": "stay-12-04",
-   "residents": 14.7,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 1.319833952120975
-  },
-  {
-   "id": "stay-13-04",
-   "residents": 408.4,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 392.4724605588017
+   "wildfire": 0
   },
   {
    "id": "stay-15-04",
-   "residents": 1930,
+   "residents": 682.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1969.2150831561894
+   "wildfire": 582.7119615258184
   },
   {
    "id": "stay-16-04",
-   "residents": 4577.4,
+   "residents": 2623,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 4642.190232316951
+   "wildfire": 2650.0495948089397
   },
   {
    "id": "stay-17-04",
-   "residents": 2470.2,
+   "residents": 201.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2348.856495654309
+   "wildfire": 129.127538070613
   },
   {
    "id": "stay-18-04",
-   "residents": 3.7,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 5.411340670455711
-  },
-  {
-   "id": "stay-05-05",
-   "residents": 5.3,
+   "residents": 0.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 0.8537635395717698
+   "wildfire": 0.0037240046679271653
   },
   {
    "id": "stay-06-05",
-   "residents": 3.7,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 0.07606859442457575
-  },
-  {
-   "id": "stay-08-05",
-   "residents": 509,
+   "residents": 0.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 483.3055201785865
-  },
-  {
-   "id": "stay-09-05",
-   "residents": 2453.8,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2463.7978413878063
+   "wildfire": 0.07563829136701056
   },
   {
    "id": "stay-10-05",
-   "residents": 2134.8,
+   "residents": 66.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2167.1658795315684
+   "wildfire": 0
   },
   {
    "id": "stay-11-05",
-   "residents": 468.4,
+   "residents": 325.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 464.5326641290919
+   "wildfire": 320.20244998088964
   },
   {
    "id": "stay-12-05",
-   "residents": 1253,
+   "residents": 360.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1150.1031125055024
+   "wildfire": 345.4989549900157
   },
   {
    "id": "stay-13-05",
-   "residents": 1356.4,
+   "residents": 445.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1135.4191845710627
+   "wildfire": 488.62819412930116
   },
   {
    "id": "stay-14-05",
-   "residents": 6756.5,
+   "residents": 4455,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 6744.650285476816
+   "wildfire": 4434.650869084814
   },
   {
    "id": "stay-15-05",
-   "residents": 4413,
+   "residents": 2712.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 4347.509220192399
+   "wildfire": 2719.6664213712497
   },
   {
    "id": "stay-16-05",
-   "residents": 1017.9,
+   "residents": 367.7,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 904.6524649816288
-  },
-  {
-   "id": "stay-17-05",
-   "residents": 15.1,
-   "outside_boundary": true,
-   "flood_river": 0,
-   "wildfire": 0.4403429924966851
+   "wildfire": 336.36836159391606
   },
   {
    "id": "stay-18-05",
    "residents": 0.2,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 0.5181344168512413
+   "wildfire": 0.5125796599206067
   },
   {
    "id": "stay-03-06",
@@ -537,81 +425,46 @@
    "wildfire": 0
   },
   {
-   "id": "stay-05-06",
-   "residents": 55.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 17.363182750740858
-  },
-  {
-   "id": "stay-06-06",
-   "residents": 131.2,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 133.4604421485049
-  },
-  {
-   "id": "stay-07-06",
-   "residents": 68.7,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 0
-  },
-  {
-   "id": "stay-08-06",
-   "residents": 11.8,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 14.111536958738796
-  },
-  {
-   "id": "stay-09-06",
-   "residents": 333.5,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 334.3081123531523
-  },
-  {
    "id": "stay-10-06",
-   "residents": 6079.6,
+   "residents": 1276.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 6006.204879238399
+   "wildfire": 1241.0718152107615
   },
   {
    "id": "stay-11-06",
-   "residents": 11967.2,
+   "residents": 11905.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 11981.760012408746
+   "wildfire": 11911.723120028342
   },
   {
    "id": "stay-12-06",
-   "residents": 4132.6,
+   "residents": 4058.1,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 4096.600403334585
   },
   {
    "id": "stay-13-06",
-   "residents": 1037.4,
+   "residents": 738,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 951.244363145412
+   "wildfire": 699.8599610941882
   },
   {
    "id": "stay-14-06",
-   "residents": 3970.5,
+   "residents": 3591.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 3861.233254864166
+   "wildfire": 3499.728285643295
   },
   {
    "id": "stay-15-06",
-   "residents": 1408.8,
+   "residents": 954.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1363.9641698720475
+   "wildfire": 910.8585935493826
   },
   {
    "id": "stay-16-06",
@@ -622,10 +475,10 @@
   },
   {
    "id": "stay-17-06",
-   "residents": 8,
+   "residents": 4.4,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 1.0740478602407322
+   "wildfire": 0.9868158677724245
   },
   {
    "id": "stay-04-07",
@@ -635,123 +488,95 @@
    "wildfire": 0
   },
   {
-   "id": "stay-05-07",
-   "residents": 1472.1,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 1479.5916784485883
-  },
-  {
-   "id": "stay-06-07",
-   "residents": 2869.4,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2818.4333061325224
-  },
-  {
-   "id": "stay-07-07",
-   "residents": 1392.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 1341.037099088087
-  },
-  {
-   "id": "stay-08-07",
-   "residents": 38.2,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 42.92642091303132
-  },
-  {
    "id": "stay-09-07",
-   "residents": 1135.9,
+   "residents": 206,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1206.143661656372
+   "wildfire": 222.69901838806166
   },
   {
    "id": "stay-10-07",
-   "residents": 2656.5,
+   "residents": 2195.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2752.300843013837
+   "wildfire": 2307.7205317158796
   },
   {
    "id": "stay-11-07",
-   "residents": 7899.4,
+   "residents": 7597.5,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 7809.721493820972
+   "wildfire": 7524.683510122351
   },
   {
    "id": "stay-12-07",
-   "residents": 1147,
+   "residents": 1075.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1028.043727615914
+   "wildfire": 931.8694800121028
   },
   {
    "id": "stay-13-07",
-   "residents": 333.2,
+   "residents": 269.2,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 311.0750660548842
+   "wildfire": 247.50837517648236
   },
   {
    "id": "stay-14-07",
-   "residents": 7.4,
-   "outside_boundary": true,
+   "residents": 0,
+   "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2.2086535166900365
+   "wildfire": 0.15621559961627218
   },
   {
    "id": "stay-15-07",
-   "residents": 54.2,
+   "residents": 12.2,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 43.94753153638262
+   "wildfire": 10.869027945577743
   },
   {
    "id": "stay-05-08",
-   "residents": 220.9,
+   "residents": 146.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 224.0487014809912
+   "wildfire": 151.1637993324537
   },
   {
    "id": "stay-06-08",
-   "residents": 446.7,
+   "residents": 37,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 423.65653840859187
+   "wildfire": 37.24496172174619
   },
   {
    "id": "stay-08-08",
-   "residents": 699.9,
+   "residents": 494.5,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 768.747902175519
+   "wildfire": 537.702955154423
   },
   {
    "id": "stay-09-08",
-   "residents": 1947.1,
+   "residents": 833.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1875.6726374887262
+   "wildfire": 820.7135994667697
   },
   {
    "id": "stay-10-08",
-   "residents": 4531.8,
+   "residents": 4415.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 4435.749946881117
+   "wildfire": 4317.4094932175185
   },
   {
    "id": "stay-11-08",
-   "residents": 2814.7,
+   "residents": 2411.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 2789.1670218607806
+   "wildfire": 2380.7152852257586
   },
   {
    "id": "stay-13-08",
@@ -768,13 +593,6 @@
    "wildfire": 0
   },
   {
-   "id": "stay-04-09",
-   "residents": 62.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 62.38914892062495
-  },
-  {
    "id": "stay-05-09",
    "residents": 2.1,
    "outside_boundary": false,
@@ -783,45 +601,45 @@
   },
   {
    "id": "stay-06-09",
-   "residents": 100.4,
+   "residents": 24.3,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 97.0573250135687
+   "wildfire": 24.698682919845805
   },
   {
    "id": "stay-07-09",
-   "residents": 460.2,
+   "residents": 145.3,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 422.83537193702205
+   "wildfire": 131.74863219431822
   },
   {
    "id": "stay-08-09",
-   "residents": 1118,
+   "residents": 828.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1060.2128163242246
+   "wildfire": 773.3083271316628
   },
   {
    "id": "stay-09-09",
-   "residents": 128.6,
+   "residents": 117,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 120.51430202600088
+   "wildfire": 108.64561754448496
   },
   {
    "id": "stay-10-09",
-   "residents": 645.2,
+   "residents": 210.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 578.3833777674189
+   "wildfire": 140.9189202082401
   },
   {
    "id": "stay-11-09",
-   "residents": 1641.7,
+   "residents": 1057.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1551.157050909931
+   "wildfire": 970.0846076237387
   },
   {
    "id": "stay-12-09",
@@ -839,24 +657,17 @@
   },
   {
    "id": "stay-04-10",
-   "residents": 69.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 62.18871616221294
-  },
-  {
-   "id": "stay-05-10",
    "residents": 0.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1.4193785794581384
+   "wildfire": 0
   },
   {
    "id": "stay-06-10",
-   "residents": 20,
+   "residents": 17,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 18.01765023619061
+   "wildfire": 15.38121342943054
   },
   {
    "id": "stay-07-10",
@@ -867,52 +678,38 @@
   },
   {
    "id": "stay-08-10",
-   "residents": 233.2,
+   "residents": 103.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 233.68044708695888
+   "wildfire": 100.09548272743788
   },
   {
    "id": "stay-09-10",
-   "residents": 66.5,
+   "residents": 36.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 66.79257867550862
-  },
-  {
-   "id": "stay-10-10",
-   "residents": 61,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 57.773938115847216
+   "wildfire": 33.529554526251076
   },
   {
    "id": "stay-11-10",
-   "residents": 71.3,
+   "residents": 0.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 58.75395932599762
+   "wildfire": 0.00010524286977720197
   },
   {
    "id": "stay-04-11",
-   "residents": 4.9,
+   "residents": 3.5,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1.2199282178977138
+   "wildfire": 0.7444360678617414
   },
   {
    "id": "stay-05-11",
-   "residents": 30.2,
+   "residents": 5.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 24.648916856536413
-  },
-  {
-   "id": "stay-06-11",
-   "residents": 10.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 9.595705027757289
+   "wildfire": 0.9399887801341004
   },
   {
    "id": "stay-07-11",
@@ -922,29 +719,22 @@
    "wildfire": 0
   },
   {
-   "id": "stay-08-11",
-   "residents": 3.4,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 2.077783581946324
-  },
-  {
    "id": "stay-09-11",
-   "residents": 32,
+   "residents": 3.3,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "stay-10-11",
-   "residents": 6.3,
+   "residents": 0.7,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0.5257114897938926
   },
   {
    "id": "stay-11-11",
-   "residents": 14.7,
+   "residents": 0,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
@@ -965,10 +755,10 @@
   },
   {
    "id": "stay-15-11",
-   "residents": 2.5,
+   "residents": 1.5,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 12.778388232928705
+   "wildfire": 10.241425092448983
   },
   {
    "id": "stay-04-12",
@@ -978,46 +768,11 @@
    "wildfire": 0
   },
   {
-   "id": "stay-05-12",
-   "residents": 109.5,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 121.6152794301282
-  },
-  {
-   "id": "stay-06-12",
-   "residents": 13.4,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 0
-  },
-  {
-   "id": "stay-07-12",
-   "residents": 6.3,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 9.476747624819104
-  },
-  {
-   "id": "stay-10-12",
-   "residents": 27.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 28.893985887144638
-  },
-  {
    "id": "stay-11-12",
    "residents": 0.5,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
-  },
-  {
-   "id": "stay-12-12",
-   "residents": 0,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 0.032356807628515116
   },
   {
    "id": "stay-14-12",
@@ -1028,80 +783,45 @@
   },
   {
    "id": "stay-15-12",
-   "residents": 19.7,
+   "residents": 0.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 8.586982567266983
-  },
-  {
-   "id": "stay-00-13",
-   "residents": 43.6,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 40.72899328384141
+   "wildfire": 0
   },
   {
    "id": "stay-03-13",
-   "residents": 44.6,
+   "residents": 29.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 7.507773453460227
-  },
-  {
-   "id": "stay-04-13",
-   "residents": 0,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 0.031655640438593216
+   "wildfire": 1.0920397750487603
   },
   {
    "id": "stay-05-13",
-   "residents": 665.5,
+   "residents": 0.1,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 660.0310361726811
+   "wildfire": 0.33251727854089724
   },
   {
    "id": "stay-06-13",
-   "residents": 47.7,
+   "residents": 6.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 27.79405320014255
-  },
-  {
-   "id": "stay-07-13",
-   "residents": 56.8,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 48.71044754875098
-  },
-  {
-   "id": "stay-08-13",
-   "residents": 130.6,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 80.58863638277276
+   "wildfire": 0.5788174347154164
   },
   {
    "id": "stay-09-13",
-   "residents": 199.6,
+   "residents": 87.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 186.907712368214
-  },
-  {
-   "id": "stay-10-13",
-   "residents": 38.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 17.40656389185397
+   "wildfire": 75.89225548524128
   },
   {
    "id": "stay-12-13",
-   "residents": 7.3,
+   "residents": 0.1,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 7.595269207163986
+   "wildfire": 0
   },
   {
    "id": "stay-13-13",
@@ -1112,17 +832,17 @@
   },
   {
    "id": "stay-14-13",
-   "residents": 376.8,
+   "residents": 89.7,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 341.55711027170815
+   "wildfire": 76.09346613914965
   },
   {
    "id": "stay-15-13",
-   "residents": 27.5,
+   "residents": 1.1,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 13.358869927453515
+   "wildfire": 2.0513788449566013
   },
   {
    "id": "stay-02-14",
@@ -1133,66 +853,66 @@
   },
   {
    "id": "stay-03-14",
-   "residents": 134.5,
+   "residents": 67.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 60.973804756958664
+   "wildfire": 22.42349002952519
   },
   {
    "id": "stay-04-14",
-   "residents": 64.4,
+   "residents": 61,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 3.3997172321938236
+   "wildfire": 0.4150623701600777
   },
   {
    "id": "stay-05-14",
-   "residents": 317.3,
+   "residents": 281.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 104.5263911931811
+   "wildfire": 80.56240117896384
   },
   {
    "id": "stay-06-14",
-   "residents": 321.2,
+   "residents": 169.8,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 294.79659815403136
+   "wildfire": 148.31494403523658
   },
   {
    "id": "stay-07-14",
-   "residents": 361.5,
+   "residents": 99.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 328.3059432942163
+   "wildfire": 70.27952965399763
   },
   {
    "id": "stay-08-14",
-   "residents": 976.7,
+   "residents": 97,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 960.4678791505314
+   "wildfire": 93.07473687596023
   },
   {
    "id": "stay-09-14",
-   "residents": 303.6,
+   "residents": 167.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 332.3664388546702
+   "wildfire": 169.96919429453726
   },
   {
    "id": "stay-14-14",
-   "residents": 397.5,
+   "residents": 68.8,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 399.06154040974434
+   "wildfire": 0
   },
   {
    "id": "stay-15-14",
-   "residents": 7.6,
+   "residents": 2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1.94777683052495
+   "wildfire": 1.3484627649340017
   },
   {
    "id": "stay-04-15",
@@ -1203,87 +923,73 @@
   },
   {
    "id": "stay-05-15",
-   "residents": 27.5,
+   "residents": 27.1,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 24.17819319153554
   },
   {
    "id": "stay-06-15",
-   "residents": 275.8,
+   "residents": 179.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 291.4674490278805
+   "wildfire": 183.94946756242692
   },
   {
    "id": "stay-07-15",
-   "residents": 260.9,
+   "residents": 198.5,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 288.1906352690235
+   "wildfire": 216.41287193634443
   },
   {
    "id": "stay-08-15",
-   "residents": 155.6,
+   "residents": 8.6,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 178.62707538744797
+   "wildfire": 9.382866954235727
   },
   {
    "id": "stay-09-15",
-   "residents": 0.8,
+   "residents": 0.7,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 0.08951607410683962
-  },
-  {
-   "id": "stay-14-15",
-   "residents": 3.9,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 3.944918749382426
+   "wildfire": 0.017348076377294498
   },
   {
    "id": "stay-15-15",
-   "residents": 2.5,
+   "residents": 1.4,
    "outside_boundary": true,
    "flood_river": 0,
    "wildfire": 0.6278619189779391
   },
   {
    "id": "stay-16-15",
-   "residents": 11.8,
+   "residents": 1.1,
    "outside_boundary": true,
    "flood_river": 0,
-   "wildfire": 8.601510400074321
+   "wildfire": 0
   },
   {
    "id": "stay-03-16",
-   "residents": 32.8,
+   "residents": 1.4,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 31.246543277044573
-  },
-  {
-   "id": "stay-04-16",
-   "residents": 2.2,
-   "outside_boundary": false,
-   "flood_river": 0,
-   "wildfire": 1.8355476129983992
+   "wildfire": 1.0804896989144468
   },
   {
    "id": "stay-05-16",
-   "residents": 16,
+   "residents": 12.8,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
   },
   {
    "id": "stay-06-16",
-   "residents": 188.2,
+   "residents": 2.9,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 187.7160718371711
+   "wildfire": 2.487610365892466
   },
   {
    "id": "stay-03-17",
@@ -1294,7 +1000,7 @@
   },
   {
    "id": "stay-05-17",
-   "residents": 5.9,
+   "residents": 5.2,
    "outside_boundary": false,
    "flood_river": 0,
    "wildfire": 0
@@ -1304,7 +1010,7 @@
    "residents": 0.2,
    "outside_boundary": false,
    "flood_river": 0,
-   "wildfire": 1.0848514024200289
+   "wildfire": 1.0820136694892384
   },
   {
    "id": "stay-17-17",
@@ -1315,7 +1021,7 @@
   },
   {
    "id": "stay-05-18",
-   "residents": 0.3,
+   "residents": 0.1,
    "outside_boundary": true,
    "flood_river": 0,
    "wildfire": 0

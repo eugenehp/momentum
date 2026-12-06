@@ -1,29 +1,31 @@
 {
-  "design": "v2 on H3 hexes (resolution 10): flood-touched hexes and homes among forest move to new quarters of whole farmland hexes near rail",
+  "design": "v2 on H3 hexes (resolution 10), wildfire pass: flood-touched hexes, then wildfire-zone homes most exposed first, move to new quarters of whole farmland hexes near rail",
   "h3_resolution": 10,
   "residents_total": 203777,
-  "moved": 79679,
+  "moved": 144656,
   "moved_from_flood": 53490,
-  "moved_from_forest": 26188,
-  "staying_among_forest": 7410,
-  "quarters": 14,
-  "quarter_hexes": 245,
-  "quarters_ha": 328.1,
-  "density_per_ha": 250,
-  "density_actual_per_ha": 250.0,
+  "moved_from_forest": 91166,
+  "moved_from_wildfire": 91166,
+  "staying_in_wildfire_hexes": 58544,
+  "staying_among_forest": 2,
+  "quarters": 15,
+  "quarter_hexes": 321,
+  "quarters_ha": 430.6,
+  "density_per_ha": 350,
+  "density_actual_per_ha": 350.0,
   "vacated_hexes": {
     "flood": 5617,
-    "forest": 1800
+    "forest": 3175
   },
   "vacated_ha": {
     "flood_plain_to_wetland": 3121.8,
-    "forest_plots_to_forest": 2418.8
+    "forest_plots_to_forest": 4265.5
   },
-  "features": 180,
-  "vertices": 6941,
+  "features": 139,
+  "vertices": 5250,
   "estimated_in_zone": {
     "flood_river": 0,
-    "wildfire": 123234
+    "wildfire": 58319
   },
   "today_in_zone": {
     "flood_river": 32484,

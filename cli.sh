@@ -115,14 +115,17 @@ cmd_judge() { sci scripts/22_judge_design.py "$@"; }
 ## projects    power, transport, shade, shelters and green (scripts/23_projects.py, calls PangeAI), then PROJECTS.md
 cmd_projects() { "$(sci_python)" -I "$ROOT/scripts/23_projects.py" "$@" && std scripts/24_projects_md.py; }
 
-## model       bonus model: Sentinel-2 -> model/finds.geojson (model/train.py)
-cmd_model() { sci model/train.py "$@"; }
+## model       bonus model in rlx: Sentinel-2 -> model/finds.geojson (model/train_rlx.py; --source dop: the 2 m aerial version)
+cmd_model() { sci model/train_rlx.py "$@"; }
+
+## aerial      fetch the 2 m aerial photos for the high-res model (model/aerial.py, LGB WMS, cached)
+cmd_aerial() { sci model/aerial.py "$@"; }
 
 ## sentinel    pull a Sentinel-2 scene (find_scenes, logged) into data/raw/scenes and the twin: [--year Y | --start D --end D] [--list]
 cmd_sentinel() { sci model/sentinel.py "$@"; }
 
 ## twinlayers  rebuild the twin's Sentinel-2, land cover, model and PangeAI grid layers (model/twin_layers.py, no calls)
-cmd_twinlayers() { sci model/twin_layers.py "$@"; }
+cmd_twinlayers() { "$(sci_python)" -I "$ROOT/model/twin_layers.py" "$@" && { command -v cargo >/dev/null && pipeline compress || true; } && touch "$TWIN/web/data/potsdam/index.json"; }
 
 # ------------------------------------------------------------------ the submission
 ## report      write the README's results from the verified receipts; --check only compares
