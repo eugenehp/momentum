@@ -303,9 +303,9 @@ const hz = noYearsCity ? new Hazards({
   setYear: y => glideTo(y ?? lastYear + 1),
   onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
   // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
-  onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'flood.bin'), scenario }),
+  onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'hex.bin'), scenario }),
   // the fire spreads while the wildfire scenario is on, and clears when it goes off
-  onFire: on => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'fire.bin'), on }),
+  onFire: (on, design) => groundWorker.postMessage({ op: 'fire', url: dataUrl(dir + 'hex.bin'), on, design }),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
 
@@ -331,7 +331,7 @@ const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 // infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
 // ground layers are lifted in steps (metres, plus metres per metre of camera distance) so no two
-// share a depth: water 0.2 < parks 0.3 < redesign ground 0.5 < infrastructure 0.7 < burnt 1.0 < burning 1.3
+// share a depth: lakes 0.2 < parks 0.3 < redesign ground 0.5 < infrastructure 0.7 < flood water 0.9 < burnt 1.0 < burning 1.3
 for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.7, 0.0022]).color = k.color;
 // the redesign's vacated land given back (wetland, forest), shown in Redesign
 for (const k of DESIGN_GROUND) groundMaterial(`infra_${k.kind}`, 'park', 0.3, [0.5, 0.0015]).color = k.color;
@@ -343,10 +343,10 @@ const ROAD_CLASSES = [
 ];
 for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
-groundMaterial('floodWater', 'water', 0.25, [0.4, 0.0012]).color = '#3a78b5';
+groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0026]).color = '#3a78b5';   // above the redesign's wetland and the infrastructure, below the fire
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
 groundMaterial('fireBurning', 'land', 0, [1.3, 0.0034]).color = '#ff5a1f';
-groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#3b2c25';
+groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#8a776a';   // light enough that the city reads under the scar
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane

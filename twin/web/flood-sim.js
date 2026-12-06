@@ -1,47 +1,50 @@
-// Flood water as a fluid: a shallow-water "virtual pipes" solver (O'Brien & Hodgins 1995; Mei,
-// Decaudin & Hu 2007) on the 50 m flood grid the pipeline writes (flood.bin, see
-// crates/pipeline/src/hazards.rs flood_grid). Water rises out of the permanent rivers and lakes,
-// flows over the terrain the twin draws, and advances into a cell only where JRC's flood of the
-// chosen return period reaches, settling at JRC's depth there; anywhere else it drains away. So the
-// motion is the fluid's and the extent and depths are the scored data's.
+// Flood water as a fluid, on PangeAI's H3 hexes: a shallow-water "virtual pipes" solver (O'Brien &
+// Hodgins 1995; Mei, Decaudin & Hu 2007) where every hex exchanges water with its six neighbours
+// across their shared edges (hex.bin, see hex-grid.js and crates/pipeline/src/hazards.rs hex_grid).
+// Water rises out of the permanent rivers and lakes, flows over the terrain the twin draws, and
+// advances into a hex only where JRC's flood of the chosen return period reaches, settling at JRC's
+// depth there; anywhere else it drains away. So the motion is the fluid's and the extent and depths
+// are the scored data's.
 //
-// Runs in the ground worker (terrain-worker.js), which holds the terrain: `ground(x, z)` is the
-// height the twin draws there.
+// Runs in the ground worker (terrain-worker.js), which holds the terrain. (The square-grid version
+// with smooth shorelines it replaces is kept outside the repo, /tmp/flood-sim.squares-smooth-shore.js.)
+
+import { hexMesh, sampleGround } from './hex-grid.js';
 
 const G = 9.81;
-const WET = 0.03;          // m: shallower water is not drawn
-const SOURCE_RISE = 2.0;   // m above the ground a river or lake cell rises to while a flood is on
+const WET = 0.03;          // m: wetter than this counts as wet (spread, the wet count)
+const SHOW = 0.05, HIDE = 0.01;   // m: a hex is drawn from SHOW and stays drawn until HIDE (no blinking at the edge)
+const SOURCE_RISE = 2.0;   // m above the ground a river or lake hex rises to while a flood is on
 const RAMP = 60;           // s of simulated time for the sources to rise
-const PULL = 0.05;         // 1/s: how fast a reached cell fills toward JRC's depth
-const REACH = 0.3;         // m: a neighbour this deep lets the water into a cell
-const DRAIN = 0.35;        // 1/s: how fast water leaves cells the flood does not reach
-const LAKE_CUT = 0.8;      // how far the drawn flood reaches from a cell into a neighbouring lake cell
-
-export function parseFloodGrid(buf) {
-  const dv = new DataView(buf);
-  if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'FLD1') throw new Error('flood.bin: bad magic');
-  const w = dv.getUint32(4, true), h = dv.getUint32(8, true), n = w * h;
-  const f = k => dv.getFloat32(12 + 4 * k, true);
-  const at = 28;
-  return {
-    w, h, x0: f(0), z0: f(1), dx: f(2), dz: f(3),
-    depth: [0, 1, 2].map(k => new Float32Array(buf.slice(at + k * n * 4, at + (k + 1) * n * 4))),
-    source: new Uint8Array(buf, at + 3 * n * 4, n),
-  };
-}
+const PULL = 0.05;         // 1/s: how fast a reached hex fills toward JRC's depth
+const REACH = 0.3;         // m: a neighbour this deep lets the water into a hex
+const DRAIN = 0.35;        // 1/s: how fast water leaves hexes the flood does not reach
+const ABOVE_GROUND = 0.3;  // m: drawn water stays at least this far above the ground
 
 export class FloodSim {
-  constructor(grid, ground) {
-    this.g = grid;
-    const { w, h, x0, z0, dx, dz } = grid, n = w * h;
-    this.b = new Float32Array(n);                 // ground height at cell centres
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-      const y = ground(x0 + i * dx, z0 + j * dz);
-      this.b[j * w + i] = Number.isFinite(y) ? y : 0;
-    }
+  constructor(hex, ground) {
+    this.h = hex;
+    const { n, x, z, nb, corners } = hex;
+    this.ground = sampleGround(hex, ground);
+    this.b = this.ground.centre;
     this.d = new Float32Array(n);                 // water depth
-    this.fl = new Float32Array(n); this.fr = new Float32Array(n);   // outflow per face, m³/s
-    this.ft = new Float32Array(n); this.fb = new Float32Array(n);
+    this.f = new Float32Array(n * 6);             // outflow to each neighbour, m³/s
+    // per edge: shared edge length over centre distance (the pipe's conductance)
+    this.k = new Float32Array(n * 6);
+    for (let i = 0; i < n; i++) for (let m = 0; m < 6; m++) {
+      const j = nb[i * 6 + m];
+      if (j < 0) continue;
+      const dist = Math.hypot(x[j] - x[i], z[j] - z[i]);
+      const e = Math.hypot(corners[i * 12 + 2] - corners[i * 12], corners[i * 12 + 3] - corners[i * 12 + 1]);
+      this.k[i * 6 + m] = e / dist;
+    }
+    // for each edge, the neighbour's slot that points back (so inflow is a lookup, not a search)
+    this.back = new Int8Array(n * 6).fill(-1);
+    for (let i = 0; i < n; i++) for (let m = 0; m < 6; m++) {
+      const j = nb[i * 6 + m];
+      if (j >= 0) for (let q = 0; q < 6; q++) if (nb[j * 6 + q] === i) { this.back[i * 6 + m] = q; break; }
+    }
+    this.shown = new Uint8Array(n);               // drawn last tick (hysteresis between SHOW and HIDE)
     this.scenario = -1;                           // 0, 1, 2: 1-in-10, 100, 500; -1 off (water drains)
     this.t = 0;
     this.wet = 0;
@@ -50,95 +53,71 @@ export class FloodSim {
 
   /** Advance by dt seconds of simulated time (sub-stepped for stability). */
   step(dt) {
-    const { w, h, dx, dz, source } = this.g, n = w * h;
-    const { b, d, fl, fr, ft, fb } = this;
-    const target = this.scenario >= 0 ? this.g.depth[this.scenario] : null;
-    const area = dx * dz, sub = Math.max(1, Math.ceil(dt / 0.5)), s = dt / sub;
+    const { n, nb, area, source } = this.h, { b, d, f, k, back } = this;
+    const target = this.scenario >= 0 ? this.h.depth[this.scenario] : null;
+    const sub = Math.max(1, Math.ceil(dt / 0.5)), s = dt / sub;
     for (let it = 0; it < sub; it++) {
       this.t += s;
-      // sources: rivers and lakes rise while a flood is on
-      if (target) {
+      if (target) {   // sources: rivers and lakes rise while a flood is on
         const lift = SOURCE_RISE * Math.min(1, this.t / RAMP);
-        for (let k = 0; k < n; k++) if (source[k] && d[k] < lift) d[k] = lift;
+        for (let i = 0; i < n; i++) if (source[i] && d[i] < lift) d[i] = lift;
       }
-      // pipes: flux from each cell to its four neighbours, driven by the difference in surface
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        const k = j * w + i, sk = b[k] + d[k];
-        fl[k] = i > 0 ? Math.max(0, fl[k] + s * G * dz * (sk - b[k - 1] - d[k - 1]) / dx) : 0;
-        fr[k] = i < w - 1 ? Math.max(0, fr[k] + s * G * dz * (sk - b[k + 1] - d[k + 1]) / dx) : 0;
-        ft[k] = j > 0 ? Math.max(0, ft[k] + s * G * dx * (sk - b[k - w] - d[k - w]) / dz) : 0;
-        fb[k] = j < h - 1 ? Math.max(0, fb[k] + s * G * dx * (sk - b[k + w] - d[k + w]) / dz) : 0;
-        const out = (fl[k] + fr[k] + ft[k] + fb[k]) * s;
-        if (out > d[k] * area) {                  // never send more than the cell holds
-          const c = out > 0 ? d[k] * area / out : 0;
-          fl[k] *= c; fr[k] *= c; ft[k] *= c; fb[k] *= c;
+      // pipes: flux to each neighbour, driven by the difference in water surface
+      for (let i = 0; i < n; i++) {
+        const si = b[i] + d[i];
+        let out = 0;
+        for (let m = 0; m < 6; m++) {
+          const e = i * 6 + m, j = nb[e];
+          f[e] = j < 0 ? 0 : Math.max(0, f[e] + s * G * k[e] * (si - b[j] - d[j]));
+          out += f[e];
+        }
+        if (out * s > d[i] * area[i]) {           // never send more than the hex holds
+          const c = out > 0 ? d[i] * area[i] / (out * s) : 0;
+          for (let m = 0; m < 6; m++) f[i * 6 + m] *= c;
         }
       }
       let wet = 0;
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        const k = j * w + i;
-        const inflow = (i > 0 ? fr[k - 1] : 0) + (i < w - 1 ? fl[k + 1] : 0) + (j > 0 ? fb[k - w] : 0) + (j < h - 1 ? ft[k + w] : 0);
-        let v = d[k] + s * (inflow - fl[k] - fr[k] - ft[k] - fb[k]) / area;
-        const t = target ? target[k] : 0;
-        if (t > 0) {
-          // reached from a wet neighbour: fill toward JRC's depth; never above it
-          const reached = v > WET || (i > 0 && d[k - 1] > REACH) || (i < w - 1 && d[k + 1] > REACH) || (j > 0 && d[k - w] > REACH) || (j < h - 1 && d[k + w] > REACH);
-          if (reached) v += (t - v) * Math.min(1, PULL * s);
-          v = Math.min(v, t + 0.1);
-        } else if (!(target && source[k])) {
-          v *= Math.exp(-DRAIN * s);              // not this flood's land: the water leaves
+      for (let i = 0; i < n; i++) {
+        let inflow = 0, outflow = 0, reached = d[i] > WET;
+        for (let m = 0; m < 6; m++) {
+          const e = i * 6 + m, j = nb[e];
+          outflow += f[e];
+          if (j < 0) continue;
+          if (back[e] >= 0) inflow += f[j * 6 + back[e]];
+          if (d[j] > REACH) reached = true;
         }
-        d[k] = v > 1e-4 ? v : 0;
-        if (d[k] > WET) wet++;
+        let v = d[i] + s * (inflow - outflow) / area[i];
+        const t = target ? target[i] : 0;
+        if (t > 0) {
+          if (reached) v += (t - v) * Math.min(1, PULL * s);   // reached: fill toward JRC's depth
+          v = Math.min(v, t + 0.1);                            // never above it
+        } else if (!(target && source[i])) {
+          v *= Math.exp(-DRAIN * s);                           // not this flood's land: it drains
+        }
+        d[i] = v > 1e-4 ? v : 0;
+        if (d[i] > WET) wet++;
       }
       this.wet = wet;
     }
   }
 
   /**
-   * The water as a mesh: marching squares over the cell centres, cut where the depth crosses WET.
-   * The shore runs between a wet and a dry centre at the interpolated crossing, so it is smooth,
-   * and it slides as the depths change instead of jumping a cell at a time. Rivers and lakes draw
-   * themselves: the flood stops LAKE_CUT of the way into a source cell, along the same contour.
+   * The wet hexes (not the lakes, which draw themselves) at their water surface, but never below the
+   * ground at a corner: a flat hex on sloping ground would otherwise be cut by the terrain, and the
+   * cut would shimmer as the level changes every tick.
    */
   mesh() {
-    const { w, h, x0, z0, dx, dz, source } = this.g, { b, d } = this;
-    const pos = [], idx = [];
-    const at = new Int32Array(w * h).fill(-1);       // vertex at a wet centre
-    const cut = new Map();                           // vertex on a centre-to-centre edge: key k1 * 2 + (0 right, 1 down)
-    const centre = k => {
-      if (at[k] < 0) { at[k] = pos.length / 3; pos.push(x0 + (k % w) * dx, b[k] + d[k], z0 + Math.floor(k / w) * dz); }
-      return at[k];
-    };
-    const edge = (k1, k2) => {
-      const key = Math.min(k1, k2) * 2 + (Math.abs(k2 - k1) === 1 ? 0 : 1);
-      let v = cut.get(key);
-      if (v === undefined) {
-        const t = source[k2] ? LAKE_CUT : (d[k1] - WET) / (d[k1] - d[k2]);   // k1 wet, k2 dry or lake
-        const s1 = b[k1] + d[k1], s2 = b[k2] + d[k2];
-        v = pos.length / 3; cut.set(key, v);
-        pos.push(x0 + ((k1 % w) + ((k2 % w) - (k1 % w)) * t) * dx, s1 + (s2 - s1) * t,
-          z0 + (Math.floor(k1 / w) + (Math.floor(k2 / w) - Math.floor(k1 / w)) * t) * dz);
-      }
-      return v;
-    };
-    const ring = [0, 0, 0, 0], poly = [];
-    for (let j = 0; j < h - 1; j++) for (let i = 0; i < w - 1; i++) {
-      const k = j * w + i;
-      ring[0] = k; ring[1] = k + 1; ring[2] = k + 1 + w; ring[3] = k + w;   // round the square
-      let wet = 0;
-      for (const r of ring) wet += d[r] > WET && !source[r];
-      if (!wet) continue;                            // dry, or all lake
-      poly.length = 0;
-      for (let c = 0; c < 4; c++) {
-        const p = ring[c], q = ring[(c + 1) & 3], pw = d[p] > WET && !source[p], qw = d[q] > WET && !source[q];
-        if (pw) poly.push(centre(p));
-        if (pw !== qw) poly.push(pw ? edge(p, q) : edge(q, p));
-      }
-      for (let c = 1; c + 1 < poly.length; c++) idx.push(poly[0], poly[c + 1], poly[c]);
+    const { b, d, shown } = this, src = this.h.source, { corner } = this.ground;
+    const target = this.scenario >= 0 ? this.h.depth[this.scenario] : null;
+    for (let i = 0; i < this.h.n; i++) {
+      // while a flood is on, only its own hexes are drawn: water spilling onto other land in the
+      // pipes drains again, and drawing it would blink; draining (no flood) draws all that is left
+      const may = !src[i] && (!target || target[i] > 0);
+      shown[i] = may && (shown[i] ? d[i] > HIDE : d[i] > SHOW) ? 1 : 0;
     }
-    const P = new Float32Array(pos), N = new Float32Array(P.length);
-    for (let k = 1; k < N.length; k += 3) N[k] = 1;
-    return { pos: P, nrm: N, idx: new Uint32Array(idx) };
+    return hexMesh(this.h, i => shown[i] === 1, (i, m) => {
+      const surface = b[i] + d[i];
+      return m < 0 ? surface : Math.max(surface, corner[i * 6 + m] + ABOVE_GROUND);
+    });
   }
 }

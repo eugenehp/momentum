@@ -457,6 +457,7 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     // ---- the grid the browser's flood fluid runs on (web/hazards-flood.js reads it)
     flood_grid(ctx, &d, &proj)?;
     fire_grid(ctx, &d, &proj)?;
+    hex_grid(ctx, &d, &proj)?;
     design_ground(ctx, &proj)?;
 
     // ---- infrastructure: exposure per feature, drawn on the ground
@@ -480,9 +481,14 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
         },
         "infra": infra,
         // the redesign's own numbers (scripts/20_design.py) and the read_sites checks behind them
-        "design": std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design_v1.json")).ok()
+        // (its read_sites checks are listed in design_v2_checks.json once run; none are claimed before)
+        "design": std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design_v2.json")).ok()
             .and_then(|t| serde_json::from_str::<Value>(&t).ok())
-            .map(|mut v| { v["checks"] = json!(["13863f9ec775ab09", "ccfd7be7a34029f5", "71c1432cf7261ac3"]); v }),
+            .map(|mut v| {
+                v["checks"] = std::fs::read_to_string(ctx.root_cache().join("../../data/projects/design_v2_checks.json")).ok()
+                    .and_then(|t| serde_json::from_str::<Value>(&t).ok()).unwrap_or(json!([]));
+                v
+            }),
         "notHere": [
             { "hazard": "Coastal flood", "why": "inland: not modelled" },
             { "hazard": "Earthquake", "why": "475-year shaking under 0.1 g" },
@@ -592,11 +598,141 @@ fn fire_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
     Ok(())
 }
 
-/// The redesign's vacated land given back (data/projects/design_v1_green.geojson, from
+/// H3 resolution of the hexagons the browser's water and fire run on (PangeAI works in H3 hexes):
+/// 10 is ~15,000 m² a hex, 66 m an edge, about the hazard data's own 90 m grain.
+const HEX_RES: h3o::Resolution = h3o::Resolution::Ten;
+
+/// `hex.bin`: the H3 hexes covering the export, with what the water and fire need, averaged from the
+/// 50 m cells whose centres fall in each hex (web/hex-grid.js reads it):
+///   magic "HEX1", u32 n, then column by column: u64[n] H3 index, f32[n] x, f32[n] z (centre, city
+///   frame), f32[n*12] boundary (6 corners x, z), i32[n*6] neighbours (-1 none), f32[n] area m²,
+///   f32[n] x3 JRC depth 1-in-10/100/500 (0 outside the worst-case zone), f32[n] fire fuel,
+///   u8[n] river/lake source, u8[n] in the wildfire zone, u8[n] a redesign quarter (built up in the
+///   redesign: no fuel). A hex counts as in a zone, or a quarter, when half its cells are.
+fn hex_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
+    use h3o::{CellIndex, LatLng};
+    let g = &d.hz;
+    let occ = d.cx.band("water_occurrence")?;
+    let wat = d.lc.band("land_cover:water")?;
+    let fuel_w: Vec<(usize, f32)> = [
+        ("wildfire:non-WUI wildland, forest/shrubland/wetland", 1.0),
+        ("wildfire:non-WUI wildland, grassland", 0.6),
+        ("wildfire:WUI intermix, forest/shrubland/wetland", 0.8),
+        ("wildfire:WUI interface, forest/shrubland/wetland", 0.5),
+        ("wildfire:WUI intermix, grassland", 0.6),
+        ("wildfire:WUI interface, grassland", 0.4),
+        ("wildfire:non-WUI other land cover", 0.12),
+    ]
+    .iter()
+    .map(|&(n, w)| Ok((g.band(n)?, w)))
+    .collect::<Result<_>>()?;
+    // sums per hex over the 50 m cells inside the exported area
+    #[derive(Default, Clone)]
+    struct Acc { n: f32, d: [f32; 3], z500: f32, src: f32, fuel: f32, wz: f32, quarter: f32 }
+    let design = crate::design::Cells::load(&ctx.root_cache().join(crate::design::CELLS)).ok();
+    let mut acc: HashMap<CellIndex, Acc> = HashMap::new();
+    for j in 0..g.h {
+        for i in 0..g.w {
+            let ll = [g.tie[0] + (i as f64 + 0.5) * g.scale[0], g.tie[1] - (j as f64 + 0.5) * g.scale[1]];
+            let Some(k) = g.cell(ll) else { continue };
+            if !g.px[k * g.spp + d.z500].is_finite() {
+                continue; // outside the exported area
+            }
+            let cell = LatLng::new(ll[1], ll[0])?.to_cell(HEX_RES);
+            let a = acc.entry(cell).or_default();
+            let zone = g.at0(d.z500, ll) >= IN_ZONE;
+            a.n += 1.0;
+            for (m, band) in [d.d10, d.d100, d.d500].into_iter().enumerate() {
+                if zone {
+                    a.d[m] += g.at0(band, ll).clamp(0.0, 10.0);
+                }
+            }
+            a.z500 += zone as u8 as f32;
+            a.src += (d.cx.at0(occ, ll) >= 75.0 || d.lc.at0(wat, ll) >= 0.5) as u8 as f32;
+            a.fuel += fuel_w.iter().map(|&(b, w)| g.at0(b, ll) * w).sum::<f32>().clamp(0.0, 1.0);
+            a.wz += (g.at0(d.wzone, ll) >= IN_ZONE) as u8 as f32;
+            a.quarter += design.as_ref().is_some_and(|c| c.at(ll) == 3) as u8 as f32;
+        }
+    }
+    let mut cells: Vec<CellIndex> = acc.keys().copied().collect();
+    cells.sort_unstable();
+    let index: HashMap<CellIndex, i32> = cells.iter().enumerate().map(|(k, &c)| (c, k as i32)).collect();
+    let n = cells.len();
+    let mut out = Vec::with_capacity(8 + n * 120);
+    out.extend_from_slice(b"HEX1");
+    out.write_u32::<LE>(n as u32)?;
+    for c in &cells {
+        out.write_u64::<LE>(u64::from(*c))?;
+    }
+    let centres: Vec<[f64; 2]> = cells.iter().map(|&c| { let ll = LatLng::from(c); proj.fwd([ll.lng(), ll.lat()]) }).collect();
+    for k in 0..2 {
+        for c in &centres {
+            out.write_f32::<LE>(c[k] as f32)?;
+        }
+    }
+    let mut areas = Vec::with_capacity(n);
+    for c in &cells {
+        let b: Vec<[f64; 2]> = c.boundary().iter().map(|ll| proj.fwd([ll.lng(), ll.lat()])).collect();
+        let mut pts = [[0.0f64; 2]; 6];
+        for (m, p) in b.iter().take(6).enumerate() {
+            pts[m] = *p;
+        }
+        areas.push((0..6).map(|m| pts[m][0] * pts[(m + 1) % 6][1] - pts[(m + 1) % 6][0] * pts[m][1]).sum::<f64>().abs() / 2.0);
+        for p in pts {
+            out.write_f32::<LE>(p[0] as f32)?;
+            out.write_f32::<LE>(p[1] as f32)?;
+        }
+    }
+    for c in &cells {
+        let ring: Vec<CellIndex> = c.grid_disk::<Vec<_>>(1).into_iter().filter(|x| x != c).collect();
+        for m in 0..6 {
+            out.write_i32::<LE>(ring.get(m).and_then(|x| index.get(x)).copied().unwrap_or(-1))?;
+        }
+    }
+    for a in &areas {
+        out.write_f32::<LE>(*a as f32)?;
+    }
+    let (mut wet, mut src_n, mut zone_n) = ([0usize; 3], 0usize, 0usize);
+    let accs: Vec<&Acc> = cells.iter().map(|c| &acc[c]).collect();
+    for m in 0..3 {
+        for a in &accs {
+            // the hex floods where half its cells are in the zone; its depth is their mean
+            let in_zone = a.z500 >= a.n * 0.5;
+            let v = if in_zone { a.d[m] / a.z500.max(1.0) } else { 0.0 };
+            wet[m] += (v > 0.0) as usize;
+            out.write_f32::<LE>(v)?;
+        }
+    }
+    for a in &accs {
+        out.write_f32::<LE>(a.fuel / a.n)?;
+    }
+    for a in &accs {
+        let s = a.src >= a.n * 0.5;
+        src_n += s as usize;
+        out.push(s as u8);
+    }
+    for a in &accs {
+        let z = a.wz >= a.n * 0.5;
+        zone_n += z as usize;
+        out.push(z as u8);
+    }
+    let mut quarter_n = 0;
+    for a in &accs {
+        let q = a.quarter >= a.n * 0.5;
+        quarter_n += q as usize;
+        out.push(q as u8);
+    }
+    println!("  hex.bin: {quarter_n} hexes are redesign quarters");
+    std::fs::write(ctx.out.join("hex.bin"), &out)?;
+    println!("  hex.bin: {n} H3 res-10 hexes, wet at 1-in-10/100/500 {wet:?}, {src_n} river/lake, {zone_n} in the wildfire zone, {:.1} MB", out.len() as f64 / 1048576.0);
+    Ok(())
+}
+
+/// The redesign's vacated land given back (data/projects/design_v2_green.geojson, from
 /// scripts/20_design.py), as ground meshes the browser shows in Redesign: infra_design_wetland.bin
 /// (the flood plain) and infra_design_forest.bin (the forest plots).
 fn design_ground(ctx: &Ctx, proj: &Proj) -> Result<()> {
-    let path = ctx.root_cache().join("../../data/projects/design_v1_green.geojson");
+    let path = ctx.root_cache().join("../../data/projects/design_v2_green.geojson");
     let Ok(text) = std::fs::read_to_string(&path) else {
         println!("  no {}: no redesign ground", path.display());
         return Ok(());

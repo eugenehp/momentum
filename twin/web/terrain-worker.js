@@ -20,8 +20,13 @@
 
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
 import { setDataVersion, dataUrl } from './dataurl.js';
-import { FloodSim, parseFloodGrid } from './flood-sim.js';
-import { FireSim, parseFireGrid } from './fire-sim.js';
+import { FloodSim } from './flood-sim.js';
+import { FireSim } from './fire-sim.js';
+import { parseHexGrid } from './hex-grid.js';
+
+// PangeAI's H3 hexes (hex.bin), shared by the water and the fire; read once the terrain is all in
+let hexGrid = null;
+const hexes = url => (hexGrid ||= allTiles.then(() => fetch(url)).then(r => r.arrayBuffer()).then(parseHexGrid));
 
 let T = null, port = null, gz = false, imagery = null, dir = '';
 const PART_VERTS = 100000;
@@ -166,7 +171,7 @@ const SETTLED = 400;         // seconds of simulated time after which a flood ha
 let floodSim = null, floodTimer = 0, tilesIn;
 const allTiles = new Promise(r => { tilesIn = r; });   // the fluid reads the ground once: wait for all of it
 async function flood(d) {
-  floodSim ||= allTiles.then(() => fetch(d.url)).then(r => r.arrayBuffer()).then(b => new FloodSim(parseFloodGrid(b), (x, z) => T ? T.sample(x, z) : 0));
+  floodSim ||= hexes(d.url).then(h => new FloodSim(h, (x, z) => T ? T.sample(x, z) : 0));
   const sim = await floodSim;
   sim.setScenario(d.scenario);
   if (!floodTimer) tick();
@@ -195,9 +200,11 @@ function sendFire(m) {
   }
 }
 async function fire(d) {
-  fireSim ||= allTiles.then(() => fetch(d.url)).then(r => r.arrayBuffer()).then(b => new FireSim(parseFireGrid(b), (x, z) => T ? T.sample(x, z) : 0));
+  fireSim ||= hexes(d.url).then(h => new FireSim(h, (x, z) => T ? T.sample(x, z) : 0));
   const sim = await fireSim;
-  sim.setOn(d.on);
+  const redesign = !!d.design !== !!sim.design;
+  sim.setDesign(d.design);
+  sim.setOn(d.on, d.on && redesign);   // the city changed under a burning fire: light it afresh
   if (!d.on) { clearTimeout(fireTimer); fireTimer = 0; sendFire({ burning: EMPTY(), burnt: EMPTY() }); postMessage({ op: 'fire', burning: 0, burnt: 0, homes: 0, done: true }); return; }
   if (!fireTimer) fireTick();
 }

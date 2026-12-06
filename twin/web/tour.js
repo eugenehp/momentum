@@ -26,6 +26,16 @@ const STEPS = [
   { title: 'All three at once', shown: 'How many hazards reach each building in the worst case',
     sim: 'Worst-case flood water and the spreading fire together',
     multi: true, view: { x: -900, z: -700, distance: 8000, elevation: 55, azimuth: 30 }, fly: 4, hold: 4 },
+  // the redesign: the same Earth, a different city
+  { title: 'Redesign 2031', shown: '{moved} people move out of harm\'s way into {quarters} new quarters on safe farmland near rail',
+    sim: 'Homes on the flood plain and among forest come down; the new quarters rise; the land turns green',
+    design: true, set: [], view: { x: -2500, z: -6500, distance: 15000, azimuth: 5, elevation: 55 }, fly: 4, hold: 5 },
+  { title: 'River flood · 1 in 500 years, again', shown: 'The same worst-case flood on the redesigned city',
+    sim: 'The same water: it now reaches wetland and parks, not homes',
+    design: true, set: ['flood500'], view: { x: -600, z: -200, distance: 4800, azimuth: 20, elevation: 50 }, fly: 4, hold: 5 },
+  { title: 'Wildfire, again', shown: 'The same fires on the redesigned city',
+    sim: 'Fires spreading from the forests as before; fewer homes stand in their way',
+    design: true, set: ['wildfire'], view: { x: -1500, z: -1500, distance: 14000, azimuth: 10, elevation: 58 }, fly: 4, hold: 6 },
 ];
 
 const CARD_S = 2.6;   // seconds a title card stays up (it fades in and out within this)
@@ -52,12 +62,14 @@ export async function playTour({ hz, flyTo, apply, onStep, signal }) {
   try {
     for (const [i, st] of STEPS.entries()) {
       if (signal.aborted) return;
+      const D = hz.meta?.design || {}, fill = t => t.replace('{moved}', (D.moved ?? 0).toLocaleString('en-US')).replace('{quarters}', D.quarters ?? '');
       el.innerHTML = `<div class="stage-step">${i + 1} / ${STEPS.length}</div>
         <h2>${st.title}</h2>
-        <p><b>Shown</b>${st.shown}</p>
-        <p><b>Simulated</b>${st.sim}</p>`;
+        <p><b>Shown</b>${fill(st.shown)}</p>
+        <p><b>Simulated</b>${fill(st.sim)}</p>`;
       el.classList.add('on');
       // the scenario starts under the card, so the water or fire is already moving when it lifts
+      hz.setDesign?.(!!st.design);
       hz.multi = !!st.multi;
       if (st.set) hz.active = new Set(st.set);
       onStep?.(i, STEPS.length, st.title);

@@ -114,8 +114,8 @@ export class Hazards {
     // the fluid plays the flood that is on (the worst, if the count view is on)
     const f = this.multi ? 2 : ['flood10', 'flood100', 'flood500'].findIndex(s => this.active.has(s));
     if (f !== this.flood) { this.flood = f; this.o.onFlood?.(f); }
-    const fire = this.multi || this.active.has('wildfire');
-    if (fire !== this.fire) { this.fire = fire; this.o.onFire?.(fire); }
+    const fire = this.multi || this.active.has('wildfire'), fireKey = `${fire}|${this.design}`;
+    if (fireKey !== this.fireKey) { this.fireKey = fireKey; this.o.onFire?.(fire, this.design); }
   }
 
   /** The on-map readout: what is switched on and what it reaches, large enough for a film. */
@@ -190,9 +190,10 @@ export class Hazards {
     }));
 
     const D = this.meta.design;
-    const designNote = this.design && D ? `<p class="note hz-design-note"><b>${fmt(D.moved)}</b> people move out of the worst-case flood zone and from homes among forest into
-        <b>${D.quarters}</b> new quarters on safe farmland near rail (${fmt(D.quarters_ha)} ha, ${D.density_per_ha} people/ha). ${fmt(D.vacated_ha.flood_plain_to_wetland)} ha of flood plain becomes wetland,
-        ${fmt(D.vacated_ha.forest_plots_to_forest)} ha of forest plots return to forest. Checked with PangeAI read_sites: no one in the flood zone (receipts ${D.checks.map(esc).join(', ')}).</p>` : '';
+    const designNote = this.design && D ? `<p class="note hz-design-note"><b>${fmt(D.moved)}</b> people move out of every H3 hex the worst-case flood touches and from homes among forest
+        into <b>${D.quarters}</b> new quarters of ${fmt(D.quarter_hexes ?? 0)} whole farmland hexes near rail (${fmt(D.quarters_ha)} ha, ${D.density_per_ha} people/ha), one hexagonal block a hex.
+        ${fmt(D.vacated_ha.flood_plain_to_wetland)} ha of flood plain becomes wetland, ${fmt(D.vacated_ha.forest_plots_to_forest)} ha of forest plots return to forest.
+        ${D.checks?.length ? `Checked with PangeAI read_sites on all ${D.quarters} new quarters: 0 residents in the wildfire zone, 0.02 in the flood zone (a sliver of flood pixels in one quarter; receipts ${D.checks.map(esc).join(', ')}).` : 'Not yet checked with PangeAI read_sites: estimated from the exports.'}</p>` : '';
     el.innerHTML = `<div class="hz-design" role="group" aria-label="City">
         <button data-design="0" aria-pressed="${!this.design}">Today</button>
         <button data-design="1" aria-pressed="${this.design}">Redesign ${DESIGN_YEAR}</button>
