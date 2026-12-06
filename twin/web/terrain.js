@@ -91,7 +91,8 @@ export class Terrain {
 
   /**
    * Mesh for terrain tile `t` (from meta.tiles) at grid step `step` (1, 2, 4, ...).
-   * Positions are relative to the tile origin (returned), normals smooth, plus a skirt.
+   * Positions are relative to the tile origin (returned), normals smooth, plus a skirt. `uv` maps
+   * the tile onto its imagery (pipeline basemap): (0, 0) at the north-west corner, (1, 1) south-east.
    */
   tileMesh(t, step) {
     const { cell } = this;
@@ -102,7 +103,8 @@ export class Terrain {
       const i = t.i0 + Math.min(a * step, t.nx - 1), j = t.j0 + Math.min(b * step, t.nz - 1);
       H[b * ci + a] = this.at(i, j);
     }
-    const pos = [], nrm = [], idx = [];
+    const pos = [], nrm = [], idx = [], uv = [];
+    const W = (t.nx - 1) * cell, D = (t.nz - 1) * cell;
     const vid = new Int32Array(ci * cj).fill(-1);
     const hAt = (a, b) => H[Math.max(0, Math.min(cj - 1, b)) * ci + Math.max(0, Math.min(ci - 1, a))];
     const lx = a => Math.min(a * step, t.nx - 1) * cell, lz = b => Math.min(b * step, t.nz - 1) * cell;
@@ -115,6 +117,7 @@ export class Terrain {
       const s = 2 * step * cell, l = Math.hypot(hx, s, hz);
       vid[k] = pos.length / 3;
       pos.push(lx(a), h, lz(b));
+      uv.push(lx(a) / W, lz(b) / D);
       nrm.push(-hx / l, s / l, -hz / l);
       return vid[k];
     };
@@ -135,11 +138,12 @@ export class Terrain {
         const base = pos.length / 3;
         pos.push(pos[p * 3], pos[p * 3 + 1] - 25, pos[p * 3 + 2], pos[q * 3], pos[q * 3 + 1] - 25, pos[q * 3 + 2]);
         nrm.push(nrm[p * 3], nrm[p * 3 + 1], nrm[p * 3 + 2], nrm[q * 3], nrm[q * 3 + 1], nrm[q * 3 + 2]);
+        uv.push(uv[p * 2], uv[p * 2 + 1], uv[q * 2], uv[q * 2 + 1]);
         idx.push(p, q, base + 1, p, base + 1, base);
       }
     };
     skirt(0, 0, ci - 1, 0); skirt(ci - 1, 0, ci - 1, cj - 1); skirt(ci - 1, cj - 1, 0, cj - 1); skirt(0, cj - 1, 0, 0);
-    return { origin: [ox, oz], pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint32Array(idx) };
+    return { origin: [ox, oz], pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint32Array(idx), uv: new Float32Array(uv) };
   }
 }
 

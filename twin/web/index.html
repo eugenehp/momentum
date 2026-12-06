@@ -61,6 +61,9 @@ try { document.documentElement.dataset.scheme = new URLSearchParams(location.sea
 <div class="tally" aria-live="polite">
   <span id="year" class="tally-year">&nbsp;</span>
   <span class="tally-count"><span id="count">0</span> buildings</span>
+  <div class="basemap-pick" role="group" aria-label="Basemap" hidden>
+    <button data-m="map" aria-pressed="true">Map</button><button data-m="satellite" aria-pressed="false">Satellite</button><button data-m="hybrid" aria-pressed="false">Hybrid</button>
+  </div>
   <div class="tally-tools">
     <select id="scheme" class="scheme-pick" aria-label="Colour scheme" title="Colour scheme"></select>
     <button class="about-open" aria-haspopup="dialog">About</button>
@@ -83,7 +86,6 @@ try { document.documentElement.dataset.scheme = new URLSearchParams(location.sea
   </button>
   <canvas id="hist" aria-label="Buildings per year; drag to set the year"></canvas>
 </footer>
-<p id="attribution" class="attribution"></p>
 
 <div id="loading" class="loading">Building the city <span id="progress">0</span>%</div>
 <script type="module" src="app.js"></script>

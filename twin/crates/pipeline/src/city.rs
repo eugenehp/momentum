@@ -46,8 +46,11 @@ pub struct City {
 pub enum DemSource {
     /// USGS 3DEP (US only).
     Usgs3dep,
-    /// Copernicus GLO-30 (global, EGM2008 heights).
+    /// Copernicus GLO-30 (global, EGM2008 heights). No city uses it now; kept for new ones.
+    #[allow(dead_code)]
     CopernicusGlo30,
+    /// LGB Brandenburg / Berlin DGM 1 m (bare earth, DHHN2016 heights).
+    BrandenburgDgm,
 }
 
 pub static CITIES: &[City] = &[
@@ -153,8 +156,8 @@ pub static CITIES: &[City] = &[
         year_priority: &[],
         height_priority: &[S_OVT_OSM, S_OVT_ESRI, S_OVT_OTHER, S_OVT_MSFT],
         floors_priority: &[S_OVT_OTHER],
-        ground_cell_m: 20.0,
-        dem: DemSource::CopernicusGlo30,
+        ground_cell_m: 10.0,
+        dem: DemSource::BrandenburgDgm,
         ground_simplify_m: 4.0,
         fetch: sources::potsdam::fetch,
         join: sources::potsdam::join,

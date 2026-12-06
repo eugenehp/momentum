@@ -118,7 +118,6 @@ if (M.flags.tractMedianYear) FLAG.tract = M.flags.tractMedianYear;
 const RELIEF = Q.has('flat') ? 0 : M.relief;
 document.title = M.title;
 $('#title').textContent = M.title;
-$('#attribution').textContent = M.attribution;
 log('manifest', M.name, M.count, 'buildings', M.packs.length, 'packs', 'relief', RELIEF);
 
 // ---------- first view ----------
@@ -202,6 +201,9 @@ const buildingsFirst = Promise.race([new Promise(r => { buildingsIn = r; }), fir
 // the tile list only: the grid, its tiles and the polygons are fetched in terrain-worker.js
 const terrainP = Q.has('noterrain') ? Promise.resolve(null)
   : loadTerrain(dir, { grid: false }).catch(e => { report(`terrain: ${e}`); return null; });
+// aerial imagery and streets for the Map / Satellite / Hybrid switch (pipeline basemap), if the city has them
+const basemapP = Q.has('noterrain') ? Promise.resolve(null)
+  : fetch(dataUrl(dir + 'basemap.json')).then(r => r.ok ? r.json() : null).catch(() => null);
 const apiP = Q.has('static') || SITE?.static ? Promise.resolve(null)
   : fetch('api/v1/', { cache: 'no-store' }).then(r => r.ok ? new URL('api/v1', location.href).pathname : null).catch(() => null);
 
@@ -213,7 +215,7 @@ const gfx = await gfxP;
 const WAKE_MS = 1200;
 let awakeUntil = 0;
 const wake = () => { awakeUntil = performance.now() + WAKE_MS; };
-for (const k of ['state', 'setStorage', 'setStorageRange', 'attrsRuns', 'addMesh', 'removeMesh', 'setVisible', 'setBackground', 'resize']) {
+for (const k of ['state', 'setStorage', 'setStorageRange', 'attrsRuns', 'addMesh', 'removeMesh', 'setVisible', 'setTexture', 'dropTexture', 'setBackground', 'resize']) {
   const f = gfx[k];
   gfx[k] = (...a) => { wake(); return f.apply(gfx, a); };
 }
@@ -231,7 +233,10 @@ if (renderPorts) { const port = gfx.port(); groundWorker.postMessage({ op: 'port
 const groundWaits = {};
 groundWorker.onmessage = ({ data: d }) => {
   if (d.spec) gfx.addMesh(d.id, d.spec);   // inline mode: the page hands it over
+  if (d.op === 'texture') { gfx.setTexture(...d.args); return; }
+  if (d.op === 'imagery') { imageryArrived(d.id, d.ok); return; }
   if (d.op === 'tile') { if (terrain) terrain.loaded[d.k] = 1; terrainDue = 0; }
+  else if (d.op === 'mesh' && d.id.includes('/')) { const n = fine.get(d.id.slice(8)); if (n) { n.mesh = 'ready'; n.meshAt = performance.now(); n.meshTex = n.next; n.next = undefined; } terrainDue = 0; }
   else if (d.op === 'mesh') { const e = terrainTiles.get(d.k); if (e && e.step === d.step) { e.pending = false; e.empty = !!d.empty; } }
   else if (d.op === 'all' || d.op === 'polys') { groundWaits[d.op]?.(d); }
 };
@@ -312,6 +317,13 @@ const parkM = groundMaterial('park', 'park', 0.45, [0.3, 0.0009]);
 const flatLandM = groundMaterial('flatLand', 'land', 0, [0.0, 0.0]);
 // infrastructure from PangeAI (hazard twin): its own colours, lifted over parks
 for (const k of INFRA) groundMaterial(`infra_${k.kind}`, 'land', 0, [0.6, 0.0016]).color = k.color;
+// streets over the aerial imagery (Hybrid): under the infrastructure, major roads on top
+const ROAD_CLASSES = [
+  { cls: 'paths', color: '#e9dfcc', lift: [0.3, 0.0010] },
+  { cls: 'minor', color: '#fbfaf6', lift: [0.35, 0.0011] },
+  { cls: 'major', color: '#f5c542', lift: [0.4, 0.0012] },
+];
+for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane
@@ -356,14 +368,124 @@ const ground = new Ground(M.bounds);
 // the terrain arrives in the background; until it settles the derived ground waits (rebuildGround)
 let terrain = null, groundPending = true;
 let polysLoaded = false;
-const terrainTiles = new Map();   // tile index -> { mesh, step }
+const terrainTiles = new Map();   // tile index -> { mesh, step, sat }
 let terrainDue = 0;
+// basemap: 'map' (the scheme's flat colours), 'satellite' (aerial imagery on the terrain) or
+// 'hybrid' (imagery and streets). Imagery comes per terrain tile, coarse first, the finer level
+// for tiles near the camera; fetched only once a photo mode is on.
+const BASEMAPS = ['map', 'satellite', 'hybrid'];
+let basemap = 'map', basemapMeta = null;
+const imageryLevel = new Map();   // tile index -> level asked for
+let imageryBusy = 0;
+const IMAGERY_HI_M = 7000;        // tiles closer than this get the fine level
+const photo = () => basemap !== 'map' && !!basemapMeta;
+// Near the camera a tile is split into a quadtree of smaller nodes, each meshed on its own: a node
+// gets its own image from the WMS at FINE_PX, so the smallest (~320 m) has ~0.3 m a pixel. A node in
+// view splits while it is over FINE_MIN_M across and the camera is nearer than FINE_SPLIT × its
+// size, which keeps its image about as sharp as the screen. Each leaf is
+// drawn at once with the best image already in (its own, else the part of an ancestor's, down to
+// the tile's), and meshed again when a sharper one arrives. Images are fetched for the nodes in view
+// a level at a time, coarse first and nearest first within a level, so neighbours differ by at most
+// one level while the view sharpens. A tile switches to its leaves once all of them are meshed, and
+// FINE_SETTLE_MS later (the renderer uploads meshes over a few frames: no hole in between).
+const FINE_SETTLE_MS = 300;
+const FINE_PX = 1024, FINE_MIN_M = 400, FINE_SPLIT = 1.4, FINE_BUSY = 8;
+const fine = new Map();           // node id 'k/L/qx/qz' -> { node, k, tex, mesh, meshTex, shown, used }
+const fineShown = new Map();      // tile -> the leaf ids drawn in its place (none: the tile itself)
+const rootVer = new Map();        // tile -> how many of its own images have come (leaves re-mesh)
+let fineBusy = 0;
+function imageryArrived(id, ok) {
+  if (!id.includes('/')) {
+    // a tile's own image: the tile is meshed again to take it (a failed one is not asked for again)
+    imageryBusy--;
+    const e = terrainTiles.get(+id);
+    if (ok && e?.sat) e.step = 0;
+    if (ok) rootVer.set(+id, (rootVer.get(+id) || 0) + 1);
+  } else {
+    fineBusy--;
+    const n = fine.get(id);
+    if (!n) gfx.dropTexture(id);   // dropped while it was on its way
+    else n.tex = ok ? 'ready' : 'failed';
+  }
+  terrainDue = 0;
+}
+function dropFine(id) {
+  const n = fine.get(id);
+  fine.delete(id);
+  if (n.mesh !== 'none') gfx.removeMesh(`terrain:${id}`);
+  if (n.tex !== 'loading') gfx.dropTexture(id);
+}
+function clearFine() {
+  for (const id of [...fine.keys()]) dropFine(id);
+  fineShown.clear();
+}
+/** The quadtree pass: meshes, fetches and shows the leaves the view wants; returns the tiles they replace. */
+function refine(c, now) {
+  const T = terrain, C = T.cell, S = T.meta.tileCells || 256;
+  const covered = new Set(), keep = new Set(), want = [];
+  const inView = viewRanker(mapCam.goal, camera.aspect, { groundY: T.meta.min, top: T.meta.max - T.meta.min + 30 });
+  T.meta.tiles.forEach((t, k) => {
+    if (!T.loaded[k] || !terrainTiles.has(k)) return;
+    const root = { id: String(k), i0: t.i0, j0: t.j0, nx: t.nx, nz: t.nz };
+    const leaves = [];
+    const visit = (L, qx, qz, anc) => {
+      const size = S >> L, i = qx * size, j = qz * size;
+      if (i >= t.nx - 1 || j >= t.nz - 1) return;
+      const id = `${k}/${L}/${qx}/${qz}`;
+      const node = L === 0 ? root : { id, i0: t.i0 + i, j0: t.j0 + j, nx: Math.min(size, t.nx - 1 - i) + 1, nz: Math.min(size, t.nz - 1 - j) + 1 };
+      const x0 = T.x0 + node.i0 * C, z0 = T.z0 + node.j0 * C, x1 = x0 + (node.nx - 1) * C, z1 = z0 + (node.nz - 1) * C;
+      const d = Math.hypot(Math.max(x0 - c.x, 0, c.x - x1), Math.max(z0 - c.z, 0, c.z - z1), Math.max(0, c.y - t.max));
+      const seen = inView([x0, z0, x1, z1]).visible;
+      if (L > 0) {
+        let f = fine.get(id);
+        if (!f) fine.set(id, f = { node, k, tex: 'none', mesh: 'none', meshTex: null, shown: false, used: now });
+        f.used = now;
+        keep.add(id);
+        if (f.tex === 'ready') anc = node;
+        else if (f.tex === 'none' && seen) want.push([L * 1e7 + d, id, f]);
+      }
+      const sizeM = size * C;
+      if (sizeM <= FINE_MIN_M || d >= FINE_SPLIT * sizeM || !seen) { leaves.push({ id, node, d, seen, anc }); return; }
+      for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) visit(L + 1, qx * 2 + a, qz * 2 + b, anc);
+    };
+    visit(0, 0, 0, root);
+    const split = leaves[0].node !== root;
+    if (split) for (const l of leaves) {
+      const f = fine.get(l.id);
+      const texKey = l.anc === root ? `${k}@${rootVer.get(k) || 0}` : l.anc.id;
+      if (f.meshTex !== texKey && f.next === undefined) {
+        f.next = texKey;
+        groundWorker.postMessage({ op: 'mesh', k, step: Math.max(1, (l.node.nx - 1) >> 5), id: `terrain:${l.id}`, sat: true, node: l.node, texNode: l.anc, hidden: !f.shown });
+      }
+    }
+    // the tile changes over to the new leaves once they are all meshed; until then it keeps what it drew
+    const ready = split && leaves.every(l => { const f = fine.get(l.id); return f.mesh === 'ready' && now - f.meshAt > FINE_SETTLE_MS; });
+    const was = fineShown.get(k) || [];
+    const show = !split ? [] : ready ? leaves.map(l => l.id) : was.filter(id => fine.has(id));
+    for (const id of was) if (!show.includes(id)) { const f = fine.get(id); if (f) { f.shown = false; gfx.setVisible(`terrain:${id}`, false); } }
+    for (const id of show) { const f = fine.get(id); keep.add(id); f.used = now; if (!f.shown) { f.shown = true; gfx.setVisible(`terrain:${id}`, true); } }
+    fineShown.set(k, show);
+    if (show.length) covered.add(k);
+  });
+  want.sort((a, b) => a[0] - b[0]);
+  for (const [, id, f] of want) {
+    if (fineBusy >= FINE_BUSY) break;
+    fineBusy++;
+    f.tex = 'loading';
+    groundWorker.postMessage({ op: 'imagery', id, k: f.k, node: f.node, px: FINE_PX });
+  }
+  // a node's image may be drawn by a leaf below it: kept while one is
+  const inUse = new Set([...fine.values()].map(f => f.meshTex));
+  for (const [id, f] of fine) if (!keep.has(id) && !inUse.has(id) && now - f.used > 4000) dropFine(id);
+  return covered;
+}
 function updateTerrain(now) {
   if (now < terrainDue) return;
   terrainDue = now + 250;
   const c = mapCam.positionOf(mapCam.pose);
   const fogFar = uniforms[U.FOG_FAR];
   const T = terrain, C = T.cell;
+  const covered = photo() ? refine(c, now) : new Set();
   let built = 0;
   terrain.meta.tiles.forEach((t, k) => {
     if (!T.loaded[k]) return;
@@ -374,24 +496,50 @@ function updateTerrain(now) {
     const show = on => { if (cur && cur.visible !== on) { cur.visible = on; gfx.setVisible(`terrain:${k}`, on); } };
     if (d > fogFar * 1.1) { show(false); return; }
     if (cur?.empty) return;
+    const sat = photo();
+    if (sat) wantImagery(k, d);
     // vertex spacing ~ 1/180 of the distance, in power-of-two steps of the DEM cell
     const want = Math.min(32, 2 ** Math.max(0, Math.round(Math.log2(Math.max(1, d / 180 / C)))));
-    if (cur && (cur.step === want || (built > 3 && cur.step))) { show(true); return; }
+    if (cur && cur.sat === sat && (cur.step === want || (built > 3 && cur.step))) { show(!covered.has(k)); return; }
     if (built > 6) return;   // spread rebuilds over frames
     built++;
     // meshed in the ground worker; same id: the renderer swaps the tile's mesh
-    groundWorker.postMessage({ op: 'mesh', k, step: want, id: `terrain:${k}` });
-    terrainTiles.set(k, { step: want, visible: true, pending: true });
+    groundWorker.postMessage({ op: 'mesh', k, step: want, id: `terrain:${k}`, sat, hidden: covered.has(k) });
+    terrainTiles.set(k, { step: want, visible: !covered.has(k), pending: true, sat });
   });
+}
+function wantImagery(k, d) {
+  const levels = basemapMeta.imagery?.levels || [];
+  const level = d < IMAGERY_HI_M ? levels[levels.length - 1] : levels[0];
+  const had = imageryLevel.get(k);
+  if (!level || had === level || had === levels[levels.length - 1] || imageryBusy >= 3) return;
+  imageryBusy++;
+  imageryLevel.set(k, had ? level : levels[0]);   // the coarse level always comes first
+  groundWorker.postMessage({ op: 'imagery', id: String(k), k, level: imageryLevel.get(k) });
+}
+function setBasemap(m) {
+  if (!BASEMAPS.includes(m)) return;
+  basemap = m;
+  try { localStorage.setItem('basemap', m); } catch { }
+  const sat = photo();
+  if (!sat) clearFine();
+  // the scheme's water and park polygons are in the photo already
+  for (const n of ['water', 'parks', 'land']) gfx.setVisible(`poly:${n}`, !sat);
+  for (const r of ROAD_CLASSES) gfx.setVisible(`poly:roads_${r.cls}`, sat && basemap === 'hybrid');
+  terrainDue = 0;
+  document.querySelectorAll('.basemap-pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  status.basemap = m;
 }
 // water / parks (and land, where there is no DEM) polygons, draped on the terrain in the ground worker
 async function loadGroundPolys() {
   await buildingsFirst;
   const tG = performance.now();
   const jobs = [
-    { name: 'land', minY: -Infinity, sub: false, mat: 'flatLand' },
-    { name: 'water', minY: 0.3, sub: false, mat: 'waterPoly' },
-    { name: 'parks', minY: -Infinity, sub: true, mat: 'park' },
+    { name: 'land', minY: -Infinity, sub: false, mat: 'flatLand', hidden: photo() },
+    { name: 'water', minY: 0.3, sub: false, mat: 'waterPoly', hidden: photo() },
+    { name: 'parks', minY: -Infinity, sub: true, mat: 'park', hidden: photo() },
+    ...(basemapMeta?.roads ? ROAD_CLASSES.filter(r => basemapMeta.roads.some(x => x.class === r.cls))
+      .map(r => ({ name: `roads_${r.cls}`, minY: -Infinity, sub: true, mat: `road_${r.cls}`, hidden: basemap !== 'hybrid' })) : []),
     ...(hz ? INFRA.map(k => ({ name: `infra_${k.kind}`, minY: -Infinity, sub: true, mat: `infra_${k.kind}`, hidden: !hz.infraOn.has(k.kind) })) : []),
   ].map(j => ({ ...j, url: dataUrl(`${dir}${j.name}.bin`), id: `poly:${j.name}` }));
   const { found } = await groundAsk('polys', { jobs });
@@ -403,8 +551,17 @@ async function loadGroundPolys() {
 // terrain tiles: what the view shows first, once the buildings are in; the polygons are draped
 // when the whole grid is there
 terrainP.then(async t => {
-  groundWorker.postMessage({ op: 'init', meta: t?.meta, dir, version: dataVersion(), gz: GZ });
+  basemapMeta = t ? await basemapP : null;
+  groundWorker.postMessage({ op: 'init', meta: t?.meta, dir, version: dataVersion(), gz: GZ, imagery: basemapMeta?.imagery });
   if (!t) return;
+  if (basemapMeta) {
+    const pick = $('.basemap-pick');
+    pick.hidden = false;
+    pick.querySelectorAll('button').forEach(b => b.onclick = () => setBasemap(b.dataset.m));
+    let saved = null;
+    try { saved = localStorage.getItem('basemap'); } catch { }
+    setBasemap(Q.get('basemap') || saved || 'map');
+  }
   terrain = t;
   await buildingsFirst;
   const v = mapCam.goal, rank = viewRanker(v, camera.aspect, { top: 0 });
@@ -1074,7 +1231,7 @@ $('.about-open').onclick = () => {
     <a href="https://stop-token.com/lab/amsterdam/" target="_blank" rel="noopener">LAYRS: Amsterdam</a>.</p>
     <h3>Sources</h3><ul class="sources">${srcs || `<li>${esc(M.attribution)}</li>`}</ul>
     ${rawManifest.licence ? `<p><b>Licence:</b> ${esc(rawManifest.licence)}${rawManifest.publishable === false ? ' — <b class="local">contains sources for local use only</b>' : ''}</p>` : ''}
-    <h3>Attribution</h3><p>${esc(M.attribution)}</p>`;
+    <h3>Attribution</h3><p>${esc(M.attribution)}</p>${basemapMeta ? `<p>${esc(basemapMeta.attribution)}</p>` : ''}`;
   about.showModal();
 };
 about.querySelector('.about-close').onclick = () => about.close();
