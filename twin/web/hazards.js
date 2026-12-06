@@ -5,6 +5,7 @@
 // redesigned city.
 
 import { playTour } from './tour.js';
+import { Damage } from './damage.js';
 
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -60,6 +61,7 @@ export class Hazards {
     this.canalPre = null;     // the streets the slider picks, before they are carved
     this.canalBusy = false;
     this.floodLive = null;    // the flood fluid's last tick
+    this.damage = new Damage(this);   // live damage as the water and fire spread (damage.js)
     if (this.canals.on) this.applyCanals();
   }
 
@@ -218,8 +220,9 @@ export class Hazards {
       ${tile(fmt(im.residents), 'people (est.)', was && fmt(was.residents))}
       ${tile(fmt(im.infra.substations || 0), 'substations')}
       ${tile(`${(im.infra.railways || 0).toFixed(0)} km`, 'railway')}
-    </div>`;
+    </div><div class="hud-live" id="hud-live" hidden></div>`;
     el.hidden = false;
+    this.damage.show();
   }
 
   /** Buildings, residents, floor area and infrastructure a set of scenarios reaches (union). */
@@ -367,20 +370,42 @@ export class Hazards {
   }
 
   /** Card rows: every PangeAI value at the building. */
+  /**
+   * The top of a building's card: what reaches it, one chip a hazard (worst case), its residents today
+   * and in the redesign, and what the redesign does with it.
+   */
+  summary(gid) {
+    if (!this.meta) return null;
+    const C = this.cols, t = this.meta.thresholds, chips = [];
+    if (C.flood_zone[gid] > 0 && C.flood500[gid] > 0) {
+      const from = C.flood10[gid] > 0 ? '1-in-10' : C.flood100[gid] > 0 ? '1-in-100' : '1-in-500';
+      chips.push({ kind: 'flood', label: 'River flood', value: `${C.flood500[gid].toFixed(1)} m`, note: `from the ${from}-year flood` });
+    }
+    const k = C.wildfire[gid];
+    if (k >= 0) chips.push({ kind: 'fire', label: 'Wildfire', value: this.meta.wildfireClasses[k].replace(/^Homes /, '') });
+    const h = C.heat[gid];
+    if (h >= t.warm) chips.push({ kind: 'heat', label: 'Heat', value: h >= t.hot ? 'hot spot' : 'warm' });
+    const fate = C.design?.[gid] ?? 0;
+    return {
+      chips, fate,
+      fateText: ['Stays in 2031', 'Comes down in 2031: its people move to a new quarter', 'New in 2031: a block in a new quarter'][fate],
+      residents: C.residents[gid], residents2031: C.residents_design?.[gid],
+    };
+  }
+  /** Every data value at the building, for the card's fold, and the receipts they come from (listed once). */
   facts(gid) {
-    if (!this.meta) return [];
-    const skip = new Set(['residents', 'floor_m2', 'flood_zone', 'wildfire', 'design', 'residents_design']);
-    const fate = ['stays', 'comes down: its people move to a new quarter', 'new: a block in a new quarter'][this.cols.design?.[gid] ?? 0];
-    const rows = [['Residents (est.)', `${fmt(this.cols.residents[gid])}${this.cols.residents_design ? ` → ${fmt(this.cols.residents_design[gid])} in the redesign` : ''}`],
-      ['In the redesign', esc(fate)]];
+    if (!this.meta) return { rows: [], calls: [] };
+    const skip = new Set(['residents', 'floor_m2', 'flood_zone', 'wildfire', 'design', 'residents_design', 'hex', 'footprint_m2']);
+    const rows = [], calls = new Set();
     for (const c of this.meta.columns) {
       if (skip.has(c.id)) continue;
       const v = this.cols[c.id][gid];
       if (!Number.isFinite(v)) continue;
       if (c.id.startsWith('flood') && !(this.cols.flood_zone[gid] > 0)) continue;
-      const unit = c.unit === '0-1' || c.unit === 'share' || c.unit === 'bool' || !c.unit ? '' : ` ${c.unit}`;
-      rows.push([c.name, `${v.toFixed(c.digits)}${esc(unit)} <span class="est" title="PangeAI receipt">${esc(c.call)}</span>`]);
+      const unit = c.unit === '0-1' || c.unit === 'share' || c.unit === 'bool' || c.unit === 'class' || !c.unit ? '' : ` ${c.unit}`;
+      rows.push([c.name, `${v.toFixed(c.digits)}${esc(unit)}`]);
+      if (c.call) calls.add(c.call);
     }
-    return rows;
+    return { rows, calls: [...calls] };
   }
 }

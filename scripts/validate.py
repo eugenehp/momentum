@@ -40,7 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "log/calls.jsonl"
 VERIFIED = ROOT / "log/verified"
-RECEIPT = re.compile(r"(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])")
+RECEIPT = re.compile(r"(?<![0-9a-zA-Z.])[0-9a-f]{16}(?![0-9a-zA-Z.+-])")   # not inside a float like 0.12...e-05
 # refs PangeAI returns for saved boundaries and files: not receipts (they are listed in data/boundary/refs.json)
 WHERE_RECEIPTS_ARE_CITED = ["README.md", "PROJECTS.md", "log/baseline.md", "data/projects", "twin/web/data/potsdam/hazards.json",
                             "twin/web/hazards.js", "twin/web/tour.js", "twin/crates/pipeline/src/hazards.rs", "scripts"]
@@ -231,6 +231,16 @@ def projects():
             c = ev.get("call_id")
             if c and not verified(c):
                 bad.append(f"{x.get('id')}:{c}")
+            elif c and ev.get("path"):   # the number must be what the receipt's reply holds at that path
+                v = verified(c)["reply"]
+                try:
+                    for part in ev["path"].split("."):
+                        v = v[int(part)] if isinstance(v, list) else v[part]
+                except (KeyError, IndexError, ValueError, TypeError):
+                    v = "missing"
+                if v != ev.get("value") and not (isinstance(v, (int, float)) and isinstance(ev.get("value"), (int, float))
+                                                 and abs(v - ev["value"]) <= 1e-6 * max(1, abs(v))):
+                    bad.append(f"{x.get('id')}: {ev.get('metric')} is {ev.get('value')}, the receipt says {v}")
             if not c and not (ev.get("source") and ev.get("step")):
                 bad.append(f"{x.get('id')}: {ev.get('metric')} has neither a receipt nor a source and step")
     check("projects", "every number in a project has a verified receipt, or a source and step", not bad, "; ".join(bad[:5]))

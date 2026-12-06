@@ -53,6 +53,14 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .basemap-pick[hidden] { display: none; }
 .basemap-pick button { border: 0; background: none; color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .basemap-pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.model-pick { margin-top: 4px; flex-wrap: wrap; justify-content: flex-end; border-radius: 14px; max-width: 340px; }
+.model-legend { max-width: 340px; margin-top: 6px; padding: 7px 10px; border-radius: 10px; background: var(--paper); font-size: 11px; line-height: 1.35; }
+.model-legend[hidden] { display: none; }
+.model-legend span { color: var(--muted); }
+.model-legend ul { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 5px 0; padding: 0; list-style: none; }
+.model-legend li i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+.model-legend small { display: block; color: var(--muted); }
+.model-legend code { font-size: 10px; }
 
 .panel { width: min(300px, calc(100vw - 2 * var(--gutter))); min-height: 0; flex: 0 1 auto; overflow-y: auto; align-self: flex-start;
   background: var(--paper); border-radius: 10px; padding: 14px 16px; }
@@ -263,3 +271,30 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .hz-check { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; }
 .hz-check input { accent-color: #2c7fb8; margin: 0 4px 0 0; vertical-align: -2px; }
 .hz-check small { display: block; font-weight: 400; color: var(--muted); margin-left: 20px; }
+
+/* the hazard twin's building card: short, hazards first, large type, everything else folded */
+.card { width: 340px; max-height: calc(100vh - 24px); overflow: auto; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.card .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card .card-head h3 { margin: 0; font-size: 18px; flex: 1 1 auto; }
+.card .tag-gone { background: #8a1c1c; margin: 0; }
+.card .tag-new { background: #1f7a4d; margin: 0; }
+.card .chips { list-style: none; margin: 0; padding: 0 16px 10px; display: grid; gap: 6px; }
+.card .chip { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 10px; padding: 8px 12px;
+  border-radius: 8px; color: #fff; }
+.card .chip b { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .9; }
+.card .chip span { font-size: 18px; font-weight: 800; text-align: right; }
+.card .chip small { grid-column: 1 / -1; font-size: 12px; opacity: .85; }
+.card .chip-flood { background: #1f5fa8; }
+.card .chip-fire { background: #b8321f; }
+.card .chip-heat { background: #c86a12; }
+.card .chip-safe { background: #1f7a4d; }
+.card .fate { margin: 0; padding: 0 16px 10px; font-weight: 600; }
+.card dl.key { font-size: 15px; }
+.card dl.key dd { font-weight: 700; }
+.card details.more { border-top: 1px solid var(--rule); }
+.card details.more summary { cursor: pointer; padding: 10px 16px; font-weight: 600; }
+.card details.more dl { border-top: 0; padding-top: 0; font-size: 13px; }
+.card .receipts { margin: 0; padding: 0 16px 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.card .receipts code { font-size: 11px; }
+.card.pinned .card-head { padding-right: 44px; }
+.card details.more > :not(summary) { font-size: 13px; }

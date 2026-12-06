@@ -1,41 +1,181 @@
 # Utopia vs the Earth: Potsdam
 
-*Build Hard or Die Trying* hackathon, TUM.ai Summit.
+*Build Hard or Die Trying* hackathon, TUM.ai Summit. **Team Ambrosia.**
 
+- **Plan for re-scoring:** shapes ref `d449d018933a16af`, GeoJSON [data/projects/design_v2.geojson](data/projects/design_v2.geojson) (see [Hazard-proof](#hazard-proof-30))
 - **Twin:** run `./cli.sh`, see [Run the twin](#run-the-twin)
-- **Film:** _coming_
+- **Film:** [film/potsdam-vs-the-earth.zip](film/) (one minute, MP4)
+- **Every PangeAI ID, step by step:** [log/RECEIPTS.md](log/RECEIPTS.md), each receipt with what it was for, its arguments, its raw reply, its verified re-run and where the repo cites it
+- **Every PangeAI call:** [log/calls.jsonl](log/calls.jsonl) (arguments, raw replies in `log/raw/`, re-runs in `log/verified/`) and [pangeai_ids.txt](pangeai_ids.txt)
+- **Check it all:** `./cli.sh validate` holds the repo to the brief, rule by rule
+
+The results sections below between `report:` markers are written by `./cli.sh report` (`scripts/report.py`) from verified receipts only; `./cli.sh report --check` fails if anyone edits a number by hand.
 
 ## Locks
-Potsdam (boundary `b9bd66a0cd971fbe`, 188 km²): **203,777 residents** in 2025, all housed in the plan. Two hazards over threshold: **river flood** and **wildfire**. Receipt `a1064478d4cc99c9`, details in [log/baseline.md](log/baseline.md).
+<!-- report:locks -->
+Potsdam (boundary `b9bd66a0cd971fbe`, 188 km²): **203,777 residents** in 2025, all housed in the plan. 2 hazards over the threshold: **river flood** and **wildfire**. Receipt `a1064478d4cc99c9`, details in [log/baseline.md](log/baseline.md).
+<!-- /report:locks -->
 
 ## Hazard-proof (30)
-**Plan for re-scoring:** shapes ref **`d449d018933a16af`**, saved with `save_shapes` in 4 appended batches (receipts `f3b6aa47fa836d9e`, `7a659b0a39fd87ef`, `8330ebd1881abc96`, `2d74797c77dc12e2`). The GeoJSON is [data/projects/design_v2.geojson](data/projects/design_v2.geojson). It covers the whole city: 165 parts that stay and 14 new quarters, 179 shapes in all. Each shape carries `residents` and `built_m2`, where `built_m2` is the building footprint, as in GHSL. The residents add up to 203,776, so everyone is housed. Emptied areas are left out.
+<!-- report:hazard -->
+**Plan for re-scoring:** shapes ref **`d449d018933a16af`**, saved with `save_shapes` in 4 appended batches (receipts `f3b6aa47fa836d9e`, `7a659b0a39fd87ef`, `8330ebd1881abc96`, `2d74797c77dc12e2`). GeoJSON: [data/projects/design_v2.geojson](data/projects/design_v2.geojson). It is the whole city: 14 new quarter parts, 165 staying city parts, each with `residents` and `built_m2` (building footprint, the GHSL measure). Residents placed: 203,776 of 203,777, so everyone stays. Emptied land is left out.
 
-We judged the plan with `read_sites` at the worst-case layers: 23 pages, starting with receipt `3909162095bb1f12`. All receipts are in [data/projects/design.json](data/projects/design.json). "Today" comes from `check_city` (receipt `a1064478d4cc99c9`).
+Judged with `read_sites` at the worst-case layers (23 pages, receipts in [data/projects/design.json](data/projects/design.json), first `3909162095bb1f12`); today from `check_city` (`a1064478d4cc99c9`).
 
 | Hazard | Residents in zone today | In the plan | Footprint in zone today | In the plan |
 |---|---:|---:|---:|---:|
-| River flood, 1-in-500 | 32,484 | **10** (−99.97%) | 2,121,424 m² | **701 m²** |
-| Wildfire (WUI 2020 + 2017–24 burns) | 201,632 | **121,359** (−40%) | 11,499,881 m² | **5,697,562 m²** |
+| River flood, 1-in-500 | 32,484 | **10** (−99.97%) | 2,121,424 m² | **700 m²** (−99.97%) |
+| Wildfire (WUI 2020 + 2017–24 burns) | 201,632 | **121,359** (−39.8%) | 11,499,881 m² | **5,697,562 m²** (−50.5%) |
 
-`check_city` puts 0 residents in the quake, liquefaction, landslide and hot-days zones, and gives no number for coastal flood. The plan does not put anyone into those zones. The wildfire zone stays fixed in the re-run, so firebreaks would not change the wildfire number. People were therefore moved out of the forest edge rather than protected with firebreaks.
+No one moves into another zone: `check_city` has 0 residents in quake_pga, liquefaction, landslide, hot_days today, and the new quarters sit outside all of them. flood_coast: no number (inland).
+<!-- /report:hazard -->
 
-`python3 scripts/22_judge_design.py --from-log` rebuilds `design.json` from the logged replies and makes no new calls.
+The wildfire zone is fixed in the judges' re-run (WUI 2020 + 2017–24 burns), so firebreaks would not change its number: people move away from the forest edge instead, and the forest stays (clearing it would cost the Sustainable score). Rebuild the table's inputs without calls: `./cli.sh judge --from-log`.
 
 ## Smart (15)
-_Power, transit, shade, shelters: coming._
+<!-- report:smart -->
+Every number below comes from a receipt or from a named step in [scripts/23_projects.py](scripts/23_projects.py); assumptions are in [data/projects/assumptions.json](data/projects/assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
+
+**Demand, sized for the hottest years.** Everyone's household power plus cooling in the 2041-2060 heat, the peak met by heat pumps at COP 3.
+
+| | Value | From |
+|---|---:|---|
+| cooling degree days a year, 2041-2060 | 606 °C·days | `ceb76eb93d0a927a` |
+| days a year above 35 °C, 2041-2060 | 10.1 days | `ceb76eb93d0a927a` |
+| residents to supply | 203,777 people | `a1064478d4cc99c9` |
+| cooling electricity per resident | 194 kWh a year | `ceb76eb93d0a927a` |
+| demand a year | 345 GWh | `a1064478d4cc99c9`; `ceb76eb93d0a927a` |
+| peak cooling load | 109 MW electric | `a1064478d4cc99c9` |
+
+**Solar roofs on the 14 new quarters.** Every roof of the new quarters carries panels; the quarters sit on farmland where the solar atlas gives 3.00 kWh/kWp a day.
+
+| | Value | From |
+|---|---:|---|
+| roof area of the quarters | 638,694 m² | data/projects/design_v2.geojson |
+| panels | 76.6 MWp | data/projects/design_v2.geojson |
+| power a year | 83.9 GWh | `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9` |
+
+14 sites in [data/projects/power.geojson](data/projects/power.geojson), each read with `read_sites` (`2d8ba05422b44b40`).
+
+**Solar on 30 % of today's roofs.** Retrofit on the city that stays: today's built surface from GHSL.
+
+| | Value | From |
+|---|---:|---|
+| built surface of the staying city | 914,517 m² | `7c8cc0f11d6ada25` |
+| panels | 32.9 MWp | `7c8cc0f11d6ada25` |
+| power a year | 35.5 GWh | `7c8cc0f11d6ada25`; `8226f15d36a4e2ca` |
+
+**Agrivoltaic parks on the sunniest safe farmland.** Res-9 hexes (10.5 ha) that are at least 80 % cropland, outside both hazard zones and protected areas, ranked by the solar atlas; panels stand on stilts, so the land stays farmed and green.
+
+| | Value | From |
+|---|---:|---|
+| panels | 26.2 MWp | `1ed59a5c07436cf3`; `77e4b84967276e9c`; `b10a0172c749fbf0` |
+| power a year | 28.6 GWh | `1ed59a5c07436cf3`; `77e4b84967276e9c`; `b10a0172c749fbf0` |
+
+7 sites in [data/projects/power.geojson](data/projects/power.geojson), each read with `read_sites` (`1ed59a5c07436cf3`, `77e4b84967276e9c`).
+
+**4 wind turbines where the wind atlas is strongest.** Cells with the most wind power at 100 m that are at least 1 km from every 2031 home, outside protected areas, water and the flood.
+
+| | Value | From |
+|---|---:|---|
+| turbines | 20.0 MW | data/projects/assumptions.json |
+| power a year | 61.7 GWh | `1ed59a5c07436cf3`; `77e4b84967276e9c`; `b10a0172c749fbf0` |
+
+4 sites in [data/projects/power.geojson](data/projects/power.geojson), each read with `read_sites` (`77e4b84967276e9c`, `b10a0172c749fbf0`).
+
+**The balance, and storage for the hot evenings.** Local supply against the year's demand; solar meets the cooling peak in the afternoon, the batteries carry it after sunset, and the grid links take the rest.
+
+| | Value | From |
+|---|---:|---|
+| local supply a year | 210 GWh | `1ed59a5c07436cf3`; `77e4b84967276e9c`; `b10a0172c749fbf0`; `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9` |
+| demand a year | 345 GWh | `ceb76eb93d0a927a`; `a1064478d4cc99c9` |
+| share of demand made in the city | 0.61  | `1ed59a5c07436cf3`; `77e4b84967276e9c`; `b10a0172c749fbf0`; `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9`; `ceb76eb93d0a927a` |
+| solar capacity against the cooling peak | 1.25 × | `7c8cc0f11d6ada25`; data/projects/design_v2.geojson; `a1064478d4cc99c9` |
+| batteries | 435 MWh | `a1064478d4cc99c9` |
+
+**A rail halt at every new quarter.** The quarters were placed on farmland next to the railways; each gets a halt on the nearest line, so the 79,837 people who move there live a short walk from a train.
+
+| | Value | From |
+|---|---:|---|
+| residents with a halt in their quarter | 79,837 people | data/projects/design_v2.geojson |
+
+14 sites in [data/projects/transport.geojson](data/projects/transport.geojson), each read with `read_sites` (`2d8ba05422b44b40`, `540d8c6462db54d9`, `8cbfe1bf69cca6bf`, `c1090e3412edf671`, `fc9d92eb44fd5d99`).
+
+**Trees and water where the heat lands.** The 12 res-8 hexes with the most 2031 residents under the least green and canopy (greenness and land cover at 10-250 m: street heat itself is not live yet, and hot days are a 28 km grid, so they say how hot, not where). Each is planted up to 30 % canopy, with a pond or fountain square in each.
+
+| | Value | From |
+|---|---:|---|
+| cooling degree days a year, 2041-2060 | 606 °C·days | `ceb76eb93d0a927a` |
+| days a year above 35 °C, 2041-2060 | 10.1 days | `ceb76eb93d0a927a` |
+| street trees to plant | 3,770 trees | `882c01ce9a3f0373`; `d791e9fec3e1e3cf`; `38cee1906216ec9c` |
+| residents in the shaded hexes | 55,828 people | `7c8cc0f11d6ada25` |
+
+12 sites in [data/projects/shade.geojson](data/projects/shade.geojson), each read with `read_sites` (`882c01ce9a3f0373`, `d791e9fec3e1e3cf`).
+
+**15 shelters on safe ground, with routes out.** One per res-7 district with 1,000 or more people still in a hazard zone in 2031 (mostly homes that stay near forest): the largest existing building outside both zones on flat ground, nearest those people. Each route follows the roads and never crosses the 1-in-500 flood.
+
+| | Value | From |
+|---|---:|---|
+| people still in a hazard zone in 2031 | 116,630 people | `3006536abf963ada`; `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| shelter places | 23,326 people | `3006536abf963ada`; `7c8cc0f11d6ada25`; data/projects/assumptions.json |
+| shelter floor | 81,641 m² | `3006536abf963ada`; `7c8cc0f11d6ada25`; data/projects/assumptions.json |
+
+30 sites in [data/projects/shelters.geojson](data/projects/shelters.geojson), each read with `read_sites` (`1f023ce8d4e1a572`, `28ac98918c5e1adb`, `3cc48ba4786d86c9`, `5ae6a1b0cc4de583`, `7e666d59e02f88f8`, `d33a89345fd014af`).
+<!-- /report:smart -->
 
 ## Sustainable (15)
-_Coming._
+<!-- report:sustainable -->
+Every number below comes from a receipt or from a named step in [scripts/23_projects.py](scripts/23_projects.py); assumptions are in [data/projects/assumptions.json](data/projects/assumptions.json), the full list in [PROJECTS.md](PROJECTS.md).
+
+**Land kept green and carbon-rich.** The quarters seal only their footprint; the flood plain given back becomes wetland and the forest plots forest, so green land grows against today; the parks keep farming under the panels.
+
+| | Value | From |
+|---|---:|---|
+| green land today | 15,022 ha | `a1064478d4cc99c9` |
+| biomass carbon today | 574,032 t C | `a1064478d4cc99c9` |
+| biomass carbon on the quarters' land today | 313 t C | `7c8cc0f11d6ada25`; data/derived/design_v2_cells.bin |
+| green land the quarters seal | 63.2 ha | `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9` |
+| built-up land given back to green | 963 ha | `a4dabfa53c2e77d0`; `d0e3d34944c7671f`; `f259dad1712433eb`; `45073d10479867f3`; `e28f28275ab767c0` |
+| green land in 2031 | 15,923 ha | `a1064478d4cc99c9`; `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9`; `a4dabfa53c2e77d0`; `d0e3d34944c7671f`; `f259dad1712433eb`; `45073d10479867f3`; `e28f28275ab767c0` |
+| green land change | 900 ha | `a1064478d4cc99c9`; `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9`; `a4dabfa53c2e77d0`; `d0e3d34944c7671f`; `f259dad1712433eb`; `45073d10479867f3`; `e28f28275ab767c0` |
+| biomass carbon sealed by the quarters | 60.7 t C | `7c8cc0f11d6ada25`; `2d8ba05422b44b40`; `c1090e3412edf671`; `540d8c6462db54d9` |
+| biomass carbon in 2031, before regrowth | 573,972 t C | `a1064478d4cc99c9` |
+
+5 sites in [data/projects/green.geojson](data/projects/green.geojson), each read with `read_sites` (`2d8ba05422b44b40`, `a4dabfa53c2e77d0`, `d0e3d34944c7671f`, `f259dad1712433eb`).
+<!-- /report:sustainable -->
 
 ## Flair (40)
-_Coming._
+What we added beyond the minimum, all of it in the twin, not only in the film:
+
+- **A twin you can break.** 53,634 buildings on the LGB's 1 m laser terrain, the worst cases switched on one by one or together: the river rises through 1-in-10, 1-in-100 and 1-in-500 years as a flowing fluid on H3 hexes; fire spreads through the WUI fuel; heat builds where nothing shades. Click any building for its residents and every PangeAI value at its spot, each with its receipt. While a flood or fire runs, the readout counts the damage live: buildings under water by depth, people, euros of damage on JRC's depth-damage curve, buildings in the fire and people moved out, with today's city struck through beside the redesign's.
+- **Today ↔ 2031.** One switch plays the redesign: homes on the flood plain and among the forest sink, 14 new quarters rise on safe farmland at a rail line, the vacated flood plain turns to wetland and the forest plots to forest. Every hazard then re-plays on the new city, with the counts before and after.
+- **Streets into canals.** A slider turns every street wider than X m into a canal, carved into the terrain grid itself, so the flood fluid finds it and the twin shows how much water the canals hold and how much flooded land they save (−10% of the 1-in-10 flood for every street ≥ 3 m, 5 m deep). The judged counts stay JRC's fixed zones; the canals are our case for drainage, with the numbers (see [Canals](#canals)).
+- **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)), each placed by a script from PangeAI data and read back with `read_sites`.
+- **Satellite view.** DOP20 aerial photos at up to 0.3 m a pixel, fetched live near the camera, under the buildings; a bonus model that reads Sentinel-2 on its own.
+- **Proof built in.** `./cli.sh validate` re-checks the whole submission against the brief; `./cli.sh replay` re-runs every logged call and requires the same `call_id` back.
 
 ## Bonus model
-_Coming._
+<!-- report:bonus -->
+[model/train.py](model/train.py) finds built-up land in Potsdam's hazard zones from one Sentinel-2 image alone: the least cloudy scene of summer 2025 from `find_scenes` (receipt `6c597a14529ecf56`, 2025-07-01, 10 m true colour).
+
+- **Teacher:** ESA WorldCover 2021 shares in PangeAI land_cover (receipt 38180474ecad2fd5), cells >= 90% one class. Only the labels teach; the model sees pixels and their neighbourhood (colour, brightness, greenness, texture) and nothing else.
+- **Model:** a random forest on 160,000 pixels. On 1 km blocks it never saw: **94%** of 200,000 pixels right; built-up recall 96%, water 96%, trees 94%.
+- **Finds:** [model/finds.geojson](model/finds.geojson), **1,127** patches of built-up land (p ≥ 0.8, ≥ 0.25 ha, cut to 200 m squares) inside a hazard zone: 1126 in the wildfire zone, 202 in the river flood zone. Each carries its confidence and zones.
+- **Checked against data the model never saw:** 1,084 of 1,127 finds (96.2%) hold an Overture building footprint; 1,123 (99.6%) hold a building or GHSL built surface. The rest are paved yards and car parks, which are built-up too.
+
+![Sentinel-2, 2025-07-01, with the finds in red](model/finds.jpg)
+
+Run it: `./cli.sh model` (needs `./cli.sh venv`).
+<!-- /report:bonus -->
 
 ## Where the data runs out
-_Coming._
+- **Coastal flood:** `check_city` gives no number for Potsdam (inland); not scored.
+- **Soil carbon** is not served yet (`soil_carbon` pending in `list_layers`, receipt `e4ed8844b6adfe00`), so Sustainable counts above-ground biomass carbon only, and biomass is the 2010 map.
+- **Heat** has no street-level layer yet (`street_heat` pending): the shade project ranks hexes by greenness and canopy height instead, and `hot_days` is a 28 km climate cell (10 days a year over 35 °C in 2041–2060, under the 30-day rule), so heat is not a scored zone.
+- **Flood zones are static** (JRC, 1-in-500 depth): canals and defences cannot change the judged counts; our fluid simulation and its numbers are our own case, not PangeAI's.
+- **Wildfire** is a class map (WUI 2020 + burns 2017–24), not fire behaviour: 59% of the city's area and 99% of its people are in it, so a plan can lower it only by moving people, not by firebreaks.
+- **Residents in the twin** are our estimate per building (GHSL 2025 shared by floor area); they land within 3% of `check_city` on the flood and 0.1% on wildfire. The judged numbers are PangeAI's, not ours.
+- **Bonus model labels** are WorldCover 2021 at 50 m, so the model learns 50 m-pure classes; a patch it calls built-up can be a car park or a yard as well as a roof.
 
 ## Run the twin
 
@@ -46,6 +186,18 @@ _Coming._
 ./cli.sh build      # rebuild all Potsdam data, then serve
 ./cli.sh hazards    # rebuild only the hazard layers, then serve
 ./cli.sh test       # Rust tests + headless-Chrome check
+
+./cli.sh venv       # Python packages for the data scripts and the model (.venv, uv)
+./cli.sh login      # sign in to PangeAI once
+./cli.sh design     # the 2031 design from the PangeAI exports (no calls)
+./cli.sh judge      # save_shapes + read_sites over the design (--from-log: no calls)
+./cli.sh projects   # power, transport, shade, shelters, green
+./cli.sh model      # bonus model on Sentinel-2
+./cli.sh report     # README results from the verified receipts (--check)
+./cli.sh validate   # the whole submission against the brief
+./cli.sh replay     # re-run every logged call: the same call_id must come back
+./cli.sh receipts   # log/RECEIPTS.md, every ID in the order the work used them
+./cli.sh film       # the one-minute film into film/
 ./cli.sh help
 ```
 `PORT=9000 ./cli.sh` changes the port; `OPEN=0` skips opening the browser. Before a command runs, `cli.sh` checks that the tools it needs are installed. The sections below cover what each command does.
@@ -82,6 +234,10 @@ The **Hazards** tab opens on the simulator:
 - **Scenarios:** river flood at 1-in-10, 1-in-100 and 1-in-500 years (the worst case), wildfire, and summer heat. Switch any of them on or off; **All on** / **All off** switch everything. With several on, a building takes the colour of the first one that reaches it (floods first, then heat, then wildfire).
 - **Count hazards per building:** colours each building by how many of the three hazards reach it.
 - **Impact:** what the scenarios that are on reach together: buildings, estimated residents, floor area, substations, the power plant, and km of power lines, railways and waterways. Under it are the judged resident counts from `check_city` (receipt `a1064478d4cc99c9`).
+- **Live damage** (`twin/web/damage.js`), under the readout while a simulation runs. Each building knows the H3 hex it stands on (the `hex` column of `hazards.bin`), and the flood fluid and the fire post their state per hex a few times a second:
+  - **River flood:** buildings under water now, split by depth (under 0.5 m, 0.5–1.5 m, deeper), the people in them and the peak, and the damage so far. Damage follows the deepest water each building has had, on JRC's European depth-damage curve for homes (Huizinga et al. 2017), times the building's footprint times €700/m² for structure and contents (our estimate). Only the flood's own land counts, as in the scored zone. With canals on, the same flood without canals is counted too, and the readout shows what the canals save.
+  - **Wildfire:** buildings in the fire now, buildings reached, people moved out, and the value in the fire's path (floor area × €2,000/m² to rebuild, our estimate). The fire map says where fire can reach, not what burns down, so this is the value at stake, not a loss.
+  - **In Redesign 2031,** the same water and fire are also counted on today's city, shown struck through. For the 1-in-500 flood: 13 people under water instead of 30,273 at the peak, and €44k of damage instead of about €290–340 m.
 - **Infrastructure:** substations, power lines, the power plant, railways, waterways and protected areas, drawn on the ground. Each has its own switch.
 - **Building card:** click a building for its estimated residents and every PangeAI value at its location, each with its receipt.
 
@@ -138,10 +294,11 @@ Every PangeAI call behind the data is in `log/calls.jsonl`, with its receipt.
 | `data/boundary/` | City boundary and every saved ref |
 | `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate |
 | `data/raw/features/` | PangeAI features: substations, power lines, power plants, railways, waterways, protected areas |
-| `data/derived/` | Our own computed data (made by `scripts/`; empty for now) |
-| `data/projects/` | Every project with its numbers and receipts (coming) |
+| `data/derived/` | Our own computed data (made by `scripts/`) |
+| `data/projects/` | The 2031 design, its judged totals and every project with its numbers and receipts |
+| `log/RECEIPTS.md` | Every PangeAI ID, step by step, with links to its reply and re-run |
 | `log/calls.jsonl` | Every tool call with its `call_id` |
-| `scripts/` | Pipeline, numbered in run order (empty for now) |
+| `scripts/` | PangeAI client, design, judge, projects, report and validation, numbered in run order |
 | `twin/` | The 3D digital twin (static site) |
 | `model/` | Bonus satellite model |
 | `film/` | One-minute film |

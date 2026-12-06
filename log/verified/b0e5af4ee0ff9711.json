@@ -1,0 +1,66 @@
+{
+ "call_id": "b0e5af4ee0ff9711",
+ "tool": "find_scenes",
+ "args": {
+  "point": [
+   13.06,
+   52.4
+  ],
+  "start": "2021-05-01",
+  "end": "2021-09-30"
+ },
+ "verified": "2026-12-06T05:38:32+00:00",
+ "data_version": "2026-12-02b",
+ "reply": {
+  "ok": true,
+  "call_id": "b0e5af4ee0ff9711",
+  "data_version": "2026-12-02b",
+  "summary": "Sentinel-2 scene of 2021-09-03 over [13.06, 52.4]",
+  "payload": {
+   "scene": {
+    "date": "2021-09-03",
+    "footprint": {
+     "coordinates": [
+      [
+       [
+        11.994655250134956,
+        53.21198351848647
+       ],
+       [
+        13.6341671437856,
+        53.159413588610356
+       ],
+       [
+        13.531018505310676,
+        52.17549424226928
+       ],
+       [
+        11.927835243788259,
+        52.2262340066898
+       ],
+       [
+        11.994655250134956,
+        53.21198351848647
+       ]
+      ]
+     ],
+     "type": "Polygon"
+    },
+    "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/U/QD/2021/9/S2A_32UQD_20210903_1_L2A/TCI.tif"
+   }
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "earth-search sentinel-2-l2a",
+    "layer": "scene",
+    "licence": "Copernicus Sentinel-2 via Earth Search, free and open"
+   }
+  ],
+  "caveats": [
+   "find_scenes returns one whole scene; clip it yourself"
+  ],
+  "retry_after_s": null
+ }
+}

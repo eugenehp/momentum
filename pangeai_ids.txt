@@ -70,3 +70,63 @@ b9e4eb401feb5c27	call	read_sites	2026-12-06	design v2 judged at the worst cases,
 1379c91ed69133b4	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 162
 a3f155895f3639b8	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 170
 193482cf396067af	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 178
+6864101f07656e1e	call	export_features	2026-12-06	roads in the boundary: shelter routes run along them
+bcda81249279b62c	ref	export_features	2026-12-06	ref from export_features call 6864101f07656e1e
+e4ed8844b6adfe00	call	list_layers	2026-12-06	all layer groups: land, people, energy, climate, infrastructure, imagery for Sustainable/Smart/bonus
+85c1320b1ee44a4c	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 0
+429ffaa320a8f44b	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 165
+fcb8df42d321b8e5	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 169
+7e7b038075361304	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 174
+6c597a14529ecf56	call	find_scenes	2026-12-06	bonus model: least cloudy Sentinel-2 scene over Potsdam, summer 2025
+1ed59a5c07436cf3	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 0
+77e4b84967276e9c	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 4
+b10a0172c749fbf0	call	read_sites	2026-12-06	power sites: agrivoltaic parks and wind turbines, from site 8
+2d8ba05422b44b40	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 0
+c1090e3412edf671	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 5
+540d8c6462db54d9	call	read_sites	2026-12-06	new quarters: roofs, land and rail, from site 10
+8cbfe1bf69cca6bf	call	read_sites	2026-12-06	rail halts at the new quarters, from site 0
+fc9d92eb44fd5d99	call	read_sites	2026-12-06	rail halts at the new quarters, from site 7
+882c01ce9a3f0373	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 0
+d791e9fec3e1e3cf	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 4
+38cee1906216ec9c	call	read_sites	2026-12-06	heat hexes: most people under the least green, from site 8
+28ac98918c5e1adb	call	read_sites	2026-12-06	shelters on safe ground, from site 0
+3cc48ba4786d86c9	call	read_sites	2026-12-06	shelters on safe ground, from site 6
+1f023ce8d4e1a572	call	read_sites	2026-12-06	shelters on safe ground, from site 12
+daea820ad9bccd9f	call	read_sites	2026-12-06	routes out to the shelters, from site 0
+a4dabfa53c2e77d0	call	read_sites	2026-12-06	land given back to wetland and forest, green-wetland-01..green-wetland-01, from site 0
+d0e3d34944c7671f	call	read_sites	2026-12-06	land given back to wetland and forest, green-wetland-02..green-wetland-02, from site 0
+f259dad1712433eb	call	read_sites	2026-12-06	land given back to wetland and forest, green-wetland-03..green-wetland-03, from site 0
+45073d10479867f3	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-01..green-forest-01, from site 0
+e28f28275ab767c0	call	read_sites	2026-12-06	land given back to wetland and forest, green-forest-02..green-forest-02, from site 0
+092f7990e4afc017	call	read_sites	2026-12-06	routes out to the shelters, from site 0
+2801385ed497afb4	call	read_sites	2026-12-06	routes out to the shelters, from site 8
+0bbec20fe355bb6d	call	export_features	2026-12-06	bonus model: building footprints in the boundary, labels and check for the rlx segmentation model
+398439960abe4e99	ref	export_features	2026-12-06	ref from export_features call 0bbec20fe355bb6d
+7e666d59e02f88f8	call	read_sites	2026-12-06	routes out to the shelters, from site 0
+d33a89345fd014af	call	read_sites	2026-12-06	routes out to the shelters, from site 8
+5ae6a1b0cc4de583	call	read_sites	2026-12-06	routes out to the shelters, from site 0
+ece0443d8bdfb412	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 0,0 of 4x3
+4e15d67c18177381	ref	export_grid	2026-12-06	ref from export_grid call ece0443d8bdfb412
+529550959daba238	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 0,1 of 4x3
+1c188c9955995797	ref	export_grid	2026-12-06	ref from export_grid call 529550959daba238
+ca1ec10f9944c5e0	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 0,2 of 4x3
+0c72ed5db79f6b20	ref	export_grid	2026-12-06	ref from export_grid call ca1ec10f9944c5e0
+dd806bc4f0b822a2	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 1,0 of 4x3
+054c9aea489c1ce2	ref	export_grid	2026-12-06	ref from export_grid call dd806bc4f0b822a2
+3686992334a49c33	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 1,1 of 4x3
+1317ec1620b35624	ref	export_grid	2026-12-06	ref from export_grid call 3686992334a49c33
+878f4076b2884e04	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 1,2 of 4x3
+6775b720bb0e0934	ref	export_grid	2026-12-06	ref from export_grid call 878f4076b2884e04
+412cb9984123058d	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 2,0 of 4x3
+17605bc347b4049a	ref	export_grid	2026-12-06	ref from export_grid call 412cb9984123058d
+07750928b660a323	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 2,1 of 4x3
+85aa8479b6b24c96	ref	export_grid	2026-12-06	ref from export_grid call 07750928b660a323
+44eb172419f112bb	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 2,2 of 4x3
+8159f12ce367c904	ref	export_grid	2026-12-06	ref from export_grid call 44eb172419f112bb
+c57fe66c3d181b37	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 3,0 of 4x3
+d2824deffb7f564f	ref	export_grid	2026-12-06	ref from export_grid call c57fe66c3d181b37
+ce700e5b374056e5	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 3,1 of 4x3
+e6166fc011baafa7	ref	export_grid	2026-12-06	ref from export_grid call ce700e5b374056e5
+1608e6ea18d25b2f	call	export_grid	2026-12-06	bonus model: 10 m ESA WorldCover labels, box 3,2 of 4x3
+651135a2d06a094e	ref	export_grid	2026-12-06	ref from export_grid call 1608e6ea18d25b2f
+b0e5af4ee0ff9711	call	find_scenes	2026-12-06	bonus model: least cloudy summer-2021 Sentinel-2 scene, compared with 2025 to find building sites

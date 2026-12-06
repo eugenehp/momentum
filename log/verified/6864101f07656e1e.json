@@ -1,0 +1,44 @@
+{
+ "call_id": "6864101f07656e1e",
+ "tool": "export_features",
+ "args": {
+  "area": {
+   "shapes_ref": "b9bd66a0cd971fbe"
+  },
+  "kind": "roads"
+ },
+ "verified": "2026-12-06T05:19:12+00:00",
+ "data_version": "2026-12-02b",
+ "reply": {
+  "ok": true,
+  "call_id": "6864101f07656e1e",
+  "data_version": "2026-12-02b",
+  "summary": "25249 roads in 188 km2, Overture 2026-11-18.0",
+  "payload": {
+   "count": 25249,
+   "kind": "roads",
+   "release": "2026-11-18.0"
+  },
+  "files": [
+   {
+    "name": "roads_bcda8124.geojson",
+    "media_type": "application/geo+json",
+    "ref": "bcda81249279b62c",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/bcda81249279b62c/roads_bcda8124.geojson?Expires=1796534652&KeyName=pangeai-prod-cdn-signing-key&Signature=Hnr1X3yxW2fZMrUyvud8xs3IwO0",
+    "url_expires_at": "2026-12-06T05:24:12.725Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "overture 2026-11-18.0 transportation",
+    "layer": "roads",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+   }
+  ],
+  "caveats": [
+   "Overture, through export_features"
+  ],
+  "retry_after_s": null
+ }
+}

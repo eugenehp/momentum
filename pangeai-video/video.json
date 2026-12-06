@@ -1,101 +1,117 @@
 {
   "project": "Potsdam vs the Earth",
   "team": [
-    "Ambrosia"
+    "Team Ambrosia"
   ],
-  "one_liner": "A 3D twin of Potsdam that plays out the Earth's worst cases.",
+  "one_liner": "A 3D twin of Potsdam, redesigned until the Earth's worst cases miss.",
   "event": "Build Hard or Die Trying, TUM.ai Summit",
   "music": "music/you-were-right.mp3",
   "music_start": "auto",
   "beats": [
     {
       "id": "hook",
-      "kind": "title",
-      "dur": 3.5,
-      "text": "What if the *Earth* had a vote?"
-    },
-    {
-      "id": "problem",
-      "kind": "title",
-      "dur": 4.5,
-      "eyebrow": "The problem",
-      "text": "*203,777* people. Two real hazards.",
-      "sub": "Potsdam's river flood and wildfire zones, checked with PangeAI."
+      "kind": "custom",
+      "dur": 3,
+      "html": "custom/hook.html",
+      "js": "custom/hook.js",
+      "media": "custom/hook.media.html",
+      "assets": "custom/hook_assets",
+      "sketch": "PangeAI's own wildfire footage (pangeai.com hero), slow push; title rises; dips to black"
     },
     {
       "id": "name",
-      "kind": "title",
+      "kind": "custom",
       "dur": 3.5,
-      "eyebrow": "Meet",
-      "text": "*Potsdam vs the Earth*",
-      "sub": "A 3D twin of Potsdam that plays out the Earth's worst cases."
+      "html": "custom/name.html",
+      "css": "custom/name.css",
+      "js": "custom/name.js",
+      "sketch": "dark ground: Potsdam vs the Earth / *203,777* people. Two real hazards. / checked with [PangeAI logo] / receipt"
     },
     {
       "id": "flyin",
       "kind": "clip",
       "src": "clips/flyin.mp4",
-      "dur": 5.5,
-      "kicker": "01 · The twin",
-      "caption": "53,634 buildings on *real terrain*.",
-      "sketch": "camera flies from the whole city down over the Havel; white buildings, rail and power lines"
+      "dur": 4,
+      "frame": "full",
+      "caption": "Potsdam: 53,634 buildings on *real terrain*.",
+      "sketch": "fade up from black; camera dives from high above to the Havel; night sky, aerial photos"
     },
     {
       "id": "flood",
       "kind": "clip",
       "src": "clips/flood.mp4",
-      "dur": 7.5,
-      "kicker": "02 · River flood",
-      "caption": "The river rises to its *worst case*.",
-      "sketch": "click 1-in-10, 1-in-100, 1-in-500: buildings turn blue, readout climbs to 9,642 buildings / 31,448 people"
+      "dur": 6,
+      "frame": "full",
+      "caption": "Today: *32,484* people in the worst flood.",
+      "sketch": "low orbit; water rises out of the Havel: 1-in-10, 1-in-100, 1-in-500"
     },
     {
       "id": "wildfire",
       "kind": "clip",
       "src": "clips/wildfire.mp4",
-      "dur": 5,
-      "kicker": "03 · Wildfire",
-      "caption": "Forest edges reach *almost everyone*.",
-      "sketch": "switch to wildfire: nearly the whole city turns red, readout 52,995 buildings"
+      "dur": 4.5,
+      "frame": "full",
+      "caption": "Today: *201,632* live where forest meets city.",
+      "sketch": "flood clears, fire starts in the forests; camera rises to show its reach"
     },
     {
-      "id": "heat",
+      "id": "redesign",
       "kind": "clip",
-      "src": "clips/heat.mp4",
-      "dur": 5,
-      "kicker": "04 · Heat",
-      "caption": "Heat builds where *nothing shades*.",
-      "sketch": "closer over the old town; heat on: sealed blocks dark red, parks and lake edges stay white"
+      "src": "clips/redesign.mp4",
+      "dur": 6.5,
+      "frame": "full",
+      "caption": "2031: *79,679* people move to safe ground.",
+      "sketch": "same wide shot: flood-plain and forest homes sink, 14 quarters rise near rail; glide south"
     },
     {
-      "id": "together",
+      "id": "green",
       "kind": "clip",
-      "src": "clips/together.mp4",
+      "src": "clips/green.mp4",
+      "dur": 3.5,
+      "frame": "full",
+      "caption": "*3,122 ha* of flood plain turns wetland.",
+      "sketch": "long hop back to the river, lands on the new wetland"
+    },
+    {
+      "id": "flood_again",
+      "kind": "clip",
+      "src": "clips/flood_again.mp4",
       "dur": 5.5,
-      "kicker": "05 · All at once",
-      "caption": "*2,213* buildings face all three.",
-      "sketch": "count hazards per building: purple shades, camera pulls back"
+      "frame": "full",
+      "caption": "Same flood: *32,484 → 10* people.",
+      "sketch": "same worst flood, ends on the exact framing of the first flood shot"
+    },
+    {
+      "id": "fire_again",
+      "kind": "clip",
+      "src": "clips/fire_again.mp4",
+      "dur": 5,
+      "frame": "full",
+      "caption": "Same fire: *80,273* fewer in the zone.",
+      "sketch": "same fire, same rising move as the first fire shot"
     },
     {
       "id": "proof",
       "kind": "clip",
       "src": "clips/proof.mp4",
-      "dur": 4.5,
-      "kicker": "06 · Proof",
+      "dur": 4,
+      "frame": "full",
       "caption": "Every number carries its *receipt*.",
-      "sketch": "click a building: card with residents, depths, solar, wind, each with a PangeAI receipt"
+      "sketch": "the app's own panel: click a building, card with every PangeAI value and receipt"
     },
     {
-      "id": "result",
-      "kind": "title",
-      "dur": 4,
-      "eyebrow": "Next",
-      "text": "Redesign until *everyone* is safe.",
-      "sub": "Same scenarios, same numbers, scored again."
+      "id": "finale",
+      "kind": "clip",
+      "src": "clips/finale.mp4",
+      "dur": 4.5,
+      "frame": "full",
+      "caption": "Every worst case on. *Everyone* stays.",
+      "sketch": "flood + fire together on the redesign; camera climbs away; dips to black"
     },
     {
       "id": "team",
       "kind": "team",
-      "dur": 4
+      "dur": 3.5
     }
   ]
 }

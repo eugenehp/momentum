@@ -15,6 +15,7 @@
 //                                                 -> the image to the renderer (setTexture), then
 //                                                 { op: 'imagery', id, ok }: a level of the tile's
 //                                                 own images, or `node` fetched from the WMS at px
+//   { op: 'imagerySet', tiles }                   the tiles' own images come from this list from now on
 //   { op: 'polys', jobs: [{ name, url, minY, sub, mat, id }] } -> { op: 'polys', found, ms, specs? }
 //   { op: 'port', port }
 //   { op: 'canals', url, hexUrl, on, minWidth, depth } -> carves the streets at least minWidth m wide
@@ -81,6 +82,8 @@ self.onmessage = async ({ data: d }) => {
       { op: 'mesh', id: d.id, k: d.k, step: d.step });
     return;
   }
+  // another set of tile images for the basemap (the aerial photos, or a bonus-model layer); the WMS stays
+  if (d.op === 'imagerySet') { if (imagery) imagery = { ...imagery, tiles: d.tiles }; return; }
   if (d.op === 'imagery') {
     let ok = false;
     try {
@@ -228,7 +231,36 @@ async function tick() {
       released: sim.released, intake: sim.intake,
     } : {}),
   });
+  postDamage(sim, done);
   floodTimer = done ? 0 : setTimeout(tick, 66);
+}
+// ---------- live damage (damage.js): the state per hex, a few times a second ----------
+// { op: 'floodDepth', depth, base?, scenario, done }: water standing on the land per hex (m; the
+// canals' share and the rivers themselves left out), and the same without canals when they are on.
+// { op: 'fireState', state, done }: 0 unburnt, 1..7 burning, 255 burnt out, per hex.
+const DAMAGE_EVERY = 4;      // ticks between two posts (~0.25 s of flood, 0.4 s of fire)
+let damageTick = 0, fireDamageTick = 0;
+// While a flood is on, only its own land counts (the hexes JRC's flood reaches, as FloodSim.measure
+// does): the thin fringe that seeps past them and drains away is the fluid's, not the flood's.
+function landDepth(s) {
+  const { n, source } = s.h, d = s.d, cap = s.cap, out = new Float32Array(n);
+  const target = s.scenario >= 0 ? s.h.depth[s.scenario] : null;
+  for (let i = 0; i < n; i++) {
+    if (source[i] || (target && !(target[i] > 0))) continue;
+    const v = cap ? d[i] - cap[i] : d[i];
+    out[i] = v > 0 ? v : 0;
+  }
+  return out;
+}
+function postDamage(sim, done) {
+  if (!done && damageTick++ % DAMAGE_EVERY) return;
+  const depth = landDepth(sim), base = baseSim ? landDepth(baseSim) : null;
+  postMessage({ op: 'floodDepth', depth, base, scenario: sim.scenario, done }, base ? [depth.buffer, base.buffer] : [depth.buffer]);
+}
+function postFire(sim, done, off = false) {
+  if (!done && fireDamageTick++ % DAMAGE_EVERY) return;
+  const state = off ? null : sim.state.slice();
+  postMessage({ op: 'fireState', state, done }, state ? [state.buffer] : []);
 }
 /** The gates on the map, open and shut, sent again only when one changes. */
 function sendGates(sim) {
@@ -259,7 +291,7 @@ async function fire(d) {
   const redesign = !!d.design !== !!sim.design;
   sim.setDesign(d.design);
   sim.setOn(d.on, d.on && redesign);   // the city changed under a burning fire: light it afresh
-  if (!d.on) { clearTimeout(fireTimer); fireTimer = 0; sendFire({ burning: EMPTY(), burnt: EMPTY() }); postMessage({ op: 'fire', burning: 0, burnt: 0, homes: 0, done: true }); return; }
+  if (!d.on) { clearTimeout(fireTimer); fireTimer = 0; sendFire({ burning: EMPTY(), burnt: EMPTY() }); postMessage({ op: 'fire', burning: 0, burnt: 0, homes: 0, done: true }); postFire(sim, true, true); return; }
   if (!fireTimer) fireTick();
 }
 async function fireTick() {
@@ -268,6 +300,7 @@ async function fireTick() {
   sendFire(sim.meshes());
   const done = sim.burning === 0;
   postMessage({ op: 'fire', burning: sim.burning, burnt: sim.burnt, homes: sim.homesReached, done });
+  postFire(sim, done);
   fireTimer = done || !sim.on ? 0 : setTimeout(fireTick, 100);
 }
 

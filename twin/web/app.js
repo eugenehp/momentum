@@ -3,6 +3,7 @@ import { MapCamera } from './map-camera.js';
 import { PickIndex } from './picking.js';
 import { Layers, LAYER_PALETTE_OFFSET } from './layers.js';
 import { Hazards, INFRA, DESIGN_GROUND } from './hazards.js';
+import { parseHexGrid } from './hex-grid.js';
 import { setDataVersion, dataVersion, dataUrl, binUrl, GZ } from './dataurl.js';
 import { rankPacks, viewRanker } from './view.js';
 import { SCHEMES, SOURCE_SLOTS, pickScheme, rememberScheme, periodColors } from './schemes.js';
@@ -208,6 +209,10 @@ const terrainP = Q.has('noterrain') ? Promise.resolve(null)
 // aerial imagery and streets for the Map / Satellite / Hybrid switch (pipeline basemap), if the city has them
 const basemapP = Q.has('noterrain') ? Promise.resolve(null)
   : fetch(dataUrl(dir + 'basemap.json')).then(r => r.ok ? r.json() : null).catch(() => null);
+// the bonus model's layers as more basemaps (Sentinel-2 scenes, 10 m land cover, the model's finds;
+// model/twin_layers.py), if the city has them
+const modelLayersP = Q.has('noterrain') ? Promise.resolve(null)
+  : fetch(dataUrl(dir + 'model/layers.json')).then(r => r.ok ? r.json() : null).catch(() => null);
 const apiP = Q.has('static') || SITE?.static ? Promise.resolve(null)
   : fetch('api/v1/', { cache: 'no-store' }).then(r => r.ok ? new URL('api/v1', location.href).pathname : null).catch(() => null);
 
@@ -248,6 +253,8 @@ groundWorker.onmessage = ({ data: d }) => {
   else if (d.op === 'canals') { groundChanged(d.tiles); status.canals = d.stats || { error: d.error }; hz?.canalsDone(d); }
   else if (d.op === 'canalStats') hz?.canalPreview(d);
   else if (d.op === 'fire') status.fire = d;
+  else if (d.op === 'floodDepth') hz?.damage.floodState(d);   // live damage (damage.js)
+  else if (d.op === 'fireState') hz?.damage.fireState(d);
 };
 // The canals (canals.js) carve the terrain in the ground worker: its tiles and leaves are meshed
 // again. groundGen counts the changes, so a leaf mesh asked for before one is not taken as current.
@@ -332,6 +339,7 @@ const groundMats = [];
 function groundMaterial(name, role, shade, lift = [0, 0]) {
   const u = new Float32Array(20);
   u[3] = shade;
+  u[14] = lift[0] * 10;   // layer rank for the pull toward the camera (GROUND_VERTEX): the same order as the lift
   const g = { name, u, lift, role };
   groundMats.push(g);
   return g;
@@ -365,7 +373,7 @@ groundMaterial('canal', 'water', 0.2, [0.6, 0.0019]).color = '#2c7fb8';
 groundMaterial('gateOpen', 'land', 0, [1.1, 0.0031]).color = '#2a9d55';
 groundMaterial('gateShut', 'land', 0, [1.1, 0.0031]).color = '#d62828';
 // flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
-groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0026]).color = '#3a78b5';   // above the redesign's wetland and the infrastructure, below the fire
+groundMaterial('floodWater', 'water', 0.25, [0.9, 0.0004]).color = '#3a78b5';   // little vertical lift (the pull toward the camera keeps it apart): flooded buildings stay visible above the water 
 // wildfire spread (fire-sim.js): burning ground glows, burnt ground goes dark
 groundMaterial('fireBurning', 'land', 0, [1.3, 0.0034]).color = '#ff5a1f';
 groundMaterial('fireBurnt', 'land', 0.15, [1.0, 0.0028]).color = '#8a776a';   // light enough that the city reads under the scar
@@ -424,6 +432,10 @@ const imageryLevel = new Map();   // tile index -> level asked for
 let imageryBusy = 0;
 const IMAGERY_HI_M = 7000;        // tiles closer than this get the fine level
 const photo = () => basemap !== 'map' && !!basemapMeta;
+// the bonus model's layers (model/layers.json): id -> set; drawn like the photos, from their own tiles
+const modelSets = new Map();
+let modelLevels = [], imagerySrc = 'aerial';
+const aerial = () => photo() && !modelSets.has(basemap);
 // Near the camera a tile is split into a quadtree of smaller nodes, each meshed on its own: a node
 // gets its own image from the WMS at FINE_PX, so the smallest (~320 m) has ~0.3 m a pixel. A node in
 // view splits while it is over FINE_MIN_M across and the camera is nearer than FINE_SPLIT × its
@@ -531,7 +543,7 @@ function updateTerrain(now) {
   const c = mapCam.positionOf(mapCam.pose);
   const fogFar = uniforms[U.FOG_FAR];
   const T = terrain, C = T.cell;
-  const covered = photo() ? refine(c, now) : new Set();
+  const covered = aerial() ? refine(c, now) : new Set();
   let built = 0;
   terrain.meta.tiles.forEach((t, k) => {
     if (!T.loaded[k]) return;
@@ -555,7 +567,7 @@ function updateTerrain(now) {
   });
 }
 function wantImagery(k, d) {
-  const levels = basemapMeta.imagery?.levels || [];
+  const levels = (modelSets.get(basemap) ? modelLevels : basemapMeta.imagery?.levels) || [];
   const level = d < IMAGERY_HI_M ? levels[levels.length - 1] : levels[0];
   const had = imageryLevel.get(k);
   if (!level || had === level || had === levels[levels.length - 1] || imageryBusy >= 3) return;
@@ -564,17 +576,36 @@ function wantImagery(k, d) {
   groundWorker.postMessage({ op: 'imagery', id: String(k), k, level: imageryLevel.get(k) });
 }
 function setBasemap(m) {
-  if (!BASEMAPS.includes(m)) return;
+  if (!BASEMAPS.includes(m) && !modelSets.has(m)) return;
+  // a different set of tile images: the worker fetches from it, every tile asks again (each keeps
+  // its old image until the new one is in)
+  const src = modelSets.has(m) ? m : 'aerial';
+  if (src !== imagerySrc && basemapMeta) {
+    imagerySrc = src;
+    groundWorker.postMessage({ op: 'imagerySet', tiles: modelSets.get(m)?.tiles || basemapMeta.imagery.tiles });
+    imageryLevel.clear();
+  }
   basemap = m;
   try { localStorage.setItem('basemap', m); } catch { }
   const sat = photo();
-  if (!sat) clearFine();
+  if (!aerial()) clearFine();   // finer images near the camera come from the aerial WMS only
   // the scheme's water and park polygons are in the photo already
   for (const n of ['water', 'parks', 'land']) gfx.setVisible(`poly:${n}`, !sat);
   for (const r of ROAD_CLASSES) gfx.setVisible(`poly:roads_${r.cls}`, sat && basemap === 'hybrid');
   terrainDue = 0;
   document.querySelectorAll('.basemap-pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  modelLegend(modelSets.get(m));
   status.basemap = m;
+}
+/** The picked model layer's legend and receipts under the picker (none: hidden). */
+function modelLegend(s) {
+  const el = $('.model-legend');
+  if (!el) return;
+  el.hidden = !s;
+  if (!s) return;
+  el.innerHTML = `<b>${esc(s.name)}</b> <span>${esc(s.about)}</span>` +
+    (s.legend ? `<ul>${s.legend.map(l => `<li><i style="background:${esc(l.color)}"></i>${esc(l.name)}</li>`).join('')}</ul>` : '') +
+    `<small>${esc(s.attribution)}. PangeAI receipt${s.receipts.length > 1 ? 's' : ''} ${s.receipts.map(r => `<code>${esc(r)}</code>`).join(' ')}</small>`;
 }
 // water / parks (and land, where there is no DEM) polygons, draped on the terrain in the ground worker
 async function loadGroundPolys() {
@@ -604,7 +635,16 @@ terrainP.then(async t => {
   if (basemapMeta) {
     const pick = $('.basemap-pick');
     pick.hidden = false;
-    pick.querySelectorAll('button').forEach(b => b.onclick = () => setBasemap(b.dataset.m));
+    const model = await modelLayersP;
+    // only sets cut to this terrain's tiles (a stale build is left out)
+    if (model?.sets?.length && model.sets.every(s => s.tiles.length === basemapMeta.imagery?.tiles?.length)) {
+      modelLevels = model.levels;
+      for (const s of model.sets) modelSets.set(s.id, s);
+      const row = $('.model-pick');
+      row.innerHTML = model.sets.map(s => `<button data-m="${esc(s.id)}" aria-pressed="false" title="${esc(s.about)}">${esc(s.name)}</button>`).join('');
+      row.hidden = false;
+    }
+    document.querySelectorAll('.basemap-pick button').forEach(b => b.onclick = () => setBasemap(b.dataset.m));
     let saved = null;
     try { saved = localStorage.getItem('basemap'); } catch { }
     setBasemap(Q.get('basemap') || saved || 'map');
@@ -899,6 +939,8 @@ function cardHtml(gid, pinned) {
     parcel ? 'parcel year' : '', tract ? 'census-area median year' : (approx ? 'approximate' : ''),
     B.year > 0 ? sourceShort(ySrcIdx) : '',
   ].filter(Boolean).join(' · ');
+  // hazard twin: a short card (hazards first, a few facts), everything else in a fold, closed
+  if (hz) return hazardCardHtml(gid, pinned, B, { address, useDesc, units, hSrcIdx, fSrcIdx, srcIdx, row });
   const facts = [
     ['Floors', B.floors ? fmt(B.floors) : '—'],
     ['Height', `${B.height.toFixed(1)} m${B.flags & FLAG.estHeight ? ' <span class="est">estimated</span>' : ''}`],
@@ -909,7 +951,6 @@ function cardHtml(gid, pinned) {
     RELIEF ? ['Ground', `${B.base.toFixed(0)} m`] : null,
     typeof srcIdx === 'number' && sourceName(srcIdx) ? ['Source', esc(sourceName(srcIdx))] : null,
     ...extraFacts(extra),
-    ...(hz ? hz.facts(gid) : []),
   ].filter(Boolean);
   return `
     ${pinned ? '<button class="card-close" aria-label="Close">×</button>' : ''}
@@ -924,6 +965,53 @@ function cardHtml(gid, pinned) {
     <dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${layers.cardHtml(gid, pinned)}
     ${pinned ? '' : '<p class="hint">Click to keep this card open</p>'}`;
+}
+// the H3 cells of hex.bin (PangeAI's grid, resolution 10), for the card: loaded once, when a card first opens
+let hexIds = null, hexIdsLoading = false;
+function hexIdOf(gid) {
+  const k = hz.cols.hex?.[gid];
+  if (!(k >= 0)) return '';
+  if (!hexIds && !hexIdsLoading) {
+    hexIdsLoading = true;
+    fetch(dataUrl(dir + 'hex.bin')).then(r => r.arrayBuffer()).then(b => { hexIds = parseHexGrid(b).h3; refreshCard(cardGid); })
+      .catch(err => report(`hex.bin: ${err}`));
+  }
+  return hexIds ? hexIds[k].toString(16) : '…';
+}
+function hazardCardHtml(gid, pinned, B, { address, useDesc, units, hSrcIdx, fSrcIdx, srcIdx, row }) {
+  const S = hz.summary(gid), F = hz.facts(gid);
+  const h3 = pinned ? hexIdOf(gid) : '';
+  const title = address || (row.length ? `Building ${gid}` : 'Loading…');
+  const tag = S?.fate === 1 ? '<span class="tag tag-gone">Comes down in 2031</span>' : S?.fate === 2 ? '<span class="tag tag-new">New in 2031</span>' : '';
+  const chips = S?.chips.length
+    ? S.chips.map(c => `<li class="chip chip-${c.kind}"><b>${esc(c.label)}</b><span>${esc(c.value)}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</li>`).join('')
+    : '<li class="chip chip-safe"><b>Safe</b><span>outside every worst case</span></li>';
+  const people = S ? `${fmt(S.residents)}${S.residents2031 !== undefined && Math.round(S.residents2031) !== Math.round(S.residents) ? ` → ${fmt(S.residents2031)} in 2031` : ''}` : '';
+  const key = [
+    S ? ['People (est.)', people] : null,
+    ['Size', `${B.floors ? `${fmt(B.floors)} floors · ` : ''}${B.height.toFixed(0)} m`],
+    ['Use', esc(useDesc || M.uses[B.use] || '—')],
+    units ? ['Units', fmt(units)] : null,
+  ].filter(Boolean);
+  const more = [
+    h3 ? ['H3 cell (PangeAI grid)', `<code>${esc(h3)}</code>`] : null,
+    RELIEF ? ['Ground', `${B.base.toFixed(0)} m`] : null,
+    ...F.rows,
+    sourceShort(hSrcIdx) ? ['Height from', esc(sourceShort(hSrcIdx))] : null,
+    sourceShort(fSrcIdx) ? ['Footprint from', esc(sourceShort(fSrcIdx))] : null,
+    typeof srcIdx === 'number' && sourceName(srcIdx) ? ['Source', esc(sourceName(srcIdx))] : null,
+  ].filter(Boolean);
+  return `
+    ${pinned ? '<button class="card-close" aria-label="Close">×</button>' : ''}
+    <header class="card-head"><h3>${esc(title)}</h3>${tag}</header>
+    <ul class="chips">${chips}</ul>
+    ${S && S.fate ? `<p class="fate">${esc(S.fateText)}</p>` : ''}
+    <dl class="key">${key.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${pinned ? `<details class="more"><summary>All data here (${more.length})</summary>
+      <dl>${more.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${layers.cardHtml(gid, pinned)}
+      ${F.calls.length ? `<p class="receipts">PangeAI receipts: ${F.calls.map(c => `<code>${esc(c)}</code>`).join(' ')}</p>` : ''}
+    </details>` : '<p class="hint">Click for all the data here</p>'}`;
 }
 let cardGid = -1, cardPinned = false, cardXY = [0, 0];
 function placeCard(x, y) {

@@ -13,3 +13,6 @@ twin/web/data/**/*.gz
 
 # secrets (PangeAI token)
 .env
+
+# bonus model: clipped Sentinel-2 image (rebuilt by model/train.py from the find_scenes link)
+model/cache/

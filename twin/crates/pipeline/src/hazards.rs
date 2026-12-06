@@ -286,9 +286,9 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     // ---- layers: one per scenario, plus the multi-hazard count
     let flood_cats = |p: &str| {
         vec![
-            cat(&format!("{p}_deep"), "Over 2 m: upper floors", "#0b3d91", None),
-            cat(&format!("{p}_mid"), "0.5-2 m: ground floor", "#2f7fd1", None),
-            cat(&format!("{p}_shallow"), "Under 0.5 m: at the door", "#8cc4f0", None),
+            cat(&format!("{p}_deep"), "Over 2 m: upper floors", "#5a0f8a", None),
+            cat(&format!("{p}_mid"), "0.5-2 m: ground floor", "#c2187a", None),
+            cat(&format!("{p}_shallow"), "Under 0.5 m: at the door", "#ff9fc8", None),
         ]
     };
     for (k, (id, name, rp)) in [("flood10", "River flood, 1-in-10 years", "10"), ("flood100", "River flood, 1-in-100 years", "100"), ("flood500", "River flood, 1-in-500 years (worst case)", "500")]
@@ -382,6 +382,8 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     };
     col("residents", "Residents (est.)", "people", 0, CONTEXT_CALL, residents.clone());
     col("floor_m2", "Floor area", "m²", 0, "", floor_m2.clone());
+    // the ground floor's area: flood depth-damage values are per m² of footprint (web/damage.js)
+    col("footprint_m2", "Footprint", "m²", 0, "", bs.iter().map(|b| footprint_m2(&b.rings) as f32).collect());
     // the redesign: 0 stays, 1 comes down (vacated land), 2 a new quarter's block; its residents are
     // today's, minus those who move, who live in the new blocks (shared by floor area)
     let design: Vec<f32> = bs.iter().map(|b| if new_block(b) { 2.0 } else if b.demolished == crate::design::DESIGN_YEAR { 1.0 } else { 0.0 }).collect();
@@ -444,6 +446,19 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
             .collect();
         col(&band.replace(":in_zone", "_zone"), name, unit, digits, call, v);
     }
+    // ---- the grids the browser's flood fluid and fire run on; the hex each building stands on joins
+    // their live state to the buildings (web/damage.js: damage as the water and fire spread)
+    flood_grid(ctx, &d, &proj)?;
+    fire_grid(ctx, &d, &proj)?;
+    let hex_index = hex_grid(ctx, &d, &proj)?;
+    let hex: Vec<f32> = lls
+        .iter()
+        .map(|ll| {
+            h3o::LatLng::new(ll[1], ll[0]).ok().and_then(|p| hex_index.get(&p.to_cell(HEX_RES))).map_or(-1.0, |&k| k as f32)
+        })
+        .collect();
+    println!("  {} of {nb} buildings stand on a hex of hex.bin", hex.iter().filter(|&&k| k >= 0.0).count());
+    cols.push((json!({ "id": "hex", "name": "Hex (index into hex.bin)", "unit": "index", "digits": 0, "call": "" }), hex));
     let mut bin = Vec::with_capacity(8 + cols.len() * nb * 4);
     bin.extend_from_slice(b"HZT1");
     bin.write_u32::<LE>(nb as u32)?;
@@ -454,10 +469,6 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     }
     std::fs::write(ctx.out.join("hazards.bin"), &bin)?;
 
-    // ---- the grid the browser's flood fluid runs on (web/hazards-flood.js reads it)
-    flood_grid(ctx, &d, &proj)?;
-    fire_grid(ctx, &d, &proj)?;
-    hex_grid(ctx, &d, &proj)?;
     design_ground(ctx, &proj)?;
 
     // ---- infrastructure: exposure per feature, drawn on the ground
@@ -609,7 +620,8 @@ const HEX_RES: h3o::Resolution = h3o::Resolution::Ten;
 ///   f32[n] x3 JRC depth 1-in-10/100/500 (0 outside the worst-case zone), f32[n] fire fuel,
 ///   u8[n] river/lake source, u8[n] in the wildfire zone, u8[n] a redesign quarter (built up in the
 ///   redesign: no fuel). A hex counts as in a zone, or a quarter, when half its cells are.
-fn hex_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
+/// Returns each hex's index in hex.bin.
+fn hex_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<HashMap<h3o::CellIndex, i32>> {
     use h3o::{CellIndex, LatLng};
     let g = &d.hz;
     let occ = d.cx.band("water_occurrence")?;
@@ -725,7 +737,7 @@ fn hex_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
     println!("  hex.bin: {quarter_n} hexes are redesign quarters");
     std::fs::write(ctx.out.join("hex.bin"), &out)?;
     println!("  hex.bin: {n} H3 res-10 hexes, wet at 1-in-10/100/500 {wet:?}, {src_n} river/lake, {zone_n} in the wildfire zone, {:.1} MB", out.len() as f64 / 1048576.0);
-    Ok(())
+    Ok(index)
 }
 
 /// The redesign's vacated land given back (data/projects/design_v2_green.geojson, from

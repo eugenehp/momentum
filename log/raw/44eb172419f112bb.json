@@ -1,0 +1,106 @@
+{
+ "tool": "export_grid",
+ "args": {
+  "area": {
+   "bbox": [
+    13.0275,
+    52.45733,
+    13.09825,
+    52.515
+   ]
+  },
+  "layers": [
+   "land_cover"
+  ],
+  "cell_m": 10
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "44eb172419f112bb",
+  "data_version": "2026-12-02b",
+  "summary": "11 bands, 789 x 643 cells of 10 m over 31 km2",
+  "payload": {
+   "cell_m": 10,
+   "width": 789,
+   "height": 643,
+   "bands": [
+    {
+     "layer": "land_cover:tree cover",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:shrubland",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:grassland",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:cropland",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:built-up",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:bare",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:snow and ice",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:water",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:wetland",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:mangroves",
+     "unit": "share",
+     "aggregation": "class_share"
+    },
+    {
+     "layer": "land_cover:moss and lichen",
+     "unit": "share",
+     "aggregation": "class_share"
+    }
+   ]
+  },
+  "files": [
+   {
+    "name": "grid_10m_8159f12c.tif",
+    "media_type": "image/tiff",
+    "ref": "8159f12ce367c904",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/8159f12ce367c904/grid_10m_8159f12c.tif?Expires=1796535705&KeyName=pangeai-prod-cdn-signing-key&Signature=0t3cx__dzLhDJSQRlfJq4rKGTJA",
+    "url_expires_at": "2026-12-06T05:41:45.735Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "layer": "land_cover",
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "licence": "ESA WorldCover 2021 v200, CC BY 4.0"
+   }
+  ],
+  "caveats": [
+   "Cells on the area's edge count only the part inside the area"
+  ],
+  "retry_after_s": null
+ }
+}

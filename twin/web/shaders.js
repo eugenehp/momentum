@@ -265,6 +265,13 @@ fn vs_custom(in: VsIn) -> VsOut {
   // Polygons drawn over the terrain are lifted by a distance-scaled amount (set per frame):
   // a fixed offset small enough to be invisible close up is lost in depth precision far away.
   out.world_pos.y = out.world_pos.y + u_data.data[3].x;
+  // ...and pulled toward the camera along the view ray by their layer rank d3.z: this moves nothing on
+  // screen, only the depth, and by an amount that grows with this vertex's own distance (Depth32 with an
+  // 8 m near plane resolves about 7.5e-9·d² m), so overlapping layers keep their order out to the horizon,
+  // where a vertical lift seen at a grazing angle barely changes the depth at all.
+  let to_cam = frame.camera_position.xyz - out.world_pos;
+  let d = max(length(to_cam), 1.0);
+  out.world_pos = out.world_pos + to_cam * min(0.3, u_data.data[3].z * (0.05 + 1.5e-8 * d * d) / d);
   out.clip_pos = frame.view_proj * vec4<f32>(out.world_pos, 1.0);
   out.clip_zw = out.clip_pos.zw;
   out.view_z = -(frame.view * vec4<f32>(out.world_pos, 1.0)).z;

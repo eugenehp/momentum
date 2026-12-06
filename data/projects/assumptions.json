@@ -1,0 +1,74 @@
+{
+ "kwh_per_resident": {
+  "value": 1500,
+  "why": "kWh a year of household electricity per resident (Destatis/BDEW 2023: about 1,500)"
+ },
+ "floor_m2": {
+  "value": 40,
+  "why": "m\u00b2 of floor per resident (scripts/21_design_hex.py: 8 m\u00b2 footprint over 5 storeys)"
+ },
+ "ua_w_per_m2k": {
+  "value": 1.0,
+  "why": "W/K of heat gain per m\u00b2 of floor (envelope plus ventilation, a mid-insulated home)"
+ },
+ "cool_w_per_m2": {
+  "value": 40,
+  "why": "W/m\u00b2 peak cooling load of a home on the hottest afternoon (VDI 2078 range 30-50)"
+ },
+ "cop": {
+  "value": 3.0,
+  "why": "coefficient of performance of a heat pump cooling"
+ },
+ "roof_usable": {
+  "value": 0.6,
+  "why": "share of a roof that takes panels"
+ },
+ "kwp_per_m2": {
+  "value": 0.2,
+  "why": "kWp per m\u00b2 of panel (a 400 W module is 2 m\u00b2)"
+ },
+ "roof_share_today": {
+  "value": 0.3,
+  "why": "share of today's roofs fitted with panels by 2031"
+ },
+ "agri_mwp_per_ha": {
+  "value": 0.4,
+  "why": "MWp per ha of elevated agrivoltaics, farming goes on under it (Fraunhofer ISE 2022)"
+ },
+ "turbine_mw": {
+  "value": 5.0,
+  "why": "MW per turbine, 160 m rotor"
+ },
+ "rotor_m2": {
+  "value": 20106,
+  "why": "m\u00b2 swept by a 160 m rotor"
+ },
+ "turbine_net": {
+  "value": 0.25,
+  "why": "share of the wind's power a turbine delivers over a year (Betz 0.59 times losses and the power curve)"
+ },
+ "home_setback_m": {
+  "value": 1000,
+  "why": "m from turbines to homes (Brandenburg wind setback rule)"
+ },
+ "battery_h": {
+  "value": 4,
+  "why": "hours of storage to carry the cooling peak into the evening"
+ },
+ "canopy_target": {
+  "value": 0.3,
+  "why": "tree canopy share in every heat hex (the 3-30-300 rule)"
+ },
+ "tree_crown_m2": {
+  "value": 50,
+  "why": "m\u00b2 of crown per street tree once grown"
+ },
+ "shelter_share": {
+  "value": 0.2,
+  "why": "share of people in a hazard zone a public shelter must hold (the rest go to family or friends)"
+ },
+ "m2_per_sheltered": {
+  "value": 3.5,
+  "why": "m\u00b2 per sheltered person (Sphere standard)"
+ }
+}

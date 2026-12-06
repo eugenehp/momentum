@@ -93,7 +93,7 @@ def from_log():
         if chain[-1]["args"].get("append_to") is None:
             break
         chain.append(r)
-    reads = [r for r in rows if r["tool"] == "read_sites" and r["args"].get("sites_ref") == ref]
+    reads = [r for r in rows if r["tool"] == "read_sites" and r["args"].get("sites_ref") == ref and r["args"].get("layers") == LAYERS]
     replies = [json.loads((ROOT / r["raw"]).read_text())["reply"] for r in reads]
     feats = json.loads(SHAPES.read_text())["features"]
     write(ref, [r["call_id"] for r in reversed(chain)], [r["call_id"] for r in reads], replies, feats)

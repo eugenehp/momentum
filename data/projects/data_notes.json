@@ -1,0 +1,17 @@
+[
+ {
+  "what": "read_sites polygon mean of biomass, population and built_surface",
+  "finding": "comes back larger than the max the same reply gives (for example quarter-01 biomass: mean 352, max 25.2 Mg C/ha, receipt 2d8ba05422b44b40); 67 of 67 such reads, while the means of the other layers stay within min and max",
+  "what we do": "never cite those means; sum the layer from our export_grid (receipt 7c8cc0f11d6ada25) instead, and cite read_sites only for min/max, shares and the residents in each zone"
+ },
+ {
+  "what": "street heat",
+  "finding": "not live yet; hot days and cooling degree days are a 28 km grid",
+  "what we do": "heat says how hot the city gets (sizing power and cooling); where it lands is placed by greenness, canopy and people at 10-250 m"
+ },
+ {
+  "what": "travel time",
+  "finding": "not live yet",
+  "what we do": "transport is placed by residents and rail distance only"
+ }
+]

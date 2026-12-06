@@ -1,0 +1,41 @@
+{
+ "tool": "export_features",
+ "args": {
+  "area": {
+   "shapes_ref": "b9bd66a0cd971fbe"
+  },
+  "kind": "buildings"
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "0bbec20fe355bb6d",
+  "data_version": "2026-12-02b",
+  "summary": "53661 buildings in 188 km2, Overture 2026-11-18.0",
+  "payload": {
+   "kind": "buildings",
+   "count": 53661,
+   "release": "2026-11-18.0"
+  },
+  "files": [
+   {
+    "name": "buildings_39843996.geojson",
+    "media_type": "application/geo+json",
+    "ref": "398439960abe4e99",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/398439960abe4e99/buildings_39843996.geojson?Expires=1796535075&KeyName=pangeai-prod-cdn-signing-key&Signature=OoTLWDxtnUVbR7J1S6Z-UY1Kou0",
+    "url_expires_at": "2026-12-06T05:31:15.852Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "layer": "buildings",
+    "dataset_id": "overture 2026-11-18.0 buildings",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+   }
+  ],
+  "caveats": [
+   "Overture, through export_features; heights are sparse outside the US"
+  ],
+  "retry_after_s": null
+ }
+}
