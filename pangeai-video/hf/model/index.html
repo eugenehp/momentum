@@ -31,10 +31,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0B0B}
 #lg{position:absolute;left:64px;top:60px;padding:22px 28px 18px;border-radius:18px;background:rgba(10,11,11,.74);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 20px 60px rgba(0,0,0,.35);opacity:0}.lgh{font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}.lgh+.lgi{margin-top:0}.lgg+.lgg{margin-top:16px}.lgi{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:450;line-height:1.6;color:#fff}.lgn{margin-top:14px;font-size:20px;line-height:1.4;color:#fff;max-width:420px}.lgi i{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 #shade{background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(8,12,12,.92),rgba(8,12,12,.55) 45%,rgba(8,12,12,0) 75%)}#st{position:absolute;left:56px;bottom:52px;max-width:1340px;padding:26px 40px 26px 34px;border-radius:22px;background:rgba(10,11,11,.80);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24px 70px rgba(0,0,0,.45)}.sk{font-size:26px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 2px;opacity:0}.sv{display:flex;align-items:baseline;gap:30px;line-height:1;margin:0;opacity:0}.sn{font-size:168px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;padding:.08em 0 .12em}.sb{font-size:84px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:6px}.sa{font-size:84px;font-weight:400}.sl{font-size:44px;font-weight:500;letter-spacing:-.01em;margin:6px 0 0;opacity:0}.ss{font-size:21px;letter-spacing:.04em;margin:16px 0 0;font-family:ui-monospace,Menlo,monospace;opacity:0}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="4.0" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.5" data-width="1920" data-height="1080">
 <video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="4" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
 
-  <div id="film" class="clip full" data-start="0" data-duration="4.0" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+  <div id="film" class="clip full" data-start="0" data-duration="3.5" data-track-index="1" data-track-kind="graphics" style="z-index:5">
 <div class="full" id="shade"></div><div id="st"><p class="sk"><span class="g">Our rlx model · 118,807 weights · one satellite image</span></p><p class="sv"><span class="sn g" id="sn">0</span></p><p class="sl">finds in the flood and fire zones · 84.7% of unseen pixels right</p><p class="ss">1,479 of 1,484 on mapped buildings or built-up land (Overture, GHSL) · model/report.json</p></div><div id="lg"><div class="lgg"><p class="lgh"><span class="g">What the rlx model finds</span></p><p class="lgi"><i style="background:#e63946"></i>Buildings · 68</p><p class="lgi"><i style="background:#8338ec"></i>Liveable: paved, streets, yards · 71</p><p class="lgi"><i style="background:#ffbe0b"></i>Building sites · 6</p><p class="lgi"><i style="background:#06d6a0"></i>Parks and green near homes · 1,339</p></div><p class="lgn">From one Sentinel-2 image, nothing else. Lighter: less sure (under 0.9).</p></div>
 
   </div>
@@ -51,7 +51,7 @@ tl.to(so, { v: 1484, duration: 1.4, ease: 'power3.out', onUpdate: function () { 
 show('#st .sl', 0.7); show('#st .ss', 1.0);
 show('#lg', 0.3); tl.fromTo('#lg .lgi', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.45, ease: O, stagger: 0.06 }, 0.45);
 
-tl.to({}, { duration: 0.01 }, 3.99);
+tl.to({}, { duration: 0.01 }, 3.49);
 window.__timelines["main"] = tl;
 </script>
 </body></html>
