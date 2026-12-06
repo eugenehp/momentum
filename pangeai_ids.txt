@@ -163,3 +163,17 @@ baa8d7764eb3a893	call	read_sites	2026-12-06	design v2 judged at the worst cases,
 afcebb397525c353	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 162
 883ff954e3446884	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 170
 3b5276402195876e	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 178
+bb3a02ae26b5c8f0	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 1..
+66c6c4f7507b148e	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 11..
+f3d9aa2068ce9077	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 20..
+f93b4afc48a205ba	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 29..
+55e389b262f321f9	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 38..
+f0d0fe9bf265cb8c	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 41..
+aad463c96bbe3519	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 51..
+38f09f131fa6399c	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 61..
+1f7cc6737fc0ca86	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 70..
+db9a943cfae03eee	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 80..
+2890ce30391af03d	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 81..
+f8a9ae1a2db189e9	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 90..
+bc712b555c68398b	call	read_sites	2026-12-06	resilience: substations in the worst-case flood, depth at each, sites 100..
+5da222b47938f57b	call	read_sites	2026-12-06	resilience: railway sections in the worst-case flood, deepest water along each, sites 1..
