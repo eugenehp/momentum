@@ -242,6 +242,7 @@ groundWorker.onmessage = ({ data: d }) => {
   else if (d.op === 'mesh' && d.id.includes('/')) { const n = fine.get(d.id.slice(8)); if (n) { n.mesh = 'ready'; n.meshAt = performance.now(); n.meshTex = n.next; n.next = undefined; } terrainDue = 0; }
   else if (d.op === 'mesh') { const e = terrainTiles.get(d.k); if (e && e.step === d.step) { e.pending = false; e.empty = !!d.empty; } }
   else if (d.op === 'all' || d.op === 'polys') { groundWaits[d.op]?.(d); }
+  else if (d.op === 'flood') status.flood = d;
 };
 const groundAsk = (op, msg) => new Promise(ok => { groundWaits[op === 'fetch' ? 'all' : op] = ok; groundWorker.postMessage({ op, ...msg }); });
 // what MapCamera writes (position, look-at); frame() sends it to the renderer when it changed
@@ -296,6 +297,8 @@ const hz = noYearsCity ? new Hazards({
   url: f => dataUrl(dir + f), layers,
   flyTo: (v, seconds) => flyTo(v, seconds),
   onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
+  // the flood the fluid plays: 0, 1, 2 for 1-in-10, 100, 500 years; -1 lets the water drain
+  onFlood: scenario => groundWorker.postMessage({ op: 'flood', url: dataUrl(dir + 'flood.bin'), scenario }),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
 
@@ -328,6 +331,8 @@ const ROAD_CLASSES = [
   { cls: 'major', color: '#f5c542', lift: [0.4, 0.0012] },
 ];
 for (const r of ROAD_CLASSES) groundMaterial(`road_${r.cls}`, 'land', 0, r.lift).color = r.color;
+// flood water from the fluid (flood-sim.js in the ground worker): deeper blue than the lakes
+groundMaterial('floodWater', 'water', 0.25, [0.4, 0.0012]).color = '#3a78b5';
 
 // water: one big quad under everything (render-core.js). It sinks as the camera rises (see
 // frame()): land and water are only metres apart, and a Depth32 buffer with a fixed near plane

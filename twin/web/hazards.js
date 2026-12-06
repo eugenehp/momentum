@@ -100,6 +100,9 @@ export class Hazards {
     L.layerAt = performance.now() / 1000;   // cross-fade into the new colours
     L.onChange(colors);
     this.renderHud();
+    // the fluid plays the flood that is on (the worst, if the count view is on)
+    const f = this.multi ? 2 : ['flood10', 'flood100', 'flood500'].findIndex(s => this.active.has(s));
+    if (f !== this.flood) { this.flood = f; this.o.onFlood?.(f); }
   }
 
   /** The on-map readout: what is switched on and what it reaches, large enough for a film. */

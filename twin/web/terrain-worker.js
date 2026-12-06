@@ -20,6 +20,7 @@
 
 import { Terrain, drape, subdivide, loadPolys } from './terrain.js';
 import { setDataVersion, dataUrl } from './dataurl.js';
+import { FloodSim, parseFloodGrid } from './flood-sim.js';
 
 let T = null, port = null, gz = false, imagery = null, dir = '';
 const PART_VERTS = 100000;
@@ -39,10 +40,11 @@ self.onmessage = async ({ data: d }) => {
       T = new Terrain(d.meta, new Uint16Array(d.meta.nx * d.meta.nz).fill(d.meta.nodata));
       T.dir = d.dir; T.gz = gz;
       T.onTile = k => postMessage({ op: 'tile', k });
-    }
+    } else tilesIn?.();
     return;
   }
-  if (d.op === 'fetch') { await T.fetchTiles(d.order); postMessage({ op: 'all' }); return; }
+  if (d.op === 'flood') { flood(d); return; }
+  if (d.op === 'fetch') { await T.fetchTiles(d.order); tilesIn(); postMessage({ op: 'all' }); return; }
   if (d.op === 'mesh') {
     const m = T.tileMesh(d.node || T.meta.tiles[d.k], d.step);
     if (!m.idx.length) { postMessage({ op: 'mesh', id: d.id, k: d.k, step: d.step, empty: true }); return; }
@@ -152,4 +154,30 @@ function splitIndexed(pos, nrm, idx) {
     parts.push({ pos: P, nrm: N, idx: Uint32Array.from(out) });
   }
   return parts;
+}
+
+// ---------- flood water (flood-sim.js): { op: 'flood', url, scenario: 0 | 1 | 2 | -1 } ----------
+// Steps the fluid ~10 times a second while it moves and sends the wet cells as one mesh.
+const FLOOD_ID = 'flood:water';
+const SIM_PER_TICK = 1.5;    // seconds of simulated time per tick: the water takes ~10-15 s to spread
+const SETTLED = 400;         // seconds of simulated time after which a flood has settled
+let floodSim = null, floodTimer = 0, tilesIn;
+const allTiles = new Promise(r => { tilesIn = r; });   // the fluid reads the ground once: wait for all of it
+async function flood(d) {
+  floodSim ||= allTiles.then(() => fetch(d.url)).then(r => r.arrayBuffer()).then(b => new FloodSim(parseFloodGrid(b), (x, z) => T ? T.sample(x, z) : 0));
+  const sim = await floodSim;
+  sim.setScenario(d.scenario);
+  if (!floodTimer) tick();
+}
+async function tick() {
+  const sim = await floodSim;
+  sim.step(SIM_PER_TICK);
+  const m = sim.mesh();
+  if (!m.idx.length) {   // nothing wet: one degenerate triangle replaces the last mesh
+    m.pos = new Float32Array(9); m.nrm = new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]); m.idx = new Uint32Array([0, 1, 2]);
+  }
+  send(FLOOD_ID, { mat: 'floodWater', parts: splitIndexed(m.pos, m.nrm, m.idx) }, { op: 'part', id: FLOOD_ID });
+  const done = sim.scenario < 0 ? sim.wet === 0 : sim.t > SETTLED;
+  postMessage({ op: 'flood', wet: sim.wet, t: sim.t, done });
+  floodTimer = done ? 0 : setTimeout(tick, 100);
 }

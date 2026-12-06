@@ -439,6 +439,7 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
 
     // ---- the grid the browser's flood fluid runs on (web/hazards-flood.js reads it)
     flood_grid(ctx, &d, &proj)?;
+    fire_grid(ctx, &d, &proj)?;
 
     // ---- infrastructure: exposure per feature, drawn on the ground
     let infra = infra(ctx, &d, &proj)?;
@@ -516,6 +517,56 @@ fn flood_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
     }
     std::fs::write(ctx.out.join("flood.bin"), &out)?;
     println!("  flood.bin: {}x{} cells, wet at 1-in-10/100/500 {wet:?}, {src} source cells, {:.1} MB", g.w, g.h, out.len() as f64 / 1048576.0);
+    Ok(())
+}
+
+/// `fire.bin`, the 50 m grid the browser's fire spread runs on (web/fire-sim.js reads it), on the
+/// same cells as flood.bin:
+///   magic "FIR1", u32 w, u32 h, f32 x0, z0, dx, dz, then f32[w*h] fuel (0..1, from the WUI map's
+///   own classes), u8[w*h] zone (1 where the scored wildfire zone holds: homes the fire reaches).
+fn fire_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
+    let g = &d.hz;
+    // how readily each WUI class burns: wildland most, homes among vegetation next, farmland little
+    let weights: &[(&str, f32)] = &[
+        ("wildfire:non-WUI wildland, forest/shrubland/wetland", 1.0),
+        ("wildfire:non-WUI wildland, grassland", 0.6),
+        ("wildfire:WUI intermix, forest/shrubland/wetland", 0.8),
+        ("wildfire:WUI interface, forest/shrubland/wetland", 0.5),
+        ("wildfire:WUI intermix, grassland", 0.6),
+        ("wildfire:WUI interface, grassland", 0.4),
+        ("wildfire:non-WUI other land cover", 0.12),
+    ];
+    let bands: Vec<(usize, f32)> = weights.iter().map(|&(n, w)| Ok((g.band(n)?, w))).collect::<Result<_>>()?;
+    let ll0 = [g.tie[0] + 0.5 * g.scale[0], g.tie[1] - 0.5 * g.scale[1]];
+    let (a, b) = (proj.fwd(ll0), proj.fwd([ll0[0] + g.scale[0], ll0[1] - g.scale[1]]));
+    let mut out = Vec::with_capacity(28 + g.w * g.h * 5);
+    out.extend_from_slice(b"FIR1");
+    for v in [g.w as u32, g.h as u32] {
+        out.write_u32::<LE>(v)?;
+    }
+    for v in [a[0], a[1], b[0] - a[0], b[1] - a[1]] {
+        out.write_f32::<LE>(v as f32)?;
+    }
+    let ll = |i: usize, j: usize| [ll0[0] + i as f64 * g.scale[0], ll0[1] - j as f64 * g.scale[1]];
+    let mut fuelled = 0;
+    for j in 0..g.h {
+        for i in 0..g.w {
+            let p = ll(i, j);
+            let f: f32 = bands.iter().map(|&(k, w)| g.at0(k, p) * w).sum::<f32>().clamp(0.0, 1.0);
+            fuelled += (f > 0.05) as usize;
+            out.write_f32::<LE>(f)?;
+        }
+    }
+    let mut zone = 0;
+    for j in 0..g.h {
+        for i in 0..g.w {
+            let z = g.at0(d.wzone, ll(i, j)) >= IN_ZONE;
+            zone += z as usize;
+            out.push(z as u8);
+        }
+    }
+    std::fs::write(ctx.out.join("fire.bin"), &out)?;
+    println!("  fire.bin: {}x{} cells, {fuelled} with fuel, {zone} in the wildfire zone, {:.1} MB", g.w, g.h, out.len() as f64 / 1048576.0);
     Ok(())
 }
 

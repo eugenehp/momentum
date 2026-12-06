@@ -11,8 +11,9 @@
 const G = 9.81;
 const WET = 0.03;          // m: shallower water is not drawn
 const SOURCE_RISE = 2.0;   // m above the ground a river or lake cell rises to while a flood is on
-const RAMP = 20;           // s of simulated time for the sources to rise
-const PULL = 0.15;         // 1/s: how fast a reached cell fills toward JRC's depth
+const RAMP = 60;           // s of simulated time for the sources to rise
+const PULL = 0.05;         // 1/s: how fast a reached cell fills toward JRC's depth
+const REACH = 0.3;         // m: a neighbour this deep lets the water into a cell
 const DRAIN = 0.35;        // 1/s: how fast water leaves cells the flood does not reach
 
 export function parseFloodGrid(buf) {
@@ -80,7 +81,7 @@ export class FloodSim {
         const t = target ? target[k] : 0;
         if (t > 0) {
           // reached from a wet neighbour: fill toward JRC's depth; never above it
-          const reached = v > WET || (i > 0 && d[k - 1] > WET) || (i < w - 1 && d[k + 1] > WET) || (j > 0 && d[k - w] > WET) || (j < h - 1 && d[k + w] > WET);
+          const reached = v > WET || (i > 0 && d[k - 1] > REACH) || (i < w - 1 && d[k + 1] > REACH) || (j > 0 && d[k - w] > REACH) || (j < h - 1 && d[k + w] > REACH);
           if (reached) v += (t - v) * Math.min(1, PULL * s);
           v = Math.min(v, t + 0.1);
         } else if (!(target && source[k])) {
