@@ -384,7 +384,7 @@ Everything below is in the twin itself, not only in the film:
 - **Smart systems drawn where they go.** Solar roofs, agrivoltaic parks, wind turbines, rail halts, shade hexes and shelters with their routes are layers in the twin ([data/projects/](data/projects/)). Each was placed by a script from PangeAI data and read back with `read_sites`.
 - **A scorecard with receipts** (`twin/web/scorecard.js`): today → 2031 for each judged category, each number with chips that open its PangeAI receipt.
 - **Every PangeAI layer on the ground.** Sentinel-2 2025 and 2021, 10 m land cover, the model's finds and 21 more PangeAI grids are draped on the terrain under the 3D city, each with its legend and receipts. The aerial photos go down to 0.3 m a pixel near the camera ([twin/POTSDAM.md](twin/POTSDAM.md#pangeai-layers)).
-- **The film** ([film/potsdam-vs-the-earth.zip](film/), 59.5 s, made with [pangeai-video/make_beats.py](pangeai-video/make_beats.py) from screen recordings of the twin). Every number on screen comes from a receipt or a file in the repo:
+- **The film** ([film/potsdam-vs-the-earth.zip](film/), 59.4 s, made with [pangeai-video/make_beats.py](pangeai-video/make_beats.py) from screen recordings of the twin). Every number on screen comes from a receipt or a file in the repo:
   - 188 km²: `find_place` receipt `39e8dfc8fa4b7d2c`.
   - Today, 32,484 in the flood zone, 201,632 in the wildfire zone and 203,777 residents: `check_city` receipt `a1064478d4cc99c9`.
   - In 2031, 0 and 57,398, so 144,234 fewer in the wildfire zone: `read_sites` over plan `9580d5520d8e91c5`, receipts `1ebd7452ffe51ca2` and the 16 after it in [data/projects/design.json](data/projects/design.json).

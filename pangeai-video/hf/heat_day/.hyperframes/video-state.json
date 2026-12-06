@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f7ddcb02-5855-4593-893b-983cf14ef005",
-  "currentRevision": null,
+  "currentRevision": "2e5d8f99-5b60-4608-b7bf-88c6386df715",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -23,9 +23,48 @@
     "assets/clip.mp4": {
       "hash": "0e39a556fc888dd78a8b4fcce26bfdc80026cf1a000dcadf8d94b2572ba4b701",
       "content": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/0e/0e39a556fc888dd78a8b4fcce26bfdc80026cf1a000dcadf8d94b2572ba4b701"
+    },
+    "render.log": {
+      "hash": "5a9f2eb3042df12733f133cc4f56f8ced1d6e3f6bc9021a9769b9117de584e1d",
+      "content": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/5a/5a9f2eb3042df12733f133cc4f56f8ced1d6e3f6bc9021a9769b9117de584e1d"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "f657a114-8311-43d5-ade4-b3e15fc5bcdf": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796577340874,
+      "endedAt": 1796577340890,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/b5/b5778a2efa98050d09cb9b25d498b78a89dcff740e3876b5d45a3c63f167bc4a",
+          "after": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/73/73136f31a1bc7acc9470200e96ac53fe028bc2e01ec2f71660502535b92340e1"
+        },
+        "render.log": {
+          "before": null,
+          "after": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/5a/5a9f2eb3042df12733f133cc4f56f8ced1d6e3f6bc9021a9769b9117de584e1d"
+        }
+      }
+    },
+    "2e5d8f99-5b60-4608-b7bf-88c6386df715": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796577562857,
+      "endedAt": 1796577562859,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/73/73136f31a1bc7acc9470200e96ac53fe028bc2e01ec2f71660502535b92340e1",
+          "after": "/Users/macmini/.cache/hyperframes/history/f7ddcb02-5855-4593-893b-983cf14ef005/blobs/b5/b5778a2efa98050d09cb9b25d498b78a89dcff740e3876b5d45a3c63f167bc4a"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -38,13 +77,15 @@
   },
   "renders": {
     "latest": {
-      "id": "3c522a17-5d07-4bbb-b494-62b8d5b52d9f",
-      "completedAt": 1796576932735,
+      "id": "e57de16b-2953-4bff-ace4-eaf95f72f77b",
+      "completedAt": 1796577568412,
       "output": "/Users/Shared/simcity/pangeai-video/seg/heat_day.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "2e5d8f99-5b60-4608-b7bf-88c6386df715"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "2e5d8f99-5b60-4608-b7bf-88c6386df715"
+    ]
   },
   "pendingArtifactCleanup": []
 }

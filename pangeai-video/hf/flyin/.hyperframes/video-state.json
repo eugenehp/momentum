@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "352a43f3-32c9-48e2-bdd9-056c70be119c",
-  "currentRevision": "90e7945c-e862-4440-8e72-0b006e490a8d",
+  "currentRevision": "0f62c5dc-1fb8-4863-aff0-76d90acf4390",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -25,8 +25,8 @@
       "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/3d/3d61d40c625c684041c0974e1041863a3a48d961eb4e3baa8fceaa3a19b2bd6d"
     },
     "render.log": {
-      "hash": "ecd5afa1d0a69d205c0d7d1d773d66b2762f71fb7d5d394155abb33afb5c9413",
-      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/ec/ecd5afa1d0a69d205c0d7d1d773d66b2762f71fb7d5d394155abb33afb5c9413"
+      "hash": "71daee1fc2ae198a0ff3ad6c6dfbc0d4630b1ec79816b6adeeb6162200243511",
+      "content": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/71/71daee1fc2ae198a0ff3ad6c6dfbc0d4630b1ec79816b6adeeb6162200243511"
     }
   },
   "revisions": {
@@ -181,6 +181,55 @@
           "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/ec/ecd5afa1d0a69d205c0d7d1d773d66b2762f71fb7d5d394155abb33afb5c9413"
         }
       }
+    },
+    "0f24fe1d-d377-4d98-a525-23ab24810397": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796577165069,
+      "endedAt": 1796577165082,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/95/95a9475896561949f68a8bb43b6cf2bbd4b6ca84d1fa2d121311cd19d15ba58a",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/20/204ed8b38a9a18054e9135d9768e13219b0f9444eb5ed9bf05580107bbc770c9"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/ec/ecd5afa1d0a69d205c0d7d1d773d66b2762f71fb7d5d394155abb33afb5c9413",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/71/71daee1fc2ae198a0ff3ad6c6dfbc0d4630b1ec79816b6adeeb6162200243511"
+        }
+      }
+    },
+    "6745173e-cb71-43f4-8818-be79d2615208": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796577313498,
+      "endedAt": 1796577313500,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/20/204ed8b38a9a18054e9135d9768e13219b0f9444eb5ed9bf05580107bbc770c9",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/07/07e0c2dd8d8285dd821f6fa3051f5707af1ee1975013e98a1f91862bbc47ace9"
+        }
+      }
+    },
+    "0f62c5dc-1fb8-4863-aff0-76d90acf4390": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796577516095,
+      "endedAt": 1796577516097,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/07/07e0c2dd8d8285dd821f6fa3051f5707af1ee1975013e98a1f91862bbc47ace9",
+          "after": "/Users/macmini/.cache/hyperframes/history/352a43f3-32c9-48e2-bdd9-056c70be119c/blobs/95/95a9475896561949f68a8bb43b6cf2bbd4b6ca84d1fa2d121311cd19d15ba58a"
+        }
+      }
     }
   },
   "checks": {
@@ -195,15 +244,15 @@
   },
   "renders": {
     "latest": {
-      "id": "d894d05a-2f92-4642-9da9-1f5c0814bb93",
-      "completedAt": 1796576857847,
+      "id": "9262dca8-da55-487b-8477-b039b8570334",
+      "completedAt": 1796577520984,
       "output": "/Users/Shared/simcity/pangeai-video/seg/flyin.mp4",
       "status": "completed",
-      "revision": "90e7945c-e862-4440-8e72-0b006e490a8d"
+      "revision": "0f62c5dc-1fb8-4863-aff0-76d90acf4390"
     },
     "retainedRevisions": [
-      "90e7945c-e862-4440-8e72-0b006e490a8d",
-      "6481ea4c-b29e-4fd4-9e0f-af45bc19f45d"
+      "0f62c5dc-1fb8-4863-aff0-76d90acf4390",
+      "90e7945c-e862-4440-8e72-0b006e490a8d"
     ]
   },
   "pendingArtifactCleanup": []
