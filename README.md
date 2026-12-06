@@ -48,6 +48,24 @@ Open it in a browser with WebGPU (recent Chrome, Edge or Safari). Add `?gl=1` to
 
 With a Rust toolchain installed, `twin/web/serve.sh 8124` (no `--static`) builds and runs the API server, which adds `/api/v1` and stores marks in `twin/marks.sqlite`. If that build fails, it serves static files instead.
 
+### Terrain
+The ground is the LGB's DGM: a 1 m bare-earth model from airborne laser scanning (© GeoBasis-DE/LGB, dl-de/by-2-0). The WCS resamples it to a 10 m grid, 28–115 m above sea level. It replaced Copernicus GLO-30 (30 m), a surface model that also measures tree tops and roofs. Moving to the DGM lowered the buildings by 2.6 m on average.
+
+`dem` + `rebase` swap the terrain under the built city without a full rebuild: only each building's ground height in the packs changes. Gids, footprints, heights, layers and hazard numbers stay the same.
+
+### Map, Satellite, Hybrid
+The switch at the top right picks the ground under the buildings:
+- **Map:** the colour scheme's flat land, water and parks, with hillshade.
+- **Satellite:** aerial photos (DOP20c, © GeoBasis-DE/LGB, dl-de/by-2-0) draped on the terrain.
+  - Each 2.6 km terrain tile first gets a coarse image from the repo: about 10 m a pixel, 1.6 MB for the whole city. Tiles within 7 km of the camera then get a sharper one, about 2.5 m a pixel, 28 MB in all.
+  - The photos are shaded from the terrain, so hills and valleys read in them too.
+  - Near the camera, the browser splits a 2.6 km tile into smaller pieces (1.3 km, 640 m, 320 m). Each piece fetches its own image straight from the LGB's WMS, which sends CORS headers. The 320 m pieces have about 0.3 m a pixel: single trees and cars show.
+  - A piece is drawn at once with the best image already in, then swapped when its own arrives (about 2 s each, 6 at a time, nearest first). Only pieces in view fetch images.
+  - Nothing is fetched until a photo mode is on. The sharpest level needs network access.
+- **Hybrid:** the photos plus OpenStreetMap streets drawn on the ground: major roads in yellow, other streets in white, paths in beige.
+
+The choice is remembered in the browser; `?basemap=satellite` (or `map`, `hybrid`) sets it in the URL. The data comes from `pipeline potsdam basemap` (see `twin/crates/pipeline/FORMAT.md`, "Basemap"). The photos are unlit and do not fade into the haze at a distance.
+
 ### Use the simulator
 The **Hazards** tab opens on the simulator:
 - **Scenarios:** river flood at 1-in-10, 1-in-100 and 1-in-500 years (the worst case), wildfire, and summer heat. Switch any of them on or off; **All on** / **All off** switch everything. With several on, a building takes the colour of the first one that reaches it (floods first, then heat, then wildfire).
@@ -63,10 +81,13 @@ How the numbers are made (all in `twin/crates/pipeline/src/hazards.rs`):
 - The pipeline writes `twin/web/data/potsdam/hazards.json` and `hazards.bin` (a per-building table), `infra_*.bin` (ground meshes) and generated layers in `twin/layers/potsdam/`. The browser computes each scenario's impact from these, so a redesigned city can be scored the same way.
 
 ### Rebuild the data
-Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, Copernicus DEM). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
+Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, the LGB's DGM terrain and aerial imagery, OpenStreetMap streets). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
 ```sh
 cd twin
-cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, tiles, layers, verify, compress
+cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, basemap, tiles, layers, verify, compress
+cargo run --release -p pipeline -- potsdam basemap  # aerial imagery + streets only (after ground)
+cargo run --release -p pipeline -- potsdam dem      # the terrain alone (no duckdb needed) ...
+cargo run --release -p pipeline -- potsdam rebase   # ... then stand the built buildings on it
 cargo run --release -p pipeline -- potsdam layers   # hazard layers only (after new PangeAI exports)
 cargo run --release -p pipeline -- potsdam compress # rerun after any step that rewrites web/data/potsdam/
 ```

@@ -1,20 +1,26 @@
 //! Building-by-building city data pipeline.
 //!
-//! cargo run --release -p pipeline -- <city> <fetch|join|years|ground|tiles|layers|verify|compress|all>
+//! cargo run --release -p pipeline -- <city> <fetch|join|years|ground|basemap|tiles|layers|verify|compress|all>
 //!
 //!   fetch  -> cache/<city>/...           (raw downloads, resumable)
 //!   join   -> cache/<city>/joined.bin    (common Building records)
 //!   years  -> cache/<city>/buildings.bin (cleaned year/height/floors/period)
 //!   ground -> web/data/<city>/{terrain.json, terrain/*.bin, land.bin, water.bin, parks.bin}
+//!   basemap -> web/data/<city>/{basemap.json, imagery/*/*.jpg, roads_*.bin} (cities with imagery)
 //!   tiles  -> web/data/<city>/{index.json, r*.bin, attrs/*.json, FORMAT.md}
 //!   layers -> layers/<city>/*.json (generated), web/data/<city>/{layers.json, layers.bin}
 //!   verify    re-reads web/data/<city> and checks invariants
+//!
+//! Not part of `all`, for swapping the terrain under a built city:
+//!   dem    -> the terrain alone (as in `ground`), without land / water / parks
+//!   rebase    stands the built buildings on cache/<city>/dem.bin (packs + index.json in place)
 //!   compress  writes .br/.gz next to the city's data files (for the API server)
 //!
 //! cargo run --release -p pipeline -- site [--out DIR] [--cities a,b] [--include-local]
 //!
 //!   site   -> site/ (the static site for GitHub Pages: app, gzipped binaries, publishable cities)
 
+mod basemap;
 mod compress;
 mod datacenters;
 mod city;
@@ -26,6 +32,7 @@ mod landmarks;
 mod layers;
 mod model;
 mod parts;
+mod rebase;
 mod neurotech;
 mod site;
 mod sources;
@@ -44,7 +51,7 @@ fn main() -> Result<()> {
         return site::run(&args[1..]);
     }
     let (Some(city), Some(step)) = (args.first(), args.get(1)) else {
-        bail!("usage: pipeline <city> <fetch|join|years|ground|tiles|layers|verify|compress|all>, or pipeline site [--out DIR] [--cities a,b] [--include-local]");
+        bail!("usage: pipeline <city> <fetch|join|years|ground|basemap|tiles|layers|verify|compress|all|dem|rebase>, or pipeline site [--out DIR] [--cities a,b] [--include-local]");
     };
     let ctx = Ctx::new(city)?;
     let t0 = Instant::now();
@@ -60,12 +67,14 @@ fn main() -> Result<()> {
         ("join", ctx.city.join),
         ("years", years::run),
         ("ground", ground::run),
+        ("basemap", basemap::run),
         ("tiles", tiles::run),
         ("layers", layers::run),
         ("verify", verify::run),
         ("compress", compress::run),
     ];
-    match steps.iter().find(|(n, _)| n == step) {
+    let extra: &[(&str, fn(&Ctx) -> Result<()>)] = &[("dem", ground::dem_only), ("rebase", rebase::run)];
+    match steps.iter().chain(extra).find(|(n, _)| n == step) {
         Some((n, f)) => run(n, *f)?,
         None if step == "all" => {
             for (n, f) in steps {

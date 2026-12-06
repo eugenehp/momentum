@@ -49,6 +49,10 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .tally-tools { display: flex; gap: 6px; margin-top: 8px; }
 .about-open, .scheme-pick { border: 0; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .scheme-pick { padding: 3px 6px; }
+.basemap-pick { display: flex; margin-top: 8px; padding: 2px; border-radius: 999px; background: var(--paper); }
+.basemap-pick[hidden] { display: none; }
+.basemap-pick button { border: 0; background: none; color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.basemap-pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 .panel { width: min(300px, calc(100vw - 2 * var(--gutter))); min-height: 0; flex: 0 1 auto; overflow-y: auto; align-self: flex-start;
   background: var(--paper); border-radius: 10px; padding: 14px 16px; }
@@ -95,9 +99,6 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper);
   cursor: pointer; margin-bottom: 22px; display: grid; place-items: center; flex: none; }
 .play svg { width: 16px; height: 16px; fill: currentColor; }
-.attribution { position: fixed; left: var(--gutter); right: var(--gutter); bottom: 4px; margin: 0; color: var(--muted);
-  font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.attribution:hover { white-space: normal; }
 
 .loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--muted);
   background: color-mix(in srgb, var(--paper) 80%, transparent); padding: 6px 14px; border-radius: 999px; }

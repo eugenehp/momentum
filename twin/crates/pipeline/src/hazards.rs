@@ -591,9 +591,9 @@ fn infra(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<Value> {
 
 /// Ground triangles in the city frame (x, z), in ground.rs's land / water / parks format.
 #[derive(Default)]
-struct Tris {
-    pos: Vec<[f32; 2]>,
-    idx: Vec<u32>,
+pub(crate) struct Tris {
+    pub(crate) pos: Vec<[f32; 2]>,
+    pub(crate) idx: Vec<u32>,
 }
 
 impl Tris {
@@ -643,7 +643,7 @@ impl Tris {
         self.pos.extend(flat.chunks_exact(2).map(|c| [c[0] as f32, c[1] as f32]));
         self.idx.extend(idx.into_iter().map(|i| base + i as u32));
     }
-    fn to_sfl1(&self) -> Result<Vec<u8>> {
+    pub(crate) fn to_sfl1(&self) -> Result<Vec<u8>> {
         let mut b = Vec::with_capacity(12 + self.pos.len() * 8 + self.idx.len() * 4);
         b.extend_from_slice(crate::ground::LAYER_MAGIC);
         b.write_u32::<LE>(self.pos.len() as u32)?;

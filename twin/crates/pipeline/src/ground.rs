@@ -19,6 +19,7 @@ use serde_json::json;
 use std::path::Path;
 use std::process::Command;
 
+const BB_DGM_URL: &str = "https://isk.geobasis-bb.de/ows/dgm_wcs";
 const DEM_URL: &str = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
 const DEM_CHUNK: usize = 2000;
 const TERRAIN_TILE: usize = 256;
@@ -30,6 +31,11 @@ pub fn run(ctx: &Ctx) -> Result<()> {
     dem(ctx)?;
     layers(ctx)?;
     Ok(())
+}
+
+/// The terrain alone (`pipeline <city> dem`): no land / water / parks, which need Overture.
+pub fn dem_only(ctx: &Ctx) -> Result<()> {
+    dem(ctx)
 }
 
 /// City-frame grid of f32 heights (NaN = no data); row 0 is the northern edge.
@@ -84,6 +90,7 @@ fn dem(ctx: &Ctx) -> Result<()> {
     let Mosaic { h: mosaic, wpx, hpx, dlon, dlat } = match city.dem {
         DemSource::Usgs3dep => mosaic_3dep(ctx)?,
         DemSource::CopernicusGlo30 => mosaic_glo30(ctx)?,
+        DemSource::BrandenburgDgm => mosaic_bb_dgm(ctx)?,
     };
 
     // Resample to the city frame (bilinear in lon/lat).
@@ -189,10 +196,12 @@ fn dem(ctx: &Ctx) -> Result<()> {
         "source": match city.dem {
             DemSource::Usgs3dep => "USGS 3D Elevation Program (3DEP) 1/3 arc-second, via the National Map 3DEPElevation ImageServer (public domain)",
             DemSource::CopernicusGlo30 => "Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA)",
+            DemSource::BrandenburgDgm => "DGM 1 m Brandenburg / Berlin, via the LGB WCS bb_dgm (© GeoBasis-DE/LGB, dl-de/by-2-0)",
         },
         "datum": match city.dem {
             DemSource::Usgs3dep => "NAVD88 metres (same as building base)",
             DemSource::CopernicusGlo30 => "EGM2008 metres (same as building base)",
+            DemSource::BrandenburgDgm => "DHHN2016 metres (same as building base)",
         },
         "cell": cell, "x0": x0, "z0": z0, "nx": nx, "nz": nz,
         "offset": offset, "scale": 0.1, "nodata": NODATA, "encoding": "delta-shuffle",
@@ -348,6 +357,62 @@ fn mosaic_glo30(ctx: &Ctx) -> Result<Mosaic> {
         }
     }
     println!("dem: GLO-30 mosaic {wpx}x{hpx} px from {} tiles", tiles.len());
+    Ok(Mosaic { h, wpx, hpx, dlon, dlat })
+}
+
+/// The LGB's 1 m terrain model (bare earth, from airborne laser scanning), resampled by the WCS
+/// to ~1.5 px per output cell, fetched in cached chunks (each a GeoTIFF with its own tie point).
+fn mosaic_bb_dgm(ctx: &Ctx) -> Result<Mosaic> {
+    const CHUNK: usize = 1000;
+    let [w, s, e, n] = ctx.city.bbox;
+    let dir = ctx.cache.join("dgm");
+    std::fs::create_dir_all(&dir)?;
+    let lat_m = 111_132.954 - 559.822 * (2.0 * ((s + n) / 2.0).to_radians()).cos();
+    let dlat = ctx.city.ground_cell_m / 1.5 / lat_m;
+    let dlon = dlat / ((s + n) / 2.0).to_radians().cos();
+    let (wpx, hpx) = (((e - w) / dlon).ceil() as usize, ((n - s) / dlat).ceil() as usize);
+    let a = agent();
+    let mut h = vec![f32::NAN; wpx * hpx];
+    for cy in 0..hpx.div_ceil(CHUNK) {
+        for cx in 0..wpx.div_ceil(CHUNK) {
+            let (x0, y0) = (cx * CHUNK, cy * CHUNK);
+            let (cw, ch) = (CHUNK.min(wpx - x0), CHUNK.min(hpx - y0));
+            let (lon0, lat1) = (w + x0 as f64 * dlon, n - y0 as f64 * dlat);
+            let (lon1, lat0) = (lon0 + cw as f64 * dlon, lat1 - ch as f64 * dlat);
+            let path = dir.join(format!("c_{cx}_{cy}_{wpx}x{hpx}.tif"));
+            if !path.exists() {
+                let url = format!(
+                    "{BB_DGM_URL}?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=bb_dgm&FORMAT=image/tiff\
+                     &SUBSET=Long({lon0},{lon1})&SUBSET=Lat({lat0},{lat1})\
+                     &SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/4326&OUTPUTCRS=http://www.opengis.net/def/crs/EPSG/0/4326\
+                     &SCALESIZE=Long({cw}),Lat({ch})"
+                );
+                println!("dem: DGM chunk {cx},{cy} ({cw}x{ch} px)");
+                let resp = a.get(&url).call().with_context(|| format!("DGM chunk {cx},{cy}"))?;
+                let mut buf = Vec::new();
+                std::io::Read::read_to_end(&mut resp.into_reader(), &mut buf)?;
+                std::fs::write(path.with_extension("part"), &buf)?;
+                std::fs::rename(path.with_extension("part"), &path)?;
+            }
+            let mut dec = tiff::decoder::Decoder::new(std::io::BufReader::new(std::fs::File::open(&path)?))?
+                .with_limits(tiff::decoder::Limits::unlimited());
+            let (tw, th) = dec.dimensions()?;
+            if (tw as usize, th as usize) != (cw, ch) {
+                bail!("{}: {tw}x{th} px, asked for {cw}x{ch}", path.display());
+            }
+            let px = match dec.read_image()? {
+                tiff::decoder::DecodingResult::F32(v) => v,
+                _ => bail!("{}: expected F32 tiff", path.display()),
+            };
+            for j in 0..ch {
+                for i in 0..cw {
+                    let v = px[j * cw + i];
+                    h[(y0 + j) * wpx + x0 + i] = if v > -1000.0 && v < 9000.0 { v } else { f32::NAN };
+                }
+            }
+        }
+    }
+    println!("dem: DGM mosaic {wpx}x{hpx} px");
     Ok(Mosaic { h, wpx, hpx, dlon, dlat })
 }
 
