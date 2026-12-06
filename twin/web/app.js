@@ -5,7 +5,7 @@ import { Layers, LAYER_PALETTE_OFFSET } from './layers.js';
 import { Hazards, INFRA, DESIGN_GROUND } from './hazards.js';
 import { ModelFinds, FIND_BUCKETS, FIND_SELECTED } from './model-finds.js';
 import { parseHexGrid } from './hex-grid.js';
-import { setDataVersion, dataVersion, dataUrl, binUrl, GZ } from './dataurl.js';
+import { setDataVersion, dataVersion, dataUrl, binUrl, GZ, setParts, dataParts, fetchBin } from './dataurl.js';
 import { rankPacks, viewRanker } from './view.js';
 import { SCHEMES, SOURCE_SLOTS, pickScheme, rememberScheme, periodColors } from './schemes.js';
 import { Ground } from './ground.js';
@@ -55,7 +55,9 @@ async function loadManifest() {
       if (r.ok) {
         const m = await r.json();
         setDataVersion(m.version || (r.headers.get('last-modified') ? Date.parse(r.headers.get('last-modified')).toString(36) : ''));
-        return { m, dir: url.slice(0, url.lastIndexOf('/') + 1) };
+        const dir = url.slice(0, url.lastIndexOf('/') + 1);
+        setParts(dir, m.parts);   // the site's big binaries, in pieces (build_site.py)
+        return { m, dir };
       }
     } catch { /* next */ }
   }
@@ -688,7 +690,7 @@ async function loadGroundPolys() {
 // when the whole grid is there
 terrainP.then(async t => {
   basemapMeta = t ? await basemapP : null;
-  groundWorker.postMessage({ op: 'init', meta: t?.meta, dir, version: dataVersion(), gz: GZ, imagery: basemapMeta?.imagery });
+  groundWorker.postMessage({ op: 'init', meta: t?.meta, dir, version: dataVersion(), gz: GZ, parts: dataParts(), imagery: basemapMeta?.imagery });
   if (!t) return;
   if (basemapMeta) {
     const pick = $('.basemap-pick');
@@ -1045,7 +1047,7 @@ function hexIdOf(gid) {
   if (!(k >= 0)) return '';
   if (!hexIds && !hexIdsLoading) {
     hexIdsLoading = true;
-    fetch(dataUrl(dir + 'hex.bin')).then(r => r.arrayBuffer()).then(b => { hexIds = parseHexGrid(b).h3; refreshCard(cardGid); })
+    fetchBin(dataUrl(dir + 'hex.bin')).then(b => { hexIds = parseHexGrid(b).h3; refreshCard(cardGid); })
       .catch(err => report(`hex.bin: ${err}`));
   }
   return hexIds ? hexIds[k].toString(16) : '…';

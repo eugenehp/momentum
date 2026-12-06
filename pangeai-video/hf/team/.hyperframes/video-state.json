@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "72b90f73-22f5-4a0d-a34b-3847f7c8c8e4",
-  "currentRevision": "820cdfe2-2f38-41d8-80f7-322594d8cb32",
+  "currentRevision": "e5ec3917-8799-492c-b896-575a55a1ec12",
   "pendingChanges": false,
   "files": {
     "assets/fonts/onest-var.woff2": {
@@ -13,16 +13,12 @@
       "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/d9/d97907706c47af6bc465bcffef0f671b4c02af51ed4366a4d2760f7da658371e"
     },
     "index.html": {
-      "hash": "02d37b1d99cba1e6254f9a365077a4bb910c03a79af4300162a57ce53929aeee",
-      "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/02/02d37b1d99cba1e6254f9a365077a4bb910c03a79af4300162a57ce53929aeee"
+      "hash": "a1b76be6251e552c933d92da1f2ac76ebbc3ce402863c1aa854fb658f8a32f78",
+      "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/a1/a1b76be6251e552c933d92da1f2ac76ebbc3ce402863c1aa854fb658f8a32f78"
     },
     "package.json": {
       "hash": "dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737",
       "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/dc/dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737"
-    },
-    "render.log": {
-      "hash": "faa73580b293da9c3f3db710a4323cfb4f873bc5162b74879804e2cd9f2d8788",
-      "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/fa/faa73580b293da9c3f3db710a4323cfb4f873bc5162b74879804e2cd9f2d8788"
     },
     "assets/hpi.svg": {
       "hash": "b73a3abe346ac9d9817623c3f1601a86122bc3858441280b7c99bed12011e847",
@@ -35,6 +31,10 @@
     "assets/tum.svg": {
       "hash": "9939cd861bbeaa86936db73cd62d39456639fcf5d9972dc0b60b73861dfdc632",
       "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/99/9939cd861bbeaa86936db73cd62d39456639fcf5d9972dc0b60b73861dfdc632"
+    },
+    "render.log": {
+      "hash": "29f0723e67e861a674aba49fa06d8712626fbeff381145d17468f45646292851",
+      "content": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/29/29f0723e67e861a674aba49fa06d8712626fbeff381145d17468f45646292851"
     }
   },
   "revisions": {
@@ -68,6 +68,25 @@
           "after": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/fa/faa73580b293da9c3f3db710a4323cfb4f873bc5162b74879804e2cd9f2d8788"
         }
       }
+    },
+    "e5ec3917-8799-492c-b896-575a55a1ec12": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796572874342,
+      "endedAt": 1796572874352,
+      "files": {
+        "index.html": {
+          "before": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/02/02d37b1d99cba1e6254f9a365077a4bb910c03a79af4300162a57ce53929aeee",
+          "after": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/a1/a1b76be6251e552c933d92da1f2ac76ebbc3ce402863c1aa854fb658f8a32f78"
+        },
+        "render.log": {
+          "before": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/fa/faa73580b293da9c3f3db710a4323cfb4f873bc5162b74879804e2cd9f2d8788",
+          "after": "/Users/macmini/.cache/hyperframes/history/72b90f73-22f5-4a0d-a34b-3847f7c8c8e4/blobs/29/29f0723e67e861a674aba49fa06d8712626fbeff381145d17468f45646292851"
+        }
+      }
     }
   },
   "checks": {
@@ -82,13 +101,14 @@
   },
   "renders": {
     "latest": {
-      "id": "35270870-afb3-4a0a-bf35-e1fcd972a1ec",
-      "completedAt": 1796542408940,
+      "id": "04c35556-2db1-4d59-9dcc-bb8f3c193b79",
+      "completedAt": 1796572878159,
       "output": "/Users/Shared/simcity/pangeai-video/seg/team.mp4",
       "status": "completed",
-      "revision": "820cdfe2-2f38-41d8-80f7-322594d8cb32"
+      "revision": "e5ec3917-8799-492c-b896-575a55a1ec12"
     },
     "retainedRevisions": [
+      "e5ec3917-8799-492c-b896-575a55a1ec12",
       "820cdfe2-2f38-41d8-80f7-322594d8cb32"
     ]
   },

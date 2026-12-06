@@ -1,0 +1,14 @@
+# Vercel only needs the static-site builder and its inputs (see vercel.json);
+# everything else (videos, model, logs, Rust crates) stays out of the upload.
+/*
+!/vercel.json
+!/twin
+/twin/*
+!/twin/build_site.py
+!/twin/web
+/twin/web/shots
+/twin/web/tools
+/twin/web/.threers-build
+/twin/web/**/*.br
+/twin/web/data/**/*.gz
+.DS_Store

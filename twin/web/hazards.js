@@ -7,6 +7,7 @@
 import { playTour } from './tour.js';
 import { playFilm, FILMS } from './films.js';
 import { Damage } from './damage.js';
+import { fetchBin } from './dataurl.js';
 
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -287,7 +288,7 @@ export class Hazards {
     return this.loaded ||= (async () => {
       const [meta, buf] = await Promise.all([
         fetch(this.o.url('hazards.json')).then(r => r.json()),
-        fetch(this.o.url('hazards.bin')).then(r => r.arrayBuffer()),
+        fetchBin(this.o.url('hazards.bin')),
       ]);
       this.meta = meta;
       this.n = meta.count;

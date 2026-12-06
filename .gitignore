@@ -22,3 +22,11 @@ model/cache/
 .vercel/
 pangeai-video/brand_short/brand
 pangeai-video/brand_short/fonts
+
+# Film working media: screen recordings, renders, segments (GitHub warns above 50 MB).
+# The finished film stays tracked at film/potsdam-vs-the-earth.zip (README links it).
+pangeai-video/**/*.mp4
+pangeai-video/**/*.mov
+pangeai-video/**/*.webm
+pangeai-video/**/*.mkv
+pangeai-video/rec/*_frames/

@@ -5,7 +5,10 @@ repository without Rust (Vercel) can run it.   python3 build_site.py [--out DIR]
 
 Binaries (.bin, .wasm, .glb) are published only as name.gz, which the browser unpacks
 (web/dataurl.js); each city's index.json gets a content `version`, sw.js the build's hash and
-index.html `window.__SITE`. Cities or layers marked `"publishable": false` are left out; a city
+index.html `window.__SITE`. A city's big binaries are also cut into pieces, name.p0.gz,
+name.p1.gz, … (each gzipped on its own, about PART bytes packed), listed in index.json `parts`
+as [bytes, where piece 1 starts, where piece 2 starts, …]: the browser fetches them side by
+side and unpacks each straight into place as it streams in. Cities or layers marked `"publishable": false` are left out; a city
 with such layers stops the build (use `pipeline site`, which can rewrite layers.bin).
 """
 import argparse, gzip, hashlib, json, os, shutil, sys
@@ -16,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 MARKER = ".site-build"
 FILE_LIMIT = 100 << 20
+PART = 256 << 10   # packed bytes per piece of a big binary; a binary under 2 pieces stays whole
+MAX_PARTS = 8
 
 
 def fnv(h, data):
@@ -36,8 +41,28 @@ def kind(p):
     return "gzip" if ext in ("bin", "wasm", "glb") else "copy"
 
 
-def mirror(src, dst, skip):
-    """Copy (or gzip) every file of src into dst; returns ([(path, size)], content hash)."""
+def pieces(raw, packed):
+    """raw cut into up to MAX_PARTS ranges of about the same packed size (data compresses unevenly:
+    equal raw ranges came out 60 KB to 580 KB), gzipped; returns (where pieces 1.. start, pieces)."""
+    n = min(MAX_PARTS, -(-packed // PART))
+    if n < 2:
+        return [], []
+    block = 64 << 10   # the packed size of each 64 KB block decides where the cuts go
+    sizes = [len(gzip.compress(raw[i:i + block], 6, mtime=0)) for i in range(0, len(raw), block)]
+    total, cuts, acc = sum(sizes), [], 0
+    for b, size in enumerate(sizes[:-1]):
+        acc += size
+        if acc >= total * (len(cuts) + 1) / n:
+            cuts.append((b + 1) * block)
+    if not cuts:
+        return [], []
+    ends = [0] + cuts + [len(raw)]
+    return cuts, [gzip.compress(raw[a:b], 9, mtime=0) for a, b in zip(ends, ends[1:])]
+
+
+def mirror(src, dst, skip, split=False):
+    """Copy (or gzip) every file of src into dst; returns ([(path, size)], content hash,
+    {binary: [bytes, *starts]} for the binaries also published in pieces, with split)."""
     files = sorted(p for p in src.rglob("*") if p.is_file() and not skip(p.relative_to(src)) and kind(p))
 
     def one(f):
@@ -47,19 +72,26 @@ def mirror(src, dst, skip):
         else:
             pre = f.with_name(f.name + ".gz")  # from `pipeline compress`, when up to date
             fresh = pre.exists() and pre.stat().st_mtime >= f.stat().st_mtime
-            data = pre.read_bytes() if fresh else gzip.compress(f.read_bytes(), 9, mtime=0)
+            raw = f.read_bytes()
+            data = pre.read_bytes() if fresh else gzip.compress(raw, 9, mtime=0)
             to = dst / f"{rel}.gz"
+            cuts, parts = pieces(raw, len(data)) if split else ([], [])
         to.parent.mkdir(parents=True, exist_ok=True)
         to.write_bytes(data)
+        out = [(to, len(data))]
+        for k, part in enumerate(parts if kind(f) == "gzip" else []):
+            (dst / f"{rel}.p{k}.gz").write_bytes(part)
+            out.append((dst / f"{rel}.p{k}.gz", len(part)))
+        listed = {rel.as_posix(): [len(raw)] + cuts} if kind(f) == "gzip" and parts else {}
         # hash a digest of the bytes: FNV over megabytes in Python is slow; any stable hash will do
-        return to, len(data), fnv(fnv(0xCBF29CE484222325, str(rel).encode()), hashlib.sha1(data).digest())
+        return out, listed, fnv(fnv(0xCBF29CE484222325, str(rel).encode()), hashlib.sha1(data).digest())
 
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
         done = list(ex.map(one, files))
     h = 0xCBF29CE484222325
     for _, _, fh in done:
         h = fnv(h, fh.to_bytes(8, "little"))
-    return [(p, n) for p, n, _ in done], h
+    return [w for out, _, _ in done for w in out], h, {k: v for _, listed, _ in done for k, v in listed.items()}
 
 
 def main():
@@ -99,12 +131,15 @@ def main():
         lj = src / "layers.json"
         if lj.exists() and any(l.get("publishable") is False for l in json.loads(lj.read_text()).get("layers", [])):
             sys.exit(f"{cid}: has layers for local use only; build with `cargo run -p pipeline -- site` instead")
-        files, h = mirror(src, dst, lambda rel: rel == Path("index.json"))
+        files, h, parts = mirror(src, dst, lambda rel: rel == Path("index.json"), split=True)
         m["version"] = short(h)
+        if parts:
+            m["parts"] = parts
         data = json.dumps(m, separators=(",", ":")).encode()
         (dst / "index.json").write_bytes(data)
         files.append((dst / "index.json", len(data)))
-        print(f"  {cid}: {len(files)} files, {sum(n for _, n in files) / 1048576:.1f} MB, version {short(h)}")
+        print(f"  {cid}: {len(files)} files, {sum(n for _, n in files) / 1048576:.1f} MB, version {short(h)}"
+              + (f"; in pieces: {', '.join(f'{k} ({len(v)})' for k, v in sorted(parts.items()))}" if parts else ""))
         written += files
         cities.append({"id": cid, "name": m.get("short") or m.get("name") or cid, "count": m.get("count")})
     if not cities:
@@ -115,7 +150,7 @@ def main():
         return (rel.parts[0] in ("data", "tools", "shots", ".threers-build") or rel.name.startswith(".")
                 or rel.name.endswith(".sh") or rel.name in ("index.html", "sw.js"))
 
-    files, h = mirror(WEB, out, shell_skip)
+    files, h, _ = mirror(WEB, out, shell_skip)
     written += files
     html = (WEB / "index.html").read_text()
     marker = "window.__SITE = null;"

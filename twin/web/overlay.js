@@ -24,6 +24,7 @@
 //   startOverlay({ camera, canvas, terrain: () => terrain, hz, origin: M.origin, mx, mz, url })
 
 import { parseHexGrid } from './hex-grid.js';
+import { fetchBin } from './dataurl.js';
 
 const DISTRICT_M = 2500;      // origins gathered into squares this wide
 const MIN_PEOPLE = 500;       // smaller flows are not drawn
@@ -78,9 +79,9 @@ function projector(cam, W, H) {
 export async function startOverlay(o) {
   const { hz } = o;
   if (!hz || document.getElementById('overlay')) return;
-  await hz.load();
-  const [hexBuf, res, pumpData, sprData, fountData, safeData] = await Promise.all([
-    fetch(o.url('hex.bin')).then(r => r.arrayBuffer()),
+  const [, hexBuf, res, pumpData, sprData, fountData, safeData] = await Promise.all([
+    hz.load(),   // side by side with the files below, not before them
+    fetchBin(o.url('hex.bin')),
     fetch(o.url('resilience.geojson')).then(r => (r.ok ? r.json() : null)).catch(() => null),   // scripts/25_resilience.py
     fetch(o.url('pumps.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),           // the pumping stations (scripts/23_projects.py)
     fetch(o.url('sprinklers.json')).then(r => (r.ok ? r.json() : null)).catch(() => null),      // the wildfire sprinklers (scripts/26_sprinklers.py)
