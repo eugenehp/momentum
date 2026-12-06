@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "historyId": "15a3b911-d113-4270-8a37-0af05fc118a8",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/onest-var.woff2": {
+      "hash": "67849bcc11e02177442da14ad954bfe1cc709553dad137b5003449b303e83fc3",
+      "content": "/Users/macmini/.cache/hyperframes/history/15a3b911-d113-4270-8a37-0af05fc118a8/blobs/67/67849bcc11e02177442da14ad954bfe1cc709553dad137b5003449b303e83fc3"
+    },
+    "hyperframes.json": {
+      "hash": "d97907706c47af6bc465bcffef0f671b4c02af51ed4366a4d2760f7da658371e",
+      "content": "/Users/macmini/.cache/hyperframes/history/15a3b911-d113-4270-8a37-0af05fc118a8/blobs/d9/d97907706c47af6bc465bcffef0f671b4c02af51ed4366a4d2760f7da658371e"
+    },
+    "index.html": {
+      "hash": "6856285ff59d0d65c41d588f9e4aea57b49903c1a002719f67674515d006d891",
+      "content": "/Users/macmini/.cache/hyperframes/history/15a3b911-d113-4270-8a37-0af05fc118a8/blobs/68/6856285ff59d0d65c41d588f9e4aea57b49903c1a002719f67674515d006d891"
+    },
+    "package.json": {
+      "hash": "dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737",
+      "content": "/Users/macmini/.cache/hyperframes/history/15a3b911-d113-4270-8a37-0af05fc118a8/blobs/dc/dc170d55257f281b88dcadc75e3fd45426d72277c96a15a5051d8a7a40b51737"
+    },
+    "assets/clip.mp4": {
+      "hash": "eb0e23323959bac616cb1064c5293225a9abbd9eb0391aff74de25fab7ff4447",
+      "content": "/Users/macmini/.cache/hyperframes/history/15a3b911-d113-4270-8a37-0af05fc118a8/blobs/eb/eb0e23323959bac616cb1064c5293225a9abbd9eb0391aff74de25fab7ff4447"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "46565e0d-458e-4a2c-93e7-8a803935af39",
+      "completedAt": 1796576904360,
+      "output": "/Users/Shared/simcity/pangeai-video/seg/flood_def.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
