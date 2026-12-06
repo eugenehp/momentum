@@ -1,5 +1,11 @@
 # Utopia vs the Earth: Potsdam
 
+> **Judges: please watch the one-minute film first.** It shows the whole plan in the 3D twin, and the rest of this README is easier to follow after it. Click the image to play it on YouTube.
+
+[![Watch the one-minute film on YouTube: Utopia vs the Earth, Potsdam](https://img.youtube.com/vi/vDsi4wJI-y8/maxresdefault.jpg)](https://youtu.be/vDsi4wJI-y8)
+
+**▶ Watch it here: https://youtu.be/vDsi4wJI-y8**
+
 **Team Ambrosia**, *Build Hard or Die Trying* hackathon, TUM.ai Summit. PangeAI organization: **porefi's Organization** (`xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS`), where every call in this repo was made.
 
 Potsdam has 203,777 people and two real hazards, the Havel's river flood and wildfire at the forest edge. Our 2031 plan keeps everyone in the city:
@@ -25,7 +31,7 @@ PangeAI's own re-run of the plan puts 0 residents in the 1-in-500 flood zone (to
 | **Flair (40)** | [Flair](#flair-40) |
 | **Bonus model (+10):** finds from imagery alone, 10 checked at random | [Bonus model](#bonus-model-10): code in [model/](model/), finds in [model/finds.geojson](model/finds.geojson) |
 | **3D twin** you can fly through and click, every worst case switchable | `./cli.sh`, see [Run the twin](#run-the-twin) and the guide [twin/POTSDAM.md](twin/POTSDAM.md) |
-| **One-minute film** (zipped MP4, PangeAI intro) | [film/potsdam-vs-the-earth.zip](film/), recorded from the twin |
+| **One-minute film** (zipped MP4, PangeAI intro) | **Watch first:** [youtu.be/vDsi4wJI-y8](https://youtu.be/vDsi4wJI-y8). The MP4 is also in [film/potsdam-vs-the-earth.zip](film/). Both were recorded from the twin. |
 | **Every receipt** (call_id) | [log/calls.jsonl](log/calls.jsonl) holds each call's arguments; raw replies are in `log/raw/` and re-runs in `log/verified/`. [pangeai_ids.txt](pangeai_ids.txt) lists every ID. [log/RECEIPTS.md](log/RECEIPTS.md) gives each receipt step by step, with what it was for and where the repo cites it. |
 | **City boundary, data, code** | [data/boundary/](data/boundary/), [data/raw/](data/raw/), [scripts/](scripts/), [twin/](twin/), see [Repo map](#repo-map) |
 

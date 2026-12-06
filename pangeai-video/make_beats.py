@@ -3,8 +3,11 @@
 The twin clips form one continuous camera path: each clip starts on the pose the one before it ends on, so the
 hard cuts demoreel makes read as match cuts. Fades, the redesign's slow year scrub and the hazard switches are
 driven from requestAnimationFrame, like the twin's own flyTo, so the recorder's slowed clock slows them too.
+The defence shots (flood_def, fire_def, heat_day) are windows cut out of the twin's own tours instead (TOURS).
 
-Run from pangeai-video/:  python3 make_beats.py
+A beat can be shorter than its clip (video.json `dur`; the clip keeps its recorded length, CLIP) and plays its start.
+
+Run from pangeai-video/:  python3 make_beats.py      (then rec/record_all.sh, rec/cut_window.sh, python3 build_film.py)
 """
 import json
 import re
@@ -81,7 +84,8 @@ open("custom/team.js", "w").write(
 # .fx-clean hides the app's chrome for full-frame shots.
 FX = ("(() => { const c = window.__city, h = c.hz; c.setScheme('night'); "
       "const css = document.createElement('style'); css.textContent = '.fx-clean .leftcol,.fx-clean .modes,.fx-clean .tally,"
-      ".fx-clean #hud,.fx-clean .howto,.fx-clean .card,.fx-nooverlay #overlay,.fx-clean .model-panel,.fx-clean .model-legend,.fx-clean #__hv_cur{display:none!important}'; document.head.append(css); "
+      ".fx-clean #hud,.fx-clean .howto,.fx-clean .card,.fx-nooverlay #overlay,.fx-clean .model-panel,.fx-clean .model-legend,.fx-clean #__hv_cur,"
+      ".fx-clean #stage-card,.fx-clean #film-caption{display:none!important}'; document.head.append(css); "
       "const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;background:#0A0B0B;pointer-events:none;z-index:999;opacity:0'; "
       "document.body.append(d); "
       "const tween = (s, f) => { let t0 = null; const st = now => { t0 ??= now; const t = Math.min(1, (now - t0) / (s * 1000)); "
@@ -222,8 +226,25 @@ steps = {
     "finale": shot("finale", [(0.0, "window.__fx.set(['flood500', 'wildfire'])"), (LEAD + 4.5 - 0.75, "window.__fx.fade(1, 0.7)")],
                    design=True),
 }
+
+# the defences, in the twin's own tours (hazards.js play): record the whole tour, then cut a window out of it with
+# rec/cut_window.sh <shot> <start> <seconds>. (name, tour, seconds recorded, cut start, clip seconds)
+TOURS = [
+    # pontoon streets lowered into channels; a low glide past a flood gate and the bank barriers rising
+    ("flood_def", "flood", 100, 10.5, 4.5),
+    # a low glide along the sprinkler line at the forest edge, jets on; sprayers along a channel
+    ("fire_def", "fire", 95, 16.5, 4.5),
+    # pontoons lowered on a hot day; a low glide along a channel with boats and vapour over the heat map
+    ("heat_day", "heat", 105, 84.0, 4.5),
+]
+for name, tour, secs, at, dur in TOURS:
+    steps[name] = [{"wait": 8}, {"click": "[data-m=map]"}, {"eval": FX}, ev("window.__city.setMode(4)"),
+                   ev("document.documentElement.classList.add('fx-clean')"), {"wait": 3},
+                   {"start": True}, ev("window.__city.hz.play(%s)" % json.dumps(tour).replace('"', "'")), {"wait": secs}]
 for k, s in steps.items():
     json.dump(s, open(f"rec/{k}.steps.json", "w"))
+# each clip's length as cut (record_all.sh, rec/cut_window.sh): a beat can be shorter, and plays the clip's start
+CLIP = {**{k: c[3] for k, c in CAM.items()}, **{t[0]: t[4] for t in TOURS}}
 
 
 def clip(i, cap, sketch, dur):
@@ -244,6 +265,7 @@ SUB_SAFE = ("#2d8a5b", "Substation raised on a plinth")      # overlay.js .sub.s
 DRAIN_PUMPS = ("#1d6fd1", "Drainage pumping station")           # overlay.js .pump (redesign, flood on)
 SPRINKLERS = [("#22d3ee", "Sprinkler line on the forest edge"), ("#0e7490", "Sprinkler pumps")]   # overlay.js, wildfire in Redesign   # INFRA in hazards.js; the purple dots are substations
 FIRESAFE = [("#1e293b", "Smoke-camera tower"), ("#1e3a8a", "Firefighting water")]   # overlay.js .tower, .fw (scripts/28_firesafe.py)
+PONTOONS = [("#3a78b5", "Lowered into channels"), ("#2a9d55", "Flood gate open"), ("#d62828", "Flood gate shut")]   # the flood tour's streets and gates
 RLX = [("#e63946", "Buildings · 68"), ("#8338ec", "Liveable: paved, streets, yards · 71"),
        ("#ffbe0b", "Building sites · 6"), ("#06d6a0", "Parks and green near homes · 1,339")]   # model-finds.js FIND_CLASSES; lighter = less sure
 LEGEND_CSS = (
@@ -280,16 +302,19 @@ STAT_CSS = (
     ".ss{font-size:21px;letter-spacing:.04em;margin:16px 0 0;font-family:ui-monospace,Menlo,monospace;opacity:0}\n")
 
 
-def fmt_js(suffix):
+def fmt_js(suffix, decimals=0):
+    if decimals:
+        return "function(v){ return v.toFixed(%d) + '%s'; }" % (decimals, suffix)
     return "function(v){ return Math.round(v).toLocaleString('en-US') + %s; }" % json.dumps(suffix)
 
 
 def stat_html(s):
     before = ('<span class="sb">%s</span><span class="sa">→</span>' % f"{s['before']:,}") if "before" in s else ""
     start = s.get("before", 0)
+    shown = f"{start:.{s['decimals']}f}" if s.get("decimals") else f"{start:,}"
     return ('<div class="full" id="shade"></div><div id="st"><p class="sk"><span class="g">%s</span></p>'
             '<p class="sv">%s<span class="sn g" id="sn">%s</span></p><p class="sl">%s</p><p class="ss">%s</p></div>'
-            % (s["kicker"], before, f"{start:,}" + s.get("suffix", ""), s["label"], s["source"]))
+            % (s["kicker"], before, shown + s.get("suffix", ""), s["label"], s["source"]))
 
 
 def stat_js(s):
@@ -298,18 +323,20 @@ def stat_js(s):
     return ("show('#st .sk', 0.1); show('#st .sv', 0.2);\n"
             "var sf = %s, so = { v: %s };\n"
             "tl.to(so, { v: %s, duration: 1.4, ease: 'power3.out', onUpdate: function () { document.getElementById('sn').textContent = sf(so.v); } }, 0.35);\n"
-            "show('#st .sl', 0.7); show('#st .ss', 1.0);\n" % (fmt_js(s.get("suffix", "")), start, s["value"]))
+            "show('#st .sl', 0.7); show('#st .ss', 1.0);\n" % (fmt_js(s.get("suffix", ""), s.get("decimals", 0)), start, s["value"]))
 
 
 def twin(i, cap, sketch, dur, groups=(), note="", stat=None, out=False):
-    """A full-frame twin recording with a big stat (or a caption), like a demoreel "full" clip, plus a legend of the colours on screen."""
+    """A full-frame twin recording with a big stat (or a caption), like a demoreel "full" clip, plus a legend of the colours on screen.
+    dur is the beat; the clip (and its dip to black, with out) keeps its own length, CLIP."""
     import os, shutil
+    cut = CLIP[i]
     ad = f"custom/{i}_assets"
     os.makedirs(ad, exist_ok=True)
     shutil.copy2(f"clips/{i}.mp4", f"{ad}/clip.mp4")
     open(f"custom/{i}.media.html", "w").write(
         '<video id="v" class="clip" src="assets/clip.mp4" data-start="0" data-duration="%s" data-track-index="0" muted playsinline '
-        'style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>\n' % dur)
+        'style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>\n' % cut)
     if stat:
         html, js = stat_html(stat), stat_js(stat)
     else:
@@ -321,7 +348,7 @@ def twin(i, cap, sketch, dur, groups=(), note="", stat=None, out=False):
         html += legend_html(groups, note)
         js += "show('#lg', 0.3); tl.fromTo('#lg .lgi', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.45, ease: O, stagger: 0.06 }, 0.45);\n"
     if out:   # the clip dips to black at its end: take the graphics down with it
-        js += "tl.to(['#st', '#lg', '#shade'], { opacity: 0, duration: 0.6, ease: 'power2.in' }, %s);\n" % round(dur - 0.75, 2)
+        js += "tl.to(['#st', '#lg', '#shade'], { opacity: 0, duration: 0.6, ease: 'power2.in' }, %s);\n" % round(cut - 0.75, 2)
     open(f"custom/{i}.html", "w").write(html + "\n")
     open(f"custom/{i}.css", "w").write(LEGEND_CSS + STAT_CSS)
     open(f"custom/{i}.js", "w").write(js)
@@ -339,50 +366,60 @@ v["beats"] = [
      "assets": "custom/hook_assets", "sketch": "PangeAI's own wildfire footage (pangeai.com hero), slow push; title rises; dips to black"},
     {"id": "name", "kind": "custom", "dur": 3, "html": "custom/name.html", "css": "custom/name.css", "js": "custom/name.js",
      "sketch": "dark ground: Potsdam vs the Earth / *203,777* people. Two real hazards. / checked with [PangeAI logo] / receipt"},
-    twin("flyin", "Potsdam: 188 km² on *real terrain*.", "fade up from black; camera dives from high above to the Havel", 4,
+    twin("flyin", "Potsdam: 188 km² on *real terrain*.", "fade up from black; camera dives from high above to the Havel", 3.5,
          [("The grid", GRID)],
          stat=dict(kicker="Potsdam, Germany", value=188, suffix=" km²", label="every building in 3D, live in any modern browser",
                    source="WebGPU, WebGL2 fallback · LGB 1 m terrain · boundary b9bd66a0cd971fbe")),
-    twin("flood", "Today: *32,484* people in the worst flood.", "low orbit; water rises out of the Havel: 1-in-10, 1-in-100, 1-in-500", 5.5,
+    twin("flood", "Today: *32,484* people in the worst flood.", "low orbit; water rises out of the Havel: 1-in-10, 1-in-100, 1-in-500", 5,
          [("Buildings by flood depth", DEPTH), ("Simulated", [FLOOD_WATER]), ("The grid", GRID + [SUB_RISK])],
          stat=dict(kicker="Today · river flood, 1-in-500 years", value=32484, label="people live in the flood zone",
                    source=SRC_TODAY)),
-    twin("wildfire", "Today: *201,632* live where forest meets city.", "fire starts in the forests; camera rises to show its reach", 4.5,
+    twin("wildfire", "Today: *201,632* live where forest meets city.", "fire starts in the forests; camera rises to show its reach", 4,
          [("Homes in the wildfire zone", WUI), ("Simulated", FIRE)],
          stat=dict(kicker="Today · wildfire", value=201632, label="people live where homes meet forest and grass",
                    source=SRC_TODAY)),
-    twin("model", "From space: *1,484* finds in hazard zones.", "rlx model finds by class, SE Potsdam, push-in and orbit", 4,
+    twin("model", "From space: *1,484* finds in hazard zones.", "rlx model finds by class, SE Potsdam, push-in and orbit", 3.5,
          [("What the rlx model finds", RLX)], "From one Sentinel-2 image, nothing else. Lighter: less sure (under 0.9).",
          stat=dict(kicker="Our rlx model · 118,807 weights · one satellite image", value=1484,
                    label="finds in the flood and fire zones · 84.7% of unseen pixels right",
                    source="1,479 of 1,484 on mapped buildings or built-up land (Overture, GHSL) · model/report.json")),
-    twin("model_plan", "The model finds what the plan moves.", "the same finds on the redesign's wetland and forest, pulling back", 4,
-         [("What the rlx model finds", RLX), ("Redesign 2031", GROUND)],
-         stat=dict(kicker="rlx model × Redesign 2031 · 63 of 68 buildings", value=93, suffix="%",
-                   label="of the buildings it found are on land the plan clears",
-                   source="1,299 of 1,484 finds on cleared land · pangeai-video/film_numbers.json")),
-    twin("redesign", "2031: *144,656* people move to safe ground.", "flood-plain and forest homes sink, 15 quarters rise near rail", 5.5,
+    # not in the cut any more, but still recorded: model_plan (the finds on the cleared land, 93% of the buildings it
+    # found) and green (3,122 ha of wetland; it carries the camera from redesign to flood_again)
+    twin("redesign", "2031: *144,656* people move to safe ground.", "flood-plain and forest homes sink, 15 quarters rise near rail", 5,
          [("Redesign 2031", GROUND + MOVES), ("The grid", GRID)],
          stat=dict(kicker="Redesign 2031", value=144656, label="people move to 15 new quarters on safe ground",
                    source=SRC_PLAN)),
-    twin("green", "*3,122 ha* of flood plain turns wetland.", "long hop back to the river, lands on the new wetland", 3,
-         [("Redesign 2031", GROUND), ("The grid", GRID)],
-         stat=dict(kicker="Redesign 2031 · land given back", value=3122, suffix=" ha", label="of flood plain becomes wetland",
-                   source="data/projects/design_v2.json")),
-    twin("flood_again", "Same flood: *32,484 → 0* people.", "same worst flood on the redesign, framing of the first flood shot", 5,
+    twin("flood_again", "Same flood: *32,484 → 0* people.", "same worst flood on the redesign, framing of the first flood shot", 4.5,
          [("Redesign 2031", GROUND), ("Simulated", [FLOOD_WATER]), ("The grid", GRID + [SUB_SAFE, DRAIN_PUMPS])],
          stat=dict(kicker="Same flood, 1-in-500 · today → 2031", before=32484, value=0, label="people in the flood zone",
                    source=SRC_JUDGED)),
-    twin("fire_again", "Same fire: *144,234* fewer in the zone.", "same fire, same rising move as the first fire shot", 4.5,
+    # the defences' own numbers, read off the twin's simulations (its canal and sprinkler panels)
+    twin("flood_def", "Barriers hold: *1,358 ha* flooded, not 2,044.",
+         "pontoon streets lowered into channels; low glide past a flood gate and the bank barriers rising", 4.5,
+         [("Pontoon streets", PONTOONS)],
+         stat=dict(kicker="1-in-500 flood · gates and bank barriers", before=2044, value=1358, label="hectares flooded",
+                   source="Simulated in the twin · 1,309 of 1,629 bank edges hold")),
+    twin("fire_again", "Same fire: *144,234* fewer in the zone.", "same fire, same rising move as the first fire shot", 4,
          [("Homes still in the zone", WUI), ("Redesign 2031", GROUND + SPRINKLERS + FIRESAFE), ("Simulated", FIRE)],
          stat=dict(kicker="Same wildfire · today → 2031", before=201632, value=57398, label="people in the wildfire zone · 144,234 fewer",
                    source=SRC_JUDGED)),
-    twin("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4.5,
+    twin("fire_def", "Sprinkler lines: the fire reaches *no* homes.",
+         "low glide along the sprinkler line at the forest edge, jets on; sprayers along a channel", 4.5,
+         [("Simulated", FIRE)],
+         stat=dict(kicker="Wildfire · sprinkler lines and sprayers", before=6837, value=0, label="hexes with homes the fire reaches",
+                   source="Simulated in the twin · 2,594 sprinkler edges")),
+    twin("heat_day", "Hot day: channels cool the air *0.6 K*.",
+         "pontoons lowered on a hot day; low glide along a channel with boats and vapour over the heat map", 4,
+         stat=dict(kicker="Hot day · 15:00 · 36 °C", value=0.6, decimals=1, suffix=" K", label="cooler along the channels than with streets",
+                   source="Simulated in the twin · Penman open-water evaporation")),
+    twin("finale", "Every worst case on. *Everyone* stays.", "flood + fire together on the redesign; camera climbs away; dips to black", 4,
          [("Simulated", [FLOOD_WATER] + FIRE), ("Redesign 2031", GROUND + [DRAIN_PUMPS])],
          stat=dict(kicker="Every worst case on · 2031", value=203777, label="residents, every one still housed",
                    source="PangeAI check_city a1064478d4cc99c9 · plan " + "9580d5520d8e91c5"), out=True),
     {"id": "team", "kind": "custom", "dur": 3.5, "html": "custom/team.html", "css": "custom/team.css", "js": "custom/team.js",
      "assets": "custom/team_assets", "sketch": "team card: project, one-liner, Team Ambrosia, authors over TUM / MIT / HPI logos"},
 ]
-json.dump(v, open("video.json", "w"), indent=2, ensure_ascii=False)
-print("beats", sum(b["dur"] for b in v["beats"]) + 2.5 + 3.5, "s with intro and outro (build_film.py)")
+open("video.json", "w").write(json.dumps(v, indent=2, ensure_ascii=False) + "\n")
+# the film adds build_film.py's intro and outro (INTRO_D, OUTRO_D) and a little more; ./cli.sh validate checks the
+# built film against the brief's 60 s (these beats came out at 59.4 s)
+print("beats", sum(b["dur"] for b in v["beats"]), "s; the film is longer: build it and run ./cli.sh validate (60 s at most)")
