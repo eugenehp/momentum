@@ -10,3 +10,6 @@ twin/web/shots/
 twin/web/.threers-build/
 twin/web/data/**/*.br
 twin/web/data/**/*.gz
+
+# secrets (PangeAI token)
+.env

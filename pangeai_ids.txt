@@ -38,3 +38,35 @@ e22065bcf4b866e7	ref	export_features	2026-12-05	file_ref from export_features ca
 858ba4c8fa8521ae	ref	export_features	2026-12-05	file_ref from export_features call
 e02e3263d61d411a	ref	export_features	2026-12-05	file_ref from export_features call
 b4f45bab46f25f83	ref	export_features	2026-12-05	file_ref from export_features call
+5d57b3e1-5f62-414c-861b-d450386ad149	analysis	start_analysis	2026-12-05	Potsdam 2025 population on PangeAI standard H3 grid (to learn its resolution); waiting for the user to confirm the area
+f3b6aa47fa836d9e	call	save_shapes	2026-12-06	design v2 batch 1: quarter-01..stay-13-04
+6753a334611a6650	ref	save_shapes	2026-12-06	ref from save_shapes call f3b6aa47fa836d9e
+7a659b0a39fd87ef	call	save_shapes	2026-12-06	design v2 batch 2: stay-15-04..stay-13-08
+76d75b866aa8ffea	ref	save_shapes	2026-12-06	ref from save_shapes call 7a659b0a39fd87ef
+8330ebd1881abc96	call	save_shapes	2026-12-06	design v2 batch 3: stay-14-08..stay-14-13
+5f5f33612e0b8af8	ref	save_shapes	2026-12-06	ref from save_shapes call 8330ebd1881abc96
+2d74797c77dc12e2	call	save_shapes	2026-12-06	design v2 batch 4: stay-15-13..stay-05-18
+d449d018933a16af	ref	save_shapes	2026-12-06	ref from save_shapes call 2d74797c77dc12e2
+3909162095bb1f12	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 0
+5d00561bb0cf0a51	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 9
+14e64f396bab71f0	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 18
+6038dd4bbe2a72ff	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 26
+882146802d9fc47c	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 34
+65973c0d80bacf57	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 42
+58fd3df3f362347d	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 50
+8099945b7d5d9244	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 58
+6d9a96fdd2588523	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 66
+ab4a26ab89131a00	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 74
+93427e569d96a6cd	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 82
+2604c367ab70d271	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 90
+2adb50ca06d477f2	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 98
+dcb996606e1d9f2a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 106
+58317583ec584ce7	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 114
+38e350e9b8594785	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 122
+ccabf7339458460a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 130
+b9e4eb401feb5c27	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 138
+60c510f62eebd16a	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 146
+71fa7148e3d4f710	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 154
+1379c91ed69133b4	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 162
+a3f155895f3639b8	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 170
+193482cf396067af	call	read_sites	2026-12-06	design v2 judged at the worst cases, from site 178

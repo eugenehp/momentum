@@ -1,0 +1,264 @@
+{
+ "call_id": "ceb76eb93d0a927a",
+ "tool": "read_sites",
+ "args": {
+  "sites": [
+   {
+    "id": "potsdam-centre",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      13.0645,
+      52.3906
+     ]
+    }
+   }
+  ],
+  "layers": [
+   "hot_days",
+   "cooling_degree_days",
+   "street_heat"
+  ],
+  "boundary_ref": "b9bd66a0cd971fbe"
+ },
+ "verified": "2026-12-06T03:52:25+00:00",
+ "data_version": "2026-12-02b",
+ "reply": {
+  "ok": true,
+  "call_id": "ceb76eb93d0a927a",
+  "data_version": "2026-12-02b",
+  "summary": "read 1 sites at 3 layers",
+  "payload": {
+   "next_offset": null,
+   "sites": [
+    {
+     "area_m2": null,
+     "built_m2": null,
+     "exposure": {
+      "flood_coast": {
+       "approx": false,
+       "built_m2_in_zone": null,
+       "modelled": false,
+       "reason": "inland: use river flood",
+       "residents_in_zone": null,
+       "zone_share": null
+      },
+      "flood_river": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "hot_days": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "landslide": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "liquefaction": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "quake_pga": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 0
+      },
+      "wildfire": {
+       "approx": false,
+       "built_m2_in_zone": 0,
+       "modelled": true,
+       "reason": null,
+       "residents_in_zone": 0,
+       "zone_share": 1
+      }
+     },
+     "id": "potsdam-centre",
+     "outside_boundary": false,
+     "properties": {},
+     "residents": null,
+     "values": {
+      "cooling_degree_days": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": 605.6414794921875
+      },
+      "hot_days": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": null,
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": 10.117144584655762
+      },
+      "street_heat": {
+       "km": null,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "p90": null,
+       "reason": "not available yet: pending: a PangeAI dataset or an Earth Engine read; becomes heat's zone when it lands",
+       "shares": null,
+       "station_km": null,
+       "suspect": [],
+       "value": null
+      }
+     }
+    }
+   ],
+   "total_units": {},
+   "units": {
+    "cooling_degree_days": "degree days per year (base 18 C)",
+    "hot_days": "days per year"
+   }
+  },
+  "files": [],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_river",
+    "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+   },
+   {
+    "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+    "layer": "flood_coast",
+    "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+   },
+   {
+    "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+    "layer": "sea_level_2100",
+    "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+   },
+   {
+    "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+    "layer": "storm_tide_rp1000",
+    "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+   },
+   {
+    "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+    "layer": "quake_pga",
+    "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+    "layer": "liquefaction",
+    "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+   },
+   {
+    "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+    "layer": "landslide",
+    "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+   },
+   {
+    "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+    "layer": "wildfire",
+    "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+   },
+   {
+    "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+    "layer": "hot_days",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   },
+   {
+    "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+    "layer": "water_occurrence",
+    "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+   },
+   {
+    "dataset_id": "tiff/nexgddp_cdd18_ssp585_2041_2060/nexgddp_cdd18_ssp585_2041_2060.vrt",
+    "layer": "cooling_degree_days",
+    "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+   }
+  ],
+  "caveats": [
+   "street_heat is not available yet, so its values are null; the other layers are read."
+  ],
+  "retry_after_s": null
+ }
+}

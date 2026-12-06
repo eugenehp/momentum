@@ -1,0 +1,39 @@
+{
+ "tool": "export_features",
+ "args": {
+  "area": {
+   "shapes_ref": "b9bd66a0cd971fbe"
+  },
+  "kind": "railways"
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "885546ad4f9a7c0a",
+  "data_version": "2026-12-02b",
+  "summary": "332 railways in 188 km2",
+  "payload": {
+   "count": 332,
+   "kind": "railways",
+   "release": null
+  },
+  "files": [
+   {
+    "name": "railways_858ba4c8.geojson",
+    "media_type": "application/geo+json",
+    "ref": "858ba4c8fa8521ae",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/858ba4c8fa8521ae/railways_858ba4c8.geojson?Expires=1796529435&KeyName=pangeai-prod-cdn-signing-key&Signature=FY-Vmgqac6S06rSvDgqIWwyCsJ0",
+    "url_expires_at": "2026-12-06T03:57:15.978Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "geopackage/overture_railways_global/overture_railways_global.fgb",
+    "layer": "railways",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "call_id": "655b43f5b4f678ce",
+ "tool": "export_features",
+ "args": {
+  "area": {
+   "shapes_ref": "b9bd66a0cd971fbe"
+  },
+  "kind": "substations"
+ },
+ "verified": "2026-12-06T03:52:26+00:00",
+ "data_version": "2026-12-02b",
+ "reply": {
+  "ok": true,
+  "call_id": "655b43f5b4f678ce",
+  "data_version": "2026-12-02b",
+  "summary": "504 substations in 188 km2",
+  "payload": {
+   "count": 504,
+   "kind": "substations",
+   "release": null
+  },
+  "files": [
+   {
+    "name": "substations_cf167f7f.geojson",
+    "media_type": "application/geo+json",
+    "ref": "cf167f7f706a57a0",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/cf167f7f706a57a0/substations_cf167f7f.geojson?Expires=1796529446&KeyName=pangeai-prod-cdn-signing-key&Signature=rGVcs0vQTImRmYsj_9rWNwr1nYE",
+    "url_expires_at": "2026-12-06T03:57:26.537Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "geopackage/overture_substations_global/overture_substations_global.fgb",
+    "layer": "substations",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+   }
+  ],
+  "caveats": [],
+  "retry_after_s": null
+ }
+}

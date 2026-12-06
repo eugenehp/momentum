@@ -1,0 +1,41 @@
+{
+ "tool": "export_features",
+ "args": {
+  "area": {
+   "shapes_ref": "b9bd66a0cd971fbe"
+  },
+  "kind": "power_lines"
+ },
+ "reply": {
+  "ok": true,
+  "call_id": "107352c4b77c0dd6",
+  "data_version": "2026-12-02b",
+  "summary": "83 power_lines in 188 km2",
+  "payload": {
+   "count": 83,
+   "kind": "power_lines",
+   "release": null
+  },
+  "files": [
+   {
+    "name": "power_lines_e22065bc.geojson",
+    "media_type": "application/geo+json",
+    "ref": "e22065bcf4b866e7",
+    "download_url": "https://cdn.pangeai.com/private/organizations/xs7qGyuoFBWAOuFuKx6U92P1jdriWhNS/outputs/hackathon/e22065bcf4b866e7/power_lines_e22065bc.geojson?Expires=1796529434&KeyName=pangeai-prod-cdn-signing-key&Signature=oINsnbhWCmIa9ly6SRhWLPMKNF8",
+    "url_expires_at": "2026-12-06T03:57:14.517Z"
+   }
+  ],
+  "pending": [],
+  "sources": [
+   {
+    "dataset_id": "geopackage/power_lines_global_osm/power_lines_global_osm.fgb",
+    "layer": "power_lines",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+   }
+  ],
+  "caveats": [
+   "OpenStreetMap lines with voltages"
+  ],
+  "retry_after_s": null
+ }
+}
