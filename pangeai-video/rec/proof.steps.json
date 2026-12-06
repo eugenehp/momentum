@@ -1,0 +1,1 @@
+[{"wait": 6}, {"eval": "const c = window.__city, h = c.hz; h.multi = false; h.active = new Set(['heat']); h.recolor(); c.setMode(4);"}, {"move": [1100, 300]}, {"wait": 1.5}, {"start": true}, {"wait": 0.3}, {"click": [760, 420]}, {"wait": 3.8}]

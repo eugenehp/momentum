@@ -2,7 +2,7 @@
 
 *Build Hard or Die Trying* hackathon, TUM.ai Summit.
 
-- **Twin:** _coming_
+- **Twin:** run `./cli.sh`, see [Run the twin](#run-the-twin)
 - **Film:** _coming_
 
 ## Locks
@@ -12,7 +12,7 @@ Potsdam (boundary `b9bd66a0cd971fbe`, 188 km²): **203,777 residents** in 2025, 
 _Before/after table per hazard: coming._
 
 ## Smart (15)
-_Power, transit, shade, shelters: see [PROJECTS.md](PROJECTS.md)._
+_Power, transit, shade, shelters: coming._
 
 ## Sustainable (15)
 _Coming._
@@ -48,16 +48,6 @@ Open it in a browser with WebGPU (recent Chrome, Edge or Safari). Add `?gl=1` to
 
 With a Rust toolchain installed, `twin/web/serve.sh 8124` (no `--static`) builds and runs the API server, which adds `/api/v1` and stores marks in `twin/marks.sqlite`. If that build fails, it serves static files instead.
 
-### Rebuild the data
-Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, Copernicus DEM). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
-```sh
-cd twin
-cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, tiles, layers, verify, compress
-cargo run --release -p pipeline -- potsdam layers   # hazard layers only (after new PangeAI exports)
-cargo run --release -p pipeline -- potsdam compress # rerun after any step that rewrites web/data/potsdam/
-```
-Downloads are cached in `twin/cache/`. The steps run in the order listed above, and each one can be run on its own.
-
 ### Use the simulator
 The **Hazards** tab opens on the simulator:
 - **Scenarios:** river flood at 1-in-10, 1-in-100 and 1-in-500 years (the worst case), wildfire, and summer heat. Switch any of them on or off; **All on** / **All off** switch everything. With several on, a building takes the colour of the first one that reaches it (floods first, then heat, then wildfire).
@@ -71,6 +61,16 @@ How the numbers are made (all in `twin/crates/pipeline/src/hazards.rs`):
 - **Residents** are estimated per building: each 50 m cell's 2025 population (GHSL) is shared among its buildings by floor area, weighted by use. People in a cell with no building go to the nearest buildings, up to 150 m away. The estimate lands within 3% of `check_city` for the worst-case flood (31,448 vs 32,484) and within 0.1% for wildfire (201,842 vs 201,632).
 - **Heat** is a proxy: sealed ground × (1 − cooling from trees, water and other vegetation) over 150 m, from ESA WorldCover. Heat is not a scored zone here (10 hot days a year, under the 30-day rule).
 - The pipeline writes `twin/web/data/potsdam/hazards.json` and `hazards.bin` (a per-building table), `infra_*.bin` (ground meshes) and generated layers in `twin/layers/potsdam/`. The browser computes each scenario's impact from these, so a redesigned city can be scored the same way.
+
+### Rebuild the data
+Needs Rust (stable), the [`duckdb`](https://duckdb.org) CLI on `PATH` (`brew install duckdb`) and network access (Overture Maps buildings, Copernicus DEM). It also reads the PangeAI exports already in the repo: `data/boundary/city.geojson`, `data/raw/grids/*.tif` and `data/raw/features/*.geojson`.
+```sh
+cd twin
+cargo run --release -p pipeline -- potsdam all      # fetch, join, years, ground, tiles, layers, verify, compress
+cargo run --release -p pipeline -- potsdam layers   # hazard layers only (after new PangeAI exports)
+cargo run --release -p pipeline -- potsdam compress # rerun after any step that rewrites web/data/potsdam/
+```
+Downloads are cached in `twin/cache/`. The steps run in the order listed above, and each one can be run on its own.
 
 ### Rebuild the renderer (optional)
 Only needed if you change threers itself. Clone [threers](https://github.com/eugenehp/threers), then run:
@@ -95,10 +95,10 @@ Every PangeAI call behind the data is in `log/calls.jsonl`, with its receipt.
 | `data/boundary/` | City boundary and every saved ref |
 | `data/raw/grids/` | PangeAI rasters at 50 m: hazards, land cover, people and land, energy and climate |
 | `data/raw/features/` | PangeAI features: substations, power lines, power plants, railways, waterways, protected areas |
-| `data/derived/` | Our own computed data (made by `scripts/`) |
-| `data/projects/projects.json` | Every project with its numbers and receipts |
+| `data/derived/` | Our own computed data (made by `scripts/`; empty for now) |
+| `data/projects/` | Every project with its numbers and receipts (coming) |
 | `log/calls.jsonl` | Every tool call with its `call_id` |
-| `scripts/` | Pipeline, numbered in run order |
+| `scripts/` | Pipeline, numbered in run order (empty for now) |
 | `twin/` | The 3D digital twin (static site) |
 | `model/` | Bonus satellite model |
 | `film/` | One-minute film |

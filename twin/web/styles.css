@@ -182,3 +182,16 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spac
 .hz-impact dd small { color: var(--muted); font-weight: 400; }
 .hz-none ul { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
 .hz-none b { color: var(--ink); font-weight: 600; }
+
+/* on-map impact readout (hazards.js renderHud) */
+.hud { position: fixed; right: var(--gutter); bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); background: var(--paper);
+  border-radius: 14px; padding: 14px 18px 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); max-width: min(560px, 60vw); }
+.hud h4 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+.hud-tiles { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 22px; }
+.hud-tiles b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.hud-tiles span { color: var(--muted); font-size: 12px; }
+.film .howto { display: none; }
+.hz-play { display: block; width: 100%; margin-top: 12px; padding: 9px 12px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.hz-play.on { background: var(--accent); }
+.hz-play small { font-weight: 500; opacity: .8; margin-left: 6px; }

@@ -1,0 +1,1 @@
+[{"wait": 6}, {"start": true}, {"eval": "window.__city && JSON.stringify({ready: window.__city.ready, backend: window.__city.backend, packs: window.__city.loadedPacks})"}, {"wait": 1.5}, {"click": "[data-act=all]"}, {"wait": 2}, {"click": "[data-act=multi]"}, {"wait": 2}]

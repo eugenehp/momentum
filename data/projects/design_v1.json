@@ -1,0 +1,36 @@
+{
+  "design": "v1: flood zone + homes among forest move to new quarters on safe farmland near rail",
+  "residents_total": 203777,
+  "moved": 60149,
+  "moved_from_flood": 38328,
+  "moved_from_forest": 21820,
+  "staying_among_forest": 14030,
+  "quarters": 12,
+  "quarters_ha": 242.3,
+  "farmland_built_ha": 240.6,
+  "density_per_ha": 250,
+  "density_actual_per_ha": 250.0,
+  "features": 186,
+  "vertices": 6431,
+  "estimated_in_zone": {
+    "flood_river": 0,
+    "wildfire": 142509
+  },
+  "today_in_zone": {
+    "flood_river": 32484,
+    "wildfire": 201632,
+    "call": "a1064478d4cc99c9"
+  },
+  "sources": {
+    "grids": [
+      "3006536abf963ada",
+      "38180474ecad2fd5",
+      "7c8cc0f11d6ada25"
+    ],
+    "features": [
+      "885546ad4f9a7c0a",
+      "2328ac5484a4d0f5"
+    ],
+    "rule": "aede0cf708aea62c"
+  }
+}

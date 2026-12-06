@@ -4,6 +4,8 @@
 // (hazards.json + hazards.bin, see crates/pipeline/src/hazards.rs). The same sums will score a
 // redesigned city.
 
+import { playTour } from './tour.js';
+
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -97,6 +99,27 @@ export class Hazards {
     this.shown = shown;
     L.layerAt = performance.now() / 1000;   // cross-fade into the new colours
     L.onChange(colors);
+    this.renderHud();
+  }
+
+  /** The on-map readout: what is switched on and what it reaches, large enough for a film. */
+  renderHud() {
+    const el = document.getElementById('hud');
+    if (!el) return;
+    const ids = this.multi ? ['flood500', 'wildfire', 'heat'] : PRIORITY.filter(s => this.active.has(s));
+    if (!ids.length) { el.hidden = true; return; }
+    const im = this.impact(ids);
+    const title = this.tour ? this.tour.say : this.multi ? 'All three hazards at once'
+      : ids.length > 2 ? `${ids.length} hazards at once`
+      : ids.map(s => SCENARIOS.find(x => x.id === s).name).join(' + ');
+    const tile = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
+    el.innerHTML = `<h4>${esc(title)}</h4><div class="hud-tiles">
+      ${tile(fmt(im.buildings), 'buildings')}
+      ${tile(fmt(im.residents), 'people (est.)')}
+      ${tile(fmt(im.infra.substations || 0), 'substations')}
+      ${tile(`${(im.infra.railways || 0).toFixed(0)} km`, 'railway')}
+    </div>`;
+    el.hidden = false;
   }
 
   /** Buildings, residents, floor area and infrastructure a set of scenarios reaches (union). */
@@ -150,7 +173,8 @@ export class Hazards {
     }));
 
     el.innerHTML = `<h2>Simulate the Earth</h2>
-      <p class="note">Switch hazards on to see what they reach. Several at once colour each building by the first that reaches it.</p>
+      <p class="note">Switch hazards on to see what they reach. One flood at a time; with several hazards on, a building shows the first that reaches it.</p>
+      <button class="hz-play${this.tour ? ' on' : ''}" data-act="play">${this.tour ? `■ Stop <small>${this.tour.i + 1} / ${this.tour.n}</small>` : '▶ Play simulation'}</button>
       <div class="hz-all">
         <button class="btn" data-act="all">All on</button>
         <button class="btn" data-act="none">All off</button>
@@ -176,12 +200,26 @@ export class Hazards {
     el.querySelectorAll('.hz-toggle').forEach(b => b.onclick = () => {
       const s = b.dataset.s;
       this.multi = false;
-      this.active.has(s) ? this.active.delete(s) : this.active.add(s);
+      if (this.active.has(s)) this.active.delete(s);
+      else {
+        // the floods nest (each return period's zone holds the more frequent ones): one at a time
+        if (s.startsWith('flood')) for (const f of ['flood10', 'flood100', 'flood500']) this.active.delete(f);
+        this.active.add(s);
+      }
       apply();
     });
-    el.querySelector('[data-act=all]').onclick = () => { this.multi = false; SCENARIOS.forEach(s => this.active.add(s.id)); INFRA.forEach(k => this.setInfra(k.kind, true)); apply(); };
+    el.querySelector('[data-act=all]').onclick = () => { this.multi = false; ['flood500', 'wildfire', 'heat'].forEach(s => this.active.add(s)); INFRA.forEach(k => this.setInfra(k.kind, true)); apply(); };
     el.querySelector('[data-act=none]').onclick = () => { this.multi = false; this.active.clear(); INFRA.forEach(k => this.setInfra(k.kind, false)); apply(); };
     el.querySelector('[data-act=multi]').onclick = () => { this.multi = !this.multi; apply(); };
+    el.querySelector('[data-act=play]').onclick = () => {
+      if (this.tour) { this.tour.ctl.abort(); this.tour = null; apply(); return; }
+      const ctl = new AbortController();
+      this.tour = { ctl, i: 0, n: 1, say: '' };
+      playTour({
+        hz: this, flyTo: this.o.flyTo, apply, signal: ctl.signal,
+        onStep: (i, n, say) => { if (this.tour?.ctl === ctl) Object.assign(this.tour, { i, n, say }); },
+      }).finally(() => { if (this.tour?.ctl === ctl) { this.tour = null; apply(); } });
+    };
     el.querySelectorAll('.hz-infra .swatch').forEach(b => b.onclick = () => { this.setInfra(b.dataset.k, !this.infraOn.has(b.dataset.k)); rerender(); });
   }
   setInfra(kind, on) {

@@ -1,0 +1,1 @@
+[{"wait": 6}, {"eval": "const c = window.__city, h = c.hz; h.multi = false; h.active = new Set([]); h.recolor(); c.setMode(4);"}, {"move": [1500, 860]}, {"wait": 1.5}, {"start": true}, {"wait": 0.2}, {"eval": "void window.__city.flyTo({x: -600, z: -200, distance: 4800, azimuth: 15, elevation: 50}, 5)"}, {"wait": 5.6}]

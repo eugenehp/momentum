@@ -437,6 +437,9 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     }
     std::fs::write(ctx.out.join("hazards.bin"), &bin)?;
 
+    // ---- the grid the browser's flood fluid runs on (web/hazards-flood.js reads it)
+    flood_grid(ctx, &d, &proj)?;
+
     // ---- infrastructure: exposure per feature, drawn on the ground
     let infra = infra(ctx, &d, &proj)?;
 
@@ -470,6 +473,52 @@ pub fn generate(ctx: &Ctx, dir: &Path) -> Result<()> {
     Ok(())
 }
 
+/// `flood.bin`, the 50 m grid the browser's shallow-water fluid runs on:
+///   magic "FLD1", u32 w, u32 h, f32 x0, z0 (city frame of cell (0, 0)'s centre), f32 dx, dz,
+///   then f32[w*h] JRC depth for the 1-in-10, 1-in-100 and 1-in-500 floods (0 outside the
+///   worst-case zone, so the water settles on the scored extent), then u8[w*h] source: permanent
+///   water (JRC surface water in 75 % of months or more, or WorldCover water over half the cell),
+///   where the water rises from. Row 0 is the northern edge; z grows southwards.
+fn flood_grid(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<()> {
+    let g = &d.hz;
+    let occ = d.cx.band("water_occurrence")?;
+    let wat = d.lc.band("land_cover:water")?;
+    let ll0 = [g.tie[0] + 0.5 * g.scale[0], g.tie[1] - 0.5 * g.scale[1]];
+    let (a, b) = (proj.fwd(ll0), proj.fwd([ll0[0] + g.scale[0], ll0[1] - g.scale[1]]));
+    let mut out = Vec::with_capacity(24 + g.w * g.h * 13);
+    out.extend_from_slice(b"FLD1");
+    for v in [g.w as u32, g.h as u32] {
+        out.write_u32::<LE>(v)?;
+    }
+    for v in [a[0], a[1], b[0] - a[0], b[1] - a[1]] {
+        out.write_f32::<LE>(v as f32)?;
+    }
+    let ll = |i: usize, j: usize| [ll0[0] + i as f64 * g.scale[0], ll0[1] - j as f64 * g.scale[1]];
+    let mut wet = [0usize; 3];
+    for (k, band) in [d.d10, d.d100, d.d500].into_iter().enumerate() {
+        for j in 0..g.h {
+            for i in 0..g.w {
+                let p = ll(i, j);
+                let v = if g.at0(d.z500, p) >= IN_ZONE { g.at0(band, p).clamp(0.0, 10.0) } else { 0.0 };
+                wet[k] += (v > 0.0) as usize;
+                out.write_f32::<LE>(v)?;
+            }
+        }
+    }
+    let mut src = 0;
+    for j in 0..g.h {
+        for i in 0..g.w {
+            let p = ll(i, j);
+            let s = d.cx.at0(occ, p) >= 75.0 || d.lc.at0(wat, p) >= 0.5;
+            src += s as usize;
+            out.push(s as u8);
+        }
+    }
+    std::fs::write(ctx.out.join("flood.bin"), &out)?;
+    println!("  flood.bin: {}x{} cells, wet at 1-in-10/100/500 {wet:?}, {src} source cells, {:.1} MB", g.w, g.h, out.len() as f64 / 1048576.0);
+    Ok(())
+}
+
 /// Infrastructure features: exposure to each scenario, and a ground mesh per kind.
 fn infra(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<Value> {
     let dir = ctx.root_cache().join(FEATURES);
@@ -486,7 +535,7 @@ fn infra(ctx: &Ctx, d: &Data, proj: &Proj) -> Result<Value> {
             match g["type"].as_str() {
                 Some("Point") => {
                     let ll = [g["coordinates"][0].as_f64().unwrap_or(0.0), g["coordinates"][1].as_f64().unwrap_or(0.0)];
-                    tris.disc(proj.fwd(ll), if kind == "power_plants" { 60.0 } else { 14.0 });
+                    tris.disc(proj.fwd(ll), if kind == "power_plants" { 60.0 } else { 9.0 });
                     feats.push(json!({ "name": name, "props": p, "hits": hits(d, ll) }));
                 }
                 Some("LineString") | Some("MultiLineString") => {

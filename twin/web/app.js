@@ -113,6 +113,9 @@ const { m: rawManifest, dir } = await loadManifest();
 const M = normalize(rawManifest, dir);
 // no construction years: the hazard twin (Potsdam), which shows the worst case instead of a timeline
 const noYearsCity = !Object.keys(M.yearHist).some(y => +y > 0);
+// ?film: recording a film (no hover cards, no how-to line)
+const FILM = Q.has('film');
+if (FILM) document.documentElement.classList.add('film');
 if (M.flags.tractYear) FLAG.tract = M.flags.tractYear;
 if (M.flags.tractMedianYear) FLAG.tract = M.flags.tractMedianYear;
 const RELIEF = Q.has('flat') ? 0 : M.relief;
@@ -286,6 +289,7 @@ const layers = new Layers({
 // the hazard twin (a city with hazards.json): scenarios drive the layer colours instead of the legend
 const hz = noYearsCity ? new Hazards({
   url: f => dataUrl(dir + f), layers,
+  flyTo: (v, seconds) => flyTo(v, seconds),
   onInfra: (kind, on) => gfx.setVisible(`poly:infra_${kind}`, on),
 }) : null;
 if (hz) layers.recolor = () => hz.recolor();
@@ -783,7 +787,7 @@ function hoverTick(now) {
   const hit = pickAt(pointer[0], pointer[1]);
   const gid = hit ? hit.gid : -1;
   if (gid !== hoverGid) setHover(gid);
-  if (!cardPinned) showCard(gid, pointer[0], pointer[1]);
+  if (!cardPinned && !FILM) showCard(gid, pointer[0], pointer[1]);
   canvas.style.cursor = gid >= 0 ? 'pointer' : '';
 }
 
@@ -1199,7 +1203,29 @@ requestAnimationFrame(frame);
 pump();
 
 // for tests and the console
+// a timed, eased camera flight (films, the judging flythrough): { x, z, distance, azimuth, elevation }
+// in metres and degrees, like the URL hash
+function flyTo(v, seconds = 4) {
+  const from = { ...mapCam.goal }, to = { ...from };
+  for (const k of ['x', 'z', 'distance']) if (v[k] !== undefined) to[k] = v[k];
+  for (const k of ['azimuth', 'elevation']) if (v[k] !== undefined) to[k] = v[k] * Math.PI / 180;
+  // timed by animation-frame timestamps, so a film recorder that slows the page's frames slows the flight too
+  let t0 = null;
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  return new Promise(done => {
+    const step = now => {
+      t0 ??= now;
+      const t = Math.min(1, (now - t0) / (seconds * 1000)), e = ease(t), w = {};
+      for (const k of ['x', 'z', 'azimuth', 'elevation']) w[k] = from[k] + (to[k] - from[k]) * e;
+      w.distance = from.distance * Math.pow(to.distance / from.distance, e);   // log space, like zooming
+      mapCam.setView(w, true);
+      if (t < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+}
 Object.assign(status, {
+  flyTo, hz,
   M, mapCam, homeView, gfx, renderer: gfx.core?.renderer, scene: gfx.core?.scene, setScheme, setU, U, setMode, setYear, glideTo, startPlay, stopPlay, select, pickAt, building, chunks, layers,
   showCardAt(x, y) { const h = pickAt(x, y); if (h) { setHover(h.gid); showCard(h.gid, x, y); } return h && h.gid; },
   setMask(m) { setMaskAnimated(m); },
